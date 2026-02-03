@@ -1,0 +1,299 @@
+<div class="h-100 p-12">
+    <div class="h-100 main-container">
+        <div class="d-flex align-items-center justify-content-between mb-2">
+            <div class="m-0 text-center heading pl-2">
+                <span *ngIf="data?.type === 'Job'"> {{"pipelineAllData.VcsPushPullComponent.push_Pull" | BDBtranslate }}
+                    {{data?.data.jobDefinition.name}}</span>
+                <span *ngIf="data?.type === 'Pipeline'"> {{"pipelineAllData.VcsPushPullComponent.push_Pull" |
+                    BDBtranslate }} {{data?.data.pipelineDefinition.name}}</span>
+                <span *ngIf="data?.type === 'Python'">{{"pipelineAllData.VcsPushPullComponent.push_Pull_Python_Script" |
+                    BDBtranslate }} </span>
+            </div>
+            <lib-button buttonType="icon" icon="close"
+                mattooltip1="{{'pipelineAllData.sameNames.close' | BDBtranslate }}" (onClick)="closeDrawer()">
+            </lib-button>
+        </div>
+
+        <div class="content">
+            <mat-tab-group class="h-100" mat-stretch-tabs="ture" [selectedIndex]="tabIndex"
+                (selectedTabChange)="onChange($event)">
+                <mat-tab *ngIf="!(data?.type === 'Python' && data?.pushPullType === 'Pull')">
+                    <ng-template mat-tab-label>
+                        <div class="d-flex" [style.color]="tabIndex === 0 ? 'var(--biz-primary-color)' : 'gray'">
+                            <mat-icon class="mr-2">call_made</mat-icon> {{"pipelineAllData.VcsPushPullComponent.push" |
+                            BDBtranslate }}
+                        </div>
+                    </ng-template>
+                    <!-- <mat-progress-bar mode="indeterminate" *ngIf="loaderPush"></mat-progress-bar> -->
+                    <div class="mat-container">
+                        <div class="content-container">
+                            <div class="content">
+                                <mat-form-field class="w-100 pt-2">
+                                    <mat-label>{{"pipelineAllData.VcsPushPullComponent.commit_Message" | BDBtranslate }}
+                                    </mat-label>
+                                    <textarea matInput [formControl]="commitMessage" required></textarea>
+                                    <mat-error *ngIf="commitMessage.invalid && commitMessage.touched">
+                                        {{"pipelineAllData.VcsPushPullComponent.commit_Message_is_required" |
+                                        BDBtranslate }}
+                                    </mat-error>
+                                </mat-form-field>
+                                <div class="mb-3">
+                                    <label>{{"pipelineAllData.VcsPushPullComponent.push_Type" | BDBtranslate }} </label>
+                                    <mat-radio-group class="d-flex flex-column ml-2" aria-label="Select an option"
+                                        [formControl]="pushType">
+                                        <mat-radio-button
+                                            value="git">{{"pipelineAllData.matRadioButton.git_Export_Migration" |
+                                            BDBtranslate }}</mat-radio-button>
+                                        <mat-radio-button *ngIf="data?.type === 'Pipeline' || data?.type === 'Job'"
+                                            value="vcs">{{"pipelineAllData.matRadioButton.version_Control" |
+                                            BDBtranslate }}</mat-radio-button>
+                                    </mat-radio-group>
+                                </div>
+                                <label class="vcs-waring-color">
+                                    <b>{{"pipelineAllData.VcsPushPullComponent.warning" | BDBtranslate }}
+                                    </b>{{"pipelineAllData.VcsPushPullComponent.message" | BDBtranslate }} </label>
+                            </div>
+                            <ng-container *ngIf="data?.type === 'Job'">
+                                <div [style.height]="'calc(100vh - 27rem)'">
+                                    <lib-container>
+                                        <div *ngIf="data?.type === 'Job'" class="job-chain-container">
+                                            <h3 class="heading">{{"pipelineAllData.VcsPushPullComponent.linked_Jobs" |
+                                                BDBtranslate }} </h3>
+                                            <ng-container *ngIf="jobChainList.length !== 0">
+                                                <ul class="job-chain-list">
+                                                    <li class="job" *ngFor="let job of jobChainList">
+                                                        <span class="name">{{ job.jobDefinition.name }}</span>
+                                                        <button (click)="navigateToJob(job.jobId)" mat-icon-button
+                                                            mattooltip1=" {{'pipelineAllData.sameNames.view' | BDBtranslate }} ">
+                                                            <mat-icon class="bizvizColor">visibility</mat-icon>
+                                                        </button>
+                                                    </li>
+                                                </ul>
+                                            </ng-container>
+                                            <ng-container *ngIf="jobChainList.length === 0">
+                                                <p class="fallback-text">
+                                                    {{"pipelineAllData.VcsPushPullComponent.no_Linked_Jobs" | BDBtranslate
+                                                    }} </p>
+                                            </ng-container>
+                                        </div>
+                                    </lib-container>
+                                </div>
+                            </ng-container>
+                        </div>
+                        <div class="d-flex justify-content-end">
+                            <lib-button classNames="biz-btn-primary" class="mr-2"
+                                (onClick)="closeDrawer()">{{"pipelineAllData.sameNames.cancel" | BDBtranslate }}
+                            </lib-button>
+                            <lib-button classNames="biz-btn-primary" [disabled]="!commitMessage.valid || loaderPush"
+                                class="ml-2" (onClick)="pushIntoVCS()">
+                                <mat-spinner class="ml-2" *ngIf="loaderPush" [diameter]="20"></mat-spinner>
+                                <span *ngIf="!loaderPush"> Push </span>
+                            </lib-button>
+                        </div>
+                    </div>
+                </mat-tab>
+                <mat-tab
+                    *ngIf="data?.type === 'Pipeline' || data?.type === 'Job' || (data?.type === 'Python' && data?.pushPullType === 'Pull')">
+                    <ng-template mat-tab-label>
+                        <div class="d-flex" [style.color]="tabIndex === 1 ? 'var(--biz-primary-color)' : 'gray'">
+                            <mat-icon
+                                class="mr-2">call_received</mat-icon>{{"pipelineAllData.VcsPushPullComponent.pull_From_VCS"
+                            | BDBtranslate }}
+                        </div>
+                    </ng-template>
+                    <!-- <mat-progress-bar mode="indeterminate" *ngIf="loaderPull"></mat-progress-bar> -->
+                    <div class="mb-2" [style.height]="'calc(100% - 43px)'">
+                        <div [style.height]="'calc(100vh - 19rem)'">
+                            <lib-table [tableColumns]="tableColumns " [tableData]="tableData" selectRow="true"
+                                (rowAction)="vcsActionControl($event)" [hidePaginator]="true" [loader]="loaderPull">
+                                <div class="custom-loader" loader>
+                                    <app-custom-loader [row]="7" [column]="5"></app-custom-loader>
+                                  </div>
+                                </lib-table>
+                        </div>
+                        <!-- <div class="w-100 p-2 d-flex" [style.background]="'#cfcfcf'">
+                            <label class="width-30 m-0 text-center font-weight-bold font-size-14">
+                                {{"pipelineAllData.VcsPushPullComponent.version" | BDBtranslate }} </label>
+                            <label class="width-40 m-0 text-center font-weight-bold font-size-14">
+                                {{"pipelineAllData.VcsPushPullComponent.commit_Date" | BDBtranslate }} </label>
+                            <label class="width-30 m-0 text-center font-weight-bold font-size-14">
+                                {{"pipelineAllData.VcsPushPullComponent.committed_By" | BDBtranslate }} </label>
+                        </div>
+                        <div class="overflow-auto pb-1" [style.max-height]="'10rem'"
+                            *ngIf="commitData && commitData.versions && commitData.versions.length">
+                            <mat-radio-group class="font-size-14" [formControl]="versionControl"
+                                (change)="versionChange()">
+                                <mat-radio-button class="w-100 p-2 commit-data"
+                                    *ngFor="let version of commitData?.versions" [value]="version">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div class="text-center text-truncate width-20">{{version}}</div>
+                                        <div class="text-center text-truncate width-40">
+                                            {{commitData['commits_time'][version] |
+                                            date: 'medium'}}</div>
+                                        <div class="text-center text-truncate width-30">
+                                            {{commitData['commit_by'][version]}}
+                                        </div>
+                                    </div>
+                                </mat-radio-button>
+                            </mat-radio-group>
+                        </div> -->
+                        <mat-form-field class="w-100 mt-3">
+                            <mat-label>{{"pipelineAllData.VcsPushPullComponent.commit_Message" | BDBtranslate }}
+                            </mat-label>
+                            <textarea matInput [formControl]="pullCommitMessage" required></textarea>
+                        </mat-form-field>
+                        <label [style.color]="'#a56e25'">
+                            <b>{{"pipelineAllData.VcsPushPullComponent.warning" | BDBtranslate }} </b>
+                            {{"pipelineAllData.VcsPushPullComponent.message1" | BDBtranslate }} </label>
+                    </div>
+                    <div class="d-flex justify-content-end" *ngIf="!pullMsg && !loaderPull">
+                        <lib-button classNames="biz-btn-primary" class="mr-2"
+                            (onClick)="closeDrawer()">{{"pipelineAllData.sameNames.cancel" | BDBtranslate }}
+                        </lib-button>
+                        <lib-button classNames="biz-btn-primary"
+                            [disabled]="!pullCommitMessage.value || loaderPull || loaderPullBtn" class="ml-2"
+                            (onClick)="pullFromVCS()">
+                            <mat-spinner class="ml-2" *ngIf="loaderPullBtn" [diameter]="20"></mat-spinner>
+                            <span *ngIf="!loaderPullBtn"> Pull </span>
+                        </lib-button>
+                    </div>
+                    <div *ngIf="pullMsg" class="no-table-data">
+                        {{ pullMsg }} !
+                    </div>
+                </mat-tab>
+            </mat-tab-group>
+        </div>
+    </div>
+</div>
+<ng-template #radioButton let-row="row">
+    <mat-radio-group [(ngModel)]="selectedVersion">
+        <mat-radio-button [value]="row.versions"></mat-radio-button>
+    </mat-radio-group>
+</ng-template>
+<ng-template #version let-row="row">
+    {{row.versions}}
+</ng-template>
+<ng-template #commit_Data let-row="row">
+    {{row.time | date: 'medium'}}
+</ng-template>
+<ng-template #commit_by let-row="row">
+    {{row.committed_by}}
+</ng-template>
+<!-- <div class="h-100 main-container">
+    <div class="d-flex align-items-center justify-content-between bg-light">
+        <h4 class="m-0 text-center bizvizColor heading pl-2">
+            <span *ngIf="data?.type === 'Job'"> {{"pipelineAllData.VcsPushPullComponent.push" | BDBtranslate }} {{data?.data.jobDefinition.name}}</span>
+            <span *ngIf="data?.type === 'Pipeline'"> {{"pipelineAllData.VcsPushPullComponent.push_Pull" | BDBtranslate }} {{data?.data.pipelineDefinition.name}}</span>
+            <span *ngIf="data?.type === 'Python'">{{"pipelineAllData.VcsPushPullComponent.push_Pull_Python_Script" | BDBtranslate }} </span>
+        </h4>
+        <button mat-icon-button (click)="closeDrawer()">
+            <mat-icon mattooltip1="{{'pipelineAllData.sameNames.close' | BDBtranslate }}" class="bizvizColor">close</mat-icon>
+        </button>
+    </div>
+
+    <div class="content">
+        <mat-tab-group class="h-100" mat-stretch-tabs="ture" [selectedIndex]="tabIndex"
+            (selectedTabChange)="onChange($event)">
+            <mat-tab *ngIf="!(data?.type === 'Python' && data?.pushPullType === 'Pull')">
+                <ng-template mat-tab-label>
+                    <div class="d-flex" [style.color]="tabIndex === 0 ? 'var(--biz-primary-color)' : 'gray'">
+                        <mat-icon class="mr-2">call_made</mat-icon> {{"pipelineAllData.VcsPushPullComponent.push" | BDBtranslate }}
+                    </div>
+                </ng-template>
+                <mat-progress-bar mode="indeterminate" *ngIf="loaderPush"></mat-progress-bar>
+                <div class="mat-container">
+                    <div class="content-container">
+                        <div class="content p-4 mt-2 mb-2 bg-light">
+                            <mat-form-field class="w-100">
+                                <mat-label>{{"pipelineAllData.VcsPushPullComponent.commit_Message" | BDBtranslate }}  </mat-label>
+                                <textarea matInput [formControl]="commitMessage" required></textarea>
+                                <mat-error *ngIf="commitMessage.invalid && commitMessage.touched">
+                                    {{"pipelineAllData.VcsPushPullComponent.commit_Message_is_required" | BDBtranslate }}   
+                                </mat-error>
+                            </mat-form-field>
+                            <div class="mb-4">
+                                <label>{{"pipelineAllData.VcsPushPullComponent.push_Type" | BDBtranslate }} </label>
+                                <mat-radio-group class="d-flex flex-column ml-2" aria-label="Select an option"
+                                    [formControl]="pushType">
+                                    <mat-radio-button value="git">{{"pipelineAllData.matRadioButton.git_Export_Migration" | BDBtranslate }}</mat-radio-button>
+                                    <mat-radio-button *ngIf="data?.type === 'Pipeline'" value="vcs">{{"pipelineAllData.matRadioButton.version_Control" | BDBtranslate }}</mat-radio-button>
+                                </mat-radio-group>
+                            </div>
+                            <label [style.color]="'#a56e25'">
+                                <b>{{"pipelineAllData.VcsPushPullComponent.warning" | BDBtranslate }} </b>{{"pipelineAllData.VcsPushPullComponent.message" | BDBtranslate }}  </label>
+                        </div>
+                        <div *ngIf="data?.type === 'Job'" class="job-chain-container bg-light p-3">
+                            <h3 class="heading">{{"pipelineAllData.VcsPushPullComponent.linked_Jobs" | BDBtranslate }} </h3>
+                            <ng-container *ngIf="jobChainList.length !== 0">
+                                <ul class="job-chain-list">
+                                    <li class="job" *ngFor="let job of jobChainList">
+                                        <span class="name">{{ job.jobDefinition.name }}</span>
+                                        <button (click)="navigateToJob(job.jobId)" mat-icon-button mattooltip1=" {{'pipelineAllData.sameNames.view' | BDBtranslate }} ">
+                                            <mat-icon class="bizvizColor">visibility</mat-icon>
+                                        </button>
+                                    </li>
+                                </ul>
+                            </ng-container>
+                            <ng-container *ngIf="jobChainList.length === 0">
+                                <p class="fallback-text">{{"pipelineAllData.VcsPushPullComponent.no_Linked_Jobs" | BDBtranslate }} </p>
+                            </ng-container>
+                        </div>
+                    </div>
+                    <div class="p-2 d-flex justify-content-end">
+                        <button mat-raised-button class="mr-1" (click)="closeDrawer()">{{"pipelineAllData.sameNames.cancel" | BDBtranslate }} </button>
+                        <button [disabled]="!commitMessage.valid || loaderPush" mat-raised-button class="ml-1"
+                            (click)="pushIntoVCS()" color="primary">{{"pipelineAllData.sameNames.save" | BDBtranslate }}  </button>
+                    </div>
+                </div>
+            </mat-tab>
+            <mat-tab *ngIf="data?.type === 'Pipeline' || (data?.type === 'Python' && data?.pushPullType === 'Pull')">
+                <ng-template mat-tab-label>
+                    <div class="d-flex" [style.color]="tabIndex === 1 ? 'var(--biz-primary-color)' : 'gray'">
+                        <mat-icon class="mr-2">call_received</mat-icon>{{"pipelineAllData.VcsPushPullComponent.pull_From_VCS" | BDBtranslate }}  
+                    </div>
+                </ng-template>
+                <mat-progress-bar mode="indeterminate" *ngIf="loaderPull"></mat-progress-bar>
+                <div class="p-4 mt-2 mb-2 height-80 bg-light" *ngIf="!pullMsg && !loaderPull">
+                    <div class="w-100 p-2 d-flex" [style.background]="'#cfcfcf'">
+                        <label class="width-30 m-0 text-center font-weight-bold font-size-14"> {{"pipelineAllData.VcsPushPullComponent.version" | BDBtranslate }} </label>
+                        <label class="width-40 m-0 text-center font-weight-bold font-size-14"> {{"pipelineAllData.VcsPushPullComponent.commit_Date" | BDBtranslate }} </label>
+                        <label class="width-30 m-0 text-center font-weight-bold font-size-14"> {{"pipelineAllData.VcsPushPullComponent.committed_By" | BDBtranslate }} </label>
+                    </div>
+                    <div class="overflow-auto pb-1" [style.max-height]="'10rem'"
+                        *ngIf="commitData && commitData.versions && commitData.versions.length">
+                        <mat-radio-group class="font-size-14" [formControl]="versionControl" (change)="versionChange()">
+                            <mat-radio-button class="w-100 p-2 commit-data" *ngFor="let version of commitData?.versions"
+                                [value]="version">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div class="text-center text-truncate width-20">{{version}}</div>
+                                    <div class="text-center text-truncate width-40">
+                                        {{commitData['commits_time'][version] |
+                                        date: 'medium'}}</div>
+                                    <div class="text-center text-truncate width-30">{{commitData['commit_by'][version]}}
+                                    </div>
+                                </div>
+                            </mat-radio-button>
+                        </mat-radio-group>
+                    </div>
+                    <mat-form-field class="w-100 mt-3">
+                        <mat-label>{{"pipelineAllData.VcsPushPullComponent.commit_Message" | BDBtranslate }} </mat-label>
+                        <textarea matInput [formControl]="pullCommitMessage" required></textarea>
+                    </mat-form-field>
+                    <label [style.color]="'#a56e25'">
+                        <b>{{"pipelineAllData.VcsPushPullComponent.warning" | BDBtranslate }} </b> {{"pipelineAllData.VcsPushPullComponent.message1" | BDBtranslate }} </label>
+                </div>
+                <div class="p-2 d-flex justify-content-end" *ngIf="!pullMsg && !loaderPull">
+                    <button mat-raised-button class="mr-1" (click)="closeDrawer()">{{"pipelineAllData.sameNames.cancel" | BDBtranslate }} </button>
+                    <button [disabled]="!pullCommitMessage.value || loaderPull || loaderPullBtn" mat-raised-button
+                        class="ml-1" (click)="pullFromVCS()" color="primary">
+                        <mat-spinner class="ml-2" *ngIf="loaderPullBtn" [diameter]="20"></mat-spinner>
+                        <span *ngIf="!loaderPullBtn">{{"pipelineAllData.sameNames.save" | BDBtranslate }} </span>
+                    </button>
+                </div>
+                <div *ngIf="pullMsg" class="no-table-data">
+                    {{ pullMsg }} !
+                </div>
+            </mat-tab>
+        </mat-tab-group>
+    </div>
+</div> -->

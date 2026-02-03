@@ -1,0 +1,6 @@
+.metric-chart-container-div {
+    overflow: auto;
+}
+.matric-drawer {
+    overflow-y: auto !important;
+}

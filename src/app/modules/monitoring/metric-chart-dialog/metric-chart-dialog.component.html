@@ -1,0 +1,11 @@
+<div mat-dialog-content class="metric-chart-container-div" id="metric-charts">
+  <mat-spinner class="mx-auto my-5" *ngIf="eventLoader" strokeWidth="5" [diameter]="50">
+  </mat-spinner>
+  <ng-container *ngIf="chartDataReady">
+    <app-timeline-chart [data]="data3" divId="metricdiv1" (domChange)="onDomChange($event)"></app-timeline-chart>
+    <app-timeline-chart [data]="data2" divId="metricdiv2"></app-timeline-chart>
+    <app-timeline-chart *ngIf="metricsData && !!metricsData['failedRecords'].length" [data]="data1" divId="metricdiv3">
+    </app-timeline-chart>
+    <app-pie-chart [data]="data4" divId="metricdiv4"></app-pie-chart>
+  </ng-container>
+</div>

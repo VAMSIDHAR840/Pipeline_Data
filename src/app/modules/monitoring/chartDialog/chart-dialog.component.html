@@ -1,0 +1,16 @@
+<section class="d-flex chart-container">
+  <div class="header d-flex">
+    <div>
+      <strong>{{data.title}}</strong>
+      <button mat-stroked-button color="primary" class="ml-2" *ngIf="data.status === 'failure'"
+        (click)="gotoFailurePage(data?.metricData?.compInstId)"> {{"pipelineAllData.sameNames.analyze_Failure" | BDBtranslate }} </button>
+    </div>
+    <button mat-icon-button mattooltip1="{{'pipelineAllData.sameNames.close' | BDBtranslate }}" (click)="closeDialog()">
+      <mat-icon aria-label="close popup">close</mat-icon>
+    </button>
+  </div>
+  <div class="metric-container">
+    <app-metric-chart-dialog [data]="data.metricData" *ngIf="(data.metricData | json) !== '{}' && displayGraph">
+    </app-metric-chart-dialog>
+  </div>
+</section>

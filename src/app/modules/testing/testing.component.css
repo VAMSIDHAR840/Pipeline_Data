@@ -1,0 +1,216 @@
+.mat-table {
+    background: transparent !important;
+}
+
+th.mat-header-cell:first-of-type,
+td.mat-cell:first-of-type,
+td.mat-footer-cell:first-of-type {
+    padding-right: 8px !important;
+}
+
+th.mat-header-cell:last-of-type,
+td.mat-cell:last-of-type,
+td.mat-footer-cell:last-of-type {
+    padding-left: 8px !important;
+}
+
+.mat-tab-group {
+    height: calc(100% - 3rem) !important;
+}
+
+.mat-header-cell {
+    color: var(--biz-text-color) !important;
+}
+
+tr.mat-header-row {
+    height: 32px !important;
+    position: sticky;
+    top: 0;
+    z-index: 99;
+}
+
+tr.mat-row {
+    height: 40px;
+}
+
+::ng-deep .mat-tab-body-wrapper {
+    height: inherit !important;
+}
+
+.text-testing-muted {
+    color: var(--biz-text-color) !important;
+    font-size: 14px;
+}
+
+.logs-no-data-foud-pipeline-test{
+    height: calc(100vh - 20rem) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--biz-text-color) !important;
+    font-size: 14px;
+}
+
+.h-full {
+    height: calc(100vh - 84px) !important;
+}
+
+.card-shadow {
+    box-shadow: 0 3px 8px #00000040 !important;
+}
+
+.comp-list-item {
+    padding: .2rem .5rem;
+    /* border: 1px solid transparent; */
+    margin: .35rem 0;
+    cursor: pointer;
+    border-radius: 6px;
+    border: 1px solid var(--biz-secondary-color);
+}
+
+.comp-list-item[aria-selected="true"] {
+    border-color: var(--biz-primary-color) !important;
+    color: var(--biz-primary-color) !important;
+    transition: .15s ease-in-out;
+}
+
+.failed-comp {
+    border-color: var(--biz-danger-color) !important;
+    color: var(--biz-danger-color) !important;
+}
+
+.io-buttons {
+    top: -1rem;
+    right: 2rem;
+    box-shadow: 0 1px 8px #00000024 !important;
+    column-gap: 5px;
+    padding: 2px 10px;
+    position: absolute;
+    z-index: 2 !important;
+    background: var(--alert-danger-color);
+    border-radius: 10px;
+}
+
+.property-fieldset {
+    margin-top: 10px;
+    padding-bottom: 10px;
+    border-radius: 10px;
+}
+
+.failure_icon {
+    width: 15px;
+    height: 15px;
+    font-size: 16px;
+    margin: 0 5px;
+    cursor: pointer;
+}
+
+.timestamp {
+    font-size: 10px;
+    color: grey;
+    margin-left: 3px;
+}
+
+.message-style {
+    font-size: 14px;
+    word-break: break-word;
+    color: var(--biz-text-color) !important;
+}
+
+.test-table {
+    overflow: auto;
+    border: 1px solid #777;
+}
+
+.testing-data-font-style {
+    color: var(--biz-text-color);
+    font-size: 12px;
+}
+
+.custom-table {
+    width: 100%;
+    overflow: auto;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 12px;
+}
+
+.custom-table tr {
+    background-color: var(--biz-table-bg);
+}
+
+.column-table th,
+.column-table td {
+    border: 1px solid #777;
+    border-bottom: 1px solid #777;
+    box-shadow: none !important;
+}
+
+::ng-deep .mat-tab-label {
+    color: var(--biz-text-color) !important;
+    opacity: 1 !important;
+}
+
+::ng-deep .mat-select-panel {
+    background-color: var(--biz-card-bg) !important;
+}
+
+::ng-deep .mat-option {
+    color: var(--biz-secondary-text-color) !important;
+}
+
+::ng-deep .mat-tab-body-content {
+    overflow: hidden !important;
+}
+
+::ng-deep .mat-input-element:disabled {
+    color: var(--biz-secondary-text-color) !important;
+}
+
+::ng-deep .mat-tab-group {
+    height: 100%;
+    overflow: auto;
+}
+
+::ng-deep .mat-select-arrow {
+    color: var(--biz-container-border-color) !important;
+}
+
+.custom-table th,
+.custom-table td {
+    /* padding: 10px; */
+}
+
+.mat-cell,
+.mat-footer-cell {
+    border-bottom-color: #777 !important;
+}
+
+tr.example-detail-row {
+    height: 0;
+}
+
+.header-row {
+    background-color: var(--biz-table-bg);
+    box-shadow: 1px 1px;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+tr.example-element-row:not(.example-expanded-row):hover {
+    /* background: whitesmoke; */
+}
+
+tr.example-element-row:not(.example-expanded-row):active {
+    /* background: #efefef; */
+}
+
+.example-element-row td {
+    border-bottom-width: 0;
+}
+
+.example-element-detail {
+    overflow: hidden;
+    display: flex;
+}

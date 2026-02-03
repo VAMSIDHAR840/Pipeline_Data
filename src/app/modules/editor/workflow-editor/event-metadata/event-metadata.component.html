@@ -1,0 +1,47 @@
+<mat-progress-bar *ngIf="enableLoader" mode="indeterminate"></mat-progress-bar>
+<div class="m-3 card row-3">
+    <div class="card-body pt-3">
+        <div class="card-title height-32">
+            <span class="span-center"><b>Meta Info</b></span>
+            <lib-button  [classNames]="classPrimary" mattooltip1=" {{'pipelineAllData.sameNames.refresh_Data' | BDBtranslate }}"
+                class="float-right" (click)="refreshData()"> {{'pipelineAllData.sameNames.refresh_Data' | BDBtranslate }}
+            </lib-button>
+        </div>
+        <div class="w-100 mb-2">
+            <div class="w-100 d-flex">
+                <div class="d-flex align-items-center">
+                    <b class="mr-2 event-meta-data-col">Number Of Records :</b>
+                    <span class="event-meta-data-col">{{noOfRecords}}</span>
+                </div>
+                <mat-divider vertical class="ml-3 mr-3"></mat-divider>
+                <div class="d-flex align-items-center">
+                    <b class="mr-2 event-meta-data-col">Approximate Data Size :</b>
+                    <span class="event-meta-data-col" *ngIf="!datasizeLoader">{{dataSize}}</span>
+                    <mat-spinner *ngIf="datasizeLoader" [diameter]="20"></mat-spinner>
+                    <div class="ml-1" [style.height]="'25px'" [style.color]="'rgba(255, 204, 0, 0.65)'"
+                        [style.transform]="'scale(0.75)'">
+                        <!-- <span
+                            mattooltip1="{{'pipelineAllData.toolTip.note' | BDBtranslate }}">
+                            <mat-icon>info</mat-icon>
+                        </span> -->
+                        <lib-custom-icon class="cursor-pointer" width="25" height="25"  mattooltip1="{{'pipelineAllData.toolTip.note' | BDBtranslate }}" name="info" color="warning"></lib-custom-icon>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="h-100">
+            <lib-table [tableData]="tableData" [tableColumns]="tableColumns" [hidePaginator]="true"></lib-table>
+            <!-- <app-common-list-table [style.height]="!tableData.length ? '10rem' : '100%'"
+                class="d-flex flex-column justify-content-between" [data]="tableData" [columns]="tableColumns"
+                [hidePaginator]="true"> </app-common-list-table> -->
+        </div>
+    </div>
+</div>
+
+
+<ng-template #partitionSize let-row="row">
+    <div>
+        <mat-spinner *ngIf="row?.data_loader" [diameter]="20"></mat-spinner>
+        {{row?.partitionSize}}
+    </div>
+</ng-template>

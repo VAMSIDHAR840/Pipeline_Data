@@ -1,0 +1,24 @@
+<div class="w-100 d-flex bg-white p-3" style="column-gap: 1rem;" [style.height]="'88vh'">
+  <div class="width-70 h-100">
+    <app-custom-loader [row]="7" [column]="4" *ngIf="loader"></app-custom-loader>
+    <div class="border rounded h-100 overflow-auto" [style.display]="loader? 'none':'block'">
+      <app-common-list-table #table1 class="d-flex flex-column justify-content-between h-100" [data]="tableData1"
+        [columns]="tableColumns1" [cursor]="true" (action)="actionControl1($event)"> </app-common-list-table>
+    </div>
+  </div>
+  <div class="width-30 h-100">
+    <app-custom-loader [row]="7" [column]="2" *ngIf="loader"></app-custom-loader>
+    <div class="border rounded h-100" [style.display]="loader? 'none':'block'">
+      <div class="p-3 bg-light font-size-15 bizvizColor font-bold text-center" [style.height]="'48px'">
+        {{schedulerName}}
+      </div>
+      <mat-divider></mat-divider>
+      <!-- <mat-toolbar>{{schedulerName}}</mat-toolbar> -->
+      <div [style.height]="'calc(100% - 50px)'" class="overflow-auto">
+        <app-common-list-table #table2 class="h-100 d-flex flex-column justify-content-between" [data]="tableData2"
+          [columns]="tableColumns2" [hidePaginator]="true" (action)="actionControl2($event)">
+        </app-common-list-table>
+      </div>
+    </div>
+  </div>
+</div>

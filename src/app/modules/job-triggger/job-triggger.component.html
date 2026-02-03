@@ -1,0 +1,56 @@
+<div class="d-flex align-items-center justify-content-between bg-light">
+    <h4 class="m-0 text-center bizvizColor heading pl-2">
+        Job Tirgger - {{job?.jobDefinition?.name}}
+    </h4>
+    <button mat-icon-button (click)="closeDrawer()">
+        <mat-icon mattooltip1="{{'pipelineAllData.sameNames.close' | BDBtranslate }}" class="bizvizColor">close</mat-icon>
+    </button>
+</div>
+<div class="d-flex" style="height:calc(100vh - 88px);">
+    <div class="p-2 width-70">
+        <div *ngIf="loader" class="d-flex justify-content-center align-items-center border rounded h-100">
+            Loading <mat-spinner class="ml-2" [diameter]="20"></mat-spinner>
+        </div>
+        <app-d3-tree-chart *ngIf="!loader" [data]="triggerData"></app-d3-tree-chart>
+    </div>
+    <div class="p-2 width-30 font-size-13 text-dark h-100 mx-2">
+        <div class="overflow-auto h-100">
+            <div class="p-1 mb-2">
+                <div class="font-bold">Job Id</div>
+                <div class="d-flex align-items-center">{{job?.jobId}}
+                    <mat-icon aria-label="copy id" (click)="copyValues(job?.jobId)" class="ml-2 cursor-pointer"
+                        [class]="copied === job?.jobId ? 'text-success' : 'bizvizColor'"
+                        style="font-size: 17px;width: 17px;height: 17px;">
+                        {{copied === job?.jobId ? 'check_circle' : 'content_copy'}}
+                    </mat-icon>
+                </div>
+            </div>
+            <div class="p-1 mb-2">
+                <div class="font-bold">Job Name</div>
+                <div class="d-flex align-items-center">{{job?.jobDefinition?.name}}
+                    <mat-icon aria-label="copy id" (click)="copyValues(job?.jobName)" class="ml-2 cursor-pointer"
+                        [class]="copied === job?.jobName ? 'text-success' : 'bizvizColor'"
+                        style="font-size: 17px;width: 17px;height: 17px;">{{copied ===
+                        job?.jobName ? 'check_circle' : 'content_copy'}}</mat-icon>
+                </div>
+            </div>
+            <div class="p-1 mb-2">
+                <div class="font-bold">Job Status</div>
+                <div class="alert mb-0 px-1 py-0 width-fit" [class]="job?.jobStatus ? 'alert-success':'alert-danger'"
+                    role="alert">
+                    {{job?.isRunning ? 'Running' : 'Stopped'}}
+                </div>
+            </div>
+            <div class="p-1 mb-2">
+                <div class="font-bold">Last Activated</div>
+                <div>{{job?.lastActionLog?.lastActivatedOn ? (job?.lastActionLog?.lastActivatedOn | etcUTCDate :
+                    'medium') : '--'}}</div>
+            </div>
+            <div class="p-1 mb-2">
+                <div class="font-bold">Last Deactivated</div>
+                <div>{{job?.lastActionLog?.lastDeactivatedOn ? (job?.lastActionLog?.lastDeactivatedOn | etcUTCDate :
+                    'medium') : '--'}}</div>
+            </div>
+        </div>
+    </div>
+</div>

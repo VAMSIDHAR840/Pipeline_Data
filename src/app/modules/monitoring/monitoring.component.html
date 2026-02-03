@@ -1,0 +1,1331 @@
+<!-- <mat-toolbar class="mat-elevation-z3 main-toolbar">
+    <span *ngIf="pipelineInfo" [class]="runningStatus ? 'ya-green-bulb' : 'ya-red-bulb'"></span>
+    <span class="font-size-20 mb-1 bizvizColor"> {{"pipelineAllData.sameNames.pipeline_Monitoring" | BDBtranslate }} </span>
+    <mat-icon class="dp-title-icon bizvizColor">navigate_next</mat-icon>
+    <span class="bizvizColor font-size-15">{{pipelineInfo?.pipelineDefinition?.name}}</span>
+    <span class="dp-header-spacer"></span>
+    <button mat-icon-button (click)="refreshData()" class="bizvizColor height-width-30 mr-2">
+        <mat-icon class="font-size-22" mattooltip1=" {{'pipelineAllData.sameNames.refresh' | BDBtranslate }} ">refresh</mat-icon>
+    </button>
+    <button *ngIf="!componentData" mat-icon-button [disableRipple]="true"
+        style="background: url('assets/images/test_framework.svg') center no-repeat; height: 30px;" class="bizvizColor"
+        (click)="navigate('test')" mattooltip1=" {{'pipelineAllData.sameNames.pipeline_Testing' | BDBtranslate }} ">
+    </button>
+    <button *ngIf="!componentData" mat-icon-button [disableRipple]="true"
+        style="background: url('assets/images/failure.svg') center no-repeat; height: 30px;" class="bizvizColor"
+        (click)="navigate('failure')" mattooltip1=" {{'pipelineAllData.sameNames.failure_Analysis' | BDBtranslate }} ">
+    </button>
+    <button mat-icon-button *ngIf="!componentData" (click)="navigate('edit')" class="bizvizColor height-width-30 mr-2">
+        <mat-icon class="font-size-22" mattooltip1=" {{'pipelineAllData.sameNames.open_Pipeline' | BDBtranslate }} ">visibility</mat-icon>
+    </button>
+    <button *ngIf="componentData" mat-icon-button class="bizvizColor height-width-30" (click)="closeDrawer()">
+        <mat-icon class="font-size-22" mattooltip1=" {{'pipelineAllData.toolTip.close' | BDBtranslate }} ">close</mat-icon>
+    </button>
+</mat-toolbar>
+<div class="position-relative bg-white">
+    <div class="actions" [ngStyle]=" navigatorLan === 'ar' ? {'margin-right':'800px'} : {'margin-right':'0'} " >
+        <app-search-bar [ngStyle]="{'margin-right': navigatorLan === 'ar' ? '250px' : '15px' }" *ngIf="selectedTabIndex === 0" [style.width]="'20rem'" [placeholder]=" 'pipelineAllData.placeHolder.search_Component' | BDBtranslate"
+            (onkeyup)="applyFilter($event)"></app-search-bar>
+        <ng-container *ngIf="selectedTabIndex === 1">
+            <div class="px-1">
+                <mat-slide-toggle [(ngModel)]="isShowAllMetrics" class="bizvizColor" color="primary"
+                    (change)="showAllMetrics()"> {{"pipelineAllData.MonitoringComponent.show_all_components" | BDBtranslate }} </mat-slide-toggle>
+            </div>
+            <button mat-flat-button class="editor-btns-text editor-btn-blue border font-size-12 px-3 font-bold"
+                #menuTrigger="matMenuTrigger" [matMenuTriggerFor]="menu">
+                {{minValue | date:'MMM d, y, h:mm a'}} - {{highValue | date:'MMM d, y, h:mm a'}}
+            </button>
+            <button mat-flat-button class="editor-btns-text editor-btn-blue border font-size-12 px-3 font-bold"
+                #menuTrigger="matMenuTrigger" [matMenuTriggerFor]="menu">
+               {{"pipelineAllData.sameNames.interval" | BDBtranslate }}  - {{interval}} {{"pipelineAllData.sameNames.min" | BDBtranslate }} 
+            </button>
+            <mat-menu #menu="matMenu" xPosition="before">
+                <div class="d-flex py-2 px-3" style="width: 600px;" (click)="$event.stopPropagation()">
+                    <div class="width-65 pr-2 border-right">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="bizvizColor font-bold">  {{"pipelineAllData.MonitoringComponent.time_Range_Interval" | BDBtranslate }} </span>
+                            <div class="alert alert-warning m-0 px-2 py-1 font-size-12 width-fit" role="alert">
+                                {{"pipelineAllData.sameNames.time_Zone" | BDBtranslate }} : {{currentTimeZone}}
+                            </div>
+                        </div>
+                        <mat-form-field class="w-100">
+                            <mat-date-range-input [rangePicker]="startPicker">
+                                <input matStartDate placeholder=" {{'pipelineAllData.placeHolder.start_date' | BDBtranslate }} " [formControl]="startDate">
+                                <input matEndDate placeholder=" {{'pipelineAllData.placeHolder.end_date' | BDBtranslate }} " [formControl]="endDate">
+                            </mat-date-range-input>
+                            <mat-datepicker-toggle matSuffix [for]="startPicker"></mat-datepicker-toggle>
+                            <mat-date-range-picker #startPicker></mat-date-range-picker>
+                            <mat-error>  {{"pipelineAllData.MonitoringComponent.start_date_and_End_date_is_required" | BDBtranslate }} </mat-error>
+                        </mat-form-field>
+                        <div class="alert alert-info mt-1 px-2 py-1 font-size-13 width-fit" role="alert">
+                            {{startDate.value | date:'MMM d, y, h:mm a'}} - {{endDate.value | date:'MMM d, y,
+                            h:mm
+                            a'}}
+                        </div>
+                        <mat-form-field class="w-100 mt-3">
+                            <input matInput type="number" min="1" max="360" placeholder=" {{'pipelineAllData.placeHolder.custom_Interval' | BDBtranslate }} "
+                                [formControl]="customInterval">
+                            <mat-error> {{"pipelineAllData.MonitoringComponent.the_custom_interval_must_be_between_1_and_360" | BDBtranslate }}</mat-error>
+                        </mat-form-field>
+                        <button type="button" class="btn btn-primary btn-sm my-2"
+                            [disabled]="!startDate.valid || !endDate.valid || !customInterval.valid"
+                            (click)="applyDateRange()"> {{"pipelineAllData.TimeFilter.apply_Time_Range" | BDBtranslate }} </button>
+                    </div>
+                    <div class="width-35 pl-2">
+                        <div class="list-group">
+                            <a class="list-group-item list-group-item-action p-2 font-size-13 cursor-pointer"
+                                (click)="lastTime(5)">  {{"pipelineAllData.TimeFilter.last_5_minutes" | BDBtranslate }}</a>
+                            <a class="list-group-item list-group-item-action p-2 font-size-13 cursor-pointer"
+                                (click)="lastTime(15)">  {{"pipelineAllData.TimeFilter.last_15_minutes" | BDBtranslate }}</a>
+                            <a class="list-group-item list-group-item-action p-2 font-size-13 cursor-pointer"
+                                (click)="lastTime(30)">  {{"pipelineAllData.TimeFilter.last_30_minutes" | BDBtranslate }}</a>
+                            <a class="list-group-item list-group-item-action p-2 font-size-13 cursor-pointer"
+                                (click)="lastTime(60)">  {{"pipelineAllData.TimeFilter.last_60_minutes" | BDBtranslate }}</a>
+                            <a class="list-group-item list-group-item-action p-2 font-size-13 cursor-pointer"
+                                (click)="lastTime(180)"> {{"pipelineAllData.TimeFilter.last_3_hours" | BDBtranslate }}</a>
+                            <a class="list-group-item list-group-item-action p-2 font-size-13 cursor-pointer"
+                                (click)="lastTime(360)"> {{"pipelineAllData.TimeFilter.last_6_hours" | BDBtranslate }}</a>
+                            <a class="list-group-item list-group-item-action p-2 font-size-13 cursor-pointer"
+                                (click)="lastTime(720)"> {{"pipelineAllData.TimeFilter.last_12_hours" | BDBtranslate }}</a>
+                            <a class="list-group-item list-group-item-action p-2 font-size-13 cursor-pointer"
+                                (click)="lastTime(1440)"> {{"pipelineAllData.TimeFilter.last_24_hours" | BDBtranslate }}</a>
+                            <a class="list-group-item list-group-item-action p-2 font-size-13 cursor-pointer"
+                                (click)="lastTime(2880)"> {{"pipelineAllData.TimeFilter.last_2_days" | BDBtranslate }}</a>
+                        </div>
+                    </div>
+                </div>
+            </mat-menu>
+        </ng-container>
+
+        <button mat-raised-button *ngIf="pipelineInfo && !runningStatus && selectedTabIndex !== 2" class="mr-2"
+            [style.line-height]="'1.7rem'" color="warn" (click)="clearMetricsData()">
+            <span mattooltip1=" {{'pipelineAllData.toolTip.clear_Data' | BDBtranslate }} "> {{ "pipelineAllData.sameNames.clear" | BDBtranslate }} </span>
+        </button>
+
+    </div>
+    <mat-tab-group [(selectedIndex)]="selectedTabIndex" (selectedTabChange)="onTabChanged($event);">
+        <mat-tab label="{{ 'pipelineAllData.label.monitor' | BDBtranslate }} ">
+            <mat-drawer-container autosize>
+                <mat-drawer #drawer class="width-20" mode="side" [opened]="isDrawerOpen" position="end">
+                    <div class="p-3 h-full">
+                        <div class="font-size-13  h-100 text-dark co-box-container p-3">
+                            <app-custom-loader [row]="7" [hideTitle]="true" *ngIf="loader"></app-custom-loader>
+                            <div *ngIf="!loader" class="overflow-auto h-100">
+                                <div style="left: 0;" class="d-flex align-items-center justify-content-end sticky-top">
+                                    <button *ngIf="isDrawerOpen" mat-icon-button (click)="toggleDrawer()"
+                                        class="editor-btns editor-btn-expose ml-1">
+                                        <mat-icon mattooltip1=" {{'pipelineAllData.toolTip.close_Pipeline_Details' | BDBtranslate }} ">last_page</mat-icon>
+                                    </button>
+                                </div>
+                                <div class="p-1 mb-2">
+                                    <div class="font-bold">Pipeline Id</div>
+                                    <div class="d-flex align-items-center"><span class="overflow-text" style="width: 90% !important;">{{pipelineInfo?.pipelineId}}
+                                        </span>
+                                        <span>
+                                            <mat-icon aria-label="copy id" (click)="copyValues(pipelineInfo?.pipelineId)"
+                                            class="ml-2 cursor-pointer"
+                                            [class]="copied === pipelineInfo?.pipelineId ? 'text-success' : 'bizvizColor'"
+                                            style="font-size: 17px;width: 17px;height: 17px;">
+                                            {{copied === pipelineInfo?.pipelineId ? 'check_circle' : 'content_copy'}}
+                                        </mat-icon>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="p-1 mb-2">
+                                    <div class="font-bold">Pipeline Name</div>
+                                    <div class="d-flex align-items-center">
+                                        <span class="overflow-text" style="width: 90% !important;">
+                                            {{pipelineMonitoringData?.pipelineName}}
+                                        </span>
+                                        <span>
+                                            <mat-icon aria-label="copy id"
+                                            (click)="copyValues(pipelineMonitoringData?.pipelineName)"
+                                            class="ml-2 cursor-pointer"
+                                            [class]="copied === pipelineMonitoringData?.pipelineName ? 'text-success' : 'bizvizColor'"
+                                            style="font-size: 17px;width: 17px;height: 17px;">{{copied ===
+                                            pipelineMonitoringData?.pipelineName ? 'check_circle' :
+                                            'content_copy'}}</mat-icon>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="p-1 mb-2">
+                                    <div class="font-bold"> {{"pipelineAllData.MonitoringComponent.pipeline_Status" | BDBtranslate }} </div>
+                                    <div class="alert  mb-0 px-1 py-0 width-fit"
+                                        [class]="pipelineMonitoringData?.pipelineStatus ? 'alert-success':'alert-danger'"
+                                        role="alert">
+                                        {{ (pipelineMonitoringData?.pipelineStatus ? 'pipelineAllData.sameNames.running' : 'pipelineAllData.sameNames.stopped') | BDBtranslate }}
+                                    </div>
+                                </div>
+                                <div class="p-1 mb-2">
+                                    <div class="font-bold"> {{"pipelineAllData.MonitoringComponent.last_Activated" | BDBtranslate }} </div>
+                                    <div>{{pipelineMonitoringData?.lastActivated | date :'medium'}}</div>
+                                </div>
+                                <div class="p-1 mb-2">
+                                    <div class="font-bold"> {{"pipelineAllData.MonitoringComponent.last_Deactivated" | BDBtranslate }} </div>
+                                    <div>{{pipelineMonitoringData?.lastDeactivated | date :'medium'}}</div>
+                                </div>
+                                <div class="p-1 mb-2">
+                                    <div class="font-bold">{{"pipelineAllData.MonitoringComponent.total_CPU_Utilization_Core" | BDBtranslate }}</div>
+                                    <div class="rounded text-light mt-1 mb-1 text-small text-center mat-elevation-z2"
+                                        [style.background-image]="pipelineMonitoringData?.totalConsumedCpu | bg_color : pipelineMonitoringData?.totalAllotedCPU">
+                                        <i *ngIf="(pipelineMonitoringData?.totalConsumedCpu | numberDecimal) == 0 && (pipelineMonitoringData?.totalAllotedCPU | numberDecimal) == 0; else showData"
+                                            class="text-muted"> {{"pipelineAllData.sameNames.no_Data_Found" | BDBtranslate }} </i>
+                                        <ng-template #showData>
+                                            <span>
+                                                {{pipelineMonitoringData?.totalConsumedCpu | numberDecimal }} /
+                                                {{pipelineMonitoringData?.totalAllotedCPU | numberDecimal}}
+                                            </span>
+                                        </ng-template>
+                                    </div>
+                                </div>
+                                <div class="p-1 mb-2">
+                                    <div class="font-bold">{{"pipelineAllData.MonitoringComponent.total_Memory_Utilization_MB" | BDBtranslate }}  </div>
+                                    <div class="rounded text-light mt-1 mb-1 text-small text-center mat-elevation-z2"
+                                        [style.background-image]="pipelineMonitoringData?.totalConsumedMemory | bg_color : pipelineMonitoringData?.totalAllotedMemory">
+                                        <i *ngIf="(pipelineMonitoringData?.totalConsumedMemory | numberDecimal) == 0 && (pipelineMonitoringData?.totalAllotedMemory | numberDecimal) == 0; else showMemoryData"
+                                            class="text-muted">{{"pipelineAllData.sameNames.no_Data_Found" | BDBtranslate }} </i>
+                                        <ng-template #showMemoryData>
+                                            <span>
+                                                {{pipelineMonitoringData?.totalConsumedMemory | numberDecimal }} /
+                                                {{pipelineMonitoringData?.totalAllotedMemory | numberDecimal}}
+                                            </span>
+                                        </ng-template>
+                                    </div>
+                                </div>
+
+                                <div class="mb-2" *ngIf="monitorSelectedComponent">
+                                    <legend class="font-bold bizvizColor">{{"pipelineAllData.MonitoringComponent.selected_Component" | BDBtranslate }}  </legend>
+                                    <div class="p-1 mb-2">
+                                        <div class="font-bold">{{"pipelineAllData.MonitoringComponent.component_Name" | BDBtranslate }}  </div>
+                                        <div class="d-flex align-items-center">
+                                            <span class="overflow-text" style="width: 90% !important;">
+                                                {{monitorSelectedComponent?.componentName
+                                                || '--'}}
+                                            </span>
+                                            <span>
+                                                <mat-icon aria-label="copy id"
+                                                    (click)="copyValues(monitorSelectedComponent?.componentName)"
+                                                    class="ml-2 cursor-pointer"
+                                                    [class]="copied === monitorSelectedComponent?.componentName ? 'text-success' : 'bizvizColor'"
+                                                    style="font-size: 17px;width: 17px;height: 17px;">
+                                                    {{copied === monitorSelectedComponent?.componentName ?
+                                                    'check_circle' : 'content_copy'}}
+                                                </mat-icon>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="p-1 mb-2">
+                                        <div class="font-bold">{{"pipelineAllData.MonitoringComponent.component_InstanceId" | BDBtranslate }}  </div>
+                                        <div class="d-flex align-items-center">
+                                            <span class="overflow-text" style="width: 90% !important;">
+                                                {{monitorSelectedComponent?.componentInstanceId
+                                                || '--'}}
+                                            </span>
+                                            <span>
+                                                <mat-icon aria-label="copy id"
+                                                    (click)="copyValues(monitorSelectedComponent?.componentInstanceId)"
+                                                    class="ml-2 cursor-pointer"
+                                                    [class]="copied === monitorSelectedComponent?.componentInstanceId ? 'text-success' : 'bizvizColor'"
+                                                    style="font-size: 17px;width: 17px;height: 17px;">
+                                                    {{copied === monitorSelectedComponent?.componentInstanceId ?
+                                                    'check_circle' : 'content_copy'}}
+                                                </mat-icon>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-2" *ngIf="monitorSelectedInstance">
+                                    <legend class="font-bold bizvizColor">{{"pipelineAllData.MonitoringComponent.selected_Instance" | BDBtranslate }} </legend>
+                                    <div class="p-1 mb-2">
+                                        <div class="font-bold">{{"pipelineAllData.MonitoringComponent.instance_Name" | BDBtranslate }} </div>
+                                        <div class="d-flex align-items-center">
+                                            <span class="overflow-text" style="width: 90% !important;">
+                                                {{monitorSelectedInstance?.instanceName
+                                                || '--'}}
+                                            </span>
+                                            <span>
+                                                <mat-icon aria-label="copy id"
+                                                    (click)="copyValues(monitorSelectedInstance?.instanceName)"
+                                                    class="ml-2 cursor-pointer"
+                                                    [class]="copied === monitorSelectedInstance?.instanceName ? 'text-success' : 'bizvizColor'"
+                                                    style="font-size: 17px;width: 17px;height: 17px;">
+                                                    {{copied === monitorSelectedInstance?.instanceName ? 'check_circle'
+                                                    : 'content_copy'}}
+                                                </mat-icon>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="p-1 mb-2">
+                                        <div class="font-bold">{{"pipelineAllData.MonitoringComponent.host_Name" | BDBtranslate }}</div>
+                                        <div class="d-flex align-items-center">
+                                            <span class="overflow-text" style="width: 90% !important;"> {{monitorSelectedInstance?.hostName ||
+                                                '--'}}</span>
+                                            <span>
+                                                <mat-icon aria-label="copy id"
+                                                    (click)="copyValues(monitorSelectedInstance?.hostName)"
+                                                    class="ml-2 cursor-pointer"
+                                                    [class]="copied === monitorSelectedInstance?.hostName ? 'text-success' : 'bizvizColor'"
+                                                    style="font-size: 17px;width: 17px;height: 17px;">
+                                                    {{copied === monitorSelectedInstance?.hostName ? 'check_circle' :
+                                                    'content_copy'}}
+                                                </mat-icon>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </mat-drawer>
+                <div class="p-3 h-full">
+                    <div class="text-dark co-box-container h-100 py-3 position-relative">
+                        <div [ngStyle]="navigatorLan === 'ar' ? { 'left' : '7px' } : { 'right':'7px' } " class="d-flex align-items-center justify-content-end moniter-top-left">
+                            <button *ngIf="!isDrawerOpen" mat-icon-button (click)="toggleDrawer()"
+                                class="editor-btns editor-btn-expose ml-1">
+                                <mat-icon mattooltip1=" {{'pipelineAllData.toolTip.open_Pipeline_Details' | BDBtranslate }} ">first_page</mat-icon>
+                            </button>
+                        </div>
+                        <app-custom-loader [row]="5" [column]="10" *ngIf="loader"></app-custom-loader>
+                        <div [style.display]="loader? 'none':'block'" class="h-100 overflow-auto">
+                            <app-common-list-table class="d-flex flex-column justify-content-between h-100"
+                                [data]="tableData" [columns]="tableColumns" [imgData]="systemComponents" [cursor]="true"
+                                [expandTable]="'pipelineMonitor'" [hidePaginator]="true">
+                            </app-common-list-table>
+                        </div>
+                    </div>
+                </div>
+            </mat-drawer-container>
+        </mat-tab>
+        <mat-tab label="{{ 'pipelineAllData.label.data_Metrics' | BDBtranslate }} ">
+            <div class="p-2 h-full d-flex" [style.column-gap]="'.5rem'">
+                <div class="card h-100 width-20 font-size-13 card-shadow">
+                    <div class="ml-2 mr-2 mt-2">
+                        <app-search-bar class="w-100" [placeholder]=" 'pipelineAllData.placeHolder.search_Component' | BDBtranslate"
+                            (onkeyup)="searchComponent($event)"></app-search-bar>
+                    </div>
+                    <div class="overflow-auto pl-2 pr-2 dp-header-spacer">
+                        <div class="comp-list-item" *ngFor="let node of componentList,let index"
+                            (mouseenter)="showWindow(node)" (mouseleave)="shadowId = -1"
+                            (click)="selectSingleComponent(node)"
+                            [attr.aria-selected]="node?.componentInstanceId == selectedComponent?.componentInstanceId"
+                            [class.failed-comp]="node?.alertAction === 'failed'">
+                            <div mat-line class="d-flex align-items-center">
+                                <img class="mr-1" width="30" height="30"
+                                    [mattooltip1]="node?.componentId | getComponent : systemComponents: 'name'"
+                                    [src]="node?.componentId | getComponent : systemComponents: 'icon'">
+                                <span [style.flex]="1" class="ml-1"
+                                    [style.color]="node?.alertAction === 'failed' ? 'red' : '#575757'">{{node?.displayName}}</span>
+                                <button *ngIf="node?.alertAction === 'failed'" mat-icon-button
+                                    class="editor-btns editor-btn-img" (click)="gotoFailurePage(node)">
+                                    <img mattooltip1="{{'pipelineAllData.toolTip.close' | BDBtranslate }}" src="assets/images/failure.svg" height="30">
+                                </button>
+                            </div>
+                        </div>
+                        <div class="no-data-container" *ngIf="!componentList || !componentList.length">
+                            <h2 class="no-data-title">{{ "pipelineAllData.sameNames.no_Data_Found" | BDBtranslate }}</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="card h-100 width-80 font-size-13 card-shadow">
+                    <div class="p-2 h-100 w-100">
+                        <div class="overflow-auto pb-1 w-100 h-100">
+                            <div *ngIf="showDataLoader">
+                                <app-custom-loader [type]="'card'"
+                                    [row]="isShowAllMetrics ? componentList?.length : 1"></app-custom-loader>
+                            </div>
+                            <div class="w-100 mt-3" *ngFor="let component of originalmatricsData; let i = index"
+                                [ngStyle]="{'background': i === shadowId ? '#D6EAF8' : ''}">
+                                <div *ngIf="!showDataLoader" class="w-100 border p-2 rounded">
+                                    <div class="w-100">
+                                        <div class="d-flex justify-content-between align-items-center p-2 bg-light">
+                                            <div class="bizvizColor font-size-15 font-weight-600">
+                                                {{component.componentName}}</div>
+                                            <div class="d-flex align-items-center justify-content-center text-muted">
+                                                <div style="width: 12px; height: 12px;"
+                                                    class="rounded-circle ml-2 mr-1 bg-success">
+                                                </div> {{"pipelineAllData.MonitoringComponent.consumed" | BDBtranslate }}
+                                                <div style="width: 12px; height: 12px;"
+                                                    class="rounded-circle ml-2 mr-1 bg-primary">
+                                                </div> {{"pipelineAllData.MonitoringComponent.produced" | BDBtranslate }}
+                                                <div style="width: 12px; height: 12px;"
+                                                    class="rounded-circle ml-2 mr-1 bg-danger">
+                                                </div> {{"pipelineAllData.MonitoringComponent.failed" | BDBtranslate }}
+                                            </div>
+                                        </div>
+                                        <div class="position-relative w-100 overflow-auto pt-1 d-flex" #mertircsChart>
+                                            <div class="d-flex flex-column justify-content-between align-items-end px-2 position-sticky font-size-10 bg-white"
+                                                [style.height]="'8rem'" [style.color]="'#8b1313'" [style.z-index]="1"
+                                                [style.left]="'0'">
+                                                <div>{{component.highestValue || '-'}}</div>
+                                                <div>{{component.highestValue ?
+                                                    (((75 / 100) * component.highestValue) | number:'1.0-0') :
+                                                    '-'}}
+                                                </div>
+                                                <div>{{component.highestValue ?
+                                                    (((50 / 100) * component.highestValue) | number:'1.0-0') :
+                                                    '-'}}
+                                                </div>
+                                                <div>{{component.highestValue ?
+                                                    (((25 / 100) * component.highestValue) | number:'1.0-0') :
+                                                    '-'}}
+                                                </div>
+                                                <div>{{component.highestValue ? 0 : '-'}}</div>
+                                            </div>
+                                            <div class="d-flex" [style.height]="'8rem'">
+                                                <div *ngFor="let i of component.windows"
+                                                    class="metrics-data overflow-auto cursor-pointer" [mattooltip1]="i.failedRecords !== 0 ? {
+                                                        'Start': i.windowStartTime | date : 'medium',
+                                                        'End': i.windowEndTime | date : 'medium',
+                                                        'Produced': i.outputRecords,
+                                                        'Consumed': i.inputRecords,
+                                                        'Failed': i.failedRecords,
+                                                        'Failed Percentage': i.failurePercentage
+                                                      } : ({
+                                                        'Start': i.windowStartTime | date : 'medium',
+                                                        'End': i.windowEndTime | date : 'medium',
+                                                        'Consumed': i.inputRecords,
+                                                        'Produced': i.outputRecords
+                                                      })">
+                                                    <div class="progress h-100 flex-column-reverse rounded-0"
+                                                        style="width: 33%;" (click)="dataMatricPrep(component, i)">
+                                                        <div class="progress-bar justify-content-start"
+                                                            role="progressbar"
+                                                            [style.height]="getBackground(component,i).outPut"
+                                                            aria-valuenow="getBackground(component,i).outPut"
+                                                            aria-valuemin="0" aria-valuemax="100">
+                                                            <div class="metrics-chart-indicator chart-indicator-primary"
+                                                                *ngIf="getBackground(component,i).outPut != '0%'"></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="progress h-100 flex-column-reverse rounded-0"
+                                                        style="width: 33%;" (click)="dataMatricPrep(component, i)">
+                                                        <div class="progress-bar justify-content-start bg-success"
+                                                            role="progressbar"
+                                                            [style.height]="getBackground(component,i).inPut"
+                                                            aria-valuenow="getBackground(component,i).inPut"
+                                                            aria-valuemin="0" aria-valuemax="100">
+                                                            <div class="metrics-chart-indicator chart-indicator-success"
+                                                                *ngIf="getBackground(component,i).inPut != '0%'"></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="progress h-100 flex-column-reverse rounded-0"
+                                                        style="width: 33%;" (click)="dataMatricPrep(component, i)">
+                                                        <div class="progress-bar justify-content-start bg-danger"
+                                                            role="progressbar"
+                                                            [style.height]="getBackground(component,i).failed"
+                                                            aria-valuenow="getBackground(component,i).failed"
+                                                            aria-valuemin="0" aria-valuemax="100">
+                                                            <div class="metrics-chart-indicator chart-indicator-danger"
+                                                                *ngIf="getBackground(component,i).failed != '0%'"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="no-data-container" *ngIf="!originalmatricsData || !originalmatricsData.length">
+                                <mat-icon class="no-data-icon">search_off</mat-icon>
+                                <h2 class="no-data-title">{{ "pipelineAllData.sameNames.no_Data_Found" | BDBtranslate }}</h2>
+                                <p class="no-data-message">{{"pipelineAllData.sameNames.we_couldnt_find_any_data_to_display_Please_try_again" | BDBtranslate}}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </mat-tab>
+        <mat-tab label="{{ 'pipelineAllData.label.system_Logs' | BDBtranslate }} ">
+            <div class="p-2 h-full d-flex" [style.column-gap]="'.5rem'">
+                <div class="card h-100 width-20 font-size-13 card-shadow">
+                    <div class="ml-2 mr-2 mt-2">
+                        <app-search-bar class="w-100" [placeholder]=" 'pipelineAllData.placeHolder.search_Component' | BDBtranslate"
+                            (onkeyup)="searchComponent($event)"></app-search-bar>
+                    </div>
+                    <div class="overflow-auto pl-2 pr-2 dp-header-spacer">
+                        <div class="comp-list-item" *ngFor="let node of componentList,let index"
+                            (click)="onSelectPodComp(node)"
+                            [attr.aria-selected]="node?.componentInstanceId == selectedComponent?.componentInstanceId"
+                            [class.failed-comp]="node?.alertAction === 'failed'">
+                            <div mat-line class="d-flex align-items-center">
+                                <img class="mr-1" width="30" height="30"
+                                    [mattooltip1]="node?.componentId | getComponent : systemComponents: 'name'"
+                                    [src]="node?.componentId | getComponent : systemComponents: 'icon'">
+                                <span [style.flex]="1" class="ml-1"
+                                    [style.color]="node?.alertAction === 'failed' ? 'red' : '#575757'">{{node?.displayName}}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="no-data-container" *ngIf="!componentList || !componentList.length">
+                        <h2 class="no-data-title">{{ "pipelineAllData.sameNames.no_Data_Found" | BDBtranslate }}</h2>
+                    </div>
+                </div>
+                <div class="card h-100 width-80 font-size-13 card-shadow">
+                    <div class="p-2 h-100 w-100">
+                        <app-pod-log-list [type]="'Pipeline'"></app-pod-log-list>
+                    </div>
+                </div>
+            </div>
+        </mat-tab>
+    </mat-tab-group>
+</div> -->
+
+<div class="h-100 w-100 p-12">
+    <div class="d-flex justify-content-between align-items-center h-32 w-100">
+        <nav aria-label="breadcrumb" style="width: 15%;">
+            <ol class="breadcrumb mb-0 p-0" style="background: transparent">
+                <!-- <li class="breadcrumb-item" (click)="goBack()" style="cursor: pointer;">
+                    Pipelines
+                </li>
+                <li class="breadcrumb-item" aria-current="page">Monitoring</li> -->
+                <li class="breadcrumb-item" aria-current="page" *ngIf="pipelineInfo">
+                    {{pipelineInfo?.pipelineDefinition?.name}}</li>
+            </ol>
+        </nav>
+        <div class="d-flex align-items-center justify-content-end col-g2" style="width: 85%;">
+            <div *ngIf="selectedTabIndex === 1" [ngClass]="screenScale === 1.25 ? 'width-23' : 'width-18'">
+                <mat-form-field class="w-100">
+                    <mat-label *ngIf="!componentList.length || isShowAllMetrics">Select Component</mat-label>
+                    <mat-select [(value)]="selectedComponent" disableOptionCentering>
+                        <mat-option *ngFor="let node of componentList; let index = index" [value]="node"
+                            [class.failed-comp]="node?.alertAction === 'failed'" (click)="selectSingleComponent(node)"
+                            (mouseenter)="showWindow(node)" (mouseleave)="shadowId = -1">
+                            <div class="d-flex align-items-center">
+                                <img class="mr-1" width="30" height="30"
+                                    [matTooltip]="node?.componentId | getComponent : systemComponents: 'name'"
+                                    [src]="node?.componentId | getComponent : systemComponents: 'icon'">
+                                <span class="ml-1" style="flex: 1">{{ node?.displayName }}</span>
+                                <button *ngIf="node?.alertAction === 'failed'" mat-icon-button
+                                    class="editor-btns editor-btn-img"
+                                    (click)="gotoFailurePage(node); $event.stopPropagation();">
+                                    <img [matTooltip]="'pipelineAllData.toolTip.close' | BDBtranslate"
+                                        src="assets/images/failure.svg" height="30">
+                                </button>
+                            </div>
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+
+            <div class="width-30" *ngIf="selectedTabIndex === 2">
+                <mat-form-field class="w-100">
+                    <mat-label *ngIf="!componentList.length">Select Component</mat-label>
+                    <mat-select [(value)]="selectedComponent" (selectionChange)="onSelectPodComp($event.value)">
+                        <mat-option *ngFor="let node of componentList" [value]="node"
+                            [class.failed-comp]="node?.alertAction === 'failed'">
+                            <div class="d-flex align-items-center">
+                                <img class="mr-1" width="30" height="30"
+                                    [matTooltip]="node?.componentId | getComponent : systemComponents : 'name'"
+                                    [src]="node?.componentId | getComponent : systemComponents : 'icon'">
+                                <span class="ml-1">{{ node?.displayName }}</span>
+                            </div>
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+            <!-- <lib-button *ngIf="selectedTabIndex === 1" #menuTrigger="matMenuTrigger" [matMenuTriggerFor]="menu"
+                classNames="biz-btn-primary create-btn">
+                <div class="d-flex align-items-center">
+                    <span class="btn-activate mr-1">Filters</span>
+                    <lib-custom-icon color="#fff" name="filter" width="20" height="20"></lib-custom-icon>
+                </div>
+            </lib-button> -->
+
+            <div class="px-1" *ngIf="selectedTabIndex === 1">
+                <mat-slide-toggle [(ngModel)]="isShowAllMetrics" class="bizvizColor" color="primary"
+                    (change)="showAllMetrics()"> {{"pipelineAllData.MonitoringComponent.show_all_components" |
+                    BDBtranslate }} </mat-slide-toggle>
+            </div>
+            <button *ngIf="selectedTabIndex === 1" mat-flat-button
+                class="editor-btns-text editor-btn-blue border font-size-12 px-3 font-bold"
+                #menuTrigger="matMenuTrigger" [matMenuTriggerFor]="menu">
+                Interval - {{interval}} Min
+            </button>
+            <mat-menu #menu="matMenu" xPosition="before">
+                <div class="d-flex py-2 px-3" style="width: 600px;" (click)="$event.stopPropagation()">
+                    <div class="width-65 pr-2 border-right">
+                        <div [style.height]="'calc(100% - 114px)'">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="bizvizColor font-bold"> Time Range & Interval </span>
+                                <div class="alert alert-warning m-0 px-2 py-1 font-size-12 width-fit" role="alert">
+                                    Time Zone : {{currentTimeZone}}
+                                </div>
+                            </div>
+                            <mat-form-field class="w-100">
+                                <mat-date-range-input [rangePicker]="startPicker">
+                                    <input matStartDate placeholder="Start Date" [formControl]="startDate">
+                                    <input matEndDate placeholder="End Date" [formControl]="endDate">
+                                </mat-date-range-input>
+                                <mat-datepicker-toggle matSuffix [for]="startPicker"></mat-datepicker-toggle>
+                                <mat-date-range-picker #startPicker></mat-date-range-picker>
+                                <mat-error>Start date and End date is required.</mat-error>
+                            </mat-form-field>
+                            <div class="alert alert-info mt-1 px-2 py-1 font-size-13 width-fit" role="alert">
+                                {{startDate.value | date:'MMM d, y, h:mm a'}} - {{endDate.value | date:'MMM d, y,
+                                h:mm
+                                a'}}
+                            </div>
+                            <mat-form-field class="w-100 mt-3">
+                                <input matInput type="number" min="1" max="360" placeholder="Custom Interval"
+                                    [formControl]="customInterval">
+                                <mat-error>The custom interval must be between 1 and 360.</mat-error>
+                            </mat-form-field>
+                        </div>
+                        <div [style.height]="'calc(100% - 210px)'" class="d-flex align-items-end">
+                            <lib-button classNames="biz-btn-primary"
+                                [disabled]="!startDate.valid || !endDate.valid || !customInterval.valid"
+                                (click)="applyDateRange()">Apply Time
+                                Range</lib-button>
+                        </div>
+                    </div>
+                    <div class="width-35 pl-2">
+                        <div class="list-group">
+                            <a class="list-group-item list-group-item-action p-2 font-size-13 cursor-pointer"
+                                (click)="lastTime(5)">Last 5 minutes</a>
+                            <a class="list-group-item list-group-item-action p-2 font-size-13 cursor-pointer"
+                                (click)="lastTime(15)">Last 15 minutes</a>
+                            <a class="list-group-item list-group-item-action p-2 font-size-13 cursor-pointer"
+                                (click)="lastTime(30)">Last 30 minutes</a>
+                            <a class="list-group-item list-group-item-action p-2 font-size-13 cursor-pointer"
+                                (click)="lastTime(60)">Last 60 minutes</a>
+                            <a class="list-group-item list-group-item-action p-2 font-size-13 cursor-pointer"
+                                (click)="lastTime(180)">Last 3 hours</a>
+                            <a class="list-group-item list-group-item-action p-2 font-size-13 cursor-pointer"
+                                (click)="lastTime(360)">Last 6 hours</a>
+                            <a class="list-group-item list-group-item-action p-2 font-size-13 cursor-pointer"
+                                (click)="lastTime(720)">Last 12 hours</a>
+                            <a class="list-group-item list-group-item-action p-2 font-size-13 cursor-pointer"
+                                (click)="lastTime(1440)">Last 24 hours</a>
+                            <a class="list-group-item list-group-item-action p-2 font-size-13 cursor-pointer"
+                                (click)="lastTime(2880)">Last 2 days</a>
+                        </div>
+                    </div>
+                </div>
+            </mat-menu>
+            <!-- <button mat-icon-button (click)="refreshData()" class="bizvizColor height-width-30 mr-2">
+                <mat-icon class="font-size-22" mattooltip1=" {{'pipelineAllData.sameNames.refresh' | BDBtranslate }} ">refresh</mat-icon>
+            </button>
+            <lib-button classNames="biz-btn-outline-secondary"
+                *ngIf="pipelineInfo && !runningStatus && selectedTabIndex !== 2" (onClick)="clearMetricsData()">
+                <span mattooltip1=" {{'pipelineAllData.toolTip.clear_Data' | BDBtranslate }} "> {{
+                    "pipelineAllData.sameNames.clear" | BDBtranslate }} </span>
+            </lib-button>  -->
+            <lib-button *ngIf="selectedTabIndex !== 0" classNames="biz-btn-primary" (onClick)="refreshData()"
+                mattooltip1=" {{'pipelineAllData.sameNames.refresh' | BDBtranslate }} ">Refresh</lib-button>
+            <lib-button *ngIf="!componentData" classNames="biz-btn-primary" (onClick)="navigate('edit')"
+                mattooltip1=" {{'pipelineAllData.sameNames.Open  Pipeline' | BDBtranslate }} ">View</lib-button>
+            <lib-switch [options]="monitorOptions" [selectedOption]="'Monitor'"
+                (selectionChange)="onTabChanged($event)"></lib-switch>
+            <!-- <lib-button (onClick)="goBack()" icon="back_arrow" buttonType="icon"></lib-button> -->
+            <lib-button *ngIf="componentData" (onClick)="closeDrawer()" icon="close" buttonType="icon"></lib-button>
+        </div>
+    </div>
+
+    <div class="h-100-32 d-flex justify-content-between align-items-center" style="column-gap: 1rem;">
+        <ng-container *ngIf="selectedTabIndex === 0">
+            <div class="h-100 w-75">
+                <lib-container class="h-100">
+                    <div class="mb-2 d-flex w-100 align-items-center justify-content-between">
+                        <lib-search class="w-50" (filterValue)="applyFilter($event)"></lib-search>
+                        <lib-button buttonType="icon" icon="refresh" (onClick)="refreshData()"
+                            mattooltip1=" {{'pipelineAllData.sameNames.refresh' | BDBtranslate }} ">Refresh</lib-button>
+                    </div>
+                    <div class="w-100" style="height: calc(100% - 36px);">
+                        <lib-table [tableColumns]="tableColumns" [tableData]="tableData" expandRow="true"
+                            (rowAction)="actionControl($event)" [loader]="loader" [hidePaginator]="true">
+                            <div class="custom-loader" loader>
+                                <app-custom-loader [row]="8" [column]="5"></app-custom-loader>
+                            </div>
+                            <app-pipeline-monitor-comp-expand></app-pipeline-monitor-comp-expand>
+                        </lib-table>
+                    </div>
+                </lib-container>
+
+                <!-- running status -->
+                <ng-template #monitorStatus let-row="row">
+                    <span style="width: 40px;" class="badge p-2 mat-elevation-z2"
+                        [class]="row.componentStatus ? 'badge-success':'badge-secondary'">
+                        <span class="h-100 d-flex align-items-center justify-content-center">
+                            {{row.componentStatus ? 'UP' : 'OFF'}}
+                        </span>
+                    </span>
+                </ng-template>
+
+                <!-- Last Processed -->
+                <ng-template #lastProccessedTime let-row="row">
+                    {{row.lastProcessTime | date: 'medium' }}
+                </ng-template>
+
+                <!-- CPU allocation -->
+                <ng-template #cpuAllocation let-row="row">
+                    <div class="pipeline-progress-bar width-80">
+                        <lib-progress-bar [value]="row?.consumedCpu" [totalValue]="row?.cpuAlloted"></lib-progress-bar>
+                    </div>
+                </ng-template>
+
+                <!-- Memory allocation -->
+                <ng-template #memoryAllocation let-row="row">
+                    <div class="pipeline-progress-bar width-80">
+                        <lib-progress-bar [value]="row?.consumedMemory"
+                            [totalValue]="row?.memoryAlloted"></lib-progress-bar>
+                    </div>
+                </ng-template>
+
+            </div>
+            <div class="h-100 w-25">
+                <lib-container>
+                    <div *ngIf="!loader" class="overflow-auto h-100">
+                        <div class="detail-card">
+                            <div class="p-1 mb-2">
+                                <div class="font-bold">Pipeline Id</div>
+                                <div class="d-flex align-items-center"><span class="overflow-text"
+                                        style="width: 90% !important;">{{pipelineInfo?.pipelineId}}
+                                    </span>
+                                    <lib-custom-icon *ngIf="copied !== pipelineInfo?.pipelineId" name="copy" height="17"
+                                        width="17" (click)="copyValues(pipelineInfo?.pipelineId)"
+                                        class="ml-2 cursor-pointer"></lib-custom-icon>
+                                    <lib-custom-icon class="ml-2" *ngIf="copied === pipelineInfo?.pipelineId"
+                                        name="check" height="17" width="17"></lib-custom-icon>
+                                </div>
+                            </div>
+                            <div class="p-1 mb-2">
+                                <div class="font-bold">Pipeline Name</div>
+                                <div class="d-flex align-items-center">
+                                    <span class="overflow-text" style="width: 90% !important;">
+                                        {{pipelineMonitoringData?.pipelineName}}
+                                    </span>
+                                    <lib-custom-icon *ngIf="copied !== pipelineMonitoringData?.pipelineName" name="copy"
+                                        height="17" width="17"
+                                        (click)="copyValues(pipelineMonitoringData?.pipelineName)"
+                                        class="ml-2 cursor-pointer"></lib-custom-icon>
+                                    <lib-custom-icon class="ml-2"
+                                        *ngIf="copied === pipelineMonitoringData?.pipelineName" name="check" height="17"
+                                        width="17"></lib-custom-icon>
+                                </div>
+                            </div>
+                            <div class="p-1 mb-2">
+                                <div class="font-bold"> {{"pipelineAllData.MonitoringComponent.pipeline_Status" |
+                                    BDBtranslate
+                                    }} </div>
+                                <div>
+                                    <lib-chip
+                                        [chipValue]="pipelineMonitoringData?.pipelineStatus ? 'Running' : 'Stopped' "
+                                        [chipColor]="pipelineMonitoringData?.pipelineStatus ? 'success' : 'danger'"></lib-chip>
+                                </div>
+                            </div>
+                            <div class="p-1 mb-2">
+                                <div class="font-bold"> {{"pipelineAllData.MonitoringComponent.last_Activated" |
+                                    BDBtranslate }}
+                                </div>
+                                <div>{{pipelineMonitoringData?.lastActivated | date :'medium'}}</div>
+                            </div>
+                            <div class="p-1 mb-2">
+                                <div class="font-bold"> {{"pipelineAllData.MonitoringComponent.last_Deactivated" |
+                                    BDBtranslate
+                                    }} </div>
+                                <div>{{pipelineMonitoringData?.lastDeactivated | date :'medium'}}</div>
+                            </div>
+                            <div class="p-1 mb-2 pipeline-progress-bar">
+                                <div class="font-bold">
+                                    {{"pipelineAllData.MonitoringComponent.total_CPU_Utilization_Core" |
+                                    BDBtranslate }}</div>
+                                <lib-progress-bar [value]="pipelineMonitoringData?.totalConsumedCpu"
+                                    [totalValue]="pipelineMonitoringData?.totalAllotedCPU"></lib-progress-bar>
+                            </div>
+                            <div class="p-1 mb-2 pipeline-progress-bar">
+                                <div class="font-bold">
+                                    {{"pipelineAllData.MonitoringComponent.total_Memory_Utilization_MB" |
+                                    BDBtranslate }} </div>
+                                <lib-progress-bar [value]="pipelineMonitoringData?.totalConsumedMemory"
+                                    [totalValue]="pipelineMonitoringData?.totalAllotedMemory"></lib-progress-bar>
+                                <!-- <div class="rounded text-light mt-1 mb-1 text-small text-center mat-elevation-z2"
+                                    [style.background-image]="pipelineMonitoringData?.totalConsumedMemory | bg_color : pipelineMonitoringData?.totalAllotedMemory">
+                                    <i *ngIf="(pipelineMonitoringData?.totalConsumedMemory | numberDecimal) == 0 && (pipelineMonitoringData?.totalAllotedMemory | numberDecimal) == 0; else showMemoryData"
+                                        class="text-muted">{{"pipelineAllData.sameNames.no_Data_Found" | BDBtranslate }}
+                                    </i>
+                                    <ng-template #showMemoryData>
+                                        <span>
+                                            {{pipelineMonitoringData?.totalConsumedMemory | numberDecimal }} /
+                                            {{pipelineMonitoringData?.totalAllotedMemory | numberDecimal}}
+                                        </span>
+                                    </ng-template>
+                                </div> -->
+                            </div>
+                        </div>
+
+                        <div class="detail-card" *ngIf="monitorSelectedComponent">
+                            <p class="font-bold"> {{"pipelineAllData.MonitoringComponent.selected_Component"
+                                | BDBtranslate }} </p>
+                            <div class="p-1 mb-2">
+                                <div class="font-bold">{{"pipelineAllData.MonitoringComponent.component_Name" |
+                                    BDBtranslate
+                                    }} </div>
+                                <div class="d-flex align-items-center">
+                                    <span class="overflow-text" style="width: 90% !important;">
+                                        {{monitorSelectedComponent?.componentName
+                                        || '--'}}
+                                    </span>
+                                    <lib-custom-icon *ngIf="copied !== monitorSelectedComponent?.componentName"
+                                        name="copy" height="17" width="17"
+                                        (click)="copyValues(monitorSelectedComponent?.componentName)"
+                                        class="cursor-pointer"></lib-custom-icon>
+                                    <lib-custom-icon class="ml-2"
+                                        *ngIf="copied === monitorSelectedComponent?.componentName" name="check"
+                                        height="17" width="17"></lib-custom-icon>
+                                </div>
+                            </div>
+                            <div class="p-1 mb-2">
+                                <div class="font-bold">{{"pipelineAllData.MonitoringComponent.component_InstanceId" |
+                                    BDBtranslate }} </div>
+                                <div class="d-flex align-items-center">
+                                    <span class="overflow-text" style="width: 90% !important;">
+                                        {{monitorSelectedComponent?.componentInstanceId
+                                        || '--'}}
+                                    </span>
+                                    <lib-custom-icon *ngIf="copied !== monitorSelectedComponent?.componentInstanceId"
+                                        name="copy" height="17" width="17"
+                                        (click)="copyValues(monitorSelectedComponent?.componentInstanceId)"
+                                        class="ml-2 cursor-pointer"></lib-custom-icon>
+                                    <lib-custom-icon class="ml-2"
+                                        *ngIf="copied === monitorSelectedComponent?.componentInstanceId" name="check"
+                                        height="17" width="17"></lib-custom-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="detail-card" *ngIf="monitorSelectedInstance">
+                            <p class="font-bold">
+                                {{"pipelineAllData.MonitoringComponent.selected_Instance"
+                                | BDBtranslate }} </p>
+                            <div class="p-1 mb-2">
+                                <div class="font-bold">{{"pipelineAllData.MonitoringComponent.instance_Name" |
+                                    BDBtranslate
+                                    }} </div>
+                                <div class="d-flex align-items-center">
+                                    <span class="overflow-text" style="width: 90% !important;">
+                                        {{monitorSelectedInstance?.instanceName
+                                        || '--'}}
+                                    </span>
+                                    <lib-custom-icon *ngIf="copied !== monitorSelectedInstance?.instanceName"
+                                        name="copy" height="17" width="17"
+                                        (click)="copyValues(monitorSelectedInstance?.instanceName)"
+                                        class="ml-2 cursor-pointer"></lib-custom-icon>
+                                    <lib-custom-icon class="ml-2"
+                                        *ngIf="copied === monitorSelectedInstance?.instanceName" name="check"
+                                        height="17" width="17"></lib-custom-icon>
+                                </div>
+                            </div>
+                            <div class="p-1 mb-2">
+                                <div class="font-bold">{{"pipelineAllData.MonitoringComponent.host_Name" | BDBtranslate
+                                    }}
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <span class="overflow-text" style="width: 90% !important;">
+                                        {{monitorSelectedInstance?.hostName ||
+                                        '--'}}</span>
+                                    <lib-custom-icon *ngIf="copied !== monitorSelectedInstance?.hostName" name="copy"
+                                        height="17" width="17" (click)="copyValues(monitorSelectedInstance?.hostName)"
+                                        class="ml-2 cursor-pointer"></lib-custom-icon>
+                                    <lib-custom-icon class="ml-2" *ngIf="copied === monitorSelectedInstance?.hostName"
+                                        name="check" height="17" width="17"></lib-custom-icon>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </lib-container>
+            </div>
+        </ng-container>
+
+        <ng-container *ngIf="selectedTabIndex === 1">
+            <!-- <div class="h-100 w-25">
+                <lib-container class="h-100">
+                    <lib-search (filterValue)="searchComponent($event)"></lib-search>
+                    <div class="overflow-auto dp-header-spacer">
+                        <div class="comp-list-item" *ngFor="let node of componentList,let index"
+                            (mouseenter)="showWindow(node)" (mouseleave)="shadowId = -1"
+                            (click)="selectSingleComponent(node)"
+                            [attr.aria-selected]="node?.componentInstanceId == selectedComponent?.componentInstanceId"
+                            [class.failed-comp]="node?.alertAction === 'failed'">
+                            <div mat-line class="d-flex align-items-center">
+                                <img class="mr-1" width="30" height="30"
+                                    [mattooltip1]="node?.componentId | getComponent : systemComponents: 'name'"
+                                    [src]="node?.componentId | getComponent : systemComponents: 'icon'">
+                                <span [style.flex]="1" class="ml-1">{{node?.displayName}}</span>
+                                <button *ngIf="node?.alertAction === 'failed'" mat-icon-button
+                                    class="editor-btns editor-btn-img" (click)="gotoFailurePage(node)">
+                                    <img mattooltip1="{{'pipelineAllData.toolTip.close' | BDBtranslate }}"
+                                        src="assets/images/failure.svg" height="30">
+                                </button>
+                            </div>
+                        </div>
+                        <div class="no-data-moniter-container" *ngIf="!componentList || !componentList.length">
+                            <h2 class="no-data-moniter-title">{{ "pipelineAllData.sameNames.no_Data_Found" |
+                                BDBtranslate }}
+                            </h2>
+                        </div>
+                    </div>
+                </lib-container>
+            </div>   -->
+            <div class="h-100 w-75">
+                <lib-container class="h-100">
+                    <div class="h-100 w-100">
+                        <div class="overflow-auto pb-1 w-100 h-100">
+                            <div *ngIf="showDataLoader">
+                                <app-custom-loader [type]="'card'"
+                                    [row]="isShowAllMetrics ? componentList?.length : 1"></app-custom-loader>
+                            </div>
+                            <div class="w-100" [ngClass]="{'mt-3' : i !== 0}"
+                                *ngFor="let component of originalmatricsData; let i = index"
+                                [ngStyle]="{'background': i === shadowId ? '#D6EAF8' : ''}">
+                                <div *ngIf="!showDataLoader" class="w-100 border p-2 rounded">
+                                    <div class="w-100">
+                                        <div (click)="component.isExpanded = !component.isExpanded"
+                                            class="d-flex justify-content-between align-items-center w-100 p-2 bg-light cursor-pointer">
+                                            <div class="bizvizColor font-size-15 w-50 font-weight-600">
+                                                {{component.componentName}}</div>
+                                            <ng-container
+                                                *ngIf="component.lag !== '' && component.lag !== null && component.lag !== undefined">
+                                                <div>
+                                                    Lag: {{ component.lag }}
+                                                </div>
+                                            </ng-container>
+                                            <div class="d-flex align-items-center justify-content-center text-muted">
+                                                <div style="width: 12px; height: 12px;"
+                                                    class="rounded-circle ml-2 mr-1 bg-success">
+                                                </div> {{"pipelineAllData.MonitoringComponent.consumed" | BDBtranslate
+                                                }}
+                                                <div style="width: 12px; height: 12px;"
+                                                    class="rounded-circle ml-2 mr-1 bg-primary">
+                                                </div> {{"pipelineAllData.MonitoringComponent.produced" | BDBtranslate
+                                                }}
+                                                <div style="width: 12px; height: 12px;"
+                                                    class="rounded-circle ml-2 mr-1 bg-danger">
+                                                </div> {{"pipelineAllData.MonitoringComponent.failed" | BDBtranslate }}
+                                                <lib-button *ngIf="component.isExpanded" buttonType="icon"
+                                                    icon="arrow_dropdown"></lib-button>
+                                                <lib-button *ngIf="!component.isExpanded" buttonType="icon"
+                                                    icon="arrow_up"></lib-button>
+                                            </div>
+                                        </div>
+                                        <div *ngIf="!component.isExpanded"
+                                            class="position-relative w-100 overflow-auto pt-1 d-flex" #mertircsChart>
+                                            <div class="d-flex flex-column justify-content-between align-items-end px-2 position-sticky font-size-10 bg-white"
+                                                [style.height]="'8rem'" [style.color]="'#8b1313'" [style.z-index]="1"
+                                                [style.left]="'0'">
+                                                <div>{{component.highestValue || '-'}}</div>
+                                                <div>{{component.highestValue ?
+                                                    (((75 / 100) * component.highestValue) | number:'1.0-0') :
+                                                    '-'}}
+                                                </div>
+                                                <div>{{component.highestValue ?
+                                                    (((50 / 100) * component.highestValue) | number:'1.0-0') :
+                                                    '-'}}
+                                                </div>
+                                                <div>{{component.highestValue ?
+                                                    (((25 / 100) * component.highestValue) | number:'1.0-0') :
+                                                    '-'}}
+                                                </div>
+                                                <div>{{component.highestValue ? 0 : '-'}}</div>
+                                            </div>
+                                            <div class="d-flex" [style.height]="'8rem'">
+                                                <div *ngFor="let i of component.windows"
+                                                    class="metrics-data overflow-auto cursor-pointer" [mattooltip1]="i.failedRecords !== 0 ? {
+                                                        'Start': i.windowStartTime | date : 'medium',
+                                                        'End': i.windowEndTime | date : 'medium',
+                                                        'Produced': i.outputRecords,
+                                                        'Consumed': i.inputRecords,
+                                                        'Failed': i.failedRecords,
+                                                        'Failed Percentage': i.failurePercentage
+                                                      } : ({
+                                                        'Start': i.windowStartTime | date : 'medium',
+                                                        'End': i.windowEndTime | date : 'medium',
+                                                        'Consumed': i.inputRecords,
+                                                        'Produced': i.outputRecords
+                                                      })">
+                                                    <div class="progress h-100 flex-column-reverse rounded-0"
+                                                        style="width: 33%;" (click)="dataMatricPrep(component, i)">
+                                                        <div class="progress-bar justify-content-start"
+                                                            role="progressbar"
+                                                            [style.height]="getBackground(component,i).outPut"
+                                                            aria-valuenow="getBackground(component,i).outPut"
+                                                            aria-valuemin="0" aria-valuemax="100">
+                                                            <div class="metrics-chart-indicator chart-indicator-primary"
+                                                                *ngIf="getBackground(component,i).outPut != '0%'"></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="progress h-100 flex-column-reverse rounded-0"
+                                                        style="width: 33%;" (click)="dataMatricPrep(component, i)">
+                                                        <div class="progress-bar justify-content-start bg-success"
+                                                            role="progressbar"
+                                                            [style.height]="getBackground(component,i).inPut"
+                                                            aria-valuenow="getBackground(component,i).inPut"
+                                                            aria-valuemin="0" aria-valuemax="100">
+                                                            <div class="metrics-chart-indicator chart-indicator-success"
+                                                                *ngIf="getBackground(component,i).inPut != '0%'"></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="progress h-100 flex-column-reverse rounded-0"
+                                                        style="width: 33%;" (click)="dataMatricPrep(component, i)">
+                                                        <div class="progress-bar justify-content-start bg-danger"
+                                                            role="progressbar"
+                                                            [style.height]="getBackground(component,i).failed"
+                                                            aria-valuenow="getBackground(component,i).failed"
+                                                            aria-valuemin="0" aria-valuemax="100">
+                                                            <div class="metrics-chart-indicator chart-indicator-danger"
+                                                                *ngIf="getBackground(component,i).failed != '0%'"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="no-data-container"
+                                *ngIf="(!showDataLoader && (!originalmatricsData && !originalmatricsData?.length)) || (!showDataLoader && originalmatricsData?.length === 0)">
+                                <h2 class="no-data-moniter-title">{{ "pipelineAllData.sameNames.no_Data_Found" |
+                                    BDBtranslate }}
+                                </h2>
+                            </div>
+                        </div>
+                    </div>
+                </lib-container>
+            </div>
+
+            <div class="h-100 w-25">
+                <lib-container>
+                    <div *ngIf="!loader" class="overflow-auto h-100">
+                        <div class="detail-card">
+                            <div class="p-1 mb-2">
+                                <div class="font-bold">Pipeline Id</div>
+                                <div class="d-flex align-items-center"><span class="overflow-text"
+                                        style="width: 90% !important;">{{pipelineInfo?.pipelineId}}
+                                    </span>
+                                    <lib-custom-icon *ngIf="copied !== pipelineInfo?.pipelineId" name="copy" height="17"
+                                        width="17" (click)="copyValues(pipelineInfo?.pipelineId)"
+                                        class="ml-2 cursor-pointer"></lib-custom-icon>
+                                    <lib-custom-icon class="ml-2" *ngIf="copied === pipelineInfo?.pipelineId"
+                                        name="check" height="17" width="17"></lib-custom-icon>
+                                </div>
+                            </div>
+                            <div class="p-1 mb-2">
+                                <div class="font-bold">Pipeline Name</div>
+                                <div class="d-flex align-items-center">
+                                    <span class="overflow-text" style="width: 90% !important;">
+                                        {{pipelineMonitoringData?.pipelineName}}
+                                    </span>
+                                    <lib-custom-icon *ngIf="copied !== pipelineMonitoringData?.pipelineName" name="copy"
+                                        height="17" width="17"
+                                        (click)="copyValues(pipelineMonitoringData?.pipelineName)"
+                                        class="ml-2 cursor-pointer"></lib-custom-icon>
+                                    <lib-custom-icon class="ml-2"
+                                        *ngIf="copied === pipelineMonitoringData?.pipelineName" name="check" height="17"
+                                        width="17"></lib-custom-icon>
+                                </div>
+                            </div>
+                            <div class="p-1 mb-2">
+                                <div class="font-bold"> {{"pipelineAllData.MonitoringComponent.pipeline_Status" |
+                                    BDBtranslate
+                                    }} </div>
+                                <div>
+                                    <lib-chip
+                                        [chipValue]="pipelineMonitoringData?.pipelineStatus ? 'Running' : 'Stopped' "
+                                        [chipColor]="pipelineMonitoringData?.pipelineStatus ? 'success' : 'danger'"></lib-chip>
+                                </div>
+                            </div>
+                            <div class="p-1 mb-2">
+                                <div class="font-bold"> {{"pipelineAllData.MonitoringComponent.last_Activated" |
+                                    BDBtranslate }}
+                                </div>
+                                <div>{{pipelineMonitoringData?.lastActivated | date :'medium'}}</div>
+                            </div>
+                            <div class="p-1 mb-2">
+                                <div class="font-bold"> {{"pipelineAllData.MonitoringComponent.last_Deactivated" |
+                                    BDBtranslate
+                                    }} </div>
+                                <div>{{pipelineMonitoringData?.lastDeactivated | date :'medium'}}</div>
+                            </div>
+                            <div class="p-1 mb-2 pipeline-progress-bar">
+                                <div class="font-bold">
+                                    {{"pipelineAllData.MonitoringComponent.total_CPU_Utilization_Core" |
+                                    BDBtranslate }}</div>
+                                <lib-progress-bar [value]="pipelineMonitoringData?.totalConsumedCpu"
+                                    [totalValue]="pipelineMonitoringData?.totalAllotedCPU"></lib-progress-bar>
+                            </div>
+                            <div class="p-1 mb-2 pipeline-progress-bar">
+                                <div class="font-bold">
+                                    {{"pipelineAllData.MonitoringComponent.total_Memory_Utilization_MB" |
+                                    BDBtranslate }} </div>
+                                <lib-progress-bar [value]="pipelineMonitoringData?.totalConsumedMemory"
+                                    [totalValue]="pipelineMonitoringData?.totalAllotedMemory"></lib-progress-bar>
+                            </div>
+                        </div>
+
+                        <div class="detail-card" *ngIf="monitorSelectedComponent">
+                            <p class="font-bold"> {{"pipelineAllData.MonitoringComponent.selected_Component"
+                                | BDBtranslate }} </p>
+                            <div class="p-1 mb-2">
+                                <div class="font-bold">{{"pipelineAllData.MonitoringComponent.component_Name" |
+                                    BDBtranslate
+                                    }} </div>
+                                <div class="d-flex align-items-center">
+                                    <span class="overflow-text" style="width: 90% !important;">
+                                        {{monitorSelectedComponent?.componentName
+                                        || '--'}}
+                                    </span>
+                                    <lib-custom-icon *ngIf="copied !== monitorSelectedComponent?.componentName"
+                                        name="copy" height="17" width="17"
+                                        (click)="copyValues(monitorSelectedComponent?.componentName)"
+                                        class="cursor-pointer"></lib-custom-icon>
+                                    <lib-custom-icon class="ml-2"
+                                        *ngIf="copied === monitorSelectedComponent?.componentName" name="check"
+                                        height="17" width="17"></lib-custom-icon>
+                                </div>
+                            </div>
+                            <div class="p-1 mb-2">
+                                <div class="font-bold">{{"pipelineAllData.MonitoringComponent.component_InstanceId" |
+                                    BDBtranslate }} </div>
+                                <div class="d-flex align-items-center">
+                                    <span class="overflow-text" style="width: 90% !important;">
+                                        {{monitorSelectedComponent?.componentInstanceId
+                                        || '--'}}
+                                    </span>
+                                    <lib-custom-icon *ngIf="copied !== monitorSelectedComponent?.componentInstanceId"
+                                        name="copy" height="17" width="17"
+                                        (click)="copyValues(monitorSelectedComponent?.componentInstanceId)"
+                                        class="ml-2 cursor-pointer"></lib-custom-icon>
+                                    <lib-custom-icon class="ml-2"
+                                        *ngIf="copied === monitorSelectedComponent?.componentInstanceId" name="check"
+                                        height="17" width="17"></lib-custom-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="detail-card" *ngIf="monitorSelectedInstance">
+                            <p class="font-bold">
+                                {{"pipelineAllData.MonitoringComponent.selected_Instance"
+                                | BDBtranslate }} </p>
+                            <div class="p-1 mb-2">
+                                <div class="font-bold">{{"pipelineAllData.MonitoringComponent.instance_Name" |
+                                    BDBtranslate
+                                    }} </div>
+                                <div class="d-flex align-items-center">
+                                    <span class="overflow-text" style="width: 90% !important;">
+                                        {{monitorSelectedInstance?.instanceName
+                                        || '--'}}
+                                    </span>
+                                    <lib-custom-icon *ngIf="copied !== monitorSelectedInstance?.instanceName"
+                                        name="copy" height="17" width="17"
+                                        (click)="copyValues(monitorSelectedInstance?.instanceName)"
+                                        class="ml-2 cursor-pointer"></lib-custom-icon>
+                                    <lib-custom-icon class="ml-2"
+                                        *ngIf="copied === monitorSelectedInstance?.instanceName" name="check"
+                                        height="17" width="17"></lib-custom-icon>
+                                </div>
+                            </div>
+                            <div class="p-1 mb-2">
+                                <div class="font-bold">{{"pipelineAllData.MonitoringComponent.host_Name" | BDBtranslate
+                                    }}
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <span class="overflow-text" style="width: 90% !important;">
+                                        {{monitorSelectedInstance?.hostName ||
+                                        '--'}}</span>
+                                    <lib-custom-icon *ngIf="copied !== monitorSelectedInstance?.hostName" name="copy"
+                                        height="17" width="17" (click)="copyValues(monitorSelectedInstance?.hostName)"
+                                        class="ml-2 cursor-pointer"></lib-custom-icon>
+                                    <lib-custom-icon class="ml-2" *ngIf="copied === monitorSelectedInstance?.hostName"
+                                        name="check" height="17" width="17"></lib-custom-icon>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </lib-container>
+            </div>
+
+        </ng-container>
+
+        <ng-container *ngIf="selectedTabIndex === 2">
+            <!-- <div class="h-100 w-25">
+                <lib-container class="h-100">
+                    <lib-search (filterValue)="searchComponent($event)"></lib-search>
+                    <div class="overflow-auto dp-header-spacer">
+                        <div class="comp-list-item" *ngFor="let node of componentList,let index"
+                            (click)="onSelectPodComp(node)"
+                            [attr.aria-selected]="node?.componentInstanceId == selectedComponent?.componentInstanceId"
+                            [class.failed-comp]="node?.alertAction === 'failed'">
+                            <div mat-line class="d-flex align-items-center">
+                                <img class="mr-1" width="30" height="30"
+                                    [mattooltip1]="node?.componentId | getComponent : systemComponents: 'name'"
+                                    [src]="node?.componentId | getComponent : systemComponents: 'icon'">
+                                <span [style.flex]="1" class="ml-1">{{node?.displayName}}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="no-data-container" *ngIf="!componentList || !componentList.length">
+                        <h2 class="no-data-moniter-title">{{ "pipelineAllData.sameNames.no_Data_Found" | BDBtranslate }}
+                        </h2>
+                    </div>
+                </lib-container>
+            </div> -->
+            <div class="h-100 w-75">
+                <lib-container class="h-100">
+                    <app-pod-log-list [type]="'Pipeline'"></app-pod-log-list>
+                </lib-container>
+            </div>
+
+            <div class="h-100 w-25">
+                <lib-container>
+                    <div *ngIf="!loader" class="overflow-auto h-100">
+                        <div class="detail-card">
+                            <div class="p-1 mb-2">
+                                <div class="font-bold">Pipeline Id</div>
+                                <div class="d-flex align-items-center"><span class="overflow-text"
+                                        style="width: 90% !important;">{{pipelineInfo?.pipelineId}}
+                                    </span>
+                                    <lib-custom-icon *ngIf="copied !== pipelineInfo?.pipelineId" name="copy" height="17"
+                                        width="17" (click)="copyValues(pipelineInfo?.pipelineId)"
+                                        class="ml-2 cursor-pointer"></lib-custom-icon>
+                                    <lib-custom-icon class="ml-2" *ngIf="copied === pipelineInfo?.pipelineId"
+                                        name="check" height="17" width="17"></lib-custom-icon>
+                                </div>
+                            </div>
+                            <div class="p-1 mb-2">
+                                <div class="font-bold">Pipeline Name</div>
+                                <div class="d-flex align-items-center">
+                                    <span class="overflow-text" style="width: 90% !important;">
+                                        {{pipelineMonitoringData?.pipelineName}}
+                                    </span>
+                                    <lib-custom-icon *ngIf="copied !== pipelineMonitoringData?.pipelineName" name="copy"
+                                        height="17" width="17"
+                                        (click)="copyValues(pipelineMonitoringData?.pipelineName)"
+                                        class="ml-2 cursor-pointer"></lib-custom-icon>
+                                    <lib-custom-icon class="ml-2"
+                                        *ngIf="copied === pipelineMonitoringData?.pipelineName" name="check" height="17"
+                                        width="17"></lib-custom-icon>
+                                </div>
+                            </div>
+                            <div class="p-1 mb-2">
+                                <div class="font-bold"> {{"pipelineAllData.MonitoringComponent.pipeline_Status" |
+                                    BDBtranslate
+                                    }} </div>
+                                <div>
+                                    <lib-chip
+                                        [chipValue]="pipelineMonitoringData?.pipelineStatus ? 'Running' : 'Stopped' "
+                                        [chipColor]="pipelineMonitoringData?.pipelineStatus ? 'success' : 'danger'"></lib-chip>
+                                </div>
+                            </div>
+                            <div class="p-1 mb-2">
+                                <div class="font-bold"> {{"pipelineAllData.MonitoringComponent.last_Activated" |
+                                    BDBtranslate }}
+                                </div>
+                                <div>{{pipelineMonitoringData?.lastActivated | date :'medium'}}</div>
+                            </div>
+                            <div class="p-1 mb-2">
+                                <div class="font-bold"> {{"pipelineAllData.MonitoringComponent.last_Deactivated" |
+                                    BDBtranslate
+                                    }} </div>
+                                <div>{{pipelineMonitoringData?.lastDeactivated | date :'medium'}}</div>
+                            </div>
+                            <div class="p-1 mb-2 pipeline-progress-bar">
+                                <div class="font-bold">
+                                    {{"pipelineAllData.MonitoringComponent.total_CPU_Utilization_Core" |
+                                    BDBtranslate }}</div>
+                                <lib-progress-bar [value]="pipelineMonitoringData?.totalConsumedCpu"
+                                    [totalValue]="pipelineMonitoringData?.totalAllotedCPU"></lib-progress-bar>
+                            </div>
+                            <div class="p-1 mb-2 pipeline-progress-bar">
+                                <div class="font-bold">
+                                    {{"pipelineAllData.MonitoringComponent.total_Memory_Utilization_MB" |
+                                    BDBtranslate }} </div>
+                                <lib-progress-bar [value]="pipelineMonitoringData?.totalConsumedMemory"
+                                    [totalValue]="pipelineMonitoringData?.totalAllotedMemory"></lib-progress-bar>
+                            </div>
+                        </div>
+
+                        <div class="detail-card" *ngIf="monitorSelectedComponent">
+                            <p class="font-bold"> {{"pipelineAllData.MonitoringComponent.selected_Component"
+                                | BDBtranslate }} </p>
+                            <div class="p-1 mb-2">
+                                <div class="font-bold">{{"pipelineAllData.MonitoringComponent.component_Name" |
+                                    BDBtranslate
+                                    }} </div>
+                                <div class="d-flex align-items-center">
+                                    <span class="overflow-text" style="width: 90% !important;">
+                                        {{monitorSelectedComponent?.componentName
+                                        || '--'}}
+                                    </span>
+                                    <lib-custom-icon *ngIf="copied !== monitorSelectedComponent?.componentName"
+                                        name="copy" height="17" width="17"
+                                        (click)="copyValues(monitorSelectedComponent?.componentName)"
+                                        class="cursor-pointer"></lib-custom-icon>
+                                    <lib-custom-icon class="ml-2"
+                                        *ngIf="copied === monitorSelectedComponent?.componentName" name="check"
+                                        height="17" width="17"></lib-custom-icon>
+                                </div>
+                            </div>
+                            <div class="p-1 mb-2">
+                                <div class="font-bold">{{"pipelineAllData.MonitoringComponent.component_InstanceId" |
+                                    BDBtranslate }} </div>
+                                <div class="d-flex align-items-center">
+                                    <span class="overflow-text" style="width: 90% !important;">
+                                        {{monitorSelectedComponent?.componentInstanceId
+                                        || '--'}}
+                                    </span>
+                                    <lib-custom-icon *ngIf="copied !== monitorSelectedComponent?.componentInstanceId"
+                                        name="copy" height="17" width="17"
+                                        (click)="copyValues(monitorSelectedComponent?.componentInstanceId)"
+                                        class="ml-2 cursor-pointer"></lib-custom-icon>
+                                    <lib-custom-icon class="ml-2"
+                                        *ngIf="copied === monitorSelectedComponent?.componentInstanceId" name="check"
+                                        height="17" width="17"></lib-custom-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="detail-card" *ngIf="monitorSelectedInstance">
+                            <p class="font-bold">
+                                {{"pipelineAllData.MonitoringComponent.selected_Instance"
+                                | BDBtranslate }} </p>
+                            <div class="p-1 mb-2">
+                                <div class="font-bold">{{"pipelineAllData.MonitoringComponent.instance_Name" |
+                                    BDBtranslate
+                                    }} </div>
+                                <div class="d-flex align-items-center">
+                                    <span class="overflow-text" style="width: 90% !important;">
+                                        {{monitorSelectedInstance?.instanceName
+                                        || '--'}}
+                                    </span>
+                                    <lib-custom-icon *ngIf="copied !== monitorSelectedInstance?.instanceName"
+                                        name="copy" height="17" width="17"
+                                        (click)="copyValues(monitorSelectedInstance?.instanceName)"
+                                        class="ml-2 cursor-pointer"></lib-custom-icon>
+                                    <lib-custom-icon class="ml-2"
+                                        *ngIf="copied === monitorSelectedInstance?.instanceName" name="check"
+                                        height="17" width="17"></lib-custom-icon>
+                                </div>
+                            </div>
+                            <div class="p-1 mb-2">
+                                <div class="font-bold">{{"pipelineAllData.MonitoringComponent.host_Name" | BDBtranslate
+                                    }}
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <span class="overflow-text" style="width: 90% !important;">
+                                        {{monitorSelectedInstance?.hostName ||
+                                        '--'}}</span>
+                                    <lib-custom-icon *ngIf="copied !== monitorSelectedInstance?.hostName" name="copy"
+                                        height="17" width="17" (click)="copyValues(monitorSelectedInstance?.hostName)"
+                                        class="ml-2 cursor-pointer"></lib-custom-icon>
+                                    <lib-custom-icon class="ml-2" *ngIf="copied === monitorSelectedInstance?.hostName"
+                                        name="check" height="17" width="17"></lib-custom-icon>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </lib-container>
+            </div>
+
+        </ng-container>
+    </div>
+</div>

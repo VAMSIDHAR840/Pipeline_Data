@@ -1,0 +1,12 @@
+<div class="m-2 card">
+  <div class="card-body pt-2">
+    <form [formGroup]="advForm">
+      <div class="row" style="margin: 15px 0px;">
+        <div *ngFor="let control of controls;trackBy:identify" [ngClass]="control.cssClass">
+          <app-dynamic-control [control]="control" (changeSibling)="changeSiblingControl($event)"
+            (action)="actionControl($event)" [form]="advForm"></app-dynamic-control>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

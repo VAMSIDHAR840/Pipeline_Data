@@ -1,0 +1,87 @@
+.gradient-animation {
+    display: flex;
+    justify-content: flex-end;
+    background: linear-gradient(45deg,
+            #F5F5F5 80%,
+            rgba(5, 148, 242, 0.25) 85%,
+            rgba(5, 148, 242, 0.5) 90%,
+            rgba(5, 148, 242, 0.75) 95%,
+            rgba(5, 148, 242, 1) 100%);
+    background-size: 150% 100%;
+    -webkit-animation: Gradient 15s cubic-bezier(0.25, 0.5, 0.75, 1) infinite;
+    -moz-animation: Gradient 15s cubic-bezier(0.25, 0.5, 0.75, 1) infinite;
+    animation: Gradient 10s cubic-bezier(0.25, 0.5, 0.75, 1) infinite;
+}
+
+::ng-deep .mat-tab-label {
+    color: var(--biz-text-color) !important;
+    opacity: 1 !important;
+}
+
+::ng-deep .mat-select-panel{
+    background-color: var(--biz-card-bg) !important;
+}
+ 
+::ng-deep .mat-option {
+    color: var(--biz-secondary-text-color) !important;
+}
+
+::ng-deep .mat-input-element:disabled{
+    color: var(--biz-secondary-text-color) !important;
+}
+
+::ng-deep .mat-tab-group{
+    height: 100%;
+    overflow: auto;
+}
+::ng-deep .mat-select-arrow{
+    color: var(--biz-container-border-color) !important;
+}
+
+::ng-deep .mat-checkbox{
+    font-family: "Lato" !important;
+}
+
+@keyframes Gradient {
+    0% {
+        background-position: 0% 33%;
+    }
+
+    50% {
+        background-position: 100% 85%;
+    }
+
+    100% {
+        background-position: 0% 33%;
+    }
+}
+
+.tour-btn {
+    background-color: transparent;
+}
+
+.nav_shadow {
+    border: none !important;
+    box-shadow: 3px 0px 10px 2px rgb(155 155 155 / 18%);
+}
+
+.color-white-imp {
+    color: #7c7c7e;
+    font-size: 14px !important;
+    border-bottom: 1px solid rgb(236, 236, 236);
+    max-width: 170px !important;
+}
+::ng-deep .mat-input-element{
+    color: var(--biz-text-color) !important;
+}
+::ng-deep .mat-checkbox-layout .mat-checkbox-label{
+    font-size: 12px !important;
+    color: var(--biz-text-color) !important;
+}
+::ng-deep .mat-autocomplete-panel{
+    color: var(--biz-text-color) !important;
+    background: var(--biz-input-dropdown-backgroud) !important;
+}
+/* ::ng-deep .mat-option:hover{
+    background: var(--biz-header-bg-color)!important;
+} */

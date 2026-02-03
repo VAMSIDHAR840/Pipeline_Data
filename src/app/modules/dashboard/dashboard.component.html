@@ -1,0 +1,54 @@
+<!-- <div class="w-100 bg-white overflow-auto" style="height: calc(100vh - 82px);">
+    <ul class="nav ul-border-tab nav-tabs border-0 py-2 px-3 co-box-container mx-3 mt-3" id="myTab" role="tablist">
+        <li class="nav-item text-center font-bold font-size-14 cursor-pointer" style="min-width: 10rem;">
+            <a class="nav-link a-nav-link-border" [class.active]="selectedType === 'Job'"
+                [routerLink]="'/dashboard/job'" (click)="changeType('Job')" data-toggle="tab" role="tab"
+                aria-controls="job">{{"pipelineAllData.sameNames.job" | BDBtranslate}}</a>
+        </li>
+        <li class="nav-item text-center font-bold font-size-14 cursor-pointer" style="min-width: 10rem;">
+            <a class="nav-link a-nav-link-border" [class.active]="selectedType === 'Pipeline'"
+                [routerLink]="'/dashboard/pipeline'" (click)="changeType('Pipeline')" data-toggle="tab" role="tab"
+                aria-controls="pipeline"> {{"pipelineAllData.sameNames.pipeline" | BDBtranslate}} </a>
+        </li>
+        <li class="nav-item text-center font-bold font-size-14 cursor-pointer" style="min-width: 10rem;">
+            <a class="nav-link a-nav-link-border" [class.active]="selectedType === 'Resource'"
+                [routerLink]="'/dashboard/node'" (click)="changeType('Resource')" data-toggle="tab" role="tab"
+                aria-controls="resource">Resource
+                Observability</a>
+        </li> 
+        <div class="d-flex align-items-center justify-content-end col-g2" style="flex: 1;">
+
+            <ng-container *ngIf="selectedType === 'Job' || selectedType === 'Pipeline'">
+                <div class="px-1 py-0 m-0" role="alert">
+                    <span class="font-size-12 text-secondary font-bold">{{"pipelineAllData.sameNames.from" |
+                        BDBtranslate}} :</span>
+                    <input class="font-size-12 text-secondary date-input-filter" type="date" [formControl]="fromDate"
+                        (change)="onDateChange()" />
+                </div>
+                <div class="px-1 py-0 m-0" role="alert">
+                    <span class="font-size-12 text-secondary font-bold">{{"pipelineAllData.sameNames.to" |
+                        BDBtranslate}}:</span>
+                    <input class="font-size-12 text-secondary date-input-filter" type="date" [formControl]="toDate"
+                        (change)="onDateChange()" />
+                </div>
+            </ng-container>
+
+            <ng-container *ngIf="selectedType === 'Resource'">
+                <mat-button-toggle-group class="font-size-13 text-secondary toggle-shadow-box" aria-label="Font Style"
+                    [(ngModel)]="resourceType" (change)="onChangeResourceType()">
+                    <mat-button-toggle value="node">{{ "pipelineAllData.Tour.overViewPage.machine" | BDBtranslate }}</mat-button-toggle>
+                    <mat-button-toggle value="resource">{{ "pipelineAllData.Tour.overViewPage.resource" | BDBtranslate }}</mat-button-toggle>
+                </mat-button-toggle-group>
+            </ng-container>
+
+            <button mat-icon-button class="editor-btns editor-btn-blue"
+                mattooltip1="{{'pipelineAllData.sameNames.refresh' | BDBtranslate}}" (click)="refreshData()">
+                <mat-icon>refresh</mat-icon>
+            </button>
+        </div>
+    </ul>
+    <div class="px-3 pb-3 mt-2 overflow-auto" style="height: calc(100% - 52px - 1.6rem);">
+       
+    </div>
+</div> -->
+<router-outlet></router-outlet>

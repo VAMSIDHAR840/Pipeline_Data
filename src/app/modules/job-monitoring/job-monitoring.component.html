@@ -1,0 +1,397 @@
+<!-- <div class="d-flex justify-content-between align-items-center h-32">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0 p-0" style="background: transparent">
+            <li class="breadcrumb-item">
+                Jobs
+            </li>
+            <li class="breadcrumb-item">
+                Monitoring
+            </li>
+            <li class="breadcrumb-item" aria-current="page" *ngIf="job">
+                {{job.jobDefinition.name}}</li>
+        </ol>
+    </nav>
+</div>
+
+<div class="d-flex justify-content-end align-items-center h-32">
+    <lib-switch [options]="['Moniter', 'System Logs']" [selectedOption]="'Moniter'"
+        (selectionChange)="onSelectionChange($event)"></lib-switch>
+</div> -->
+<div class="h-100 w-100 p-12">
+    <div class="d-flex justify-content-between align-items-center h-32">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0 p-0" style="background: transparent">
+                <!-- <li class="breadcrumb-item" (click)="goBack()" style="cursor: pointer;">
+                    Jobs
+                </li>
+                <li class="breadcrumb-item" aria-current="page">Monitoring</li> -->
+                <li class="breadcrumb-item" aria-current="page" *ngIf="job">
+                    {{job?.jobDefinition?.name}}</li>
+            </ol>
+        </nav>
+        <div class="d-flex align-items-center col-g2">
+            <!-- <lib-button classNames="biz-btn-outline-secondary" *ngIf="job && selectedTabIndex !== 1"
+                (onClick)="clearMetricsData()">
+                <span mattooltip1=" {{'pipelineAllData.toolTip.clear_Data' | BDBtranslate }} "> {{
+                    "pipelineAllData.sameNames.clear" | BDBtranslate }} </span>
+            </lib-button> -->
+            <!-- <button mat-icon-button *ngIf="selectedTabIndex !== 1" (click)="getJobMonitoring(jobId)"
+        class="bizvizColor height-width-30 mr-2">
+        <mat-icon mattooltip1=" {{'pipelineAllData.sameNames.refresh' | BDBtranslate }} " class="font-size-22">refresh</mat-icon>
+    </button> -->
+            <!-- <lib-button mattooltip1=" {{'pipelineAllData.sameNames.refresh' | BDBtranslate }} "
+                classNames="biz-btn-primary" *ngIf="selectedTabIndex !== 1"
+                (onClick)="getJobMonitoring(jobId)">Refresh</lib-button> -->
+                <lib-button *ngIf="!componentData" classNames="biz-btn-primary" (onClick)="navigate('edit')"
+                   mattooltip1=" {{'pipelineAllData.toolTip.Open Job' | BDBtranslate }}" >View
+                </lib-button>
+            <lib-switch [options]="monitorOptions" [selectedOption]="'Monitor'"
+                (selectionChange)="onTabChanged($event)"></lib-switch>
+            <!-- <lib-button (onClick)="goBack()" icon="back_arrow" buttonType="icon"></lib-button> -->
+            <lib-button *ngIf="componentData" (onClick)="closeDrawer()" icon="close" buttonType="icon"></lib-button>
+        </div>
+    </div>
+
+    <div *ngIf="selectedTabIndex === 0" class="h-100-32 d-flex justify-content-between align-items-center col-g3">
+        <div class="h-100 w-100">
+            <lib-container class="h-100 w-100">
+                <div class="mb-2 d-flex align-items-center justify-content-between">
+                    <lib-search class="w-50" (filterValue)="applyFilter($event)"></lib-search>
+                    <lib-button mattooltip1=" {{'pipelineAllData.sameNames.refresh' | BDBtranslate }} "
+                      buttonType="icon" icon="refresh" *ngIf="selectedTabIndex !== 1"
+                      (onClick)="getJobMonitoring(jobId)">Refresh</lib-button>
+                </div>
+                <div class="w-100" style="height: calc(100% - 36px);">
+                    <lib-table [tableColumns]="tableColumns" [tableData]="tableData" [expandRow]="true"
+                        [hidePaginator]="true" (rowAction)="actionControl($event)" [loader]="loader">
+                        <div class="custom-loader" loader>
+                            <app-custom-loader [row]="8" [column]="5"></app-custom-loader>
+                        </div>
+                        <app-instance-logs
+                            *ngIf="expandTable === 'jobInstanceMonitor' || expandTable === 'compInstanceMonitor'"></app-instance-logs>
+                    </lib-table>
+                </div>
+            </lib-container>
+        </div>
+
+        <div class="h-100 w-25">
+            <lib-container>
+                <div *ngIf="!loader" class="overflow-auto h-100">
+                    <div class="detail-card">
+                        <div class="p-1 mb-2">
+                            <div class="font-bold">Job Id</div>
+                            <div class="d-flex align-items-center"><span class="overflow-text"
+                                    style="width: 90% !important;">{{job?.jobId}}
+                                </span>
+                                <lib-custom-icon *ngIf="copied !== job?.jobId" name="copy" height="17" width="17"
+                                    (click)="copyValues(job?.jobId)" class="ml-2 cursor-pointer"></lib-custom-icon>
+                                <lib-custom-icon class="ml-2" *ngIf="copied === job?.jobId" name="check" height="17"
+                                    width="17"></lib-custom-icon>
+                            </div>
+                        </div>
+                        <div class="p-1 mb-2">
+                            <div class="font-bold">Job Name</div>
+                            <div class="d-flex align-items-center">
+                                <span class="overflow-text" style="width: 90% !important;">
+                                    {{job?.jobDefinition.name}}
+                                </span>
+                                <lib-custom-icon *ngIf="copied !== job?.jobDefinition.name" name="copy" height="17"
+                                    width="17" (click)="copyValues(job?.jobDefinition.name)"
+                                    class="ml-2 cursor-pointer"></lib-custom-icon>
+                                <lib-custom-icon class="ml-2" *ngIf="copied === job?.jobDefinition.name" name="check"
+                                    height="17" width="17"></lib-custom-icon>
+                            </div>
+                        </div>
+                        <div class="p-1 mb-2">
+                            <div class="font-bold">Job Status </div>
+                            <div>
+                                <lib-chip [chipValue]="jobMonitor?.jobStatus === 'true' ? 'Running' : 'Stopped' "
+                                    [chipColor]="jobMonitor?.jobStatus === 'true' ? 'success' : 'danger'"></lib-chip>
+                            </div>
+                        </div>
+                        <div class="p-1 mb-2">
+                            <div class="font-bold"> {{"pipelineAllData.MonitoringComponent.last_Activated" |
+                                BDBtranslate }}
+                            </div>
+                            <div>{{jobMonitor?.lastActivated ? (jobMonitor?.lastActivated | etcUTCDate : 'medium') :
+                                '--'}}</div>
+                        </div>
+                        <div class="p-1 mb-2">
+                            <div class="font-bold"> {{"pipelineAllData.MonitoringComponent.last_Deactivated" |
+                                BDBtranslate }} </div>
+                            <div>{{jobMonitor?.lastDeactivated ? (jobMonitor?.lastDeactivated | etcUTCDate : 'medium') :
+                                '--'}}</div>
+                        </div>
+                        <div class="p-1 mb-2 pipeline-progress-bar">
+                            <div class="font-bold">
+                                {{"pipelineAllData.MonitoringComponent.total_CPU_Utilization_Core" |
+                                BDBtranslate }}</div>
+                            <lib-progress-bar [value]="jobMonitor?.totalConsumedCpu"
+                                [totalValue]="jobMonitor?.totalAllottedCPU"></lib-progress-bar>
+                        </div>
+                        <div class="p-1 mb-2 pipeline-progress-bar">
+                            <div class="font-bold">
+                                {{"pipelineAllData.MonitoringComponent.total_Memory_Utilization_MB" |
+                                BDBtranslate }} </div>
+                            <lib-progress-bar [value]="jobMonitor?.totalConsumedMemory"
+                                [totalValue]="jobMonitor?.totalAllottedMemory"></lib-progress-bar>
+                        </div>
+                    </div>
+
+                    <div class="detail-card" *ngIf="monitorSelectedInstance">
+                        <p class="font-bold"> {{"pipelineAllData.MonitoringComponent.selected_Instance" | BDBtranslate
+                            }} </p>
+                        <div class="p-1 mb-2">
+                            <div class="font-bold">{{"pipelineAllData.MonitoringComponent.instance_Name" | BDBtranslate
+                                }} </div>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <span class="overflow-text" style="width: 90% !important;">
+                                    {{monitorSelectedInstance?.instanceName || '--'}}
+                                </span>
+                                <lib-custom-icon *ngIf="copied !== monitorSelectedInstance?.instanceName" name="copy"
+                                    height="17" width="17" (click)="copyValues(monitorSelectedInstance?.instanceName)"
+                                    class="cursor-pointer"></lib-custom-icon>
+                                <lib-custom-icon class="ml-2" *ngIf="copied === monitorSelectedInstance?.instanceName"
+                                    name="check" height="17" width="17"></lib-custom-icon>
+                            </div>
+                        </div>
+                        <div class="p-1 mb-2">
+                            <div class="font-bold">{{"pipelineAllData.MonitoringComponent.host_Name" | BDBtranslate }}
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <span class="overflow-text" style="width: 90% !important;">
+                                    {{monitorSelectedInstance?.hostName || '--'}}
+                                </span>
+                                <lib-custom-icon *ngIf="copied !== monitorSelectedInstance?.hostName" name="copy"
+                                    height="17" width="17" (click)="copyValues(monitorSelectedInstance?.hostName)"
+                                    class="ml-2 cursor-pointer"></lib-custom-icon>
+                                <lib-custom-icon class="ml-2" *ngIf="copied === monitorSelectedInstance?.hostName"
+                                    name="check" height="17" width="17"></lib-custom-icon>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </lib-container>
+        </div>
+    </div>
+    <div *ngIf="selectedTabIndex === 1" class="h-100-32 d-flex col-g2 justify-content-between align-items-center">
+        <div class="h-100 w-100">
+            <lib-container class="h-100 w-100">
+                <app-pod-log-list [type]="'Job'"></app-pod-log-list>
+            </lib-container>
+        </div>
+    </div>
+
+
+   
+    <ng-template #progressChangecpu let-row="row">
+        <div class="pipeline-progress-bar width-80">
+            <lib-progress-bar [value]="row?.consumedCpu"
+            [totalValue]="row?.cpuAllotted"></lib-progress-bar>
+        </div>
+    </ng-template>
+
+    <ng-template #progressChangememory let-row="row">
+       <div class="pipeline-progress-bar width-80">
+        <lib-progress-bar class="width-80" [value]="row?.consumedMemory"
+            [totalValue]="row?.memoryAllotted"></lib-progress-bar>
+            </div>
+    </ng-template>
+    <ng-template #lastProceedTime let-row="row">
+        <div>
+            {{row.lastProcessTime | date : 'medium' }}
+        </div>
+    </ng-template>
+</div>
+
+<!-- <mat-toolbar class="mat-elevation-z3 main-toolbar">
+    <span *ngIf="job" [class]="job['isRunning'] ? 'ya-green-bulb' : 'ya-red-bulb'"></span>
+    <span class="dp-header-title m-b-4 bizvizColor">{{ 'pipelineAllData.sameNames.job_Monitoring' | BDBtranslate }}</span>
+    <mat-icon class="dp-title-icon bizvizColor">navigate_next</mat-icon>
+    <span class="bizvizColor font-size-15">{{job?.jobDefinition?.name}}</span>
+    <span class="dp-header-spacer"></span>
+    <button mat-raised-button *ngIf="!job?.isRunning && selectedTabIndex !== 1" class="mr-2"
+        [style.line-height]="'1.7rem'" color="warn" (click)="clearMetricsData()"><span mattooltip1=" {{'pipelineAllData.toolTip.clear_Data' | BDBtranslate }} "> {{ "pipelineAllData.sameNames.clear" | BDBtranslate }}
+        </span></button>
+    <button mat-icon-button *ngIf="selectedTabIndex !== 1" (click)="getJobMonitoring(jobId)"
+        class="bizvizColor height-width-30 mr-2">
+        <mat-icon mattooltip1=" {{'pipelineAllData.sameNames.refresh' | BDBtranslate }} " class="font-size-22">refresh</mat-icon>
+    </button>
+    <button mat-icon-button *ngIf="!componentData" (click)="navigate('edit')" class="bizvizColor height-width-30 mr-2">
+        <mat-icon mattooltip1=" {{'pipelineAllData.toolTip.open_Job' | BDBtranslate }} " class="font-size-22">visibility</mat-icon>
+    </button>
+    <button *ngIf="componentData" mat-icon-button mattooltip1=" {{'pipelineAllData.sameNames.close' | BDBtranslate }} " class="bizvizColor height-width-30"
+        (click)="closeDrawer()">
+        <mat-icon class="font-size-22">close</mat-icon>
+    </button>
+</mat-toolbar>
+<div class="position-relative bg-white">
+    <div class="actions" [ngStyle]="navigatorLan === 'ar' ? { 'margin-right' : '1130px' } : { 'margin-right' : '0px' } " >
+        <app-search-bar *ngIf="selectedTabIndex === 0" [style.width]="'20rem'" [placeholder]=" 'pipelineAllData.sameNames.search' | BDBtranslate"
+            (onkeyup)="applyFilter($event)"></app-search-bar>
+    </div>
+    <mat-tab-group [(selectedIndex)]="selectedTabIndex" (selectedTabChange)="onTabChanged($event);">
+        <mat-tab label="{{ 'pipelineAllData.label.monitor' | BDBtranslate }}">
+            <mat-drawer-container autosize>
+                <mat-drawer class="width-20" #drawer mode="side" [opened]="isDrawerOpen" position="end">
+                    <div class="h-full p-3">
+                        <div class="width-20 font-size-13 text-dark h-100 co-box-container p-3">
+                            <app-custom-loader [row]="7" [hideTitle]="true" *ngIf="loader"></app-custom-loader>
+                            <div *ngIf="!loader" class="overflow-auto h-100">
+                                <div class="d-flex align-items-center justify-content-end sticky-top">
+                                    <button *ngIf="isDrawerOpen" mat-icon-button (click)="toggleDrawer()"
+                                        class="editor-btns editor-btn-expose ml-1">
+                                        <mat-icon mattooltip1=" {{'pipelineAllData.toolTip.close_Job_Details' | BDBtranslate }} ">last_page</mat-icon>
+                                    </button>
+                                </div>
+                                <div class="p-1 mb-2">
+                                    <div class="font-bold">Job Id</div>
+                                    <div class="d-flex align-items-center">
+                                        <span class="overflow-text" style="width: 90% !important;">
+                                            {{job?.jobId}}
+                                        </span>
+                                        <span>
+                                            <mat-icon aria-label="copy id" (click)="copyValues(job?.jobId)"
+                                            class="ml-2 cursor-pointer"
+                                            [class]="copied === job?.jobId ? 'text-success' : 'bizvizColor'"
+                                            style="font-size: 17px;width: 17px;height: 17px;">
+                                            {{copied === job?.jobId ? 'check_circle' : 'content_copy'}}
+                                            </mat-icon>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="p-1 mb-2">
+                                    <div class="font-bold">Job Name</div>
+                                    <div class="d-flex align-items-center">
+                                        <span class="overflow-text" style="width: 90% !important;">
+                                            {{job?.jobDefinition?.name}}
+                                        </span>
+                                        <span>
+                                            <mat-icon aria-label="copy id" (click)="copyValues(jobMonitor?.jobName)"
+                                            class="ml-2 cursor-pointer"
+                                            [class]="copied === jobMonitor?.jobName ? 'text-success' : 'bizvizColor'"
+                                            style="font-size: 17px;width: 17px;height: 17px;">{{copied ===
+                                            jobMonitor?.jobName ? 'check_circle' : 'content_copy'}}</mat-icon>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="p-1 mb-2">
+                                    <div class="font-bold">{{"pipelineAllData.label.job_Status" | BDBtranslate }} </div>
+                                    <div class="alert mb-0 px-1 py-0 width-fit"
+                                        [class]="jobMonitor?.jobStatus ? 'alert-success':'alert-danger'" role="alert">
+                                        {{jobMonitor?.jobStatus ? ('pipelineAllData.sameNames.running' | BDBtranslate ) : ('pipelineAllData.sameNames.stopped' | BDBtranslate) }}
+                                    </div>
+                                </div>
+                                <div class="p-1 mb-2">
+                                    <div class="font-bold">{{"pipelineAllData.MonitoringComponent.last_Activated" | BDBtranslate }} </div>
+                                    <div>{{jobMonitor?.lastActivated ? (jobMonitor?.lastActivated | etcUTCDate :
+                                        'medium') : '--'}}</div>
+                                </div>
+                                <div class="p-1 mb-2">
+                                    <div class="font-bold">{{"pipelineAllData.MonitoringComponent.last_Deactivated" | BDBtranslate }} </div>
+                                    <div>{{jobMonitor?.lastDeactivated ? (jobMonitor?.lastDeactivated | etcUTCDate :
+                                        'medium') : '--'}}</div>
+                                </div>
+                                <div class="p-1 mb-2">
+                                    <div class="font-bold">{{"pipelineAllData.MonitoringComponent.total_CPU_Utilization_Core" | BDBtranslate }} </div>
+                                    <div class="rounded text-light mt-1 mb-1 text-small text-center mat-elevation-z2"
+                                        [style.background-image]="jobMonitor?.totalConsumedCpu | bg_color : jobMonitor?.totalAllotedCPU">
+                                        <i *ngIf="!(jobMonitor?.totalConsumedCpu | numberDecimal) && !(jobMonitor?.totalAllotedCPU | numberDecimal); else showData"
+                                            class="text-muted"> {{"pipelineAllData.sameNames.no_Data_Found" | BDBtranslate }}</i>
+                                        <ng-template #showData>
+                                            <span>
+                                                {{jobMonitor?.totalConsumedCpu | numberDecimal }} /
+                                                {{jobMonitor?.totalAllotedCPU | numberDecimal}}
+                                            </span>
+                                        </ng-template>
+                                    </div>
+                                </div>
+                                <div class="p-1 mb-2">
+                                    <div class="font-bold">{{"pipelineAllData.MonitoringComponent.total_Memory_Utilization_MB" | BDBtranslate }} </div>
+                                    <div class="rounded text-light mt-1 mb-1 text-small text-center mat-elevation-z2"
+                                        [style.background-image]="jobMonitor?.totalConsumedMemory | bg_color : jobMonitor?.totalAllotedMemory">
+                                        <i *ngIf="!(jobMonitor?.totalConsumedMemory | numberDecimal) && !(jobMonitor?.totalAllotedMemory | numberDecimal); else showMemoryData"
+                                            class="text-muted"> {{"pipelineAllData.sameNames.no_Data_Found" | BDBtranslate }}</i>
+                                        <ng-template #showMemoryData>
+                                            <span>
+                                                {{jobMonitor?.totalConsumedMemory | numberDecimal }} /
+                                                {{jobMonitor?.totalAllotedMemory | numberDecimal}}
+                                            </span>
+                                        </ng-template>
+                                    </div>
+                                </div>
+                                <div  class="mb-2" *ngIf="monitorSelectedInstance">
+                                    <legend class="font-bold bizvizColor">{{"pipelineAllData.MonitoringComponent.selected_Instance" | BDBtranslate }} </legend>
+                                    <div class="p-1 mb-2">
+                                        <div class="font-bold">{{"pipelineAllData.MonitoringComponent.instance_Name" | BDBtranslate }} </div>
+                                        <div class="d-flex align-items-center">
+                                            <span class="overflow-text" style="width: 90% !important;">
+                                                {{monitorSelectedInstance?.instanceName
+                                                || '--'}}
+                                            </span>
+                                            <span>
+                                                <mat-icon aria-label="copy id"
+                                                    (click)="copyValues(monitorSelectedInstance?.instanceName)"
+                                                    class="ml-2 cursor-pointer"
+                                                    [class]="copied === monitorSelectedInstance?.instanceName ? 'text-success' : 'bizvizColor'"
+                                                    style="font-size: 17px;width: 17px;height: 17px;">{{copied ===
+                                                    monitorSelectedInstance?.instanceName ? 'check_circle' :
+                                                    'content_copy'}}</mat-icon>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="p-1 mb-2">
+                                        <div class="font-bold">{{"pipelineAllData.MonitoringComponent.host_Name" | BDBtranslate }} </div>
+                                        <div class="d-flex align-items-center">
+                                            <span class="overflow-text" style="width: 90% !important;">
+                                                {{monitorSelectedInstance?.hostName
+                                                    || '--'}}</span>
+                                            <span>
+                                                <mat-icon aria-label="copy id"
+                                                (click)="copyValues(monitorSelectedInstance?.hostName)"
+                                                class="ml-2 cursor-pointer"
+                                                [class]="copied === monitorSelectedInstance?.hostName ? 'text-success' : 'bizvizColor'"
+                                                style="font-size: 17px;width: 17px;height: 17px;">{{copied ===
+                                                monitorSelectedInstance?.hostName ? 'check_circle' :
+                                                'content_copy'}}</mat-icon>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </mat-drawer>
+                <div class="h-full p-3">
+                    <div class="width-80 text-dark co-box-container h-100 py-3 position-relative">
+                        <div [ngStyle]="navigatorLan === 'ar' ? { 'left' : '7px' } : { 'right' : '7px' } " class="d-flex align-items-center justify-content-end moniter-top-left">
+                            <button *ngIf="!isDrawerOpen" mat-icon-button (click)="toggleDrawer()"
+                                class="editor-btns editor-btn-expose ml-1">
+                                <mat-icon mattooltip1=" {{'pipelineAllData.toolTip.open_Job_Details' | BDBtranslate }} ">first_page</mat-icon>
+                            </button>
+                        </div>
+                        <app-custom-loader [row]="5" [column]="10" *ngIf="loader"></app-custom-loader>
+                        <div [style.display]="loader? 'none':'block'" class="h-100 overflow-auto">
+                            <app-common-list-table class="d-flex flex-column justify-content-between h-100"
+                                [data]="tableData" [columns]="tableColumns" [cursor]="true"
+                                [expandTable]="'jobInstanceMonitor'" [hidePaginator]="true"
+                                (action)="actionControl($event)">
+                            </app-common-list-table>
+                        </div>
+                    </div>
+                </div>
+            </mat-drawer-container>
+
+
+        </mat-tab>
+        <mat-tab label="{{ 'pipelineAllData.label.system_Logs' | BDBtranslate }} ">
+            <div class="p-2 h-full">
+                <div class="card h-100 w-100 font-size-13 card-shadow">
+                    <div class="p-2 h-100 w-100">
+                        <app-pod-log-list [type]="'Job'"></app-pod-log-list>
+                    </div>
+                </div>
+            </div>
+        </mat-tab>
+    </mat-tab-group>
+</div> -->

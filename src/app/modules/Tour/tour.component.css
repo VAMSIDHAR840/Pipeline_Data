@@ -1,0 +1,101 @@
+.layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  z-index: 1000;
+}
+
+.active-tour-item-backdrop {
+  box-shadow: 0 0 0 400rem rgba(0, 0, 0, 0.32);
+  position: absolute;
+  z-index: 1000;
+}
+
+.active-tour-item-content {
+  box-shadow: 0px 11px 15px -7px rgba(0, 0, 0, 0.2),
+    0px 24px 38px 3px rgba(0, 0, 0, 0.14), 0px 9px 46px 8px rgba(0, 0, 0, 0.12);
+  background: white;
+  color: rgba(0, 0, 0, 0.87);
+  position: absolute;
+  z-index: 1001;
+  border-radius: 0.55rem;
+  max-width: 30rem;
+
+  transition: all 0.3s ease-in;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.heading {
+  color: var(--bizviz-color);
+  margin: 0;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.heading i,
+.heading img {
+  border: 1px solid rgb(0, 0, 0, 0.32);
+  border-radius: 50%;
+  padding: 0.5rem;
+  font-size: 2.25rem;
+}
+
+.description {
+  max-width: 100%;
+  margin: 0;
+  word-break: break-word;
+  text-align: justify;
+  font-size: 14px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.actions button {
+  font-size: 0.85rem;
+  border-radius: 0.5rem;
+  color: var(--biz-primary-color);
+  transition: all 0.3s ease-in;
+}
+
+.actions button:hover {
+  color: #FFF;
+  background-color: var(--biz-primary-color);
+}
+
+.overlay {
+  background-color: rgba(0, 0, 0, 0.32);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.overlay>.active-tour-item-content {
+  min-width: 20rem;
+  max-width: 30%;
+  transition: all 0.3s ease-in;
+}

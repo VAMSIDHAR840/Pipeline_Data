@@ -1,0 +1,23 @@
+<div id="treeChart">
+    <svg class="tree-chart-svg" [attr.width]="svgWidth" [attr.height]="svgHeight">
+        <ng-container *ngFor="let connection of connections">
+            <path class="tree-chart-path" *ngIf="getNodeById(connection.from) && getNodeById(connection.to)"
+                [attr.d]="generateFlowchartPath(getNodeById(connection.from)?.outX, getNodeById(connection.from)?.outY, getNodeById(connection.to)?.inX, getNodeById(connection.to)?.inY)"
+                [attr.stroke]="connection.color" fill="none" stroke-width="2" marker-end="url(#in-arrow)"
+                marker-start="url(#out-arrow)" />
+        </ng-container>
+    </svg>
+    <div *ngFor="let node of nodes" class="treeChart-node" [style.left.px]="node.x" [style.top.px]="node.y"
+        [style.width.px]="node.width" [class.selected]="node.selected">
+        <mat-icon class="in-point" *ngIf="node.parents.length">play_arrow</mat-icon>
+        <ng-container *ngIf="getIconForJobBaseInfoId(node?.data?.jobsBaseInfoId).type === 'image'; else iconTemplate">
+            <img [src]="getIconForJobBaseInfoId(node?.data?.jobsBaseInfoId).value" alt="Job Icon"
+                style="margin-left: 7px;" height="20" width="20">
+        </ng-container>
+        <ng-template #iconTemplate>
+            <mat-icon style="margin-left: 7px;">{{ getIconForJobBaseInfoId(node?.data?.jobsBaseInfoId).value }}</mat-icon>
+        </ng-template>
+        <div [mattooltip1]="node.name" style="margin-left: 2px;" class="font-bold mr-2 overflow-text">{{
+            node.name }}</div>
+    </div>
+</div>

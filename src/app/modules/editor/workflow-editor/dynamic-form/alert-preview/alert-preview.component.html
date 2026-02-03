@@ -1,0 +1,51 @@
+<div class="p-2 h-100" [style.background]="'#ededed80'">
+    <nav class="navbar navbar-light bg-white" [style.width]="'22rem'">
+        <div *ngIf="data?.channel">
+            <img src="assets/images/dynamic-image/{{data?.channel}}.svg" width="30" height="30">
+            {{ data?.channel === 'Teams' ? 'Teams Message Preview' : 'Slack Message Preview' }}
+        </div>
+    </nav>
+    <div *ngIf="data && data.channel">
+        <div class="mt-2 teams-msg-card" [style.border-top-color]="getColor(data?.themeColor)"
+            *ngIf="data?.channel === 'Teams'">
+            <div *ngFor="let item of data.sections; let last = last">
+                <div>
+                    <div [(style)]="titleStyle" *ngIf="item.activityTitle">{{item.activityTitle}}</div>
+                    <div [(style)]="subtitleStyle" *ngIf="item.activitySubtitle">{{item.activitySubtitle}}
+                    </div>
+                </div>
+                <div [(style)]="textStyle" *ngIf="item.text">
+                    {{item.text}}
+                </div>
+                <div *ngFor="let fact of item.facts">
+                    <div class="d-flex">
+                        <div class="pr-2" [(style)]="factName" *ngIf="fact.name">{{fact.name}}</div>
+                        <div [(style)]="factValue" *ngIf="fact.value">{{fact.value}}</div>
+                    </div>
+                </div>
+                <mat-divider class="mt-2 mb-2" *ngIf="!last"></mat-divider>
+            </div>
+        </div>
+        <div class="mt-2 bg-white" *ngIf="data?.channel === 'Slack'">
+            <div *ngFor="let item of data.attachments">
+                <div class="slack-msg-card">
+                    <div [style.background-color]="getColor(item?.color)" class="slack-border"></div>
+                    <div class="ml-2 w-100">
+                        <div *ngIf="item.title" [(style)]="slackTitle">{{item.title}}</div>
+                        <div *ngIf="item.text" [(style)]="slackText">{{item.text}}</div>
+                        <div *ngIf="item.fields" class="d-flex flex-wrap mt-2 mb-2">
+                            <div *ngFor="let field of item.fields" class="w-50">
+                                <div [(style)]="slackTitle">{{field.title}}</div>
+                                <div [(style)]="slackText">{{field.value}}</div>
+                            </div>
+                        </div>
+                        <div [(style)]="slackFooter">
+                            <span>{{item.footer}} <span *ngIf="item.footer && item.ts" class="ml-1 mr-1 mt-2">|</span>
+                                {{item.ts}}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

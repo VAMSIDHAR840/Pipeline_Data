@@ -1,0 +1,43 @@
+.schema_codeMirror ::ng-deep .CodeMirror .CodeMirror-scroll {
+    height: 490px !important;
+    overflow: scroll !important;
+}
+
+.property_codeMirror ::ng-deep .CodeMirror .CodeMirror-scroll {
+    max-height: 210px !important;
+    overflow: scroll !important;
+}
+
+.sampledata_codeMirror ::ng-deep .CodeMirror .CodeMirror-scroll {
+    height: 450px !important;
+    overflow: scroll !important;
+}
+
+.type-container {
+    height: calc(100% - 40px);
+}
+
+.schema-container {
+    background: #f1f1f180;
+    padding: 10px;
+    border-radius: 0px .25rem .25rem .25rem;
+}
+
+.nav-tabs {
+    border-color: transparent;
+}
+
+.nav-tabs .nav-link.active {
+    color: #3978b7 !important;
+    background-color: #f8f8f8;
+    border-color: transparent;
+}
+
+.schema-header {
+    width: 100%;
+    height: 40px;
+    background: #ffffff;
+    border-radius: 10px;
+    color: #b42e2eba !important;
+    border: 1px solid #f1f1f1;
+}

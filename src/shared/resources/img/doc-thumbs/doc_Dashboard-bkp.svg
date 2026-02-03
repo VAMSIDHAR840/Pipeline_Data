@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 23.1.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 170 150" style="enable-background:new 0 0 170 150;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#FFFFFF;stroke:#F7941D;stroke-width:2;stroke-miterlimit:10;}
+	.st1{fill:#F7941D;}
+	.st2{fill:none;stroke:#F7941D;stroke-width:2;stroke-miterlimit:10;}
+	.st3{fill:#FFFFFF;}
+</style>
+<g id="Layer_2">
+	<path class="st0" d="M115.9,102.1H53.6c-4.1,0-7.4-3.3-7.4-7.4V53.1c0-4.1,3.3-7.4,7.4-7.4h62.3c4.1,0,7.4,3.3,7.4,7.4v41.6
+		C123.3,98.8,120,102.1,115.9,102.1z"/>
+</g>
+<g id="Layer_1">
+	<circle class="st0" cx="84.7" cy="77.3" r="13.2"/>
+	<circle class="st1" cx="66.1" cy="80.8" r="2"/>
+	<circle class="st1" cx="65.3" cy="61.7" r="2"/>
+	<circle class="st1" cx="107.7" cy="82" r="2"/>
+	<circle class="st1" cx="101" cy="91.9" r="2"/>
+	<circle class="st1" cx="73.8" cy="57.6" r="3"/>
+	<circle class="st1" cx="66.1" cy="71" r="3"/>
+	<circle class="st1" cx="90.1" cy="72.3" r="3"/>
+	<circle class="st1" cx="102.6" cy="55.9" r="3"/>
+	<polyline class="st2" points="66.1,71.8 73.7,57.9 89.7,71.8 101.9,56.5 	"/>
+	<polyline class="st2" points="84,70.7 84,78.9 93.8,78.9 	"/>
+	<path class="st2" d="M94.5,60.5c-2.8-2-6.3-3.7-10.8-4.6v6"/>
+	<path class="st2" d="M100.4,77h4.3c0,0-0.7-5.5-4.6-10.9"/>
+	<rect x="72.8" y="80.3" class="st3" width="18.9" height="16.2"/>
+	<rect x="86.4" y="84.7" class="st1" width="4.3" height="10.5"/>
+	<rect x="80.4" y="83.1" class="st1" width="4.3" height="12.6"/>
+	<rect x="73.7" y="80" class="st1" width="4.3" height="15.7"/>
+</g>
+</svg>

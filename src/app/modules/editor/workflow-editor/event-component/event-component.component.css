@@ -1,0 +1,63 @@
+.search-container {
+  float: none;
+}
+
+.search-container input[type="text"] {
+  padding: 10px 0px 10px 20px;
+  font-size: 14px;
+  border: none;
+  width: 92%;
+  display: block;
+  text-align: left;
+  border-bottom: 1px solid #fafafa;
+  height: 40px !important;
+}
+
+.search-container input[type="text"]:focus {
+  outline: none;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+.eventSpinnerLoader {
+  margin: 0 auto;
+}
+
+::ng-deep .event-check-box .mat-checkbox {
+  color: var(--biz-text-color) !important;
+}
+
+::ng-deep .mat-tab-label {
+  color: var(--biz-text-color) !important;
+  opacity: 1 !important;
+}
+
+::ng-deep .mat-form-field-underline {
+  background-color: var(--biz-secondary-color) !important;
+}
+::ng-deep .mat-form-field.mat-focused .mat-form-field-ripple {
+  background-color: var(--biz-primary-color) !important;
+}
+::ng-deep .mat-form-field {
+  color: var(--biz-text-color) !important;
+  opacity: 0.8 !important;
+}
+
+::ng-deep .mat-select-value {
+  color: var(--biz-secondary-color) !important;
+}
+
+::ng-deep .mat-form-field-label {
+  color: var(--biz-text-color) !important;
+  opacity: 0.8 !important;
+}
+::ng-deep .mat-form-field-appearance-legacy .mat-hint {
+  color: var(--biz-text-color) !important;
+}

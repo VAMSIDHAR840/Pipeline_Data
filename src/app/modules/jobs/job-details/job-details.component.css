@@ -1,0 +1,166 @@
+@import url("../../../shared/styles/buttons.css");
+
+.history-tab {
+  padding: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+::ng-deep .mat-expansion-panel-body {
+  padding: 8px 16px !important;
+  background: var(--biz-container-bg);
+}
+
+::ng-deep .mat-accordion .mat-expansion-panel:last-of-type {
+  border-bottom-right-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+}
+
+.failed-ignored {
+  height: 18.3rem;
+  overflow: auto;
+}
+
+.p-65rem {
+  padding: 0.5rem 0;
+}
+
+.no-data-job {
+  height: 94%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  color: var(--biz-text-color);
+}
+
+.job-historys {
+  height: calc(18.3rem - 57px);
+  overflow: auto;
+}
+
+.status-img {
+  max-width: 1rem;
+}
+
+.status {
+  height: 38px;
+}
+
+.status.interrupted {
+  border-color: orange;
+  color: orange;
+  background-color: #fcf9be !important;
+}
+
+.status.running {
+  border-color: var(--primary);
+  color: var(--primary);
+  background-color: #97deff !important;
+}
+
+.status.failed {
+  border-color: var(--danger);
+  color: var(--danger);
+  background-color: #fa9884 !important;
+}
+
+::ng-deep .status.done {
+  border-color: var(--success);
+  color: var(--success);
+  background-color: #c7e9b0 !important;
+}
+
+.status.done1 {
+  border-color: var(--success);
+  color: var(--success);
+  background-color: #c7e9b0 !important;
+}
+
+::ng-deep .status.done:hover {
+  background-color: #b0e090 !important;
+}
+
+.status.done1:hover {
+  background-color: #b0e090 !important;
+}
+
+.status.succeeded{
+  border-color: var(--success);
+  color: var(--success);
+  background-color: #c7e9b0;
+}
+
+.status.succeeded:hover {
+  background-color: #b0e090 !important;
+}
+
+.status.failed:hover {
+  background-color: #e08674 !important;
+}
+
+.status.running:hover {
+  background-color: #83c3e0 !important;
+}
+
+.status.interrupted:hover {
+  background-color: #ece9ae !important;
+}
+
+::ng-deep .mat-form-field-underline {
+  background-color: var(--biz-secondary-color) !important;
+}
+::ng-deep .mat-form-field.mat-focused .mat-form-field-ripple {
+  background-color: var(--biz-primary-color) !important;
+}
+::ng-deep .mat-form-field {
+  color: var(--biz-text-color) !important;
+  opacity: 0.8 !important;
+}
+
+::ng-deep .mat-select-value {
+  color: var(--biz-secondary-color) !important;
+}
+
+::ng-deep .mat-form-field-label {
+  color: var(--biz-text-color) !important;
+  opacity: 0.8 !important;
+}
+
+.detail {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--biz-text-color) !important;
+}
+
+.detail span {
+  max-width: 70%;
+  word-wrap: break-word;
+}
+
+.show-more {
+  cursor: pointer;
+  text-transform: capitalize;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.5rem;
+  margin: 0;
+}
+
+.history-expansion .mat-expansion-panel-header{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 0px 12px !important;
+    border-radius: inherit;
+    transition: height 225ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.history-status-font{
+  font-size: 12px !important;
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56.977" height="56.467" viewBox="0 0 56.977 56.467">
+  <g id="Group_2211" data-name="Group 2211" transform="translate(-12217.784 -2038.229)">
+    <g id="Layer_8" transform="translate(12218.3 2047.964)">
+      <ellipse id="Ellipse_7" data-name="Ellipse 7" cx="4.431" cy="13.353" rx="4.431" ry="13.353" transform="translate(9.413 0)" fill="#fff" stroke="#adadb0" stroke-miterlimit="10" stroke-width="0.75"/>
+      <ellipse id="Ellipse_8" data-name="Ellipse 8" cx="13.353" cy="4.431" rx="13.353" ry="4.431" transform="translate(0 16.019) rotate(-31.337)" fill="none" stroke="#adadb0" stroke-miterlimit="10" stroke-width="0.75"/>
+      <ellipse id="Ellipse_9" data-name="Ellipse 9" cx="4.431" cy="13.353" rx="4.431" ry="13.353" transform="matrix(0.5, -0.866, 0.866, 0.5, 0.056, 10.039)" fill="none" stroke="#adadb0" stroke-miterlimit="10" stroke-width="0.75"/>
+      <circle id="Ellipse_10" data-name="Ellipse 10" cx="1.56" cy="1.56" r="1.56" transform="translate(12.47 11.482)" fill="#0d78bf"/>
+    </g>
+    <g id="Layer_6" transform="translate(12236.698 2056.512)">
+      <path id="Path_2" data-name="Path 2" d="M45.929,34.5v7.551L32.7,64.7l5.241,7.605H65.27L70.324,64.2,57.159,41.925V34.5Z" transform="translate(-32.7 -34.5)" fill="#fff" stroke="#adadb0" stroke-miterlimit="10" stroke-width="0.75"/>
+    </g>
+    <g id="Layer_1" transform="translate(12249.927 2038.229)">
+      <circle id="Ellipse_11" data-name="Ellipse 11" cx="2.371" cy="2.371" r="2.371" transform="translate(3.494 0)" fill="#0d78bf"/>
+      <circle id="Ellipse_12" data-name="Ellipse 12" cx="1.747" cy="1.747" r="1.747" transform="translate(0 12.542)" fill="#0d78bf"/>
+      <circle id="Ellipse_13" data-name="Ellipse 13" cx="3.244" cy="3.244" r="3.244" transform="translate(7.051 6.801)" fill="#0d78bf"/>
+    </g>
+    <path id="Path_3" data-name="Path 3" d="M61.4,52.4h8.672l1.56,2.744h-8.8Z" transform="translate(12193.207 2015.281)" fill="#adadb0"/>
+    <path id="Path_4" data-name="Path 4" d="M67.4,63.2h8.611l1.56,2.744H68.834Z" transform="translate(12190.949 2011.219)" fill="#adadb0"/>
+    <path id="Path_5" data-name="Path 5" d="M69.858,70.8H47.394L44.4,76.541l4.741,8.6,20.154.124,4.617-7.551Z" transform="translate(12199.599 2008.363)" fill="#0d78bf"/>
+    <path id="Path_6" data-name="Path 6" d="M74.4,75h8.672l1.56,2.744h-8.8Z" transform="translate(12188.319 2006.783)" fill="#adadb0"/>
+  </g>
+</svg>

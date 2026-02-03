@@ -1,0 +1,28 @@
+<ng-container *ngFor="let t of tasks; let i = index">
+  <div class="dp-ex-panel" *ngIf="t.title">
+    <div class="hover-transform dp-ex-panel-title" (click)="setCurrentPanel(i)"> 
+     <span> {{ t.title | BDBtranslate }}  </span>
+      <lib-custom-icon name="arrow_down"></lib-custom-icon>
+
+      <!-- <i class="material-icons dp-ex-panel-icon bizvizColor" [innerText]="currentPanel===i ? 'arrow_drop_up' :
+        'arrow_drop_down' "></i> -->
+    </div>
+    <div [@panelState]="t.state" class="dp-ex-panel-content" [ngClass]="currentPanel===i ? 'dp-panel-show' :
+        'dp-panel-hide' ">
+      <div class="exp-panel-container">
+        <div [draggable] *ngFor="let t1 of t?.data" [dragClass]="'active'" [dragData]="t1
+          " [dragScope]="'task'" [dragEnabled]="dragEnabled" class="exp-panel-content"
+           (onDragStart)="onDragStart($event, t1)" (onDragEnd)="onDragEnd($event, t1)">
+          <div>
+            <div class="component-icon transformImg" mattooltip1="{{ getTaskName(t1?.name) }}">
+              <img width="60" height="60" [src]="t1?.taskUIMetaData?.icon || 'assets/svg/tasks/Input.svg'">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-container>
+<div class="no-data-found" *ngIf="tasks.length === 0">
+  No Tasks Found!
+</div>

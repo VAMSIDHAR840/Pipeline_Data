@@ -1,0 +1,42 @@
+.pod-log-data-container {
+    border-radius: 5px;
+    background: #f8f9fa;
+    height: 80%;
+    overflow: auto;
+}
+
+.logs-table {
+    background: transparent !important;
+    width: 100%;
+}
+
+.pod-log-warpper {
+    font-size: 12.5px;
+    color: #6c757d;
+    margin: .4rem 0;
+}
+
+.pod-log-date {
+    padding-bottom: 10px;
+}
+
+.pod-log-date ::ng-deep .mat-form-field .mat-form-field-wrapper {
+    padding-bottom: 0 !important;
+}
+
+.pod-log-date ::ng-deep .mat-form-field .mat-form-field-wrapper .mat-form-field-underline {
+    bottom: 0 !important;
+}
+
+.pod-log-date ::ng-deep .mat-form-field .mat-form-field-wrapper .mat-form-field-flex {
+    background: transparent !important;
+    padding: 0 !important;
+}
+
+.pod-log-date ::ng-deep .mat-form-field .mat-form-field-wrapper .mat-form-field-flex .mat-form-field-infix {
+    padding: 0.25em 0 0.35em 0 !important;
+}
+
+.flex-1 {
+    flex: 1;
+}

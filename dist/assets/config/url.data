@@ -1,0 +1,7 @@
+var base_url = 'http://qa.dp-dev.bdb.ai';
+
+var api = {
+    v1: {
+       getPipelineById: "api/v1/pipeline/getById/"
+    }
+};

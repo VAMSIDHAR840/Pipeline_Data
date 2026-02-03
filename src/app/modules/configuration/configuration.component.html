@@ -1,0 +1,502 @@
+<div class="h-100 w-100 p-12">
+  <div style="margin-bottom: 1rem;" class="d-flex justify-content-between align-items-center h-32">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0 p-0" style="background: transparent">
+        <li class="breadcrumb-item">
+          Pipeline Component Configuration
+        </li>
+        <li class="breadcrumb-item" aria-current="page" *ngIf="pipelineInfo">
+          {{pipelineInfo?.name}}</li>
+      </ol>
+    </nav>
+    <div class="d-flex align-items-center col-g2">
+      <!-- <lib-button (onClick)="goBack()" icon="back_arrow" buttonType="icon"></lib-button> -->
+      <lib-button (onClick)="closeDrawer()" icon="close" buttonType="icon"></lib-button>
+    </div>
+  </div>
+
+  <div style="margin-bottom: 1rem;">
+    <div class="d-flex justify-content-between" style="margin-bottom: 6px;">
+      <div class="d-flex justify-content-between basic-configure">
+        <div style="padding: 0px 8px;"> {{"pipelineAllData.sameNames.pipeline" | BDBtranslate }}: </div>
+        <div style="padding: 0px 8px;">{{pipelineInfo.name}}</div>
+      </div>
+      <div class="d-flex justify-content-between basic-configure">
+        <div style="padding: 0px 8px;"> {{"pipelineAllData.JobDetailsComponent.total_Allocated_Max_CPU" | BDBtranslate
+          }}:
+        </div>
+        <div style="padding: 0px 8px;">{{totalConfig?.totalCpuLimit.toFixed(2)}} core</div>
+      </div>
+      <div class="d-flex justify-content-between basic-configure">
+        <div style="padding: 0px 8px;"> {{"pipelineAllData.JobDetailsComponent.total_Allocated_Max_Memory" |
+          BDBtranslate }}:
+        </div>
+        <div style="padding: 0px 8px;">{{totalConfig?.totalMomoryLimit.toFixed(2)}}</div>
+      </div>
+    </div>
+    <div class="d-flex justify-content-between">
+      <div class="d-flex justify-content-between basic-configure">
+        <div style="padding: 0px 8px;">{{"pipelineAllData.sameNames.status" | BDBtranslate }}:</div>
+        <div style="padding: 0px 8px;">{{pipelineInfo?.isRunning}}</div>
+      </div>
+      <div class="d-flex justify-content-between basic-configure">
+        <div style="padding: 0px 8px;">{{"pipelineAllData.JobDetailsComponent.total_Allocated_Min_CPU" | BDBtranslate
+          }}: </div>
+        <div style="padding: 0px 8px;">{{totalConfig?.totalCpuUsed.toFixed(2)}} core</div>
+      </div>
+      <div class="d-flex justify-content-between basic-configure">
+        <div style="padding: 0px 8px;">{{"pipelineAllData.JobDetailsComponent.total_Allocated_Min_Memory" |
+          BDBtranslate }}:
+        </div>
+        <div style="padding: 0px 8px;">{{totalConfig?.totalMemoryUsed.toFixed(2)}}</div>
+      </div>
+    </div>
+    <!-- </div> -->
+  </div>
+
+  <div class="position-relative m-1"
+    [style.height]="!componentData ? 'calc(100% - (90px + 1.5rem))' : 'calc(100% - (46px + 1.5rem))'">
+    <div class="d-flex justify-content-between">
+      <lib-switch [options]="configureOptions" [selectedOption]="'Basic Info'"
+        (selectionChange)="onTabChanged($event)"></lib-switch>
+
+
+      <lib-search class="width-30" style="width: 30%;" class="search-bar"
+        (filterValue)="applySearch($event)"></lib-search>
+      <div style="width: 40%;" class="d-flex align-items-center justify-content-around">
+        <mat-form-field class="mt-3 font-size-14">
+          <mat-label>{{"pipelineAllData.matLabel.display" | BDBtranslate }}</mat-label>
+          <mat-select [(value)]="filter" (selectionChange)="searchComponentInput()">
+            <mat-option value=""> {{"pipelineAllData.matOption.all" | BDBtranslate }} </mat-option>
+            <mat-option value="spark"> {{"pipelineAllData.matOption.spark" | BDBtranslate }} </mat-option>
+            <mat-option value="docker"> {{"pipelineAllData.matOption.docker" | BDBtranslate }} </mat-option>
+            <mat-option value="isChanged"> {{"pipelineAllData.matOption.changed" | BDBtranslate }} </mat-option>
+          </mat-select>
+        </mat-form-field>
+        <span *ngIf="currentTabIndex === 0">
+          {{"pipelineAllData.sameNames.showing" | BDBtranslate }} <strong>{{ searchBasicComponentCount || 0 }}</strong>
+          {{"pipelineAllData.sameNames.of" | BDBtranslate }}
+        <strong>{{ basicInfoComponentsForm.length }}</strong> {{"pipelineAllData.PipelineDetailsComponent.components" |
+          BDBtranslate }}
+        </span>
+        <span *ngIf="currentTabIndex === 1">
+          {{"pipelineAllData.sameNames.showing" | BDBtranslate }} <strong>{{ searchConfigComponentCount || 0
+            }}</strong>{{"pipelineAllData.sameNames.of" | BDBtranslate }}
+        <strong>{{ configurationComponents.length }}</strong> {{"pipelineAllData.PipelineDetailsComponent.components" |
+          BDBtranslate }}
+        </span>
+        <lib-button classNames="biz-btn-primary create-btn"
+          *ngIf="basicInfoComponentsForm.length || configurationComponents.length"
+          [disabled]="loader.saveBasicInfo || loader.saveConfig"
+          mattooltip1="{{'pipelineAllData.toolTip.save_Information' | BDBtranslate }}" (click)="saveInformation()">
+        <span *ngIf="!loader.saveBasicInfo && !loader.saveConfig"> {{"pipelineAllData.sameNames.save" | BDBtranslate }}
+          </span>
+          <mat-spinner class="ml-2" *ngIf="loader.saveBasicInfo || loader.saveConfig" [diameter]="20"></mat-spinner>
+        </lib-button>
+      </div>
+    </div>
+    <div class="justify-content-between align-items-center col-g3 mt-3" [style.height]="'calc(100% - 93px)'">
+      <div class="h-100 w-100 lib-padding">
+        <lib-container class="h-100 w-100">
+          <div [ngStyle]="{'height':searchBasicComponentCount === 0 ? '0px' : '100%' }" *ngIf="currentTabIndex === 0 && basicInfoComponentsForm.length !== 0" class="d-flex justify-content-center flex-wrap w-100 overflow-auto">
+            <div *ngFor="let component of basicInfoComponentsForm" class="pb-3">
+              <mat-card class="mat-elevation-z2 border-2 m-2" [style.width]="'39rem'" *ngIf="
+            component.component.name
+              .toLowerCase()
+              .includes(searchValue.toLowerCase()) &&
+            (filter !== ''
+              ? filter === 'isChanged'
+                ? component.component.isChanged
+                : component.form.get('deploymentType').value === filter
+              : true)
+          " [class.changed]="component.component.isChanged" id="{{ component.component.instanceId }}">
+                <div class="ml-1 mr-1 mb-2">
+                  <div class="d-flex align-items-center">
+                    <div class="border rounded p-1 mr-2">
+                      <img height="40" width="40" src="{{ componentIcons[component.component.instanceId] }}"
+                        alt="{{ component.component.name }}">
+                    </div>
+                    <div>
+                      <div class="configure-font-bold">{{ component.component.name }}</div>
+                      <div class="configure-font-normal">{{ component.form.get("deploymentType").value }}</div>
+                    </div>
+                  </div>
+                </div>
+                <mat-card-content class="mt-4">
+                  <form class="d-flex flex-wrap" style="gap: 1rem" [formGroup]="component.form">
+                    <mat-form-field>
+                      <mat-select id="pipelineType" formControlName="pipelineType"
+                        placeholder="{{'pipelineAllData.placeHolder.invocation_Type' | BDBtranslate }}">
+                        <mat-option *ngFor="let option of component.component.invocationTypes"
+                          [value]="option['key']">{{
+                          option.label }}
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+
+                    <mat-form-field>
+                      <input id="batchWindow" matInput
+                        placeholder=" {{'pipelineAllData.placeHolder.batch_Size' | BDBtranslate }} " type="number"
+                        numberOnly min="1" formControlName="batchWindow" />
+                    </mat-form-field>
+                    <ng-container *ngIf="component.form.get('deploymentType').value === 'spark'">
+                      <mat-form-field>
+                        <input id="partitioningFactor" matInput
+                          placeholder=" {{'pipelineAllData.placeHolder.partitioning_Factor' | BDBtranslate }}"
+                          numberOnly formControlName="partitioningFactor" />
+                      </mat-form-field>
+                    </ng-container>
+                    <mat-form-field class="input-full-width">
+                      <mat-label>{{"pipelineAllData.sameNames.description" | BDBtranslate }}</mat-label>
+                      <textarea matInput name="componentDesc" id="componentDesc"
+                        formControlName="componentDesc"></textarea>
+                    </mat-form-field>
+                  </form>
+                </mat-card-content>
+              </mat-card>
+            </div>
+          </div>
+          <div class="no-data-container" *ngIf="searchBasicComponentCount === 0 || searchConfigComponentCount === 0">
+               No Data Found
+          </div>
+          <div class="no-data-container" *ngIf="basicInfoComponentsForm.length === 0">
+            <mat-icon class="no-data-icon">search_off</mat-icon>
+            <h2 class="no-data-title">No Data Found</h2>
+            <p class="no-data-message">We couldn't find any data to display. Please try again.</p>
+          </div>
+          <!-- </mat-tab> -->
+          <!-- <mat-tab label="Configuration"> -->
+          <ng-container *ngIf="pipelineInfo.resourceLimit && !loader.configuration">
+            <div [ngStyle]="{'height':searchConfigComponentCount ? '0px' : '100%'}" *ngIf="currentTabIndex === 1 && configurationComponents.length !== 0" class="h-100 d-flex justify-content-center flex-wrap w-100 overflow-auto">
+              <div *ngFor="let component of configurationComponents" class="pb-3">
+                <mat-card class="mat-elevation-z2 h-100 border-2 m-2" [style.width]="'39rem'" *ngIf="
+          component.component.name
+            .toLowerCase()
+            .includes(searchValue.toLowerCase()) &&
+          (filter !== ''
+            ? filter === 'isChanged'
+              ? component.component.isChanged
+              : component.component.deploymentType === filter
+            : component.component.deploymentType !== 'none')" [class.changed]="component.component.isChanged"
+                  id="{{ component.component.instanceId }}">
+                  <div style="margin-bottom: 1rem;" class="d-flex align-items-center">
+                    <div style="background-color: white;" class="border rounded p-1 mr-2">
+                        <img height="40" width="40" src="{{ componentIcons[component.component.instanceId] }}"
+                          alt="{{ component.component.name }}">
+                      </div>
+                      <div>
+                        <div class="configure-font-bold">{{ component.component.name }}</div>
+                        <div class="configure-font-normal">{{ component.component.deploymentType }}</div>
+                      </div>
+                    </div>
+                  <div style="margin-bottom: 1rem;" *ngIf="configWithTotal[component.component.instanceId]">
+                    <div class="d-flex justify-content-between" style="margin-bottom: 6px;">
+                      <div class="d-flex justify-content-between config-configure">
+                        <div style="padding: 0px 8px;"> {{"pipelineAllData.ConfigurationComponent.allocated_Max_CPU" |
+                          BDBtranslate }} </div>
+                        <div style="padding: 0px 8px;">
+                          {{configWithTotal[component.component.instanceId].totalConfig.cpuLimit.toFixed(2)}}</div>
+                  </div>
+                      <div class="d-flex justify-content-between config-configure">
+                        <div style="padding: 0px 8px;"> {{"pipelineAllData.ConfigurationComponent.allocated_Min_CPU" |
+                          BDBtranslate }} </div>
+                        <div style="padding: 0px 8px;">
+                          {{configWithTotal[component.component.instanceId].totalConfig.cpuUsed.toFixed(2)}}</div>
+                      </div>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                      <div class="d-flex justify-content-between config-configure">
+                        <div style="padding: 0px 8px;"> {{"pipelineAllData.ConfigurationComponent.allocated_Max_Memory"
+                          |
+                          BDBtranslate }} </div>
+                        <div style="padding: 0px 8px;">
+                          {{configWithTotal[component.component.instanceId].totalConfig.memLimit.toFixed(2)}}</div>
+                      </div>
+                      <div class="d-flex justify-content-between config-configure">
+                        <div style="padding: 0px 8px;"> {{"pipelineAllData.ConfigurationComponent.allocated_Min_Memory"
+                          |
+                          BDBtranslate }} </div>
+                        <div style="padding: 0px 8px;">
+                          {{configWithTotal[component.component.instanceId].totalConfig.memUsed.toFixed(2)}}</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="d-flex">
+                    <ng-container *ngFor="let component1 of basicInfoComponentsForm">
+                    <ng-container *ngIf="component.component.instanceId === component1.component.instanceId">
+                      <ng-container *ngIf="component1.form.get('pipelineType').value === 'realtime'">
+                        <mat-checkbox class="w-50" color="primary"
+                          (change)="changeIntelligent($event,component.component.instanceId)"
+                          [checked]="component1.form.get('isDynamicAllocationEnabled').value">
+                          {{"pipelineAllData.ConfigurationComponent.intelligent_Scaling" | BDBtranslate }}
+                        </mat-checkbox>
+                      </ng-container>
+                      </ng-container>
+                    </ng-container>
+                   <ng-container *ngFor="let component1 of configurationComponents">
+                    <ng-container *ngIf="component.component.instanceId === component1.component.instanceId">
+                      <mat-form-field [ngClass]="component1.component.invoType !== 'realtime' ? 'invotype-realtime' : 'w-50'">
+                        <mat-select placeholder="Node Pool" [value]="component1.nodePool">
+                           <mat-option (onSelectionChange)="nodePoolselected(node?.key, $event,component.component.instanceId)" *ngFor="let node of nodePools" [value]="node?.value">
+                             {{ node?.value }} </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </ng-container>
+                   </ng-container>
+                  </div>
+                  <mat-card-content>
+                    <app-configuration-form [takeFromServiceStaticVariable]="true" [component]="component.uiJson"
+                      [pipelineResources]="pipelineInfo.resourceLimit" [cssForSPC]="true" (onConfChange)="
+                  setConfChangeFlag(
+                    component.component.instanceId,
+                    component.component.isChanged
+                  )
+                " (onConfigSubmit)="
+                  getValidConfigFormData($event, component.component.instanceId)
+                ">
+                    </app-configuration-form>
+                  </mat-card-content>
+                </mat-card>
+              </div>
+            </div>
+            <div class="no-data-container" *ngIf="configurationComponents.length === 0">
+              <p class="no-data-message">No Data Found!</p>
+            </div>
+          </ng-container>
+        </lib-container>
+      </div>
+    </div>
+  </div>
+
+  <!-- <mat-toolbar *ngIf="!componentData" class="mat-elevation-z3 align-items-center"
+  style="height: 40px; border-bottom: 1px solid #e8e8e8; align-items: center">
+  <span class="ya-process">
+    <span *ngIf="
+        pipelineInfo &&
+        (pipelineInfo.isRunning == true || pipelineInfo.isRunning == false)
+      " class="{{ pipelineInfo.isRunning ? 'ya-green-bulb' : 'ya-red-bulb' }}"></span>
+  </span>
+  <span class="font-size-20 bizvizColor"> {{"pipelineAllData.ConfigurationComponent.pipeline_Component_Configuration" | BDBtranslate }} </span>
+  <i class="material-icons dp-title-icon bizvizColor">navigate_next</i>
+  <span *ngIf="pipelineInfo" class="bizvizColor font-size-15">
+    {{ pipelineInfo.name }}
+  </span>
+  <span class="dp-header-spacer"></span>
+  <button mat-icon-button class="editor-btns editor-btn-img" (click)="navigate('test')">
+    <img mattooltip1="{{ 'pipelineAllData.sameNames.pipeline_Testing' | BDBtranslate }}" src="assets/images/test_framework.svg" height="28">
+  </button>
+  <button mat-icon-button class="editor-btns editor-btn-img" (click)="navigate('failure')">
+    <img mattooltip1="{{ 'pipelineAllData.sameNames.failure_Analysis' | BDBtranslate }}" src="assets/images/failure.svg" height="28">
+  </button>
+  <button mat-icon-button class="editor-btns editor-btn-blue" (click)="navigate('edit')">
+    <mat-icon mattooltip1="{{'pipelineAllData.sameNames.pipeline_Testing' | BDBtranslate}}">visibility</mat-icon>
+  </button>
+</mat-toolbar>
+
+<div class="p-1 card m-1">
+  <mat-grid-list cols="3" rowHeight="25">
+    <mat-grid-tile [style.background-color]="'#b7e2ff'">
+      <span class="prop-title"> {{"pipelineAllData.sameNames.pipeline" | BDBtranslate }} </span>
+      <span class="prop-data">{{pipelineInfo.name}}</span>
+    </mat-grid-tile>
+    <mat-grid-tile [style.background-color]="'#b7e2ff'">
+      <span class="prop-title"> {{"pipelineAllData.JobDetailsComponent.total_Allocated_Max_CPU" | BDBtranslate }} </span>
+      <span class="prop-data">{{totalConfig?.totalCpuLimit.toFixed(2)}} core</span>
+    </mat-grid-tile>
+    <mat-grid-tile [style.background-color]="'#b7e2ff'">
+      <span class="prop-title"> {{"pipelineAllData.JobDetailsComponent.total_Allocated_Max_Memory" | BDBtranslate }} </span>
+      <span class="prop-data">{{totalConfig?.totalMomoryLimit.toFixed(2)}}</span>
+    </mat-grid-tile>
+    <mat-grid-tile [style.background-color]="'#b7e2ff'">
+      <span class="prop-title">{{"pipelineAllData.sameNames.status" | BDBtranslate }}</span>
+      <span class="prop-data">{{pipelineInfo?.isRunning}}</span>
+    </mat-grid-tile>
+    <mat-grid-tile [style.background-color]="'#b7e2ff'">
+      <span class="prop-title">{{"pipelineAllData.JobDetailsComponent.total_Allocated_Min_CPU" | BDBtranslate }}  </span>
+      <span class="prop-data">{{totalConfig?.totalCpuUsed.toFixed(2)}} core</span>
+    </mat-grid-tile>
+    <mat-grid-tile [style.background-color]="'#b7e2ff'">
+      <span class="prop-title">{{"pipelineAllData.JobDetailsComponent.total_Allocated_Min_Memory" | BDBtranslate }}  </span>
+      <span class="prop-data">{{totalConfig?.totalMemoryUsed.toFixed(2)}}</span>
+    </mat-grid-tile>
+  </mat-grid-list>
+</div>
+
+<div class="position-relative m-1 card"
+  [style.height]="!componentData ? 'calc(100% - (90px + 1.5rem))' : 'calc(100% - (46px + 1.5rem))'">
+  <div *ngIf="basicInfoComponentsForm.length || configurationComponents.length"
+    class="spc-actions position-absolute d-flex align-items-center" [ngStyle]="navigatorLan === 'ar' ? { 'right' : '40rem' } : { 'right' : '.25rem' } " >
+    <app-search-bar class="search-bar" [placeholder]="'pipelineAllData.placeHolder.search_Component' | BDBtranslate"
+      (onkeyup)="applySearch($event)"></app-search-bar>
+    <mat-form-field class="mt-3 font-size-14">
+      <mat-label>{{"pipelineAllData.matLabel.display" | BDBtranslate }}</mat-label>
+      <mat-select [(value)]="filter" (selectionChange)="searchComponentInput()">
+        <mat-option value=""> {{"pipelineAllData.matOption.all" | BDBtranslate }} </mat-option>
+        <mat-option value="spark"> {{"pipelineAllData.matOption.spark" | BDBtranslate }}  </mat-option>
+        <mat-option value="docker"> {{"pipelineAllData.matOption.docker" | BDBtranslate }}  </mat-option>
+        <mat-option value="isChanged"> {{"pipelineAllData.matOption.changed" | BDBtranslate }}  </mat-option>
+      </mat-select>
+    </mat-form-field>
+    <span class="font-size-15" *ngIf="currentTabIndex === 0">
+      {{"pipelineAllData.sameNames.showing" | BDBtranslate }} <strong>{{ searchBasicComponentCount || 0 }}</strong> {{"pipelineAllData.sameNames.of" | BDBtranslate }}
+      <strong>{{ basicInfoComponentsForm.length }}</strong>  {{"pipelineAllData.PipelineDetailsComponent.components" | BDBtranslate }} 
+    </span>
+    <span class="font-size-15" *ngIf="currentTabIndex === 1">
+      {{"pipelineAllData.sameNames.showing" | BDBtranslate }} <strong>{{ searchConfigComponentCount || 0 }}</strong>{{"pipelineAllData.sameNames.of" | BDBtranslate }} 
+      <strong>{{ configurationComponents.length }}</strong> {{"pipelineAllData.PipelineDetailsComponent.components" | BDBtranslate }}  
+    </span>
+    <button *ngIf="basicInfoComponentsForm.length || configurationComponents.length"
+      [disabled]="loader.saveBasicInfo || loader.saveConfig" [class.background-transparent]="
+        loader.saveBasicInfo || loader.saveConfig
+      " mat-raised-button color="primary" mattooltip1="{{'pipelineAllData.toolTip.save_Information' | BDBtranslate }}" (click)="saveInformation()">
+      <span *ngIf="!loader.saveBasicInfo && !loader.saveConfig"> {{"pipelineAllData.sameNames.save" | BDBtranslate }} </span>
+      <mat-spinner class="ml-2" *ngIf="loader.saveBasicInfo || loader.saveConfig" [diameter]="20"></mat-spinner>
+    </button>
+  </div>
+
+  <mat-tab-group [selectedIndex]="currentTabIndex" class="h-100">
+    <mat-tab label=" {{ 'pipelineAllData.label.basic_Info' | BDBtranslate }} ">
+      <mat-progress-bar *ngIf="loader.basicInfo" mode="indeterminate"></mat-progress-bar>
+      <div *ngIf="basicInfoComponentsForm.length !== 0" class="p-2 d-flex justify-content-center flex-wrap w-100">
+        <div *ngFor="let component of basicInfoComponentsForm" class="pb-3">
+          <mat-card class="mat-elevation-z2 h-100 border-2 m-3" [style.width]="'28rem'" *ngIf="
+            component.component.name
+              .toLowerCase()
+              .includes(searchValue.toLowerCase()) &&
+            (filter !== ''
+              ? filter === 'isChanged'
+                ? component.component.isChanged
+                : component.form.get('deploymentType').value === filter
+              : true)
+          " [class.changed]="component.component.isChanged" id="{{ component.component.instanceId }}">
+            <div class="ml-1 mr-1 mb-2">
+              <div class="d-flex align-items-center">
+                <div class="border rounded p-1 mr-2">
+                  <img height="50" width="50" src="{{ componentIcons[component.component.instanceId] }}"
+                    alt="{{ component.component.name }}">
+                </div>
+                <div>
+                  <div class="font-size-18 font-weight-bold">{{ component.component.name }}</div>
+                  <div class="font-size-15 bizvizColor">{{ component.form.get("deploymentType").value }}</div>
+                </div>
+              </div>
+            </div>
+            <mat-card-content class="mt-4">
+              <form class="d-flex flex-wrap" style="gap: 1rem" [formGroup]="component.form">
+                <mat-form-field>
+                  <mat-select id="pipelineType" formControlName="pipelineType" placeholder="{{'pipelineAllData.placeHolder.invocation_Type' | BDBtranslate }}">
+                    <mat-option *ngFor="let option of component.component.invocationTypes" [value]="option['key']">{{
+                      option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field>
+                  <input id="batchWindow" matInput placeholder=" {{'pipelineAllData.placeHolder.batch_Size' | BDBtranslate }} " type="number" numberOnly min="1"
+                    formControlName="batchWindow" />
+                </mat-form-field>
+                <ng-container *ngIf="component.form.get('deploymentType').value === 'spark'">
+                  <mat-form-field>
+                    <input id="partitioningFactor" matInput placeholder=" {{'pipelineAllData.placeHolder.partitioning_Factor' | BDBtranslate }}" numberOnly
+                      formControlName="partitioningFactor" />
+                  </mat-form-field>
+                </ng-container>
+                <mat-form-field class="input-full-width">
+                  <mat-label>{{"pipelineAllData.sameNames.description" | BDBtranslate }}</mat-label>
+                  <textarea matInput name="componentDesc" id="componentDesc" formControlName="componentDesc"></textarea>
+                </mat-form-field>
+              </form>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </div>
+      <div class="no-data-container" *ngIf="basicInfoComponentsForm.length === 0">
+        <mat-icon class="no-data-icon">search_off</mat-icon>
+        <h2 class="no-data-title">{{ "pipelineAllData.sameNames.no_Data_Found" | BDBtranslate }}</h2>
+        <p class="no-data-message">{{"pipelineAllData.sameNames.we_couldnt_find_any_data_to_display_Please_try_again" | BDBtranslate}} </p>
+      </div>
+    </mat-tab>
+    <mat-tab label=" {{ 'pipelineAllData.label.configuration' | BDBtranslate }}">
+      <mat-progress-bar *ngIf="loader.configuration || loader.basicInfo" mode="indeterminate"></mat-progress-bar>
+      <ng-container *ngIf="pipelineInfo.resourceLimit && !loader.configuration">
+        <div *ngIf="configurationComponents.length !== 0" class="p-2 d-flex justify-content-center flex-wrap w-100">
+          <div *ngFor="let component of configurationComponents" class="pb-3">
+            <mat-card class="mat-elevation-z2 h-100 border-2 m-3" [style.width]="'28rem'" *ngIf="
+          component.component.name
+            .toLowerCase()
+            .includes(searchValue.toLowerCase()) &&
+          (filter !== ''
+            ? filter === 'isChanged'
+              ? component.component.isChanged
+              : component.component.deploymentType === filter
+            : component.component.deploymentType !== 'none')" [class.changed]="component.component.isChanged"
+              id="{{ component.component.instanceId }}">
+              <div class="ml-1 mr-1 mb-2">
+                <div class="d-flex align-items-center">
+                  <div class="border rounded p-1 mr-2">
+                    <img height="50" width="50" src="{{ componentIcons[component.component.instanceId] }}"
+                      alt="{{ component.component.name }}">
+                  </div>
+                  <div>
+                    <div class="font-size-18 font-weight-bold">{{ component.component.name }}</div>
+                    <div class="font-size-15 bizvizColor">{{ component.component.deploymentType }}</div>
+                  </div>
+                </div>
+              </div>
+              <div class="p-1 card m-1" *ngIf="configWithTotal[component.component.instanceId]">
+                <mat-grid-list cols="2" rowHeight="25">
+                  <mat-grid-tile [style.background-color]="'#b7e2ff'">
+                    <span class="prop-title"> {{"pipelineAllData.ConfigurationComponent.allocated_Max_CPU" | BDBtranslate }}  </span>
+                    <span
+                      class="prop-data">{{configWithTotal[component.component.instanceId].totalConfig.cpuLimit.toFixed(2)}}</span>
+                  </mat-grid-tile>
+                  <mat-grid-tile [style.background-color]="'#b7e2ff'">
+                    <span class="prop-title"> {{"pipelineAllData.ConfigurationComponent.allocated_Min_CPU" | BDBtranslate }}  </span>
+                    <span
+                      class="prop-data">{{configWithTotal[component.component.instanceId].totalConfig.cpuUsed.toFixed(2)}}</span>
+                  </mat-grid-tile>
+                  <mat-grid-tile [style.background-color]="'#b7e2ff'">
+                    <span class="prop-title"> {{"pipelineAllData.ConfigurationComponent.allocated_Max_Memory" | BDBtranslate }}  </span>
+                    <span
+                      class="prop-data">{{configWithTotal[component.component.instanceId].totalConfig.memLimit.toFixed(2)}}</span>
+                  </mat-grid-tile>
+                  <mat-grid-tile [style.background-color]="'#b7e2ff'">
+                    <span class="prop-title"> {{"pipelineAllData.ConfigurationComponent.allocated_Min_Memory" | BDBtranslate }}  </span>
+                    <span
+                      class="prop-data">{{configWithTotal[component.component.instanceId].totalConfig.memUsed.toFixed(2)}}</span>
+                  </mat-grid-tile>
+                </mat-grid-list>
+              </div>
+              <div style="margin-left: 5px !important;" *ngFor="let component1 of basicInfoComponentsForm">
+                <ng-container *ngIf="component.component.instanceId === component1.component.instanceId">
+                  <ng-container *ngIf="component1.form.get('pipelineType').value === 'realtime'">
+                    <mat-checkbox color="primary" (change)="changeIntelligent($event,component.component.instanceId)"
+                      [checked]="component1.form.get('isDynamicAllocationEnabled').value">
+                      {{"pipelineAllData.ConfigurationComponent.intelligent_Scaling" | BDBtranslate }}  </mat-checkbox>
+                  </ng-container>
+                </ng-container>
+              </div>
+              <mat-card-content>
+                <app-configuration-form [takeFromServiceStaticVariable]="true" [component]="component.uiJson"
+                  [pipelineResources]="pipelineInfo.resourceLimit" [cssForSPC]="true" (onConfChange)="
+                  setConfChangeFlag(
+                    component.component.instanceId,
+                    component.component.isChanged
+                  )
+                " (onConfigSubmit)="
+                  getValidConfigFormData($event, component.component.instanceId)
+                ">
+                </app-configuration-form>
+              </mat-card-content>
+            </mat-card>
+          </div>
+        </div>
+        <div class="no-data-container" *ngIf="configurationComponents.length === 0">
+          <mat-icon class="no-data-icon">search_off</mat-icon>
+          <h2 class="no-data-title">{{ "pipelineAllData.sameNames.no_Data_Found" | BDBtranslate }}</h2>
+          <p class="no-data-message">{{"pipelineAllData.sameNames.we_couldnt_find_any_data_to_display_Please_try_again" | BDBtranslate}}</p>
+        </div>
+      </ng-container>
+    </mat-tab>
+  </mat-tab-group>
+</div> -->

@@ -1,0 +1,8 @@
+.instance-log-list {
+    position: absolute;
+    height: 280px;
+    overflow: hidden;
+}
+.log-message-style{
+    color: var(--biz-text-color) !important;
+}

@@ -1,0 +1,45 @@
+.circle {
+    --dimension: 25px;
+    background-color: #EEEEEE;
+    border-radius: 100%;
+    width: var(--dimension);
+    height: var(--dimension);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.circle .initials {
+    color: #FFF;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: x-small;
+}
+
+.b-0 {
+    background-color: #439A97;
+}
+
+.b-1 {
+    background-color: #219F94;
+}
+
+.b-2 {
+    background-color: #1572A1;
+}
+
+.b-3 {
+    background-color: #1687A7;
+}
+
+.b-4 {
+    background-color: #008891;
+}
+
+.b-5 {
+    background-color: #0092CA;
+}
+
+.b-6 {
+    background-color: #0278AE;
+}

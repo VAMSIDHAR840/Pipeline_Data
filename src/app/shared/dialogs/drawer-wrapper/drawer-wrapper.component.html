@@ -1,0 +1,22 @@
+<section class="drawer-wrapper h-100">
+    <div class="header"
+        *ngIf="data.component !== 'job-monitoring' && data.component !== 'podLogs' && data.component !=='configuration' && data.component !== 'monitoring' && data.component !== 'failure'">
+        <h3 class="heading bizvizColor">{{data.title}}</h3>
+        <button mat-icon-button (click)="closeDrawer()">
+            <mat-icon mattooltip1="{{'pipelineAllData.sameNames.close' | BDBtranslate }}" class="bizvizColor">close</mat-icon>
+        </button>
+    </div>
+    <div class="drawer-content"
+        [style.height]="(data.component !== 'job-monitoring' && data.component !== 'monitoring' && data.component !== 'failure') ? 'calc(100%)' : '100%'">
+        <app-monitoring *ngIf="data.component === 'monitoring'" [componentData]="data.componentData"
+            (closeDrawer)="closeAction($event)"></app-monitoring>
+        <app-job-monitoring *ngIf="data.component === 'job-monitoring'" [componentData]="data.componentData"
+            (closeDrawer)="closeAction($event)"></app-job-monitoring>
+        <app-failure *ngIf="data.component === 'failure'" [componentData]="data.componentData"
+            (closeDrawer)="closeAction($event)"></app-failure>
+        <app-configuration *ngIf="data.component === 'configuration'" (infoChange)="isRefreshRequired = $event"
+            [componentData]="data.componentData"></app-configuration>
+        <app-pod-logs-list *ngIf="data.component === 'podLogs'"
+            [componentData]="data.componentData"></app-pod-logs-list>
+    </div>
+</section>

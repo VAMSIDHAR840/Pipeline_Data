@@ -1,0 +1,14 @@
+<mat-sidenav-container>
+  <mat-sidenav mode="side" opened [style.background]="'whitesmoke'">
+    <mat-nav-list
+      [ngClass]="[navigatorLan === 'ar' ? 'settings-list-container-arabic' : 'settings-list-container', 'p-0']">
+      <mat-list-item *ngFor="let item of routerArr" matLine routerLinkActive="active-link" [routerLink]="item.path"
+        routerLinkActive="active">
+        <span>{{ item.title | BDBtranslate }}</span>
+      </mat-list-item>
+    </mat-nav-list>
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>

@@ -1,0 +1,231 @@
+<mat-toolbar class="setting-toolbar">
+  <span class="dp-header-title bizvizColor">{{ (viewMode ? 'pipelineAllData.AddComponentComponent.view' : editableMode ? 'pipelineAllData.AddComponentComponent.edit' : 'pipelineAllData.AddComponentComponent.create') | BDBtranslate }} </span>
+  <span class="dp-header-spacer"></span>
+  <button class="height-width-25 ml-2 backgroundbtn" routerLinkActive="active-link"
+    routerLink="/settings/config/list-component/list" routerLinkActive="active" mat-icon-button
+    mattooltip1=" {{'pipelineAllData.sameNames.list_Components' | BDBtranslate }} " mat-raised-button>
+    <mat-icon class="material-icons font-size-18">list</mat-icon>
+  </button>
+</mat-toolbar>
+<div class="w-100 d-flex justify-content-center">
+  <form class="m-3 w-100" [formGroup]="componentForm" novalidate>
+    <mat-accordion>
+      <mat-expansion-panel [expanded]="true" multi="true">
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            {{"pipelineAllData.AddComponentComponent.basic_Information" | BDBtranslate }}
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="row">
+          <div class="col-md-12 col-lg-12">
+              <mat-form-field>
+                <input matInput placeholder=" {{'pipelineAllData.sameNames.name' | BDBtranslate }} " formControlName="name" required>
+                <mat-error position="start" *ngIf="componentForm.get('name').value == null
+                || (componentForm.get('name').dirty
+                || componentForm.get('name').touched)" class="form__error"> {{"pipelineAllData.FormJobBaseinfoComponent.name_is_required" | BDBtranslate }} </mat-error>
+              </mat-form-field>
+            </div>
+          <div class="col-md-6 col-lg-6">
+              <mat-form-field>
+                <mat-select [disabled]="editableMode || viewMode" (selectionChange)="onChangeDeploymentType()"
+                  placeholder=" {{'pipelineAllData.placeHolder.deployment_Type' | BDBtranslate }}" formControlName="deploymentType" required>
+                  <mat-option *ngFor="let item of deploymentType" [value]="item.key">{{item.key | BDBtranslate }}</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+          <div class="col-md-6 col-lg-6">
+              <mat-form-field>
+                <input matInput placeholder=" {{'pipelineAllData.placeHolder.image_Name' | BDBtranslate }} " formControlName="imageName" required>
+                <mat-error position="start" *ngIf="componentForm.get('imageName').value == null
+              || (componentForm.get('imageName').dirty
+                || componentForm.get('imageName').touched)" class="form__error">{{"pipelineAllData.FormJobBaseinfoComponent.image_Name_is_required" | BDBtranslate }}</mat-error>
+              </mat-form-field>
+            </div>
+          <div class="col-md-6 col-lg-6">
+              <mat-form-field>
+                <input matInput placeholder=" {{'pipelineAllData.placeHolder.version' | BDBtranslate }} " formControlName="version" required>
+                <mat-error position="start" *ngIf="componentForm.get('version').value == null
+                || (componentForm.get('version').dirty
+                || componentForm.get('version').touched)" class="form__error"> {{"pipelineAllData.FormJobBaseinfoComponent.version_is_required" | BDBtranslate }} </mat-error>
+              </mat-form-field>
+            </div>
+          <div class="col-md-6 col-lg-6">
+              <mat-form-field>
+                <mat-select (selectionChange)="isExposedType()"
+                  [disabled]="componentForm.get('deploymentType').value == 'spark' || editableMode || viewMode"
+                  placeholder=" {{'pipelineAllData.placeHolder.isExposed' | BDBtranslate }} " formControlName="isExposed" required>
+                  <mat-option *ngFor="let item of isExposed" [value]="item.active ">{{item.label}}</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+          <div class="col-md-6 col-lg-6">
+              <mat-form-field>
+                <mat-select [disabled]="editableMode || viewMode" (selectionChange)="onChangeComponentType()"
+                  placeholder=" {{'pipelineAllData.placeHolder.component_Type' | BDBtranslate }} " formControlName="componentType" required>
+                  <mat-option value="system">   {{"pipelineAllData.matOption.system" | BDBtranslate }} </mat-option>
+                  <mat-option value="custom">   {{"pipelineAllData.matOption.custom" | BDBtranslate }} </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+          <div class="col-md-6 col-lg-6">
+              <mat-form-field>
+                <mat-select [disabled]="editableMode || viewMode" placeholder=" {{'pipelineAllData.placeHolder.component_Group' | BDBtranslate }} "
+                  formControlName="componentGroup" required>
+                  <mat-option value= "readers">   {{"pipelineAllData.matOption.readers" | BDBtranslate }} </mat-option>
+                  <mat-option value= "writers">   {{"pipelineAllData.matOption.writers" | BDBtranslate }} </mat-option>
+                  <mat-option value= "transformations">   {{"pipelineAllData.matOption.transformations" | BDBtranslate }} </mat-option>
+                  <mat-option value= "machine_Learning">   {{"pipelineAllData.matOption.machine_Learning" | BDBtranslate }} </mat-option>
+                  <mat-option value= "scheduler">   {{"pipelineAllData.matOption.scheduler" | BDBtranslate }} </mat-option>
+                  <mat-option value= "producers">   {{"pipelineAllData.matOption.producers" | BDBtranslate }} </mat-option>
+                  <mat-option value= "consumers">   {{"pipelineAllData.matOption.consumers" | BDBtranslate }} </mat-option>
+                  <mat-option value= "scripting">   {{"pipelineAllData.matOption.scripting" | BDBtranslate }} </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+        </div>
+      </mat-expansion-panel>
+      <mat-expansion-panel multi="true"
+        *ngIf="componentForm.value.deploymentType === 'spark' || componentForm.value.isExposed === 'true'">
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+             {{"pipelineAllData.FormJobBaseinfoComponent.ports" | BDBtranslate }}
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <table class="table">
+          <thead>
+            <tr>
+              <th class="table_header">{{"pipelineAllData.FormJobBaseinfoComponent.port_Name" | BDBtranslate }} </th>
+              <th class="table_header">{{"pipelineAllData.FormJobBaseinfoComponent.port_Number" | BDBtranslate }} </th>
+              <th style="text-align: right" class="table_header">{{"pipelineAllData.sameNames.delete" | BDBtranslate }}</th>
+            </tr>
+          </thead>
+          <tbody formArrayName="portsArrayForm">
+            <tr class=" margin-none padding-none " *ngFor="let port of componentForm.get('portsArrayForm')['controls'];
+                let i = index" [formGroupName]="i">
+              <td>
+                <mat-form-field floatLabel="never">
+                  <input matInput placeholder=" {{'pipelineAllData.placeHolder.port_Name' | BDBtranslate }} " formControlName="portName" style="width: 50%;">
+                  <mat-error position="start" *ngIf="componentForm.controls['portsArrayForm'].controls[i].controls.portName.value == '' &&
+                    componentForm.controls['portsArrayForm'].controls[i].controls.portName.touched"
+                    class="form__error">
+                    {{"pipelineAllData.FormJobBaseinfoComponent.portname_is_required" | BDBtranslate }} 
+                  </mat-error>
+                </mat-form-field>
+              </td>
+              <td>
+                <mat-form-field floatLabel="never">
+                  <input numberOnly matInput placeholder=" {{'pipelineAllData.placeHolder.port_Number' | BDBtranslate }} " formControlName="portNumber">
+                  <mat-error position="start" *ngIf="componentForm.controls['portsArrayForm'].controls[i].controls.portNumber.value == '' &&
+                      componentForm.controls['portsArrayForm'].controls[i].controls.portNumber.touched"
+                    class="form__error">
+                    {{"pipelineAllData.FormJobBaseinfoComponent.port_Number_is_required" | BDBtranslate }} 
+                  </mat-error>
+                </mat-form-field>
+              </td>
+              <td>
+                <button class="float-right button-round" [disableRipple]="true" mat-raised-button mattooltip1=" {{'pipelineAllData.sameNames.delete' | BDBtranslate }}"
+                  (click)="deletePort(i)">
+                  <mat-icon aria-label="remove port">close</mat-icon>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="row">
+          <button class="float-right bottom_margin" [disableRipple]="true" mat-raised-button mattooltip1=" {{'pipelineAllData.toolTip.add_Port' | BDBtranslate }} "
+            (click)="onAddPorts()">
+            <mat-icon aria-label="add port">add</mat-icon>{{"pipelineAllData.toolTip.add_Port" | BDBtranslate }} 
+          </button>
+        </div>
+      </mat-expansion-panel>
+      <mat-expansion-panel style="margin-bottom: 10px;" *ngIf="componentForm.value.deploymentType === 'spark'">
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            {{"pipelineAllData.FormJobBaseinfoComponent.spark_Component_Information" | BDBtranslate }}   
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="row">
+          <div class="col-md-6 col-lg-6">
+            <mat-form-field floatLabel="never">
+              <input matInput placeholder=" {{'pipelineAllData.placeHolder.main_Class' | BDBtranslate }} " formControlName="mainClass" required>
+            </mat-form-field>
+            <mat-error position="start" *ngIf="componentForm.get('mainClass').value == null
+              && (componentForm.get('mainClass').dirty
+              || componentForm.get('mainClass').touched)" class="form__error">{{"pipelineAllData.FormJobBaseinfoComponent.field_is_required" | BDBtranslate }} </mat-error>
+          </div>
+          <div class="col-md-6 col-lg-6">
+            <mat-form-field floatLabel="never">
+              <input matInput placeholder=" {{'pipelineAllData.placeHolder.main_Application_File' | BDBtranslate }} " formControlName="mainApplicationFile" required>
+              <mat-error position="start" *ngIf="componentForm.get('mainApplicationFile').value == null
+                && (componentForm.get('mainApplicationFile').dirty
+                || componentForm.get('mainApplicationFile').touched)" class="form__error">{{"pipelineAllData.FormJobBaseinfoComponent.field_is_required" | BDBtranslate }} </mat-error>
+            </mat-form-field>
+          </div>
+          <div class="col-md-6 col-lg-6">
+            <mat-form-field floatLabel="never">
+              <mat-select placeholder=" {{'pipelineAllData.placeHolder.runtime_Environment_Type' | BDBtranslate }} " formControlName="runTimeEnvType" required>
+                <mat-option value="Scala">   {{"pipelineAllData.matOption.scala" | BDBtranslate }} </mat-option>
+                <mat-option value="Python">   {{"pipelineAllData.matOption.python" | BDBtranslate }} </mat-option>
+                <mat-option value="R">   {{"pipelineAllData.matOption.r" | BDBtranslate }} </mat-option>
+              </mat-select>
+              <mat-error position="start" *ngIf="componentForm.get('runTimeEnvType').value == null
+               && (componentForm.get('runTimeEnvType').dirty
+                || componentForm.get('runTimeEnvType').touched)" class="form__error">{{"pipelineAllData.FormJobBaseinfoComponent.field_is_required" | BDBtranslate }} </mat-error>
+            </mat-form-field>
+          </div>
+          <div class="col-md-6 col-lg-6">
+            <mat-form-field floatLabel="never">
+              <mat-select placeholder=" {{'pipelineAllData.placeHolder.mode' | BDBtranslate }} " formControlName="mode" required>
+                <mat-option value="Cluster">   {{"pipelineAllData.matOption.cluster" | BDBtranslate }} </mat-option>
+              </mat-select>
+              <mat-error position="start" *ngIf="componentForm.get('mode').value == null
+                && (componentForm.get('mode').dirty
+                || componentForm.get('mode').touched)" class="form__error">{{"pipelineAllData.FormJobBaseinfoComponent.field_is_required" | BDBtranslate }} </mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+      </mat-expansion-panel>
+      <mat-expansion-panel style="margin-bottom: 10px;" *ngIf="componentForm.value.componentType === 'custom'">
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            {{"pipelineAllData.AddComponentComponent.event_Configuration" | BDBtranslate }}  
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="row">
+          <div class="col-md-6 col-lg-6">
+            <mat-form-field floatLabel="never">
+              <mat-select placeholder=" {{'pipelineAllData.placeHolder.in_Events' | BDBtranslate }} " formControlName="inEvents" required>
+                <mat-option value="0">  {{"pipelineAllData.matOption.zero" | BDBtranslate }} </mat-option>
+                <mat-option value="1">   {{"pipelineAllData.matOption.one" | BDBtranslate }} </mat-option>
+              </mat-select>
+            </mat-form-field>
+            <mat-error position="start" *ngIf="componentForm.get('inEvents').value == null
+              && (componentForm.get('inEvents').dirty
+              || componentForm.get('inEvents').touched)" class="form__error">{{"pipelineAllData.FormJobBaseinfoComponent.field_is_required" | BDBtranslate }} </mat-error>
+          </div>
+          <div class="col-md-6 col-lg-6">
+            <mat-form-field floatLabel="never">
+              <mat-select placeholder=" {{'pipelineAllData.placeHolder.out_Events' | BDBtranslate }} " formControlName="outEvents" required>
+                <mat-option value="0">  {{"pipelineAllData.matOption.zero" | BDBtranslate }} </mat-option>
+                <mat-option value="1">  {{"pipelineAllData.matOption.one" | BDBtranslate }} </mat-option>
+                <mat-option value="2">  {{"pipelineAllData.matOption.two" | BDBtranslate }} </mat-option>
+                <mat-option value="3">  {{"pipelineAllData.matOption.three" | BDBtranslate }} </mat-option>
+                <mat-option value="4">  {{"pipelineAllData.matOption.four" | BDBtranslate }} </mat-option>
+                <mat-option value="5">  {{"pipelineAllData.matOption.five" | BDBtranslate }} </mat-option>
+              </mat-select>
+              <mat-error position="start" *ngIf="componentForm.get('outEvents').value == null
+                && (componentForm.get('outEvents').dirty
+                || componentForm.get('outEvents').touched)" class="form__error">{{"pipelineAllData.FormJobBaseinfoComponent.field_is_required" | BDBtranslate }} </mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+ 
+      </mat-expansion-panel>
+      <mat-action-row *ngIf="isCreate || editableMode">
+        <button class="m-2" mat-raised-button routerLink="/settings/config/list-component">{{"pipelineAllData.sameNames.cancel" | BDBtranslate }} </button>
+        <button [disabled]="!componentForm.valid" class="m-2" color="primary" mat-raised-button (click)="callRequest(editableMode ? false : true)"
+          color="primary">{{(editableMode ? 'pipelineAllData.sameNames.update' : 'pipelineAllData.sameNames.save') | BDBtranslate }}</button>
+      </mat-action-row>
+    </mat-accordion>
+  </form>
+</div>

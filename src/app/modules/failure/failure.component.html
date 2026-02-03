@@ -1,0 +1,326 @@
+<!-- <mat-toolbar class="mat-elevation-z3 main-toolbar mb-0">
+    <span *ngIf="pipelineInfo" [class]="pipelineInfo['isRunning'] ? 'ya-green-bulb' : 'ya-red-bulb'"></span>
+    <span class="font-size-20 mb-1 bizvizColor"> {{"pipelineAllData.FailureComponent.failure_Analysis" | BDBtranslate }} </span>
+    <mat-icon class="dp-title-icon bizvizColor">navigate_next</mat-icon>
+    <span class="bizvizColor font-size-15">{{pipelineInfo['pipelineDefinition']['name']}}</span>
+    <span class="dp-header-spacer"></span>
+    <button *ngIf="!componentData" mat-icon-button [disableRipple]="true"
+        style="background: url('assets/images/test_framework.svg') center no-repeat; height: 30px;" class="bizvizColor"
+        (click)="navigate('test')" mattooltip1=" {{'pipelineAllData.sameNames.pipeline_Testing' | BDBtranslate }}  ">
+    </button>
+    <button mat-icon-button *ngIf="!componentData" (click)="navigate('edit')"
+        mattooltip1=" {{'pipelineAllData.sameNames.open_Pipeline' | BDBtranslate }}  "
+        class="bizvizColor height-width-30 mr-2">
+        <mat-icon class="font-size-22">visibility</mat-icon>
+    </button>
+    <button mat-icon-button *ngIf="!componentData" (click)="navigate('monitoring')"
+        mattooltip1=" {{'pipelineAllData.toolTip.pipeline_Monitor' | BDBtranslate }}  "
+        class="bizvizColor height-width-30 mr-2">
+        <mat-icon class="font-size-22">assessment</mat-icon>
+    </button>
+    <button *ngIf="componentData" mat-icon-button mattooltip1=" {{'pipelineAllData.sameNames.close' | BDBtranslate }} "
+        class="bizvizColor height-width-30" (click)="closeDrawer()">
+        <mat-icon mattooltip1=" {{'pipelineAllData.sameNames.close' | BDBtranslate }} "
+            class="font-size-22">close</mat-icon>
+    </button>
+</mat-toolbar>
+<div class="p-2 h-full d-flex" [style.column-gap]="'.5rem'">
+    <div class="card border-0 h-100 width-20 font-size-13 card-shadow">
+        <div class="ml-2 mr-2 mt-2">
+            <app-search-bar class="w-100" [placeholder]="'pipelineAllData.placeHolder.search_Component' | BDBtranslate "
+                (onkeyup)="applyFilter($event)"></app-search-bar>
+        </div>
+        <div class="overflow-auto pl-2 pr-2">
+            <div class="comp-list-item" *ngFor="let comp of pipelineComponents,let index"
+                (click)="selectFailureComponent(comp['componentInstanceId'])"
+                [attr.aria-selected]="comp == selectedComponent" [class.failed-comp]="comp?.alertAction === 'failed'">
+                <div mat-line class="d-flex align-items-center">
+                    <img class="mr-1" width="30" height="30"
+                        [mattooltip1]="comp?.componentId | getComponent : systemComponents: 'name'"
+                        [src]="comp?.componentId | getComponent : systemComponents: 'icon'">
+                    <span [style.flex]="1" class="ml-1"
+                        [style.color]="comp?.alertAction === 'failed' ? 'red' : '#575757'">{{comp.displayName}}</span>
+                    <button mat-icon-button class="editor-btns"
+                        [class]="comp.alertAction === 'failed' ? 'editor-btn-red' : 'editor-btn-blue'"
+                        [matMenuTriggerFor]="menu"
+                        (click)="$event.stopPropagation(); menuData = comp['componentInstanceId']">
+                        <mat-icon>more_vert</mat-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <mat-menu #menu="matMenu">
+            <button mat-menu-item (click)="gotoCompMonitoring(0)">
+                <mat-icon>equalizer</mat-icon>
+                <span>{{ "pipelineAllData.sameNames.monitoring" | BDBtranslate }}</span>
+            </button>
+            <button mat-menu-item (click)="gotoCompMonitoring(1)">
+                <mat-icon>trending_up</mat-icon>
+                <span>{{ "pipelineAllData.label.data_Metrics" | BDBtranslate }}</span>
+            </button>
+        </mat-menu>
+    </div>
+    <div class="card border-0 h-100 width-80 font-size-13 card-shadow">
+        <div class="overflow-auto height-100">
+            <mat-spinner class="spinnerLoader mt-5" strokeWidth="5" *ngIf="loaderSpinner"></mat-spinner>
+            <div class="p-2 h-100 d-flex flex-column" *ngIf="!loaderSpinner">
+                <mat-card class="w-100 p-1 max-height-50">
+                    <div class="overflow-auto mb-2 height-80" [style.height]="'calc(100% - 3rem)'">
+                        <mat-form-field class="col-12 w-100">
+                            <mat-label>{{"pipelineAllData.FailureComponent.filter" | BDBtranslate }} </mat-label>
+                            <mat-chip-list #chipList [(ngModel)]="filter">
+                                <mat-chip class="bg-info text-white" *ngFor="let f of filter"
+                                    (removed)="removeFilter(f)">
+                                    {{f | json}}
+                                    <mat-icon matChipRemove class="text-light">cancel</mat-icon>
+                                </mat-chip>
+                                <input placeholder="field: 'value'" [matChipInputFor]="chipList"
+                                    [matChipInputSeparatorKeyCodes]="separatorKeysCodes" [matChipInputAddOnBlur]="true"
+                                    (matChipInputTokenEnd)="addFilter($event)">
+                            </mat-chip-list>
+                        </mat-form-field>
+                        <mat-form-field class="col-12">
+                            <mat-label>{{"pipelineAllData.FailureComponent.project" | BDBtranslate }} </mat-label>
+                            <mat-chip-list #chipList1 aria-label="projection selection" [(ngModel)]="projection">
+                                <mat-chip class="bg-info text-white" *ngFor="let f of projection"
+                                    (removed)="removeProjection(f)">
+                                    {{f | json}}
+                                    <mat-icon matChipRemove class="text-light">cancel</mat-icon>
+                                </mat-chip>
+                                <input placeholder="field: 'value'" [matChipInputFor]="chipList1"
+                                    [matChipInputSeparatorKeyCodes]="separatorKeysCodes" [matChipInputAddOnBlur]="true"
+                                    (matChipInputTokenEnd)="addProjection($event)">
+                            </mat-chip-list>
+                        </mat-form-field>
+                        <mat-form-field class="col-6">
+                            <mat-label>{{"pipelineAllData.FailureComponent.sort" | BDBtranslate }} </mat-label>
+                            <mat-select [(ngModel)]="sortKey">
+                                <mat-option
+                                    *ngFor="let sort of sortData"
+                                    [value]="sort.value"> {{sort.key | BDBtranslate }} </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                        <mat-form-field class="col-6">
+                            <mat-label>{{"pipelineAllData.FailureComponent.limit" | BDBtranslate }} </mat-label>
+                            <input matInput placeholder="{{'pipelineAllData.placeHolder.number' | BDBtranslate }}" numberOnly="true" maxlength="1000" min="1" max="1000"
+                                autocomplete="off" [(ngModel)]="limit">
+                        </mat-form-field>
+                    </div>
+                    <div class="w-100 text-right px-3" [style.height]="'2.5rem'">
+                        <button mat-raised-button color="primary" class="mr-2" (click)="resetFilter()">{{ "pipelineAllData.sameNames.reset" | BDBtranslate }} </button>
+                        <button mat-raised-button color="primary" (click)="filterRecords()">{{ "pipelineAllData.sameNames.find" | BDBtranslate }} </button>
+                    </div>
+                </mat-card>
+                <mat-card class="w-100 mt-1 p-0 overflow-auto flex-grow-1">
+                    <mat-spinner class="spinnerLoader mt-5" strokeWidth="5" *ngIf="loaderSpinner1"></mat-spinner>
+
+                    <table mat-table [dataSource]="dataSource" multiTemplateDataRows *ngIf="!noData && !loaderSpinner1">
+                        <ng-container matColumnDef="{{column}}" *ngFor="let column of columnsToDisplay">
+                            <th mat-header-cell *matHeaderCellDef class="min-width-100 text-center"> {{column}} </th>
+                            <td mat-cell *matCellDef="let element" class="text-center">
+                                {{element[column] | json}}
+                            </td>
+                        </ng-container>
+                        <ng-container matColumnDef="expandedDetail">
+                            <td mat-cell *matCellDef="let element" [attr.colspan]="columnsToDisplay.length">
+                                <div class="example-element-detail"
+                                    [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'">
+                                    <div class="example-element-description text-danger w-100">
+                                        {{element.cause}}
+                                    </div>
+                                </div>
+                            </td>
+                        </ng-container>
+                        <tr mat-header-row *matHeaderRowDef="columnsToDisplay" class="example-header-row"></tr>
+                        <tr mat-row *matRowDef="let element; columns: columnsToDisplay;" class="example-element-row"
+                            [class.example-expanded-row]="expandedElement === element"
+                            (click)="expandedElement = expandedElement === element ? null : element">
+                        </tr>
+                        <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="example-detail-row"></tr>
+                    </table>
+                    <div *ngIf="(noData && !loaderSpinner1) ">
+                        <div class="dp-no-content background-white">
+                            <p>
+                                {{ "pipelineAllData.sameNames.no_Data_Found" | BDBtranslate }}!</p>
+                        </div>
+                    </div>
+                </mat-card>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+<div class="h-100 w-100 p-12">
+    <div class="d-flex justify-content-between align-items-center h-32">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0 p-0" style="background: transparent">
+                <li class="breadcrumb-item">
+                    Pipelines
+                </li>
+                <li class="breadcrumb-item" aria-current="page">{{"pipelineAllData.FailureComponent.failure_Analysis" |
+                    BDBtranslate }} </li>
+                <li class="breadcrumb-item" aria-current="page" *ngIf="pipelineInfo">
+                    {{pipelineInfo?.pipelineDefinition?.name}}</li>
+            </ol>
+        </nav>
+        <div class="d-flex align-items-center col-g2">
+            <lib-button buttonType="icon" mattooltip1="Pipeline Testing" icon="pipeline_test" *ngIf="!componentData" (onClick)="navigate('test')">
+                <!-- <span> Testing </span> -->
+            </lib-button>
+
+            <lib-button buttonType="icon" mattooltip1="View Pipeline" icon="eye" *ngIf="!componentData" (onClick)="navigate('edit')">
+                <!-- <span> View </span> -->
+            </lib-button>
+
+            <lib-button buttonType="icon" mattooltip1="Pipeline Monitoring" icon="pipeline_moniter" *ngIf="!componentData"
+                (onClick)="navigate('monitoring')">
+                <!-- <span> Monitor </span> -->
+            </lib-button>
+            <lib-button icon="refresh" buttonType="icon" mattooltip1="Refresh" (onClick)="refreshFailure()"></lib-button>
+            <!-- <lib-button icon="back_arrow" buttonType="icon" (onClick)="navigate('list')"></lib-button> -->
+
+            <!-- <button *ngIf="componentData" mat-icon-button
+                mattooltip1=" {{'pipelineAllData.sameNames.close' | BDBtranslate }} "
+                class="bizvizColor height-width-30" (click)="closeDrawer()">
+                <mat-icon mattooltip1=" {{'pipelineAllData.sameNames.close' | BDBtranslate }} "
+                    class="font-size-22">close</mat-icon>
+            </button> -->
+            <lib-button *ngIf="componentData" (onClick)="closeDrawer()"  mattooltip1=" {{'pipelineAllData.sameNames.close' | BDBtranslate }} " icon="close" buttonType="icon"></lib-button>
+        </div>
+    </div>
+    <div class="h-100-32 d-flex justify-content-between align-items-center" style="column-gap: 1rem;">
+        <div class="h-100 w-25">
+            <lib-container class="h-100">
+                <lib-search (filterValue)="applyFilter($event)"></lib-search>
+                <div class="overflow-auto dp-header-spacer">
+                    <div class="comp-list-item" *ngFor="let comp of pipelineComponents,let index"
+                        (click)="selectFailureComponent(comp['componentInstanceId'])"
+                        [attr.aria-selected]="comp == selectedComponent"
+                        [class.failed-comp]="comp?.alertAction === 'failed'">
+                        <div mat-line class="d-flex align-items-center">
+                            <img class="mr-1 bg-white rounded" width="30" height="30"
+                                [mattooltip1]="comp?.componentId | getComponent : systemComponents: 'name'"
+                                [src]="comp?.componentId | getComponent : systemComponents: 'icon'">
+                            <span [style.flex]="1" class="ml-1"
+                                [style.color]="comp?.alertAction === 'failed' ? 'var(--biz-btn-danger)' : 'var(--biz-text-color)'">{{comp.displayName}}</span>
+
+                            <button mat-icon-button class="editor-btns"
+                                [class]="comp.alertAction === 'failed' ? 'editor-btn-red' : 'editor-btn-blue'"
+                                [matMenuTriggerFor]="menu"
+                                (click)="$event.stopPropagation(); menuData = comp['componentInstanceId']">
+                                <div class="d-flex align-items-center justify-content-center">
+                                    <lib-custom-icon name="more"></lib-custom-icon>
+                                </div>
+                            </button>
+                            <mat-menu #menu="matMenu">
+                                <button mat-menu-item (click)="gotoCompMonitoring(0)">
+                                    <mat-icon>equalizer</mat-icon>
+                                    <span>{{ "pipelineAllData.sameNames.monitoring" | BDBtranslate }}</span>
+                                </button>
+                                <button mat-menu-item (click)="gotoCompMonitoring(1)">
+                                    <mat-icon>trending_up</mat-icon>
+                                    <span>{{ "pipelineAllData.label.data_Metrics" | BDBtranslate }}</span>
+                                </button>
+                            </mat-menu>
+                        </div>
+                    </div>
+                </div>
+            </lib-container>
+        </div>
+        <div class="h-100 w-75">
+            <lib-container class="h-100">
+                <div class="h-100 d-flex flex-column" *ngIf="!loaderSpinner">
+                    <div class="detail-card w-100 p-1 max-height-50">
+                        <div class="overflow-auto mb-2 height-80" [style.height]="'calc(100% - 3rem)'">
+                            <mat-form-field class="col-12 w-100">
+                                <mat-label>{{"pipelineAllData.FailureComponent.filter" | BDBtranslate }} </mat-label>
+                                <mat-chip-list #chipList [(ngModel)]="filter">
+                                    <mat-chip class="biz-bg-primary text-white" *ngFor="let f of filter"
+                                        (removed)="removeFilter(f)">
+                                        {{f | json}}
+                                        <mat-icon matChipRemove class="text-light">cancel</mat-icon>
+                                    </mat-chip>
+                                    <input placeholder="field: 'value'" [matChipInputFor]="chipList"
+                                        [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+                                        [matChipInputAddOnBlur]="true" (matChipInputTokenEnd)="addFilter($event)">
+                                </mat-chip-list>
+                            </mat-form-field>
+                            <mat-form-field class="col-12">
+                                <mat-label>{{"pipelineAllData.FailureComponent.project" | BDBtranslate }} </mat-label>
+                                <mat-chip-list #chipList1 aria-label="projection selection" [(ngModel)]="projection">
+                                    <mat-chip class="biz-bg-primary text-white" *ngFor="let f of projection"
+                                        (removed)="removeProjection(f)">
+                                        {{f | json}}
+                                        <mat-icon matChipRemove class="text-light">cancel</mat-icon>
+                                    </mat-chip>
+                                    <input placeholder="field: 'value'" [matChipInputFor]="chipList1"
+                                        [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+                                        [matChipInputAddOnBlur]="true" (matChipInputTokenEnd)="addProjection($event)">
+                                </mat-chip-list>
+                            </mat-form-field>
+                            <mat-form-field class="col-6">
+                                <mat-label>{{"pipelineAllData.FailureComponent.sort" | BDBtranslate }} </mat-label>
+                                <mat-select [(ngModel)]="sortKey">
+                                    <mat-option *ngFor="let sort of sortData" [value]="sort.value"> {{sort.key |
+                                        BDBtranslate }} </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                            <mat-form-field class="col-6">
+                                <mat-label>{{"pipelineAllData.FailureComponent.limit" | BDBtranslate }} </mat-label>
+                                <input matInput placeholder="{{'pipelineAllData.placeHolder.number' | BDBtranslate }}"
+                                    numberOnly="true" maxlength="1000" min="1" max="1000" autocomplete="off"
+                                    [(ngModel)]="limit">
+                            </mat-form-field>
+                        </div>
+                        <div class="w-100 d-flex align-items-center justify-content-end col-g2 pr-3"
+                            [style.height]="'2.5rem'">
+                            <lib-button classNames="biz-btn-primary" class="mr-2" (onClick)="resetFilter()">
+                                <span> {{ "pipelineAllData.sameNames.reset" | BDBtranslate }} </span>
+                            </lib-button>
+                            <lib-button classNames="biz-btn-primary"  (onClick)="filterRecords()">
+                                <span> {{ "pipelineAllData.sameNames.find" | BDBtranslate }} </span>
+                            </lib-button>
+                        </div>
+                    </div>
+                    <div class="detail-card w-100 mb-0 p-0 overflow-auto flex-grow-1">
+                        <mat-spinner class="spinnerLoader mt-5" strokeWidth="5" *ngIf="loaderSpinner1"></mat-spinner>
+
+                        <table mat-table [dataSource]="dataSource" multiTemplateDataRows
+                            *ngIf="!noData && !loaderSpinner1">
+                            <ng-container matColumnDef="{{column}}" *ngFor="let column of columnsToDisplay">
+                                <th mat-header-cell *matHeaderCellDef class="min-width-100 text-center"> {{column}}
+                                </th>
+                                <td mat-cell *matCellDef="let element" class="text-center">
+                                    {{element[column] | json}}
+                                </td>
+                            </ng-container>
+                            <ng-container matColumnDef="expandedDetail">
+                                <td mat-cell *matCellDef="let element" [attr.colspan]="columnsToDisplay.length">
+                                    <div class="example-element-detail"
+                                        [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'">
+                                        <div class="example-element-description text-danger w-100">
+                                            {{element.cause}}
+                                        </div>
+                                    </div>
+                                </td>
+                            </ng-container>
+                            <tr mat-header-row *matHeaderRowDef="columnsToDisplay" class="example-header-row"></tr>
+                            <tr mat-row *matRowDef="let element; columns: columnsToDisplay;" class="example-element-row"
+                                [class.example-expanded-row]="expandedElement === element"
+                                (click)="expandedElement = expandedElement === element ? null : element">
+                            </tr>
+                            <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="example-detail-row">
+                            </tr>
+                        </table>
+                        <div *ngIf="(noData && !loaderSpinner1) ">
+                            <div class="dp-no-content background-white">
+                                <p>
+                                    {{ "pipelineAllData.sameNames.no_Data_Found" | BDBtranslate }}!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </lib-container>
+        </div>
+    </div>
+</div>

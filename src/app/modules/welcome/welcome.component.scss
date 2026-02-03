@@ -1,0 +1,77 @@
+@import "../../../styles/main";
+
+.main-header-container {
+  overflow: auto;
+  height: 100%;
+  background-color: #fff;
+}
+
+.recent_item:hover {
+  background-color: #ececec;
+}
+
+.recent_item:hover .visibility-button {
+  cursor: pointer;
+  display: inline-block; 
+}
+
+.welcome-btn{
+  border: none;
+  background-color: transparent;
+}
+
+.welcome-icon{
+  height: inherit;
+  width: inherit;
+  font-size: 100px;
+  color: #3a6f93 !important;
+}
+
+.visibility-button {
+  display: none; 
+}
+
+.create-job-pipeline{
+  font-size: 15px;
+  color: #3a6f93 !important;
+}
+
+.card-container {
+  column-gap: 1rem;
+  row-gap: 1rem;
+  padding-top: 1rem;
+}
+
+.h-text-color {
+  color: $dark-gray;
+}
+
+.p-text-color {
+  color: $gray-36;
+}
+
+.item-card {
+  text-align: center;
+  height: 100%;
+  transition: .3s ease-in-out;
+}
+
+.item-card:hover {
+  .rotate-360 {
+    transform: rotate(360deg);
+    transition: transform 0.3s ease;
+  }
+}
+
+.avatar-jp {
+  width: 25px;
+  height: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 900;
+  box-shadow: 0px 2px 8px -1px #e1e1e1;
+  border-radius: 5px;
+  color: #fff;
+}

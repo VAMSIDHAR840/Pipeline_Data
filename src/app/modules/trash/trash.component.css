@@ -1,0 +1,11 @@
+.trash-tab-group ::ng-deep .mat-tab-header {
+    height: 48px !important;
+}
+
+.trash-tab-group ::ng-deep .mat-tab-body-wrapper {
+    height: 100% !important;
+}
+
+::ng-deep .mat-tab-label {
+    opacity: 1 !important;
+}

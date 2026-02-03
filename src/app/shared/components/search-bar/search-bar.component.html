@@ -1,0 +1,7 @@
+<div class="input-group input-group-sm search-container">
+  <div class="input-group-prepend">
+    <span class="input-group-text" id="inputGroup-sizing-sm"><mat-icon class="search-icon">search</mat-icon></span>
+  </div>
+  <input type="text" class="form-control" aria-label="Small" aria-describedby="inputGroup-sizing-sm"
+    [(ngModel)]="searchInput" autocomplete="off" [placeholder]="placeholder" (keyup)="onkeyup($event.target.value)">
+</div>

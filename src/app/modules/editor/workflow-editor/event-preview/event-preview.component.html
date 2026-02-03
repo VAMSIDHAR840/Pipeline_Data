@@ -1,0 +1,174 @@
+<div class="card">
+  <div class="card-body py-2 px-3">
+    <div class="card-title d-flex align-items-center mb-0" style="height: 55px;">
+      <span class="dp-header-spacer"><b>Data Preview</b></span>
+      <div class="filter-container p-0">
+        <mat-form-field class="mr-2">
+          <mat-label>Filter Type</mat-label>
+          <mat-select [(ngModel)]="fetchOption" (selectionChange)="fetchOptionChange()">
+            <mat-option *ngFor="let type of fetchOptions" [value]="type.value">{{type.key | BDBtranslate | titlecase
+              }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <ng-container *ngIf="fetchOption === 'timestamp'">
+          <button mat-flat-button class="editor-btns-text editor-btn-blue border font-size-12 px-3 font-bold mr-2"
+            #matMenu="matMenuTrigger" [matMenuTriggerFor]="menu">
+            {{minValue | date:'MMM d, y, h:mm a'}} - {{highValue | date:'MMM d, y, h:mm a'}}
+          </button>
+          <mat-menu #menu="matMenu" xPosition="before">
+            <div class="d-flex py-2 px-3" style="width: 600px;" (click)="$event.stopPropagation()">
+              <div class="width-65 pr-2 border-right">
+                <div [style.height]="'calc(100% - 144px)'">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="font-bold"> Time Range </span>
+                    <div class="alert alert-warning m-0 px-2 py-1 font-size-12 width-fit" role="alert">
+                      Time Zone : {{currentTimeZone}}
+                    </div>
+                  </div>
+                  <mat-form-field>
+                    <mat-label>Start date</mat-label>
+                    <input matInput placeholder="{{'pipelineAllData.placeHolder.start_date' | BDBtranslate }} "
+                      [ngxMatDatetimePicker]="startpicker" [formControl]="startDate">
+                    <mat-datepicker-toggle matSuffix [for]="startpicker"></mat-datepicker-toggle>
+                    <ngx-mat-datetime-picker #startpicker [showSeconds]="true" [enableMeridian]="true">
+                    </ngx-mat-datetime-picker>
+                  </mat-form-field>
+                  <mat-form-field>
+                    <mat-label>End date</mat-label>
+                    <input matInput placeholder="{{'pipelineAllData.placeHolder.end_date' | BDBtranslate }} "
+                      [ngxMatDatetimePicker]="endpicker" [formControl]="endDate">
+                    <mat-datepicker-toggle matSuffix [for]="endpicker"></mat-datepicker-toggle>
+                    <ngx-mat-datetime-picker #endpicker [showSeconds]="true" [enableMeridian]="true">
+                    </ngx-mat-datetime-picker>
+                  </mat-form-field>
+                  <div class="alert alert-info mt-1 px-2 py-1 font-size-13 width-fit" role="alert">
+                    {{startDate.value | date:'MMM d, y, h:mm a'}} - {{endDate.value | date:'MMM d, y,
+                    h:mm
+                    a'}}
+                  </div>
+                </div>
+                <div class="d-flex align-items-end" [style.height]="'calc(100% - 200px)'">
+                  <lib-button classNames="biz-btn-primary create-btn" [disabled]="!startDate.valid || !endDate.valid "
+                    (click)="applyDateRange()">{{"pipelineAllData.TimeFilter.apply_Time_Range" | BDBtranslate
+                    }}</lib-button>
+                </div>
+              </div>
+              <div class="width-35 pl-2">
+                <div class="list-group">
+                  <a class="list-group-item list-group-item-action p-2 font-size-13 cursor-pointer"
+                    (click)="lastTime(5)"> {{"pipelineAllData.TimeFilter.last_5_minutes" | BDBtranslate }}</a>
+                  <a class="list-group-item list-group-item-action p-2 font-size-13 cursor-pointer"
+                    (click)="lastTime(15)"> {{"pipelineAllData.TimeFilter.last_15_minutes" | BDBtranslate }}</a>
+                  <a class="list-group-item list-group-item-action p-2 font-size-13 cursor-pointer"
+                    (click)="lastTime(30)"> {{"pipelineAllData.TimeFilter.last_30_minutes" | BDBtranslate }}</a>
+                  <a class="list-group-item list-group-item-action p-2 font-size-13 cursor-pointer"
+                    (click)="lastTime(60)"> {{"pipelineAllData.TimeFilter.last_60_minutes" | BDBtranslate }}</a>
+                  <a class="list-group-item list-group-item-action p-2 font-size-13 cursor-pointer"
+                    (click)="lastTime(180)"> {{"pipelineAllData.TimeFilter.last_3_hours" | BDBtranslate }}</a>
+                  <a class="list-group-item list-group-item-action p-2 font-size-13 cursor-pointer"
+                    (click)="lastTime(360)"> {{"pipelineAllData.TimeFilter.last_6_hours" | BDBtranslate }}</a>
+                  <a class="list-group-item list-group-item-action p-2 font-size-13 cursor-pointer"
+                    (click)="lastTime(720)"> {{"pipelineAllData.TimeFilter.last_12_hours" | BDBtranslate }}</a>
+                  <a class="list-group-item list-group-item-action p-2 font-size-13 cursor-pointer"
+                    (click)="lastTime(1440)"> {{"pipelineAllData.TimeFilter.last_24_hours" | BDBtranslate }}</a>
+                  <a class="list-group-item list-group-item-action p-2 font-size-13 cursor-pointer"
+                    (click)="lastTime(2880)"> {{"pipelineAllData.TimeFilter.last_2_days" | BDBtranslate }}</a>
+                </div>
+              </div>
+            </div>
+          </mat-menu>
+        </ng-container>
+      </div>
+
+      <lib-button classNames="biz-btn-primary" [disabled]="enableLoader || !datatable?.length" class="mr-2"
+        [matMenuTriggerFor]="menu">
+        Download
+      </lib-button>
+      <mat-menu #menu="matMenu">
+        <button mat-menu-item (click)="downloadData('excel')" *ngIf="isTableData">Download as Excel</button>
+        <button mat-menu-item (click)="downloadData('csv')" *ngIf="isTableData">
+          Download as CSV
+        </button>
+        <button mat-menu-item (click)="downloadData('json')">Download as JSON</button>
+      </mat-menu>
+      <lib-button [classNames]="classPrimary" color="primary"
+        mattooltip1=" {{'pipelineAllData.sameNames.copy_Data' | BDBtranslate }}  "
+        [disabled]="enableLoader || !datatable?.length" class="mr-2"
+        (onClick)="copyData()"><span>{{"pipelineAllData.sameNames.copy" | BDBtranslate }}</span>
+      </lib-button>
+      <lib-button [classNames]="classPrimary" color="primary"
+        mattooltip1=" {{'pipelineAllData.sameNames.refresh_Data' | BDBtranslate }} " (onClick)="refreshData()">
+        <span>{{"pipelineAllData.sameNames.refresh" | BDBtranslate }} </span>
+      </lib-button>
+    </div>
+  </div>
+</div>
+
+<app-custom-loader [row]="4" [hideTitle]="true" *ngIf="enableLoader"></app-custom-loader>
+<ng-container *ngIf="!isTableData && !enableLoader">
+  <div class="w-100"
+    style="max-height: auto !important;min-height: auto !important;overflow: auto;padding: 1rem !important;">
+    <p *ngFor="let av of arrayValues">{{av}}</p>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="isTableData && !enableLoader">
+  <div class="w-100 mat-elevation-z2" style="max-height: auto !important;min-height: auto !important;overflow: auto;">
+    <table mat-table [dataSource]="dataSource" matSort>
+      <ng-container *ngFor="let disCol of displayedColumns; let colIndex = index" matColumnDef="{{disCol}}">
+        <th class="preview-border-style preview-border-right cursor-pointer nowrap" mat-header-cell *matHeaderCellDef
+          mat-sort-header>
+          <lib-custom-icon width="19" height="19" [name]="determineIcon(dataSource.data[0][disCol])"></lib-custom-icon>
+          <span class="preview-key-style  nowrap" placement="bottom"
+            containerClass="custom-tooltip table-header">{{disCol}}</span>
+          <span class="resize-handle" (mousedown)="onMouseDown($event, colIndex)"></span>
+        </th>
+        <td class="preview-border-style" mat-cell *matCellDef="let element; let rowIndex = index;">
+          <div [ngStyle]="{'max-width': (startWidth === 0 && currentIndex === 0) ? '450px' : startWidth }"
+            class="td_data nowrap">
+            <div class="nowrap" *ngIf="!isObject(element[disCol]) && !isArray(element[disCol])">
+              {{element[disCol] | json}}
+            </div>
+            <div *ngIf="isObject(element[disCol]) || isArray(element[disCol])">
+              <mat-icon *ngIf="!expandedRows[rowIndex + '_' + colIndex]" (click)="toggleExpand(rowIndex, colIndex)"
+                class="material-icons cursor-pointer">chevron_right</mat-icon>
+              <div class="d-flex align-items-center justify-content-stretch">
+                <mat-icon *ngIf="expandedRows[rowIndex + '_' + colIndex]" (click)="toggleExpand(rowIndex, colIndex)"
+                  class="cursor-pointer">expand_more</mat-icon>
+                <strong *ngIf="expandedRows[rowIndex + '_' + colIndex]">
+                  {{ isObject(element[disCol]) ? 'object' : (isArray(element[disCol]) ? 'array' : '') }}
+                </strong>
+              </div>
+              <div class="nowrap" style="margin-left: 25px;" *ngIf="expandedRows[rowIndex + '_' + colIndex]">
+                <div *ngIf="!expandedarrayRows[rowIndex + '_' + colIndex + '_' + i]">
+                  <div class="ngx-json-viewer-parent nowrap">
+                    <ngx-json-viewer class="nowrap" [json]="element[disCol]" [expanded]="false"></ngx-json-viewer>
+                  </div>
+                </div>
+              </div>
+              <div class="nowrap" style="margin-top: -28px; margin-left: 28px;"
+                *ngIf="!expandedRows[rowIndex + '_' + colIndex] && isArray(element[disCol])">
+                {{element[disCol] | json}}
+              </div>
+              <div class="nowrap" style="margin-top: -28px; margin-left: 28px;"
+                *ngIf="!expandedRows[rowIndex + '_' + colIndex] && isObject(element[disCol])">
+                {{element[disCol] | json}}
+              </div>
+            </div>
+          </div>
+        </td>
+      </ng-container>
+      <tr class="width-100 px-2 py-0 preview-border-bottom tr-header-preview" mat-header-row
+        *matHeaderRowDef="displayedColumns"></tr>
+      <tr class="width-100 px-2 py-0 preview-border-bottom tr-data-preview preview-hover-style" mat-row
+        *matRowDef="let row; columns: displayedColumns">
+      </tr>
+    </table>
+  </div>
+</ng-container>
+<ng-container *ngIf="datatable.length === 0 && !enableLoader">
+  <div class="w-100 d-flex align-items-center justify-content-center"
+    style="max-height: 23rem !important;min-height: 10rem !important;">
+    No Preview found!
+  </div>
+</ng-container>

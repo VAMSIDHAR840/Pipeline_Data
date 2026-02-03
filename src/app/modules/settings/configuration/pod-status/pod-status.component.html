@@ -1,0 +1,21 @@
+<mat-toolbar class="setting-toolbar">
+  <span class="dp-header-title bizvizColor"> {{"pipelineAllData.PodStatusComponent.system_Pod_Details" | BDBtranslate }} </span>
+  <span class="dp-header-spacer"></span>
+  <app-search-bar [placeholder]=" 'pipelineAllData.placeHolder.search_Pod' | BDBtranslate" (onkeyup)="applyFilter($event)"></app-search-bar>
+  <lib-button [classNames]="classPrimary"  mat-raised-button color="primary"
+    (click)="getPodDetails()"> {{"pipelineAllData.sameNames.refresh" | BDBtranslate }} </lib-button>
+</mat-toolbar>
+<app-custom-loader [row]="7" [column]="8" *ngIf="loader"></app-custom-loader>
+
+<mat-sidenav-container class="pod-h" autosize [hasBackdrop]="false" [style.visibility]="!loader ? 'visible':'hidden'">
+  <mat-sidenav mode="over" #podLogNav [style.width]="'70%'" position="end">
+    <app-pod-logs [data]="selectedRow" (logAction)="logActionControl($event)"> </app-pod-logs>
+  </mat-sidenav>
+  <mat-sidenav-content class="overflow-hidden">
+    <div [style.height]="'calc(100% - 34px)'" class="m-3 overflow-auto mat-elevation-z1">
+      <app-common-list-table class="h-100 d-flex flex-column justify-content-between h-100" [data]="tableData"
+        [columns]="tableColumns" [cursor]="true" (action)="actionControl($event)">
+      </app-common-list-table>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

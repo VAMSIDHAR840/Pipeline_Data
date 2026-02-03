@@ -1,0 +1,72 @@
+<div class="h-100 main-container">
+    <div class="d-flex align-items-center justify-content-between bg-light">
+        <h4 class="m-0 text-center bizvizColor heading pl-2">
+            <span>{{data.headerTitle}} </span>
+        </h4>
+        <button mat-icon-button (click)="onNoClick()">
+            <mat-icon class="bizvizColor">close</mat-icon>
+        </button>
+    </div>
+    <div class="content">
+        <mat-tab-group class="h-100" mat-stretch-tabs="ture">
+            <mat-tab>
+                <ng-template mat-tab-label>
+                    <div class="d-flex" [style.color]="'var(--biz-primary-color)'">
+                        <mat-icon class="mr-2">call_made</mat-icon>Push
+                    </div>
+                </ng-template>
+                <div class="mat-container">
+                    <div class="content-container">
+                        <div class="content p-4 mt-2 mb-2 bg-light">
+                            <mat-form-field class="w-100">
+                                <mat-label>Commit Message(required)*</mat-label>
+                                <input matInput *ngIf="data.action === 'Push'" [(ngModel)]="data.commitMessage">
+                                <input matInput *ngIf="data.action === 'Pull'" disabled
+                                    [(ngModel)]="data.commitData['commits'][data.commitVersion]">
+                            </mat-form-field>
+
+                            <div *ngIf="data.showOptionForGitOrVcs" class="mb-4">
+                                <label>Push Type</label>
+                                <mat-radio-group aria-label="Select an option" class="d-flex flex-column ml-2"
+                                    [(ngModel)]="data.repo">
+                                    <mat-radio-button value="git">{{"pipelineAllData.matRadioButton.git_Export_Migration" | BDBtranslate }} </mat-radio-button>
+                                    <mat-radio-button *ngIf="data.type !== 'Job'" value="vcs">{{"pipelineAllData.matRadioButton.version_Control" | BDBtranslate }} </mat-radio-button>
+                                </mat-radio-group>
+                            </div>
+                            <label [style.color]="'#a56e25'">
+                                <b>Warning:</b> Please save data if selected entity has been updated to prevent any data
+                                loss.
+                                In case if
+                                updated version exists on configured repository, data will be updated. </label>
+                        </div>
+                        <div *ngIf="data?.type === 'Job'" class="job-chain-container bg-light p-3">
+                            <h3 class="heading">Linked Jobs</h3>
+                            <ng-container *ngIf="jobChainList.length !== 0">
+                                <ul class="job-chain-list">
+                                    <li class="job" *ngFor="let job of jobChainList">
+                                        <span class="name">{{ job.jobDefinition.name }}</span>
+                                        <button (click)="navigateToJob(job.jobId)" mat-icon-button mattooltip1="{{'pipelineAllData.sameNames.view' | BDBtranslate }}">
+                                            <mat-icon class="bizvizColor">visibility</mat-icon>
+                                        </button>
+                                    </li>
+                                </ul>
+                            </ng-container>
+                            <ng-container *ngIf="jobChainList.length === 0">
+                                <p class="fallback-text"> {{"pipelineAllData.VcsPushPullComponent.no_Linked_Jobs" | BDBtranslate }} </p>
+                            </ng-container>
+                        </div>
+                    </div>
+                    <div class="p-2 d-flex justify-content-end">
+                        <span class="dp-header-spacer"></span>
+                        <button mat-button (click)="onNoClick()">{{"pipelineAllData.sameNames.cancel" | BDBtranslate }}</button>
+                        <button mat-button [class]="data.commitMessage ? 'colorIcon' : 'disabled'"
+                            *ngIf="data.action === 'Push'" [disabled]="!data.commitMessage" [mat-dialog-close]="data"
+                            cdkFocusInitial>{{"pipelineAllData.sameNames.save" | BDBtranslate }}</button>
+                        <button mat-button class="colorIcon" *ngIf="data.action === 'Pull'"
+                            [disabled]="!data.commitVersion" [mat-dialog-close]="data" cdkFocusInitial>{{"pipelineAllData.sameNames.save" | BDBtranslate }}</button>
+                    </div>
+                </div>
+            </mat-tab>
+        </mat-tab-group>
+    </div>
+</div>

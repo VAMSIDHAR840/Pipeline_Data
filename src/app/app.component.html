@@ -1,0 +1,62 @@
+<!-- <app-header *ngIf="isDevMode"></app-header> -->
+
+<lib-top-bar (signOutClicked)="pipelineSignOut()" (searchValueChanged)="handleSearch($event)" [searchResults]="filteredResults" ></lib-top-bar>
+<div class="d-flex" style="height: calc(100vh - 49px)">
+    <lib-side-bar (selectedNavItem)="selectedNavItem($event)"></lib-side-bar>
+    <div class="h-100" style="flex: 1;
+    width: calc(100% - 220px);">
+        <!-- <ng-container *ngIf="selectedNav">
+            <mat-toolbar *ngIf="selectedNav && selectedNavData" class="mat-elevation-z3 main-toolbar"
+                [class.pr-0]="selectedNav?.id === 'home'">
+                <mat-icon class="toolbarSidenavIcon"
+                    (click)="isSidenavOpen = !isSidenavOpen; contentMargin = isSidenavOpen ? 170 : 58"> {{isSidenavOpen ?
+                    'format_indent_decrease' :
+                    'format_indent_increase' }} </mat-icon>
+                &nbsp;
+                <span class="dp-header-title bizvizColor"> {{selectedNav?.header | BDBtranslate }}</span>
+                <span class="dp-header-spacer"></span>
+                <div [style.width]="'18rem'" [style.display]="selectedNav?.hideSearch ? 'none' : 'block'">
+                    <app-search-bar *ngIf="selectedNav?.search" [placeholder]="selectedNav?.search | BDBtranslate"
+                        (onkeyup)="applyFilter($event)"></app-search-bar>
+                </div>
+                <span *ngIf="selectedNav?.id === 'home'" style="flex: 2" [ngClass]="{ 'gradient-animation' : !isArabic} ">
+                    <button class="tour-btn" mat-button (click)="takeATour()">
+                        {{"pipelineAllData.Tour.name" | BDBtranslate}}
+                    </button>
+                </span>
+                <ng-container *ngIf="selectedNav?.buttons && selectedNav?.buttons?.length">
+                    <button *ngFor="let button of selectedNav?.buttons" [style.display]="button?.hidden ? 'none' : 'block'"
+                        mat-icon-button [mattooltip1]="button?.tooltip | BDBtranslate" (click)="buttonAction(button?.action)" class="ml-2"
+                        [class]="button?.class" [disabled]="button.disabled">
+                        <mat-icon>{{button?.icon}}</mat-icon>
+                    </button>
+                </ng-container>
+            </mat-toolbar>
+            <mat-sidenav-container
+                [ngStyle]="selectedNavData ? { 'height': 'calc(100vh - 84px)' } : { 'height': 'calc(100vh - 44px)' }">
+                <mat-sidenav id="sidenav" [class.menu-open]="isSidenavOpen" class="nav_shadow"
+                    [class.menu-close]="!isSidenavOpen" mode="side" opened [style.background]="'#fff'">
+                    <mat-nav-list class="sidenav-navList">
+                        <mat-list-item *ngFor="let nav of sideNavList" [mattooltip1]="nav?.routeName | BDBtranslate" placement="right"
+                            routerLinkActive="active-link" [routerLink]="nav?.route" class="color-white-imp" [id]="nav?.id"
+                            (click)="selectNav(nav)">
+                            <i *ngIf="nav?.icon" class="material-icons font-size-22">{{nav?.icon}}</i>
+                            <img [style.filter]="selectedNav.id === nav?.id ? 'grayscale(0)' : 'grayscale(1)'"
+                                *ngIf="nav?.img" [src]="nav?.img" height="22" alt="">
+                            &nbsp;&nbsp;
+                            <span class="labelMarginForSidenav" *ngIf="isSidenavOpen">{{nav?.routeName | BDBtranslate}}</span>
+                        </mat-list-item>
+                    </mat-nav-list>
+                </mat-sidenav>
+                <mat-sidenav-content [style.margin-left]="!isArabic ? contentMargin + 'px' : '0'" [style.margin-right]="isArabic ? contentMargin + 'px' : '0'" class="overflow-hidden bg-light">
+                    <router-outlet></router-outlet>
+                </mat-sidenav-content>
+            </mat-sidenav-container>
+            <app-tour-component *ngIf="tourComponent" (onClose)="closeTour()"></app-tour-component>
+        </ng-container>
+        <ng-container *ngIf="!selectedNav"> -->
+        <app-custom-spinner></app-custom-spinner>
+        <router-outlet class="h-100 w-100"></router-outlet>
+        <!-- </ng-container> -->
+    </div>
+</div>

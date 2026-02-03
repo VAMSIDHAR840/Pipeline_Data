@@ -1,0 +1,129 @@
+.editor-btns {
+    height: 33px !important;
+    width: 33px !important;
+    line-height: 33px !important;
+    border-radius: 10px !important;
+}
+
+.editor-btns-text {
+    border-radius: 10px !important;
+    padding: 0 5px !important;
+    line-height: 33px !important;
+    height: 33px !important;
+    background-color: transparent !important;
+}
+
+.editor-btns-text .mat-icon {
+    width: 20px !important;
+    height: 20px !important;
+    line-height: 20px !important;
+    font-size: 20px !important;
+}
+
+.editor-btns mat-icon {
+    font-size: 20px !important;
+}
+
+.editor-btn-img img {
+    filter: saturate(0.5) !important;
+}
+
+.editor-btn-img:hover:enabled {
+    background-color: var(--biz-primary-color)26 !important;
+    transition: background-color .20s ease-in-out, box-shadow .20s ease-in-out !important;
+}
+
+.editor-btn-img:hover:enabled img {
+    filter: saturate(1) !important;
+}
+
+.editor-btn-collapse {
+    background: var(--biz-primary-color) !important;
+    color: #fff !important;
+    border-radius: 0 10px 10px 0 !important;
+}
+
+.editor-btn-collapse-rev {
+    background: var(--biz-primary-color) !important;
+    color: #fff !important;
+    border-radius: 10px 0 0 10px !important;
+}
+
+.editor-btn-gray {
+    color: #c5c5c5 !important;
+}
+
+.editor-btn-gray:hover:enabled {
+    color: #a0a0a0 !important;
+    background-color: #9494941e !important;
+    transition: background-color .20s ease-in-out, box-shadow .20s ease-in-out !important;
+}
+
+.editor-btn-blue {
+    color: #3a6f93 !important;
+}
+
+.editor-btn-blue:hover:enabled {
+    color: var(--biz-primary-color) !important;
+    background-color: var(--biz-primary-color)26 !important;
+    transition: background-color .20s ease-in-out, box-shadow .20s ease-in-out !important;
+}
+
+.editor-btn-green {
+    color: #00b916d3 !important;
+}
+
+.editor-btn-green:hover:enabled {
+    color: #009b27 !important;
+    background-color: #0dbf4526 !important;
+    transition: background-color .20s ease-in-out, box-shadow .20s ease-in-out !important;
+}
+
+.editor-btn-red {
+    color: #f44336 !important;
+}
+
+.editor-btn-red:hover:enabled {
+    color: #d80000 !important;
+    background-color: #bd000026 !important;
+    transition: background-color .20s ease-in-out, box-shadow .20s ease-in-out !important;
+}
+
+.editor-btn-biz {
+    color: var(--biz-primary-color) !important;
+}
+
+.editor-btn-biz:hover:enabled {
+    color: #005a96 !important;
+    background-color: #0068bd26 !important;
+    transition: background-color .20s ease-in-out, box-shadow .20s ease-in-out !important;
+}
+
+.editor-btns:disabled {
+    opacity: .35 !important;
+}
+
+/* .editor-btn-disable:hover {
+    color: rgba(0, 0, 0, 0.26) !important;
+    background-color: transparent !important;
+} */
+
+.editor_btn_selected {
+    color: #007d1d !important;
+    background-color: #0dbf4526 !important;
+}
+
+.notification {
+    position: relative !important;
+}
+
+.notification::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 100%;
+    background-color: red;
+    position: absolute;
+    bottom: 0;
+    left: 0.1rem;
+}

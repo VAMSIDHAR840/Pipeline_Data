@@ -1,0 +1,115 @@
+<lib-container class="h-100">
+    <div [style.height]="'calc(100% - 10px)'" class="main-container">
+        <div style="height: 32px;" class="d-flex align-items-center mb-2">
+            <span class="mb-1">{{ data.title }}</span>
+            <span class="dp-header-spacer"></span>
+            <!-- <button mat-icon-button (click)="closeAlertPanel()">
+                <mat-icon mattooltip1="{{'pipelineAllData.sameNames.close' | BDBtranslate}}">close</mat-icon>
+            </button> -->
+            <lib-button buttonType="icon" icon="close" (click)="closeAlertPanel()"></lib-button>
+        </div>
+        <div style="height: 32px;" class="d-flex justify-content-between align-items-center">
+            <lib-search class="w-50" (filterValue)="searchValueChange($event)"></lib-search>
+            <div class="d-flex">
+                <lib-button classNames="biz-btn-primary" class="mr-2" *ngIf="!expandAll" (onClick)="toggleExpandAll(true)">
+                    {{"pipelineAllData.sameNames.expand_All" | BDBtranslate }} </lib-button>
+                <lib-button classNames="biz-btn-primary" class="mr-2" *ngIf="expandAll" (onClick)="toggleExpandAll(false)">
+                    {{"pipelineAllData.sameNames.Collapse_All" | BDBtranslate }} </lib-button>
+                <lib-button classNames="biz-btn-primary"  (onClick)="failureRefresh()">
+                    {{"pipelineAllData.sameNames.refresh" | BDBtranslate }} </lib-button>
+            </div>
+        </div>
+
+        <div *ngIf="!loader" [style.height]="'calc(100% - 78px)'" class="mt-2 alert-history-color">
+            <mat-accordian multi class="h-100 rounded p-2">
+                <ng-container *ngFor="let componetHistorys of historys">
+                    <mat-expansion-panel class="expansion-panel" [expanded]="expandAll">
+                        <mat-expansion-panel-header>
+                            <mat-panel-title>
+                                <img height="35"
+                                    [src]="componetHistorys.histories[0].componentId | getComponent : components: 'icon'">
+                                {{ componetHistorys?.component[1] }}
+                            </mat-panel-title>
+                        </mat-expansion-panel-header>
+                        <div *ngFor="let history of componetHistorys.histories">
+                            <div class="history {{history.alertState}}">
+                                <div class="history-header">
+                                    <strong>{{(history.userId | getUser : data.users)?.fullName}}</strong>
+                                    <span
+                                        *ngIf="history.alertState === 'ignoreforever'">{{"pipelineAllData.sameNames.ignored
+                                        this component forever" | BDBtranslate }} </span>
+                                    <span *ngIf="history.alertState === 'ignore'"> {{"pipelineAllData.sameNames.ignored
+                                        this
+                                        component" | BDBtranslate }} </span>
+                                    <div>
+                                        <i *ngIf="history.comment">{{"pipelineAllData.sameNames.Comment" | BDBtranslate
+                                            }} :
+                                            {{history.comment}}</i>
+                                    </div>
+                                </div>
+                                <div class="history-body">
+                                    {{history.timestamp | date :'medium'}}
+                                </div>
+                            </div>
+                        </div>
+                    </mat-expansion-panel>
+                </ng-container>
+            </mat-accordian>
+
+            <div *ngIf="(!historys || historys?.length === 0)"
+                class="h-100 d-flex align-items-center justify-content-center no-history">
+                {{"pipelineAllData.sameNames.no_History_Found" | BDBtranslate }}
+            </div>
+        </div>
+    </div>
+</lib-container>
+<!-- 
+<h1 mat-dialog-title class="d-flex align-items-center bizvizColor mb-2 px-2 bg-light rounded">
+    <span class="mb-1">{{ data.title }}</span>
+    <span class="dp-header-spacer"></span>
+    <button mat-icon-button (click)="closeAlertPanel()">
+        <mat-icon mattooltip1="{{'pipelineAllData.sameNames.close' | BDBtranslate}}">close</mat-icon>
+    </button>
+</h1>
+<mat-spinner class="m-auto" *ngIf="loader" strokeWidth="5" [diameter]="70"></mat-spinner>
+<div class="d-flex align-items-center">
+    <app-search-bar class="searchbar mr-2" placeholder=" {{'pipelineAllData.placeHolder.search_Component' | BDBtranslate }} "
+        (onkeyup)="searchValueChange($event)"></app-search-bar>
+    <button *ngIf="!expandAll" mat-raised-button color="primary" (click)="toggleExpandAll(true)"> {{"pipelineAllData.sameNames.expand_All" | BDBtranslate }} </button>
+    <button *ngIf="expandAll" mat-raised-button color="primary" (click)="toggleExpandAll(false)"> {{"pipelineAllData.sameNames.Collapse_All" | BDBtranslate }} </button>
+</div>
+<div *ngIf="!loader" class="height-85 overflow-auto mt-2">
+    <mat-accordian multi class="h-100 rounded bg-light p-2">
+        <ng-container *ngFor="let componetHistorys of historys">
+            <mat-expansion-panel class="expansion-panel" [expanded]="expandAll">
+                <mat-expansion-panel-header>
+                    <mat-panel-title>
+                        <img height="35" [src]="componetHistorys.histories[0].componentId | getComponent : components: 'icon'">
+                        {{ componetHistorys?.component[1] }}
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <div *ngFor="let history of componetHistorys.histories">
+                    <div class="history {{history.alertState}}">
+                        <div class="history-header">
+                            <strong>{{(history.userId | getUser : data.users)?.fullName}}</strong>
+                            <span *ngIf="history.alertState === 'ignoreforever'">{{"pipelineAllData.sameNames.ignored this component forever" | BDBtranslate }} </span>
+                            <span *ngIf="history.alertState === 'ignore'"> {{"pipelineAllData.sameNames.ignored this component" | BDBtranslate }} </span>
+                            <div>
+                                <i *ngIf="history.comment">{{"pipelineAllData.sameNames.Comment" | BDBtranslate }} : {{history.comment}}</i>
+                            </div>
+                        </div>
+                        <div class="history-body">
+                            {{history.timestamp | date :'medium'}}
+                        </div>
+                    </div>
+                </div>
+            </mat-expansion-panel>
+        </ng-container>
+    </mat-accordian>
+
+    <div *ngIf="(!historys || historys?.length === 0)"
+        class="h-100 d-flex align-items-center justify-content-center rounded bg-light no-history my-2">
+       {{"pipelineAllData.sameNames.no_History_Found" | BDBtranslate }}
+    </div>
+</div>
+-->

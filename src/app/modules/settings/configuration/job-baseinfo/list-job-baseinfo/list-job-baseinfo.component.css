@@ -1,0 +1,5 @@
+@import url(../../../settings.component.css);
+
+.joblist-h {
+    height: calc(100% - 80px);
+}

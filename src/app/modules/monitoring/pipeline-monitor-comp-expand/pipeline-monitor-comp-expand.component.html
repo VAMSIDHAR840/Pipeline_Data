@@ -1,0 +1,30 @@
+<!-- <div class="mat-elevation-z8 m-3" [style.display]="(tableData && tableData.length) ? 'block' : 'none'">
+    <app-common-list-table class="flex-column justify-content-between h-100" [data]="tableData" [columns]="tableColumns"
+        [cursor]="true" [expandTable]="'compInstanceMonitor'" [hidePaginator]="true">
+    </app-common-list-table>
+</div>
+<app-custom-loader *ngIf="!tableData || !tableData.length" [row]="2" [column]="10"></app-custom-loader> -->
+
+<lib-table class="moniter-comp-expand" [tableColumns]="tableColumns" [hidePaginator]="true"  [tableData]="tableData" expandRow="true" (rowAction)="actionControl($event)">
+    <app-instance-logs></app-instance-logs>
+</lib-table>
+
+<!-- Last Processed -->
+<ng-template #lastProccessedTime let-row="row">
+    {{row.lastProcessTime | date: 'medium' }}
+</ng-template>
+
+<!-- CPU allocation -->
+<ng-template #cpuAllocation let-row="row">
+    <div class="pipeline-progress-bar width-80">
+    <lib-progress-bar class="width-80" [value]="row?.consumedCpu" [totalValue]="row?.cpuAlloted"></lib-progress-bar>
+    </div>
+</ng-template>
+
+<!-- Memory allocation -->
+<ng-template #memoryAllocation let-row="row">
+    <div class="pipeline-progress-bar width-80">
+    <lib-progress-bar class="width-80" [value]="row?.consumedMemory"
+        [totalValue]="row?.memoryAlloted"></lib-progress-bar>
+        </div>
+</ng-template>

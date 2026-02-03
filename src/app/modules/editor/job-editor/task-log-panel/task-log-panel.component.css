@@ -1,0 +1,45 @@
+.log-container-no-content {
+    overflow: auto;
+    font-size: 14px;
+    color: var(--biz-text-color);
+}
+
+.body-logger {
+    height: calc(100% - 10px);
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.logs-list li {
+    font-size: 14px;
+    margin-right: 10px;
+    width: 100%;
+}
+
+.timestamp {
+    font-size: 10px;
+    color: grey;
+    margin-left: 3px;
+}
+
+.no_logs {
+    text-align: center;
+    color: grey;
+    font-size: 25px;
+}
+
+.span-center {
+    line-height: 2.5;
+}
+
+.message-secondary-style {
+    font-size: 14px;
+    word-break: break-word;
+    color: var(--biz-text-color) !important;
+}
+
+.message-danger-style {
+    font-size: 14px;
+    word-break: break-word;
+    color: var(--biz-danger-color) !important;
+}

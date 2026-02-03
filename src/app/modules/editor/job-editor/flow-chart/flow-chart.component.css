@@ -1,0 +1,135 @@
+.flowchart-example-container {
+  height: 200px;
+  cursor: inherit !important;
+  margin-bottom: 10px;
+  transform-origin: 0% 0% 0px !important;
+}
+
+.flowchart-operator-connector-arrow {
+  top: 4px;
+}
+
+.flowchart-operator-connector-small-arrow {
+  top: 9px;
+}
+
+.flowchart-example pre {
+  display: none;
+}
+
+#create_operator {
+  margin-bottom: 10px;
+}
+
+.flowchart-example-event {
+  margin-top: 10px;
+  margin-bottom: 10px;
+  color: #3366FF;
+}
+
+#last_event_example_6 {
+  display: block;
+  overflow-y: auto;
+  height: 100px;
+}
+
+#flowchart_data {
+  width: 100%;
+  margin-top: 20px;
+  margin-bottom: 40px;
+  height: 140px;
+}
+
+h4 {
+  margin-top: 40px;
+}
+
+#operator_properties,
+#link_properties {
+  display: none;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  border: 4px solid;
+  padding: 10px;
+}
+
+#job_flowchart {
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+#job_chart_container {
+  width: 2500px;
+  height: 2000px;
+  background-color: var(--biz-card-bg);
+  background-image: url('./model/bg-grid.svg');
+  overflow: initial !important;
+  background-size: 20px;
+  background-repeat: repeat;
+  transition: 0.15s ease-in-out;
+}
+
+.draggable_operator {
+  display: inline-block;
+  padding: 2px 5px 2px 5px;
+  border: 1px solid #ccc;
+  cursor: grab;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.draggable_operators {
+  margin-top: 10px;
+}
+
+.draggable_operators_label {
+  margin-bottom: 5px;
+}
+
+.draggable_operators_divs {
+  margin-bottom: 20px;
+}
+
+.delete_selected_button {
+  list-style: none;
+  background-color: white;
+  color: black;
+  border: 1px solid black;
+  cursor: pointer;
+  padding: 8px 20px;
+  font-size: 13px;
+}
+
+#contextMenu {
+  position: absolute;
+  display: none;
+}
+
+.center {
+  text-align: center;
+}
+
+.menu,
+.editorMenu {
+  z-index: 999;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 0px 15px 3px rgba(0, 0, 0, 0.2);
+  position: fixed;
+  display: none;
+  border-left: 2px solid #6ec1f8;
+}
+
+.menu-options {
+  list-style: none;
+  padding: 0;
+  margin: 5px;
+  z-index: 1;
+  width: 120px;
+}

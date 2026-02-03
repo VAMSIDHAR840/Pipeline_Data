@@ -1,0 +1,151 @@
+<div [style.height]="'calc(100vh - 13.4rem)'">
+  <div class="h-49 mb-2 mt-2">
+    <lib-container>
+      <ng-container>
+        <!-- <mat-progress-bar mode="indeterminate" *ngIf="showLoader"></mat-progress-bar> -->
+        <div class="h-100 overflow-auto" *ngIf="eventList.length > 0">
+          <div class="d-flex align-items-center justify-content-between event-panel-sticky">
+            <div style="margin-left: 6px;font-size: 14px;font-weight: 700;">
+              Events
+            </div>
+            <div class="d-flex">
+              <lib-button buttonType="icon" icon="flush"
+                mattooltip1=" {{'pipelineAllData.toolTip.flush_All_Events' | BDBtranslate }} "
+                *ngIf="logTabIndex == 0 && pipeline && !pipeline.isRunning && eventList.length"
+                (onClick)="flushEvents()">
+              </lib-button>
+              <lib-button buttonType="icon" icon="add" *ngIf="logTabIndex == 0" (onClick)="addEvent('kafkaEvent')"
+                mattooltip1=" {{'pipelineAllData.toolTip.add_New_Event' | BDBtranslate }} ">
+              </lib-button>
+            </div>
+          </div>
+          <div class="event-container" *ngFor="let event of eventList">
+            <div class="w-100 d-flex align-items-center justify-content-between"
+              [ngStyle]="{'color': event.isFailover ? 'var(--biz-danger-color)' : 'var(--biz-text-color)' }">
+              <div [style.width]="'100%'" [style.align-items]="'center'" [style.display]="'flex'"
+                [style.cursor]="'move'" [draggable] [dragData]="event" [dragScope]="'component'"
+                [dragEnabled]="dragEnabled" (onDragStart)="onDragStart($event, event)"
+                (onDragEnd)="onDragEnd($event, event)">
+                <div class="event-icon-container" [style.padding]="event.isMapped ? '3px': '4px'">
+                  <div class="w-100 h-100 event-icon"
+                    [style.background-image]="'url(assets/images/component-icons/' + ((event.isMapped ? 'shared_kafka': 'kafka') + (event.isFailover ? '_failover.svg' : '.svg')) + ')'">
+                  </div>
+                </div>
+                <div [style.margin-left]="'5px'" [class.text-cross]="event?.componentUIMetaData?.operatorId">
+                  {{event.displayName
+                  | slice:0:30}}{{event.displayName.length > 30 ? '...' : ''}}
+                </div>
+              </div>
+              <div class="w-25 d-flex align-items-center justify-content-end">
+                <lib-button buttonType="icon" icon="pipeline_trash" iconColor="danger"
+                  [disabled]="deleteLoader === event.displayName" *ngIf="!event?.componentUIMetaData?.operatorId"
+                  (onClick)="deleteEvent(event)"
+                  mattooltip1=" {{'pipelineAllData.toolTip.delete_Event' | BDBtranslate }} ">
+                  <!-- <mat-icon class="m-auto" *ngIf="deleteLoader !== event.displayName"
+                    >delete_outline</mat-icon> -->
+                  <!-- <mat-spinner class="m-auto" *ngIf="deleteLoader === event.displayName" [diameter]="20"></mat-spinner> -->
+                </lib-button>
+                <lib-button buttonType="icon" icon="flush" [disabled]="flushLoader === event.displayName"
+                  *ngIf="pipeline && !pipeline.isRunning" (onClick)="flushEvent(event)"
+                  mattooltip1=" {{'pipelineAllData.toolTip.flush_Event_Data' | BDBtranslate }} ">
+                  <!-- <mat-icon *ngIf="flushLoader !== event.displayName"
+                    >remove_from_queue</mat-icon>
+                  <mat-spinner class="m-auto" *ngIf="flushLoader === event.displayName" [diameter]="20"></mat-spinner> -->
+                </lib-button>
+                <span *ngIf="event.isShared" class="dp-shared-event-position bizvizColor"
+                  mattooltip1=" {{'pipelineAllData.toolTip.shared_Event' | BDBtranslate }} ">
+                  <i class="material-icons">device_hub</i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div *ngIf="eventList.length === 0">
+          <div class="d-flex align-items-center justify-content-between event-panel-sticky">
+            <div style="margin-left: 6px;font-size: 14px;font-weight: 700;">
+              Events
+            </div>
+            <div class="d-flex">
+              <lib-button buttonType="icon" icon="add" (onClick)="addEvent('kafkaEvent')"
+                mattooltip1=" {{'pipelineAllData.toolTip.add_New_Event' | BDBtranslate }} ">
+              </lib-button>
+            </div>
+          </div>
+          <div style="padding-top: 25%;" class="d-flex align-items-center justify-content-center">
+            {{ "pipelineAllData.EventPanelComponent.no_events" |
+            BDBtranslate }}
+          </div>
+        </div>
+      </ng-container>
+    </lib-container>
+  </div>
+  <div class="h-49">
+    <lib-container>
+      <ng-container>
+        <!-- <mat-progress-bar mode="indeterminate" *ngIf="showLoader"></mat-progress-bar> -->
+        <div class="dbMsg-container h-100 overflow-auto" *ngIf="dbSyncMsg">
+          <div class="no-dbsync-connect">{{dbSyncMsg}}</div>
+          <a class="font-size-13 cursor-pointer" (click)="navigateAdmin()" > {{
+            "pipelineAllData.EventPanelComponent.configure_data_sync_settings" | BDBtranslate }} </a>
+        </div>
+        <div *ngIf="!dbSyncMsg && syncList.length === 0">
+          <div class="d-flex align-items-center justify-content-between event-panel-sticky">
+            <div style="margin-left: 6px;font-size: 14px;font-weight: 700;">
+              DB Sync
+            </div>
+            <div class="d-flex">
+              <lib-button buttonType="icon" icon="add" [disabled]="dbSyncMsg !== ''"
+                mattooltip1=" {{'pipelineAllData.toolTip.add_New_Data_Sync' | BDBtranslate }} "
+                (onClick)="addEvent('syncEvent')">
+              </lib-button>
+            </div>
+          </div>
+          <div style="padding-top: 25%;" class="d-flex align-items-center justify-content-center">
+            {{
+            "pipelineAllData.EventPanelComponent.no_Data_Sync" | BDBtranslate }}
+          </div>
+        </div>
+        <div class="h-100 overflow-auto" *ngIf="!dbSyncMsg && syncList.length > 0">
+          <div class="d-flex align-items-center justify-content-between event-panel-sticky">
+            <div style="margin-left: 6px;font-size: 14px;font-weight: 700;">
+              DB Sync
+            </div>
+            <div class="d-flex">
+              <lib-button buttonType="icon" icon="add" [disabled]="dbSyncMsg !== ''"
+                mattooltip1=" {{'pipelineAllData.toolTip.add_New_Data_Sync' | BDBtranslate }} "
+                (onClick)="addEvent('syncEvent')">
+              </lib-button>
+            </div>
+          </div>
+          <div class="event-container" *ngFor="let sync of syncList">
+            <div class="w-100 d-flex align-items-center justify-content-between"
+              [ngStyle]="{'color': sync?.isFailover ? 'var(--biz-danger-color)' : 'var(--biz-text-color)'}">
+              <div [style.width]="'100%'" [style.align-items]="'center'" [style.display]="'flex'"
+                [style.cursor]="'move'" [draggable] [dragData]="sync" [dragScope]="'component'"
+                [dragEnabled]="dragEnabled" (onDragStart)="onDragStart($event, sync)"
+                (onDragEnd)="onDragEnd($event, sync)">
+                <div class="event-icon-container">
+                  <div class="w-100 h-100 event-icon"
+                    [style.background-image]="'url(assets/images/component-icons/'+  (sync?.dbSyncMetadata?.driver ? sync?.dbSyncMetadata?.driver :
+          (sync?.dbSyncMetadata?.connectionId === dbsyncData?.connectionId) ? dbsyncData?.driver : 'dbsync') + (sync?.isFailover ? '_failover' : '') +'.svg)'">
+                  </div>
+                </div>
+                <div [style.margin-left]="'5px'" [class.text-cross]="sync?.componentUIMetaData?.operatorId">
+                  {{sync.displayName
+                  | slice:0:30}}{{sync.displayName.length > 30 ? '...' : ''}}
+                </div>
+              </div>
+              <lib-button buttonType="icon" icon="pipeline_trash" iconColor="danger"
+                [disabled]="deleteLoader === sync.displayName" *ngIf="!sync?.componentUIMetaData?.operatorId"
+                (onClick)="deleteEvent(sync)" mattooltip1=" {{'pipelineAllData.toolTip.delete_Sync' | BDBtranslate }} ">
+                <!-- <mat-icon *ngIf="deleteLoader !== sync.displayName"
+                  >delete_outline</mat-icon> -->
+                <mat-spinner class="m-auto" *ngIf="deleteLoader === sync.displayName" [diameter]="20"></mat-spinner>
+              </lib-button>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </lib-container>
+  </div>
+</div>

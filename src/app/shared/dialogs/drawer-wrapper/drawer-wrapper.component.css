@@ -1,0 +1,18 @@
+.drawer-wrapper .header {
+    padding: 0.25rem 1rem;
+    background-color: var(--drawer-header-background-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    height: 40px;
+}
+
+::ng-deep .mat-dialog-container{
+    overflow: hidden !important;
+}
+
+.drawer-wrapper .header .heading {
+    font-size: 1.25rem;
+    margin: 0;
+}

@@ -1,0 +1,670 @@
+<div class="chat-container">
+  <div class="d-flex">
+    <div class="d-flex w-50 align-items-center">
+      <lib-custom-icon class="cursor-pointer" name="genai" [height]="24" [width]="24"></lib-custom-icon>
+      <span class="ml-2 job-assist">Job Assist</span>
+    </div>
+    <div class="d-flex w-50 align-items-center justify-content-end">
+      <lib-button [disabled]="getSessionId()" classNames="biz-btn-primary" class="chat-refresh"
+        (onClick)="refreshSessionId()">
+        Refresh
+      </lib-button>
+      <lib-custom-icon *ngIf="!isExpanded" name="full_screen" class="cursor-pointer ml-2" (click)="expandtoFullScreen()"
+        [height]="18" [width]="18"></lib-custom-icon>
+      <lib-custom-icon *ngIf="isExpanded" name="windowed_screen_max" class="cursor-pointer ml-2"
+        (click)="expandtoFullScreen()" [height]="18" [width]="18"></lib-custom-icon>
+      <lib-button class="ml-2" (onClick)="closeChatpanel()" buttonType="icon" icon="close"></lib-button>
+    </div>
+  </div>
+  <div class="chat-window" #chatWindow>
+    <div *ngFor="let msg of messages" class="message">
+      <!-- User message -->
+      <div *ngIf="msg.sender === 'user'" class="user">
+        {{ msg.text }}
+      </div>
+
+      <div *ngIf="msg.sender === 'dynamicMessages'" class="dynamicMessages">
+        {{msg.text}}
+      </div>
+
+      <div *ngIf="msg.sender === 'useractivate'" class="useractivate">
+        <div class="width-85">
+          {{ msg.text }}
+        </div>
+        <div class="d-flex align-items-center justify-content-end w-100 mt-2">
+          <lib-button (onClick)="activateJob(msgBox)" classNames="biz-btn-primary">Yes</lib-button>
+          <lib-button class="ml-3 chat-no-btn" classNames="biz-btn-secondary">No</lib-button>
+        </div>
+      </div>
+
+      <!-- Success Message -->
+      <div *ngIf="msg.sender === 'messageSuccess'" class="message-success">
+        {{ msg.text }}
+      </div>
+
+      <div *ngIf="msg.sender === 'messageProgress'" class="message-progress">
+        {{ msg.text }}
+      </div>
+
+      <!-- Error message -->
+      <div *ngIf="msg.sender === 'error'" class="error">
+        {{ msg.text }}
+      </div>
+      <!-- Bot message -->
+      <div *ngIf="msg.sender === 'bot'" class="bot">
+        <div *ngFor="let q of msg.text; let i = index">
+          {{ i + 1 }}) {{ q }}
+        </div>
+      </div>
+      <!-- Loader -->
+      <div *ngIf="msg.sender === 'loader'" class="typing-loader">
+        <span></span><span></span><span></span>
+      </div>
+
+      <!-- sub categories -->
+      <div *ngIf="msg.sender === 'sub_components'" [ngStyle]="{'max-width' : isExpanded ? '85%' : '100%' }"
+        class="component-card">
+        <mat-form-field class="w-100">
+          <mat-label>Select Component</mat-label>
+          <mat-select [(ngModel)]="selectedSubComponentIndex" (selectionChange)="onComponentChange()">
+            <mat-option *ngFor="let comp of msg.data | keyvalue" [value]="comp.key">
+              {{ comp.key }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <div class="values" *ngIf="msg.data[selectedSubComponentIndex]">
+          <mat-form-field class="w-100">
+            <mat-label>Select Option</mat-label>
+            <mat-select [(ngModel)]="msg.data[selectedSubComponentIndex].selectedOption">
+              <mat-option *ngFor="let opt of msg.data[selectedSubComponentIndex].options" [value]="opt">
+                {{ opt }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="d-flex justify-content-end">
+          <lib-button classNames="biz-btn-primary" [disabled]="isProceedDisabled || selectedSubComponentIndex === null "
+            *ngIf="subCategoryBtn" (onClick)="doneBtnJobs(msg.data,msgBox,msg.sender)">Proceed</lib-button>
+        </div>
+      </div>
+
+      <!-- sub child categories -->
+
+      <div *ngIf="msg.sender === 'sub_child_components'" [ngStyle]="{'max-width' : isExpanded ? '85%' : '100%' }"
+        class="component-card">
+        <mat-form-field class="w-100">
+          <mat-label>Select Component</mat-label>
+          <mat-select [(ngModel)]="selectedSubChildComponentIndex" (selectionChange)="onComponentChildChange()">
+            <mat-option *ngFor="let comp of msg.data | keyvalue" [value]="comp.key">
+              {{ comp.key }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <div class="values" *ngIf="msg.data[selectedSubChildComponentIndex]">
+          <mat-form-field class="w-100">
+            <mat-label>Select Option</mat-label>
+            <mat-select [(ngModel)]="msg.data[selectedSubChildComponentIndex].selectedOption">
+              <mat-option *ngFor="let opt of msg.data[selectedSubChildComponentIndex].options" [value]="opt">
+                {{ opt }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="d-flex justify-content-end">
+          <lib-button classNames="biz-btn-primary"
+            [disabled]="isProceedDisabled || selectedSubChildComponentIndex === null " *ngIf="subCategoryBtn"
+            (onClick)="doneBtnJobs(msg.data,msgBox,msg.sender)">Proceed</lib-button>
+        </div>
+      </div>
+
+      <!-- approve state -->
+      <div *ngIf="msg.sender === 'approve_components'" [ngStyle]="{'max-width' : isExpanded ? '85%' : '100%' }"
+        class="component-card">
+        <mat-form-field class="w-100">
+          <mat-label>Select Component</mat-label>
+          <mat-select [(ngModel)]="selectedApproveIndex">
+            <mat-option *ngFor="let comp of msg.data; let i = index" [value]="i">
+              {{ comp.name }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <div class="values"
+          *ngIf="selectedApproveIndex !== undefined && selectedApproveIndex !== null && msg.data[selectedApproveIndex]?.values">
+          <div *ngFor="let key of getKeys(msg.data[selectedApproveIndex].values)">
+            <mat-form-field class="input-full-width" *ngIf="booleanKeys(key)">
+              <mat-label>{{ getKey(key) }}</mat-label>
+              <mat-select [(ngModel)]="msg.data[selectedApproveIndex].values[key].value"
+                [required]="msg.data[selectedApproveIndex].values[key].required">
+                <mat-option [value]="true">True</mat-option>
+                <mat-option [value]="false">False</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field class="input-full-width" *ngIf="key === 'sandboxReadTaskId'">
+              <mat-label>{{ getKey(key) }}</mat-label>
+              <mat-select [(ngModel)]="msg.data[selectedApproveIndex].values[key].value"
+                [required]="msg.data[selectedApproveIndex].values[key].required"
+                (opened)="onSearchSandbox('','sandboxReadTaskId')"
+                (selectionChange)="onSandboxSelect(msg.data[selectedApproveIndex].values , $event.value, key)">
+                <div class="p-2 option-search-panel sandbox-search-bar">
+                  <input type="text" placeholder="Search List" class="form-control form-control-sm"
+                    (keyup)="onSearchSandbox($event.target.value,'sandboxReadTaskId')">
+                </div>
+                <mat-option *ngFor="let z of filteredSandBoxValues" [value]="z.id">
+                  {{ z.name }}
+                </mat-option>
+                <mat-option *ngIf="filteredSandBoxValues.length === 0" disabled>
+                  No Records Found
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field class="input-full-width" *ngIf="key === 'schema'">
+              <mat-label>{{ getKey(key) }}</mat-label>
+              <mat-select [(ngModel)]="msg.data[selectedApproveIndex].values[key].value"
+                [required]="msg.data[selectedApproveIndex].values[key].required"
+                (opened)="onSearchSandbox('','schema')">
+                <div class="p-2 option-search-panel sandbox-search-bar">
+                  <input type="text" placeholder="Search List" class="form-control form-control-sm"
+                    (keyup)="onSearchSandbox($event.target.value,'schema')">
+                </div>
+                <mat-option *ngFor="let z of filteredDatalakeValues" [value]="z.id"
+                  (onSelectionChange)="onDatalekeSelect(msg.data[selectedApproveIndex].values,z , key,$event)">
+                  {{ z.name }}
+                </mat-option>
+                <mat-option *ngIf="filteredDatalakeValues.length === 0" disabled>
+                  No Records Found
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field class="input-full-width" *ngIf="key === 'dbName'">
+              <mat-label>{{ getKey(key) }}</mat-label>
+              <mat-select [(ngModel)]="msg.data[selectedApproveIndex].values[key].value"
+                [required]="msg.data[selectedApproveIndex].values[key].required"
+                >
+                <div class="p-2 option-search-panel sandbox-search-bar">
+                  <input type="text" placeholder="Search List" class="form-control form-control-sm"
+                    (keyup)="onSearchSandbox($event.target.value,'dbName')">
+                </div>
+                <mat-option *ngFor="let z of dataBaseNameList" [value]="z.id"
+                  (onSelectionChange)="onDatabaseSelect(msg.data[selectedApproveIndex].values,z , key,$event)">
+                  {{ z.name }}
+                </mat-option>
+                <mat-option *ngIf="dataBaseNameList.length === 0" disabled>
+                  No Records Found
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field class="input-full-width" *ngIf="key === 'table'">
+              <mat-label>{{ getKey(key) }}</mat-label>
+              <mat-select [(ngModel)]="msg.data[selectedApproveIndex].values[key].value"
+                [required]="msg.data[selectedApproveIndex].values[key].required" >
+                <div class="p-2 option-search-panel sandbox-search-bar">
+                  <input type="text" placeholder="Search List" class="form-control form-control-sm"
+                    (keyup)="onSearchSandbox($event.target.value,'table')">
+                </div>
+                <mat-option *ngFor="let z of tableList" [value]="z.id"
+                  (onSelectionChange)="onTableSelect(msg.data[selectedApproveIndex].values,z , key,$event)">
+                  {{ z.name }}
+                </mat-option>
+                <mat-option *ngIf="tableList.length === 0" disabled>
+                  No Records Found
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+
+            <mat-form-field class="input-full-width" *ngIf="key === 'customHeader'">
+              <mat-label>{{ getKey(key) }}</mat-label>
+              <input matInput [required]="msg.data[selectedApproveIndex].values[key].required"
+                [(ngModel)]="msg.data[selectedApproveIndex].values[key].value" />
+            </mat-form-field>
+
+            <mat-form-field class="input-full-width" *ngIf="key === 'sandboxReaderTable'">
+              <mat-label>{{ getKey(key) }}</mat-label>
+              <input matInput [required]="msg.data[selectedApproveIndex].values[key].required"
+                [(ngModel)]="msg.data[selectedApproveIndex].values[key].value" disabled />
+            </mat-form-field>
+
+            <mat-form-field class="input-full-width" *ngIf="returnNormalkeys(key)">
+              <mat-label>{{ getKey(key) }}</mat-label>
+              <mat-select disabled [(ngModel)]="msg.data[selectedApproveIndex].values[key].value"
+                [required]="msg.data[selectedApproveIndex].values[key].required">
+                <mat-option
+                  [value]="msg.data[selectedApproveIndex].values[key].value">{{msg.data[selectedApproveIndex].values[key].value}}</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field class="input-full-width" *ngIf="key === 'zone' || key ==='writerZone'">
+              <mat-label>{{ getKey(key) }}</mat-label>
+              <mat-select [(ngModel)]="msg.data[selectedApproveIndex].values[key].value"
+                [required]="msg.data[selectedApproveIndex].values[key].required">
+                <mat-option *ngFor="let z of chartDataTimes" [value]="z.key">
+                  {{ z.value }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field class="input-full-width" *ngIf="key === 'writerSaveMode'">
+              <mat-label>{{ getKey(key) }}</mat-label>
+              <mat-select [(ngModel)]="msg.data[selectedApproveIndex].values[key].value"
+                [required]="msg.data[selectedApproveIndex].values[key].required">
+                <mat-option *ngFor="let z of writerSaveModeValues" [value]="z.key">
+                  {{ z.value }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field class="input-full-width" *ngIf="key === 'compressionCodec'">
+              <mat-label>{{ getKey(key) }}</mat-label>
+              <mat-select [(ngModel)]="msg.data[selectedApproveIndex].values[key].value"
+                [required]="msg.data[selectedApproveIndex].values[key].required">
+                <mat-option *ngFor="let z of compressionCodecValues" [value]="z.key">
+                  {{ z.value }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field class="input-full-width" *ngIf="key === 'gcsSaveMode' || key === 'sandboxWriterSaveMode'">
+              <mat-label>{{ getKey(key) }}</mat-label>
+              <mat-select [(ngModel)]="msg.data[selectedApproveIndex].values[key].value"
+                [required]="msg.data[selectedApproveIndex].values[key].required">
+                <mat-option *ngFor="let z of gcsSaveModeValues" [value]="z.key">
+                  {{ z.value }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field class="input-full-width" *ngIf="key === 'gcsFileFormat'">
+              <mat-label>{{ getKey(key) }}</mat-label>
+              <mat-select [(ngModel)]="msg.data[selectedApproveIndex].values[key].value"
+                [required]="msg.data[selectedApproveIndex].values[key].required">
+                <mat-option *ngFor="let z of gcsFileFormatValues" [value]="z.key">
+                  {{ z.value }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field class="input-full-width" *ngIf="key === 'order'">
+              <mat-label>{{ getKey(key) }}</mat-label>
+              <mat-select [(ngModel)]="msg.data[selectedApproveIndex].values[key].value"
+                [required]="msg.data[selectedApproveIndex].values[key].required">
+                <mat-option *ngFor="let z of orderValues" [value]="z.key">
+                  {{ z.value }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field class="input-full-width" *ngIf="key === 'joinType'">
+              <mat-label>{{ getKey(key) }}</mat-label>
+              <mat-select [(ngModel)]="msg.data[selectedApproveIndex].values[key].value"
+                [required]="msg.data[selectedApproveIndex].values[key].required">
+                <mat-option *ngFor="let z of joinValues" [value]="z.key">
+                  {{ z.value }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field class="input-full-width" *ngIf="key === 'format'">
+              <mat-label>{{ getKey(key) }}</mat-label>
+              <mat-select [(ngModel)]="msg.data[selectedApproveIndex].values[key].value"
+                [required]="msg.data[selectedApproveIndex].values[key].required">
+                <mat-option *ngFor="let z of formatValues" [value]="z.key">
+                  {{ z.value }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field class="input-full-width" *ngIf="key === 'sandboxWriterFileType'">
+              <mat-label>{{ getKey(key) }}</mat-label>
+              <mat-select [(ngModel)]="msg.data[selectedApproveIndex].values[key].value"
+                [required]="msg.data[selectedApproveIndex].values[key].required">
+                <mat-option *ngFor="let z of sandboxWriterFileTypeValues" [value]="z.key">
+                  {{ z.value }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field class="input-full-width" *ngIf="key === 'port'">
+              <mat-label>{{ getKey(key) }}</mat-label>
+              <input matInput type="number" [(ngModel)]="msg.data[selectedApproveIndex].values[key].value"
+                (ngModelChange)="onPortNumberChange($event, msg.data[selectedApproveIndex].values)" />
+            </mat-form-field>
+
+            <mat-form-field class="input-full-width" *ngIf="returnNumberKeys(key)">
+              <mat-label>{{ getKey(key) }}</mat-label>
+              <input matInput type="number" min="1" max="10000"
+                [(ngModel)]="msg.data[selectedApproveIndex].values[key].value"
+                [required]="msg.data[selectedApproveIndex].values[key].required" />
+            </mat-form-field>
+
+            <ng-container *ngIf="key === 'colsToSortWithOrder'">
+              <div class="selected-columns-card mb-3">
+                <div class="card-header">
+                  <span>Columns to sort with order</span>
+                </div>
+                <div class="columns-container">
+                  <div *ngFor="let col of msg.data[selectedApproveIndex].values[key].value; let i = index">
+                    <mat-form-field class="input-full-width">
+                      <mat-label>Sort Key</mat-label>
+                      <input matInput [(ngModel)]="col.sortKey" placeholder="Sort Key">
+                    </mat-form-field>
+
+                    <mat-form-field class="input-full-width">
+                      <mat-label>Order</mat-label>
+                      <mat-select [(ngModel)]="col.order">
+                        <mat-option *ngFor="let val of orderValues" [value]="val.key">
+                          {{ val.value }}
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+
+            <ng-container *ngIf="key === 'dateColumns'">
+              <div class="selected-columns-card mb-3">
+                <div class="card-header">
+                  <span>Columns</span>
+                </div>
+                <div class="columns-container">
+                  <div *ngFor="let col of msg.data[selectedApproveIndex].values[key].value; let i = index">
+                    <mat-form-field class="input-full-width">
+                      <mat-label>Column Name</mat-label>
+                      <input matInput [(ngModel)]="col.columnName" placeholder="Column Name">
+                    </mat-form-field>
+
+                    <mat-form-field class="input-full-width">
+                      <mat-label>Input Format</mat-label>
+                      <input matInput [(ngModel)]="col.inputFormat" placeholder="Input Format">
+                    </mat-form-field>
+
+                    <mat-form-field class="input-full-width">
+                      <mat-label>Output Format</mat-label>
+                      <input matInput [(ngModel)]="col.outputFormat" placeholder="Output Format">
+                    </mat-form-field>
+
+                    <mat-form-field class="input-full-width">
+                      <mat-label>Output Column Name</mat-label>
+                      <input matInput [(ngModel)]="col.outputColumnName" placeholder="Output Column Name">
+                    </mat-form-field>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+
+            <ng-container
+              *ngIf="key === 'filters' || key === 'joinColumns' || key === 'aggregation' || key === 'formula' || key === 'hostAliases'">
+              <div class="selected-columns-card mb-3">
+                <div class="card-header">
+                  <span> {{getKey(key)}} </span>
+                </div>
+                <div class="columns-container">
+                  <div *ngFor="let col of msg.data[selectedApproveIndex].values[key].value; let i = index">
+                    <div *ngFor="let item of col | keyvalue : keyvalueOrder; trackBy: trackByKey">
+                      <mat-form-field *ngIf="item.key !== 'dataType'" class="input-full-width">
+                        <mat-label>{{ item.key }}</mat-label>
+                        <input
+                          [disabled]="item.key === 'operation' || item.key === 'condition' || item.key === 'formulaType' "
+                          matInput [(ngModel)]="col[item.key]" [placeholder]="'Enter ' + item.key">
+                      </mat-form-field>
+                      <mat-form-field *ngIf="item.key === 'dataType'" class="input-full-width">
+                        <mat-label>Column Type</mat-label>
+                        <mat-select [(ngModel)]="item.key">
+                          <mat-option *ngFor="let val of dateValues" [value]="val.key">
+                            {{ val.value }}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+
+            <ng-container *ngIf="selectedColumns(key)">
+              <div class="selected-columns-card mb-3">
+                <div class="card-header">
+                  <span> {{getKey(key)}} </span>
+                </div>
+                <div class="columns-container">
+                  <div *ngFor="let col of msg.data[selectedApproveIndex].values[key].value; let i = index">
+                    <mat-form-field class="input-full-width">
+                      <mat-label>Name</mat-label>
+                      <input matInput [(ngModel)]="col.name" placeholder="Enter Name">
+                    </mat-form-field>
+
+                    <mat-form-field class="input-full-width">
+                      <mat-label>Alias Name</mat-label>
+                      <input matInput [(ngModel)]="col.aliasName" placeholder="Enter aliasName">
+                    </mat-form-field>
+
+                    <mat-form-field class="input-full-width">
+                      <mat-label>Column Type</mat-label>
+                      <mat-select [(ngModel)]="col.colType">
+                        <mat-option *ngFor="let val of dateValues" [value]="val.key">
+                          {{ val.value }}
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+
+            <ng-container *ngIf="partitionKey(key)">
+              <div class="selected-columns-card mb-3">
+                <div class="card-header">
+                  <span> {{getKey(key)}} </span>
+                </div>
+                <div class="columns-container">
+                  <div *ngFor="let col of msg.data[selectedApproveIndex].values[key].value; let i = index">
+                    <mat-form-field class="input-full-width">
+                      <mat-label>Name</mat-label>
+                      <input matInput [(ngModel)]="col.name" placeholder="Enter name">
+                    </mat-form-field>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+
+            <div class="input-full-width d-flex" *ngIf="jsonKeys(key)">
+              <mat-form-field class="input-full-width">
+                <mat-label>{{ getKey(key) }}</mat-label>
+                <input matInput accept=".json" [(ngModel)]="msg.data[selectedApproveIndex].values[key].value"
+                  [required]="msg.data[selectedApproveIndex].values[key].required" placeholder="Enter {{ key }}" />
+              </mat-form-field>
+
+              <div class="w-100 d-flex">
+                <div class="d-flex align-items-center" style="column-gap: 3px;">
+                  <!-- File input -->
+                  <input type="file" id="file-input" #uploadChart accept=".json,application/json"
+                    (change)="onChangeFile($event, key, msg.data[selectedApproveIndex].values)" class="d-none" />
+
+                  <!-- Upload Button -->
+                  <lib-button class="ml-2" buttonType="icon" icon="uploaddata"
+                    mattooltip1="{{ 'pipelineAllData.sameNames.choose_File' | BDBtranslate }}"
+                    (onClick)="uploadClick()">
+                  </lib-button>
+
+                  <!-- View Schema -->
+                  <!-- <lib-button buttonType="icon" icon="eye" *ngIf="msg.data[selectedApproveIndex].values[key] !== '' "
+                    (click)="viewSchema(key, msg.data[selectedApproveIndex].values)">
+                  </lib-button> -->
+
+                  <!-- Remove File -->
+                  <lib-button *ngIf="msg.data[selectedApproveIndex].values[key] !== '' "
+                    (click)="removeFile(msg.data[selectedApproveIndex].values,key)"
+                    mattooltip1="{{ 'pipelineAllData.sameNames.remove_File' | BDBtranslate }}" buttonType="icon"
+                    icon="close">
+                  </lib-button>
+                </div>
+              </div>
+            </div>
+
+            <div class="input-full-width d-flex" *ngIf="threeTypesSupport(key)">
+              <mat-form-field class="input-full-width">
+                <mat-label>{{ getKey(key) }}</mat-label>
+                <input matInput accept=".txt,.csv,.json" [(ngModel)]="msg.data[selectedApproveIndex].values[key].value"
+                  [required]="msg.data[selectedApproveIndex].values[key].required" placeholder="Enter {{ key }}" />
+              </mat-form-field>
+
+              <div class="w-100 d-flex">
+                <div class="d-flex align-items-center" style="column-gap: 3px;">
+                  <!-- File input -->
+                  <input type="file" id="file-input" #uploadChart
+                    accept=".txt,.csv,.json,text/plain,text/csv,application/json"
+                    (change)="onChangeFile($event, key, msg.data[selectedApproveIndex].values)" class="d-none" />
+
+                  <!-- Upload Button -->
+                  <lib-button class="ml-2" buttonType="icon" icon="uploaddata"
+                    mattooltip1="{{ 'pipelineAllData.sameNames.choose_File' | BDBtranslate }}"
+                    (onClick)="uploadClick()">
+                  </lib-button>
+
+                  <!-- View Schema -->
+                  <lib-button buttonType="icon" icon="eye"
+                    *ngIf="msg.data[selectedApproveIndex].values[key].value !== ''"
+                    (click)="viewSchema(key, msg.data[selectedApproveIndex].values)">
+                  </lib-button>
+
+                  <!-- Remove File -->
+                  <lib-button *ngIf="msg.data[selectedApproveIndex].values[key].value !== ''"
+                    (click)="removeFile(msg.data[selectedApproveIndex].values,key)"
+                    mattooltip1="{{ 'pipelineAllData.sameNames.remove_File' | BDBtranslate }}" buttonType="icon"
+                    icon="close">
+                  </lib-button>
+                </div>
+              </div>
+            </div>
+
+            <mat-form-field class="input-full-width" *ngIf="!returnKeys(key)">
+              <mat-label>{{ getKey(key) }}</mat-label>
+              <input matInput [(ngModel)]="msg.data[selectedApproveIndex].values[key].value"
+                [required]="msg.data[selectedApproveIndex].values[key].required" [placeholder]="'Enter ' + key" />
+            </mat-form-field>
+
+          </div>
+        </div>
+        <div class="d-flex justify-content-end">
+          <lib-button classNames="biz-btn-primary"
+            [disabled]="!isAllRequiredFieldsFilled(msg) || selectedApproveIndex === undefined || selectedApproveIndex === null "
+            *ngIf="approvedBtn" (onClick)="approvedBtnJobs(msgBox,msg,msg.sender)">Approved</lib-button>
+        </div>
+      </div>
+
+      <!-- Components  -->
+      <!-- <div *ngIf="msg.sender === 'components'" class="component-card">
+        <mat-form-field class="w-100">
+          <mat-label>Select Component</mat-label>
+          <mat-select [(ngModel)]="selectedComponentIndex">
+            <mat-option *ngFor="let comp of msg.data; let i = index" [value]="i">
+              {{ comp.name }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+        <div class="values">
+          <div *ngFor="let key of getKeys(msg.data[selectedComponentIndex].values)">
+            <mat-form-field class="input-full-width" *ngIf="booleanKeys(key)">
+              <mat-label>{{ key }}</mat-label>
+              <mat-select [(ngModel)]="msg.data[selectedComponentIndex].values[key]">
+                <mat-option [value]="true">True</mat-option>
+                <mat-option [value]="false">False</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field class="input-full-width" *ngIf="returnNormalkeys(key)">
+              <mat-label>{{ key }}</mat-label>
+              <mat-select disabled [(ngModel)]="msg.data[selectedComponentIndex].values[key]">
+                <mat-option
+                  [value]="msg.data[selectedComponentIndex].values[key]">{{msg.data[selectedComponentIndex].values[key]}}</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field class="input-full-width" *ngIf="key === 'zone'">
+              <mat-label>{{ key }}</mat-label>
+              <mat-select [(ngModel)]="msg.data[selectedComponentIndex].values[key]">
+                <mat-option *ngFor="let z of chartDataTimes" [value]="z.key">
+                  {{ z.value }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <ng-container *ngIf="selectedColumns(key)">
+              <div class="selected-columns-card mb-3">
+                <div class="card-header">
+                  <span>Selected Columns</span>
+                </div>
+                <div class="columns-container">
+                  <div *ngFor="let col of msg.data[selectedComponentIndex].values[key]; let i = index">
+                    <mat-form-field class="input-full-width">
+                      <mat-label>Name</mat-label>
+                      <input matInput [(ngModel)]="col.name" placeholder="Enter Name">
+                    </mat-form-field>
+
+                    <mat-form-field class="input-full-width">
+                      <mat-label>Alias Name</mat-label>
+                      <input matInput [(ngModel)]="col.aliasName" placeholder="Enter aliasName">
+                    </mat-form-field>
+
+                    <mat-form-field class="input-full-width">
+                      <mat-label>Column Type</mat-label>
+                      <mat-select [(ngModel)]="col.colType">
+                        <mat-option *ngFor="let val of dateValues" [value]="val.key">
+                          {{ val.value }}
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+
+            <ng-container *ngIf="partitionKey(key)">
+              <div class="selected-columns-card mb-3">
+                <div class="card-header">
+                  <span>Partition Columns</span>
+                </div>
+                <div class="columns-container">
+                  <div *ngFor="let col of msg.data[selectedComponentIndex].values[key]; let i = index">
+                    <mat-form-field class="input-full-width">
+                      <mat-label>Name</mat-label>
+                      <input matInput [(ngModel)]="col.name" placeholder="Enter name">
+                    </mat-form-field>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+            <mat-form-field class="input-full-width" *ngIf="!returnKeys(key)">
+              <mat-label>{{ key }}</mat-label>
+              <input matInput [(ngModel)]="msg.data[selectedComponentIndex].values[key]" placeholder="Enter {{key}}" />
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-end">
+          <lib-button classNames="biz-btn-primary" *ngIf="saveBtn" (onClick)="generateCharts(msg)">Save
+            WorkFlow</lib-button>
+        </div>
+      </div> -->
+    </div>
+  </div>
+
+
+  <div class="chat-input-container" [ngClass]="{ 'multi-line': isMultiLine }">
+    <textarea #msgBox class="chat-textarea" [(ngModel)]="userInput" (paste)="onPaste($event)"
+      (input)="autoResize($event)" (keydown)="onKeyDown($event, msgBox)" placeholder="Type a message..."
+      rows="1"></textarea>
+    <div [ngClass]="!isMultiLine ? 'd-flex' : 'chat-actions'">
+      <!-- <lib-button buttonType="icon" *ngIf="!changeAssistIcon" (onClick)="startListening(msgBox)" icon="voiceAssist"></lib-button>
+      <lib-button buttonType="icon" *ngIf="changeAssistIcon" (onClick)="stopListening(msgBox)" icon="pipeline_stop"></lib-button> -->
+      <lib-button buttonType="icon" (onClick)="sendMessage(msgBox)" icon="enter"></lib-button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,160 @@
+<div class="h-100 w-100 p-12">
+  <mat-progress-bar mode="indeterminate" *ngIf="loader"></mat-progress-bar>
+  <div style="margin-bottom: 1rem;" class="d-flex justify-content-between align-items-center h-32">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0 p-0" style="background: transparent">
+        <li class="breadcrumb-item">
+          Pipeline Overview
+        </li>
+      </ol>
+    </nav>
+    <div class="d-flex align-items-center col-g2">
+      <lib-button (onClick)="closeDrawer()" icon="close" buttonType="icon"></lib-button>
+    </div>
+  </div>
+  <div [style.height]="'calc(100% - 48px)'" class="d-flex">
+    <div class="h-100 w-100">
+      <lib-container>
+        <section class="overflow-auto h-100 pipeline-overview w-100">
+          <div style="padding: 1rem;" *ngIf="pipelineInfo">
+            <h2 class="pipeline-overview-color" [style.color]="themeColor">{{ pipelineInfo.pipelineName }}
+            </h2>
+            <div style="font-size: 13px;"> {{"pipelineAllData.PipelineOverviewComponent.creation_Date" |
+              BDBtranslate }}: {{ pipelineInfo.createDate }}</div>
+          </div>
+          <div *ngIf="dialogData?.image && (hideImageSS || editable)" style="width: 100%;">
+            <div style="width: 100%; display: flex; align-items: center;">
+              <div [style.border-color]="!hideImageSS ? '#dc3545' : '#e7e7e7'"
+                style="margin: 1rem; width: calc(100% - 2rem); height: .5px; border:1px solid #e7e7e7"></div>
+              <div *ngIf="editable">
+                <button mat-icon-button class="editor-btns ml-1"
+                  [class]="hideImageSS ? 'editor-btn-red' : 'editor-btn-blue'" (click)="hideImageSS = !hideImageSS">
+                  <mat-icon *ngIf="!hideImageSS"
+                    mattooltip1=" {{'pipelineAllData.toolTip.add_Image' | BDBtranslate}} ">check</mat-icon>
+                  <mat-icon *ngIf="hideImageSS"
+                    mattooltip1=" {{'pipelineAllData.toolTip.remove_Image' | BDBtranslate}} ">delete</mat-icon>
+                </button>
+              </div>
+            </div>
+            <img [src]="dialogData?.image" style="width: 50%;mix-blend-mode:multiply"
+              [style.margin-top]="dialogData.imageProp.topMargin" [style.margin-left]="dialogData.imageProp.leftMargin"
+              alt="">
+          </div>
+          <div style="margin: 1rem; width: calc(100% - 2rem); height: .5px; border:1px solid #e7e7e7"></div>
+          <div *ngFor="let component of componentData; let i = index"
+            [style.color]="themeColor">
+            <div style="display: flex; align-items: center; background-color: var(--biz-border-color); padding: .5rem;"
+              *ngIf="editable || (!editable && component.showLevel)" id="level_{{ component.level }}">
+              <i [class.text-danger]="!component.showLevel"> {{"pipelineAllData.PipelineOverviewComponent.level" |
+                BDBtranslate }} <span style="font-weight: bold;"> {{ component.level }}
+                </span> . {{"pipelineAllData.PipelineOverviewComponent.parent_Component" | BDBtranslate }} <span
+                  *ngIf="component.level != 0"> : <span style="font-weight: bold;">{{
+                    component.parent }}</span> </span></i>
+              <div style="border: 1px solid #d6d6d6; margin-left: .5rem; flex: 1 auto;height: .5px;"></div>
+              <div *ngIf="editable">
+                <button mat-icon-button class="editor-btns ml-1"
+                  [class]="component.showLevel ? 'editor-btn-red' : 'editor-btn-blue'"
+                  (click)="removeLevelDiv(component.component.componentInstanceId)">
+                  <mat-icon *ngIf="!component.showLevel"
+                    mattooltip1=" {{'pipelineAllData.toolTip.add_Level_Section' | BDBtranslate}} ">check</mat-icon>
+                  <mat-icon *ngIf="component.showLevel"
+                    mattooltip1=" {{'pipelineAllData.toolTip.remove_Level_Section' | BDBtranslate}} ">delete</mat-icon>
+                </button>
+              </div>
+            </div>
+            <div *ngIf="!editable && !component.showLevel && i != 0"
+              style="margin: 1rem 0; width: calc(100% - 2rem); height: .5px; border:1px solid #e7e7e7"></div>
+            <div style="margin-bottom: 1rem;" id="{{ component.component.componentInstanceId }}">
+              <app-summary-component [properties]="properties" [component]="component.component"
+                [isEditable]="editable"></app-summary-component>
+            </div>
+          </div>
+        </section>
+      </lib-container>
+    </div>
+    <!-- <div class="w-25 h-100 border rounded p-2">
+      <div class="h-50 mb-2">
+        <lib-container>
+          <div class="text-center font-bold mb-2" style="height: 32px;">
+            {{"pipelineAllData.PipelineDetailsComponent.components" | BDBtranslate }} </div>
+          <div style="height: calc(100% - 30px - .5rem);overflow: auto;">
+            <div class="comp-list-item" *ngFor="let component of componentData"
+              (click)="scrollToLevel(component.component.componentInstanceId)">
+              <div class="d-flex align-items-center">
+                <img class="mr-1" width="30" height="30" [src]="component.component.icon">
+                <span [style.flex]="1"
+                  class="ml-1 overflow-text">{{component.component.displayName}}</span>
+              </div>
+            </div>
+          </div>
+        </lib-container>
+      </div>
+
+      <div class="h-50">
+        <lib-container>
+          <div class="h-100">
+            <div class="card mb-4" *ngIf="editable">
+              <div class="d-flex justify-content-between align-items-center px-1 mb-2 w-100">
+                <span class="text-secondary"> {{"pipelineAllData.PipelineOverviewComponent.theme_color" | BDBtranslate
+                  }}
+                  :
+                </span>
+                <input type="color" [(ngModel)]="themeColor" />
+              </div>
+              <div class="d-flex justify-content-between align-items-center px-1 mb-2 w-100">
+                <span class="text-secondary"> {{"pipelineAllData.PipelineOverviewComponent.remove_Levels" | BDBtranslate
+                  }}
+                  :
+                </span>
+                <mat-checkbox class="mr-1" color="primary" [(ngModel)]="removeShowLevel"
+                  (ngModelChange)="showLevelAllChange()"></mat-checkbox>
+              </div>
+              <div class="d-flex justify-content-between align-items-center px-1 mb-2 w-100">
+                <div class="text-secondary w-100"> {{"pipelineAllData.PipelineOverviewComponent.icon_height" |
+                  BDBtranslate
+                  }}
+                  :
+                </div>
+                <div class="input-group input-group-sm">
+                  <input type="number" class="form-control" [(ngModel)]="properties.height" aria-label="Small"
+                    aria-describedby="inputGroup-sizing-sm">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text" id="inputGroup-sizing-sm">px</span>
+                  </div>
+                </div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center  mb-2 w-100">
+                <div class="text-secondary w-100"> {{"pipelineAllData.PipelineOverviewComponent.icon_width" |
+                  BDBtranslate
+                  }}
+                  :
+                </div>
+                <div class="input-group input-group-sm">
+                  <input type="number" class="form-control" [(ngModel)]="properties.width" aria-label="Small"
+                    aria-describedby="inputGroup-sizing-sm">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text" id="inputGroup-sizing-sm">px</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="d-flex" style="gap: 16px;">
+              <lib-button classNames="biz-btn-primary" [disabled]="loader || editable" (onClick)="downloadPDF()">
+                {{"pipelineAllData.sameNames.download" | BDBtranslate }}
+              </lib-button>
+              <lib-button classNames="biz-btn-primary" *ngIf="!editable" [disabled]="loader" (onClick)="edit(true)">
+                {{"pipelineAllData.sameNames.edit" | BDBtranslate }}
+              </lib-button>
+              <lib-button classNames="biz-btn-primary" *ngIf="editable" [disabled]="loader" (onClick)="edit(false)">
+                {{"pipelineAllData.sameNames.done" | BDBtranslate }}
+              </lib-button>
+              <lib-button classNames="biz-btn-primary" (onClick)="closeDialog()">
+                {{"pipelineAllData.sameNames.close" | BDBtranslate }} </lib-button>
+            </div>
+          </div>
+        </lib-container>
+      </div>
+
+
+    </div> -->
+  </div>

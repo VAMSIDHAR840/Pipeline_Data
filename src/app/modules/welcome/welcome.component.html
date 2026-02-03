@@ -1,0 +1,67 @@
+<div class="p-3 main-header-container">
+  <div class="top-header  d-flex align-items-center justify-content-between">
+    <div class="d-flex align-items-center justify-content-between col-g3 w-100" style="height: 35rem;">
+      <div class="h-100 co-box-container" [style.width]="'calc((100% - 2rem)/3)'">
+        <div class="d-flex align-items-center justify-content-between px-3" style="height: 50px;">
+          <h6 class="m-0 font-bold"> {{"pipelineAllData.name" | BDBtranslate}} </h6>
+          <button *ngIf="(recentVisited && recentVisited.length)" mat-icon-button class="editor-btns editor-btn-blue"
+            (click)="openCreatePopup()">
+            <mat-icon mattooltip1="{{'pipelineAllData.sameNames.createjob' | BDBtranslate}}">add</mat-icon>
+          </button>
+        </div>
+        <mat-divider></mat-divider>
+        <app-custom-loader [row]="4" [hideTitle]="true" *ngIf="loader"></app-custom-loader>
+        <ng-container *ngIf="!loader">
+          <div class="overflow-auto m-2" style="height: calc(100% - 1rem - 51px);">
+            <div class="px-2 d-flex align-items-center justify-content-between recent_item"
+              *ngFor="let item of recentVisited">
+              <div class="d-flex align-items-center col-g2 mb-2">
+                <div class="avatar-jp"
+                  [style.background]="item.type === 'job' ? 'linear-gradient(45deg, #5029ab, #9d63fb)' : 'linear-gradient(45deg, #b20a4f, #fb4c88)'">
+                  {{item.type === 'job' ? 'J':'P'}}
+                </div>
+                <div>
+                  <div class="">{{item.referencedName}}</div>
+                  <div class="text-secondary font-size-11">{{item.timeOfVisit | relativeTime}}</div>
+                </div>
+              </div>
+              <div class="visibility-button">
+                <button mat-icon-button class="editor-btns editor-btn-blue" (click)="navigatePipelineJob(item)"
+                  [mattooltip1]=" item.type === 'pipeline' ? ('pipelineAllData.sameNames.open_Pipeline' | BDBtranslate )  :  ('pipelineAllData.toolTip.open_Job' | BDBtranslate)">
+                  <mat-icon>visibility</mat-icon>
+                </button>
+              </div>
+            </div>
+            <div class="no-data-container" *ngIf="!recentVisited || !recentVisited.length">
+              <mat-icon class="no-data-icon">search_off</mat-icon>
+              <h2 class="no-data-title">No Data Found</h2>
+              <p class="no-data-message">We couldn't found any recently visited Pipeline or Job.</p>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+      <div class="h-100 co-box-container text-center" style="flex: 1;">
+        <div class="w-100  h-100 p-2">
+          <video class="w-100 h-100" autoplay loop muted [src]="dataPipeline.video"></video>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="p-2 mt-3 co-box-container text-center">
+    <div class="w-100 p-5">
+      <h3 class="h-text-color font-bold">{{ "pipelineAllData.sameNames.welcome" | BDBtranslate }}</h3>
+      <p class="p-text-color font-size-14">{{"pipelineAllData.welcomedesc" | BDBtranslate }}</p>
+    </div>
+  </div>
+  <div class="d-flex flex-wrap align-items-stretch  co-box-container-100 card-container">
+    <div *ngFor="let item of 'pipelineAllData.cards' | BDBtranslate " class="p-0" [style.width]="'calc((100% - 2rem)/3)'">
+      <div class="p-2 item-card co-box-container">
+        <div class="my-2">
+          <img class="rotate-360" [src]="item.img" alt="img">
+        </div>
+        <h5 class="h-text-color px-3 font-bold">{{item.title }}</h5>
+        <p class="p-text-color p-3 font-size-14">{{item.desc }}</p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,5 @@
+.report-color{
+    font-size: 16px;
+    color:var(--biz-btn-primary-color);
+    font-weight: 700;
+}

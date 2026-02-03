@@ -1,0 +1,163 @@
+<div class="h-100 w-100 overflow-auto font-size-12">
+    <div class="detail-card" *ngIf="pipeline">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <strong>{{"pipelineAllData.PipelineDetailsComponent.pipeline_Details" | BDBtranslate }}</strong>
+        </div>
+        <ul class="list-group">
+            <div class="d-flex justify-content-between p-65rem align-items-center">
+                <div class="mr-4">Name </div>
+                <div class="text-right" [style.font-weight]="600">{{pipeline.pipelineDefinition.name}}
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between p-65rem align-items-center">
+                <div class="mr-4">Pipeline Id </div>
+                <div class="text-right" [style.font-weight]="600">{{pipeline.pipelineId}}
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between p-65rem align-items-center">
+                <div class="mr-4">{{"pipelineAllData.PipelineDetailsComponent.components" | BDBtranslate }} </div>
+                <div class="text-right" [style.font-weight]="600">{{ pipeline?.components.length > 0 ?
+                    pipeline?.components.length :
+                    "-" }}
+                </div>
+            </div>
+            <div class="d-flex justify-content-between p-65rem align-items-center">
+                <div class="mr-4">{{"pipelineAllData.JobDetailsComponent.created" | BDBtranslate }} </div>
+                <div class="d-flex flex-column align-items-end">
+                    <div [style.font-weight]="600"> {{pipeline?._createdUser || '-'}}</div>
+                    <div class="font-size-11">{{ pipeline?.createdOn | etcUTCDate : "medium" || "-" }}</div>
+                </div>
+            </div>
+            <div class="d-flex justify-content-between p-65rem align-items-center">
+                <div class="mr-4">{{"pipelineAllData.JobDetailsComponent.updated" | BDBtranslate }} </div>
+                <div class="d-flex flex-column align-items-end">
+                    <div [style.font-weight]="600">{{pipeline?._updateUser?.fullName || '-'}} </div>
+                    <div class="font-size-11">{{ pipeline?.updatedOn | etcUTCDate : "medium" || "-" }}</div>
+                </div>
+            </div>
+            <div class="d-flex justify-content-between p-65rem align-items-center">
+                <div class="mr-4">{{"pipelineAllData.MonitoringComponent.last_Activated" | BDBtranslate }} </div>
+                <div class="d-flex flex-column align-items-end">
+                    <div [style.font-weight]="600">{{pipeline?._lastActivated?.fullName || '-'}} </div>
+                    <div class="font-size-11">{{ pipeline?.lastActionLog?.lastActivatedOn | etcUTCDate : "medium" ||
+                        "-" }}</div>
+                </div>
+            </div>
+            <div class="d-flex justify-content-between p-65rem align-items-center">
+                <div class="mr-4">{{"pipelineAllData.MonitoringComponent.last_Deactivated" | BDBtranslate }} </div>
+                <div class="d-flex flex-column align-items-end">
+                    <div [style.font-weight]="600">{{pipeline?._lastDeactivated?.fullName || '-'}} </div>
+                    <div class="font-size-11">{{ pipeline?.lastActionLog?.lastDeactivatedOn | etcUTCDate : "medium"
+                        || "-" }}</div>
+                </div>
+            </div>
+            <div class="d-flex justify-content-between p-65rem align-items-center">
+                <div class="mr-4">{{"pipelineAllData.sameNames.description" | BDBtranslate }} </div>
+                <div class="text-right">{{ pipeline?.pipelineDefinition.desc || '-' }}
+                </div>
+            </div>
+        </ul>
+    </div>
+    <div class="detail-card">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <strong>{{"pipelineAllData.PipelineDetailsComponent.total_Component_Config" | BDBtranslate }}</strong>
+        </div>
+        <ul class="list-group" *ngIf="pipeline">
+            <div class="d-flex justify-content-between p-65rem align-items-center">
+                <div class="mr-4"> {{"pipelineAllData.JobDetailsComponent.total_Allocated_Max_CPU" | BDBtranslate }}
+                </div>
+                <div class="text-right" [style.font-weight]="600">
+                    <span *ngIf="!loaderConfig">{{totalConfig?.totalCpuLimit ?
+                        (totalConfig?.totalCpuLimit.toFixed(2) +' Core') :
+                        '--'}} </span>
+                    <mat-spinner class="ml-2" *ngIf="loaderConfig" [diameter]="20"></mat-spinner>
+                </div>
+            </div>
+            <div class="d-flex justify-content-between p-65rem align-items-center">
+                <div class="mr-4"> {{"pipelineAllData.JobDetailsComponent.total_Allocated_Min_CPU" | BDBtranslate }}
+                </div>
+                <div class="text-right" [style.font-weight]="600">
+                    <span *ngIf="!loaderConfig">{{totalConfig?.totalCpuUsed ?
+                        (totalConfig?.totalCpuUsed.toFixed(2)+' Core') :
+                        '--'}} </span>
+                    <mat-spinner class="ml-2" *ngIf="loaderConfig" [diameter]="20"></mat-spinner>
+                </div>
+            </div>
+            <div class="d-flex justify-content-between p-65rem align-items-center">
+                <div class="mr-4"> {{"pipelineAllData.JobDetailsComponent.total_Allocated_Max_Memory" | BDBtranslate
+                    }} </div>
+                <div class="text-right" [style.font-weight]="600">
+                    <span *ngIf="!loaderConfig">{{totalConfig?.totalMomoryLimit ?
+                        totalConfig?.totalMomoryLimit+' MB'
+                        : '--'}}</span>
+                    <mat-spinner class="ml-2" *ngIf="loaderConfig" [diameter]="20"></mat-spinner>
+                </div>
+            </div>
+            <div class="d-flex justify-content-between p-65rem align-items-center">
+                <div class="mr-4"> {{"pipelineAllData.JobDetailsComponent.total_Allocated_Min_Memory" | BDBtranslate
+                    }} </div>
+                <div class="text-right" [style.font-weight]="600">
+                    <span *ngIf="!loaderConfig">{{totalConfig?.totalMemoryUsed ?
+                        totalConfig?.totalMemoryUsed+' MB' :
+                        '--'}}</span>
+                    <mat-spinner class="ml-2" *ngIf="loaderConfig" [diameter]="20"></mat-spinner>
+                </div>
+            </div>
+        </ul>
+    </div>
+    <div class="detail-card">
+        <ul class="list-group">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <strong>{{"pipelineAllData.PipelineDetailsComponent.failed_and_Ignored_components" | BDBtranslate
+                    }}</strong>
+            </div>
+            <div class="h-100 d-flex align-items-center justify-content-center" [style.color]="'#acacac'"
+                *ngIf="!pipeline?.failedComponents?.length && !pipeline?.ignoredComponents?.length">
+                {{"pipelineAllData.sameNames.no_Failed_and_Ignored_Components_Found" | BDBtranslate }}
+            </div>
+            <div class="pb-2 d-flex justify-content-between" *ngIf="pipeline?.failedComponents?.length">
+                <mat-accordion class="w-100">
+                    <mat-expansion-panel [style.border]="'1px solid red'">
+                        <mat-expansion-panel-header [style.height]="'40px'">
+                            <mat-panel-title class="text-danger">
+                                {{"pipelineAllData.PipelineDetailsComponent.failed_Components" | BDBtranslate }}
+                            </mat-panel-title>
+                        </mat-expansion-panel-header>
+                        <ul class="list-group">
+                            <li class="list-group-item" *ngFor="let item of pipeline?.failedComponents">
+                                {{item.displayName}}</li>
+                        </ul>
+                    </mat-expansion-panel>
+                </mat-accordion>
+                <button mat-icon-button color="warn"
+                    mattooltip1=" {{'pipelineAllData.toolTip.ignore_Failure_Components' | BDBtranslate }} "
+                    (click)="ignoreFailureComponents()">
+                    <mat-icon>report_off</mat-icon>
+                </button>
+            </div>
+            <div class="pb-2 d-flex justify-content-between" *ngIf="pipeline?.ignoredComponents?.length">
+                <mat-accordion class="w-100">
+                    <mat-expansion-panel [style.border]="'1px solid orange'">
+                        <mat-expansion-panel-header>
+                            <mat-panel-title class="text-warning">
+                                {{"pipelineAllData.PipelineDetailsComponent.ignored_Components" | BDBtranslate }}
+                            </mat-panel-title>
+                        </mat-expansion-panel-header>
+                        <ul class="list-group">
+                            <li class="list-group-item" *ngFor="let item of pipeline?.ignoredComponents">
+                                {{item.displayName}}</li>
+                        </ul>
+                    </mat-expansion-panel>
+                </mat-accordion>
+                <button mat-icon-button color="accent"
+                    mattooltip1="{{'pipelineAllData.toolTip.pipeline_Ignored_Component_History' | BDBtranslate }}"
+                    (click)="pipelineAlertHistory()">
+                    <mat-icon>report</mat-icon>
+                </button>
+            </div>
+        </ul>
+
+    </div>
+</div>

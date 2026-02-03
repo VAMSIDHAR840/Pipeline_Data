@@ -1,0 +1,705 @@
+<div class="position-relative h-100">
+  <div
+    class="box-top box-top-align"
+    [style.width]="boxWidth18 + 'rem'"
+    *ngIf="!loaderSpinner && jobInfo"
+  >
+    <lib-container class="editor-container h-100 w-100">
+      <div
+        class="d-flex align-items-center justify-content-between px-2 h-100 col-g3"
+      >
+        <lib-custom-icon name="jobs"></lib-custom-icon>
+        <div class="d-flex align-items-center">
+          <span
+            *ngIf="
+              jobInfo &&
+              (jobInfo?.isRunning == true || jobInfo?.isRunning == false)
+            "
+            class="{{ isJobRunning ? 'ya-green-bulb' : 'ya-red-bulb' }}"
+          ></span>
+          <span class="w-100 overflow-hidden">
+            <span *ngIf="jobName.length > 22" [mattooltip1]="jobName"
+              >{{ jobName | slice : 0 : 22 }}...
+            </span>
+            <span *ngIf="22 >= jobName.length">{{ jobName }}</span>
+          </span>
+        </div>
+        <!-- <button (click)="editJob(jobInfo?.isRunning ? 'View' : 'Edit')" mat-icon-button
+                    class="editor-btns editor-btn-blue">
+                    <mat-icon *ngIf="!jobInfo?.isRunning"
+                        mattooltip1="{{ 'pipelineAllData.sameNames.edit' | BDBtranslate }}  ">
+                        edit </mat-icon>
+                    <mat-icon *ngIf="jobInfo?.isRunning"
+                        mattooltip1="{{ 'pipelineAllData.sameNames.view' | BDBtranslate }}  ">
+                        visibility </mat-icon>
+                </button> -->
+        <lib-button
+          *ngIf="!jobInfo?.isRunning"
+          icon="edit"
+          buttonType="icon"
+          mattooltip1="{{ 'pipelineAllData.sameNames.edit' | BDBtranslate }}  "
+          (onClick)="editJob('Edit')"
+        ></lib-button>
+        <lib-button
+          *ngIf="jobInfo?.isRunning"
+          icon="eye"
+          buttonType="icon"
+          mattooltip1="{{ 'pipelineAllData.sameNames.view' | BDBtranslate }}  "
+          (onClick)="editJob('View')"
+        ></lib-button>
+      </div>
+      <!-- <img class="h-100 rounded" src="assets/images/create-popup/job.svg" alt="">
+            <span class="ya-process">
+                <span *ngIf="(jobInfo && (jobInfo?.isRunning == true || jobInfo?.isRunning == false))"
+                    class="{{isJobRunning ? 'ya-green-bulb' : 'ya-red-bulb'}}"></span>
+            </span>
+            <span class="w-100 editor-name-container font-size-15 overflow-hidden">
+                <span *ngIf="jobName.length > 22" [mattooltip1]="jobName">{{jobName | slice:0:22}}... </span>
+                <span *ngIf="22 >= jobName.length">{{jobName}}</span>
+            </span>
+            <button (click)="editJob(jobInfo?.isRunning ? 'View' : 'Edit')" mat-icon-button
+                class="editor-btns editor-btn-blue">
+                <mat-icon *ngIf="!jobInfo?.isRunning"
+                    mattooltip1="{{ 'pipelineAllData.sameNames.edit' | BDBtranslate }}  ">
+                    edit </mat-icon>
+                <mat-icon *ngIf="jobInfo?.isRunning"
+                    mattooltip1="{{ 'pipelineAllData.sameNames.view' | BDBtranslate }}  ">
+                    visibility </mat-icon>
+            </button> -->
+    </lib-container>
+  </div>
+  <!-- [@jobBtnExpantion]="buttonsToggle" -->
+  <div
+    class="box-top box-top-align box-top-2"
+    [ngStyle]="{ right: navigatorLan === 'ar' ? '19rem' : '1rem' }"
+  >
+    <lib-container class="editor-container h-100 w-100">
+      <div class="d-flex align-items-center col-g1">
+        <ng-container *ngIf="!loaderSpinner && jobInfo">
+          <!-- <button *ngIf="jobInfo && jobInfo.jobsBaseInfoId === 'jobBaseInfo_16717008130934126'" mat-icon-button
+                    class="editor-btns editor-btn-blue" (click)="toggleOptions()" mat-icon-button>
+                    <mat-icon mattooltip1=" {{ 'pipelineAllData.sameNames.hide_options' | BDBtranslate }} "
+                        *ngIf="buttonsToggle === 'open'">chevron_right</mat-icon>
+                    <mat-icon mattooltip1=" {{ 'pipelineAllData.sameNames.show_options' | BDBtranslate }} "
+                        *ngIf="buttonsToggle === 'closed'">chevron_left</mat-icon>
+                </button> -->
+
+          <!-- <ng-container *ngIf="optionTogglerActive"> -->
+          <lib-button
+            icon="pipeline_zoomin"
+            buttonType="icon"
+            mattooltip1=" {{
+              'pipelineAllData.sameNames.zoom_In' | BDBtranslate
+            }} "
+            (onClick)="zoomIn($event)"
+          ></lib-button>
+          <!-- <button mat-icon-button class="editor-btns editor-btn-blue" (click)="zoomIn($event)">
+                        <mat-icon
+                            mattooltip1=" {{ 'pipelineAllData.sameNames.zoom_In' | BDBtranslate }} ">zoom_in</mat-icon>
+                    </button> -->
+          <span class="font-size-14">{{
+            possibleZooms[currentZoom] * 100 + "%"
+          }}</span>
+
+          <lib-button
+            icon="pipeline_zoomOut"
+            buttonType="icon"
+            mattooltip1=" {{
+              'pipelineAllData.sameNames.zoom_Out' | BDBtranslate
+            }} "
+            (onClick)="zoomOut($event)"
+          ></lib-button>
+          <!-- <button mat-icon-button class="editor-btns editor-btn-blue" (click)="zoomOut($event)">
+                        <mat-icon
+                            mattooltip1=" {{ 'pipelineAllData.sameNames.zoom_Out' | BDBtranslate }} ">zoom_out</mat-icon>
+                    </button> -->
+
+          <lib-button
+            *ngIf="!fullScreenFlag"
+            icon="maximize"
+            buttonType="icon"
+            mattooltip1=" {{
+              'pipelineAllData.sameNames.full_Screen' | BDBtranslate
+            }} "
+            (onClick)="viewFullScreen()"
+          ></lib-button>
+
+          <lib-button
+            *ngIf="fullScreenFlag"
+            icon="minimize"
+            buttonType="icon"
+            mattooltip1=" {{
+              'pipelineAllData.sameNames.restore' | BDBtranslate
+            }} "
+            (onClick)="exitFullScreen()"
+          ></lib-button>
+
+          <!-- <button mat-icon-button class="editor-btns editor-btn-blue"
+                    (click)="!fullScreenFlag ? viewFullScreen() : exitFullScreen()">
+                    <mat-icon *ngIf="!fullScreenFlag"
+                        mattooltip1=" {{ 'pipelineAllData.sameNames.full_Screen' | BDBtranslate }} "
+                        aria-label="View full screen">fullscreen</mat-icon>
+                    <mat-icon *ngIf="fullScreenFlag"
+                        mattooltip1=" {{ 'pipelineAllData.sameNames.restore' | BDBtranslate }}"
+                        aria-label="View full screen">fullscreen_exit</mat-icon>
+                </button> -->
+          <lib-button
+            icon="pipeline_alignments"
+            buttonType="icon"
+            mattooltip1=" {{
+              'pipelineAllData.sameNames.format_Flowchart' | BDBtranslate
+            }} "
+            (onClick)="formatJobFlowchart()"
+          ></lib-button>
+
+          <!-- <button *ngIf="jobInfo && jobInfo.jobsBaseInfoId === 'jobBaseInfo_16717008130934126'" mat-icon-button
+                    class="editor-btns editor-btn-blue" (click)="formatJobFlowchart()">
+                    <mat-icon
+                        mattooltip1=" {{ 'pipelineAllData.sameNames.format_Flowchart' | BDBtranslate }} ">format_align_center</mat-icon>
+                </button> -->
+          <lib-button
+            *ngIf="
+              jobInfo &&
+              jobInfo.jobsBaseInfoId === 'jobBaseInfo_16717008130934126'
+            "
+            [disabled]="jobInfo.isShared || jobInfo.isRunning"
+            icon="pipeline_trash"
+            iconColor="danger"
+            buttonType="icon"
+            mattooltip1=" {{
+              'pipelineAllData.toolTip.delete_Job' | BDBtranslate
+            }} "
+            (onClick)="deleteJob()"
+          ></lib-button>
+
+          <lib-button
+            *ngIf="
+              jobInfo &&
+              jobInfo.jobsBaseInfoId !== 'jobBaseInfo_16717008130934126'
+            "
+            [disabled]="jobInfo?.isShared || jobInfo?.isRunning"
+            iconColor="danger"
+            (onClick)="deleteJob()"
+            icon="pipeline_trash"
+            buttonType="icon"
+            mattooltip1=" {{
+              'pipelineAllData.toolTip.delete_Job' | BDBtranslate
+            }} "
+          ></lib-button>
+
+          <!-- <button mat-icon-button class="editor-btns editor-btn-red"
+                    *ngIf="jobInfo && jobInfo.jobsBaseInfoId === 'jobBaseInfo_16717008130934126'"
+                    [disabled]="jobInfo?.isShared || jobInfo?.isRunning" (click)="deleteJob()">
+                    <mat-icon
+                        mattooltip1=" {{ 'pipelineAllData.toolTip.delete_Job' | BDBtranslate }} ">delete</mat-icon>
+                </button> -->
+
+          <!-- <button mat-icon-button class="editor-btns editor-btn-red"
+                        *ngIf="jobInfo && jobInfo.jobsBaseInfoId !== 'jobBaseInfo_16717008130934126'"
+                        [disabled]="jobInfo?.isShared || jobInfo?.isRunning" (click)="deleteJob()">
+                        <mat-icon
+                            mattooltip1=" {{ 'pipelineAllData.toolTip.delete_Job' | BDBtranslate }} ">delete</mat-icon>
+                    </button> -->
+          <lib-button
+            icon="pipeline_pull"
+            buttonType="icon"
+            mattooltip1="Push & Pull Job"
+            *ngIf="jobInfo"
+            [disabled]="jobInfo?.isRunning"
+            (click)="pushIntoVCS()"
+          >
+          </lib-button>
+          <!-- <button mat-icon-button class="editor-btns editor-btn-blue" *ngIf="jobInfo"
+                        [disabled]="jobInfo?.isRunning" (click)="pushIntoVCS()">
+                        <mat-icon
+                            mattooltip1=" {{ 'pipelineAllData.toolTip.push_Job' | BDBtranslate }}">call_made</mat-icon>
+                    </button> -->
+          <!-- <button *ngIf="jobInfo" [disabled]="jobInfo?.isRunning || !jobVersion?.isNewerVersionAvailable"
+                        [matMenuTriggerFor]="menu" #menuTrigger="matMenuTrigger" (mouseenter)="mouseEnter()"
+                        (mouseleave)="mouseLeave()" mat-icon-button class="editor-btns editor-btn-blue"
+                        (click)="updateJobVersion()">
+                        <mat-icon [class.notification]="jobVersion?.isNewerVersionAvailable"
+                            style="transform: rotate(180deg);">system_update</mat-icon>
+                    </button> -->
+          <lib-button
+            buttonType="icon"
+            icon="pipeline_download"
+            *ngIf="jobInfo"
+            [disabled]="
+              jobInfo?.isRunning || !jobVersion?.isNewerVersionAvailable
+            "
+            [matMenuTriggerFor]="menu"
+            #menuTrigger="matMenuTrigger"
+            (mouseenter)="mouseEnter()"
+            (mouseleave)="mouseLeave()"
+            [class.notification-message]="jobVersion?.isNewerVersionAvailable"
+            style="transform: rotate(180deg)"
+            (onClick)="updateJobVersion()"
+          ></lib-button>
+          <mat-menu #menu="matMenu" [hasBackdrop]="false" xPosition="before">
+            <div
+              class="font-size-12 mx-2 text-center"
+              (mouseenter)="mouseEnterMenu()"
+              (mouseleave)="mouseLeave()"
+            >
+              <div
+                *ngIf="
+                  !jobVersion?.isNewerVersionAvailable;
+                  else noVersionUpdate
+                "
+                class="alert alert-success p-1 mb-1"
+                role="alert"
+              >
+                {{
+                  "pipelineAllData.JobEditorComponent.job_is_up_to_date_no_updates_available"
+                    | BDBtranslate
+                }}
+              </div>
+              <ng-template #noVersionUpdate>
+                <div class="alert alert-warning p-1 mb-1" role="alert">
+                  {{
+                    "pipelineAllData.JobEditorComponent.new_version_available_to_update"
+                      | BDBtranslate
+                  }}
+                </div>
+              </ng-template>
+              <div
+                class="text-secondary mt-1"
+                *ngIf="jobVersion?.currentVersion"
+              >
+                {{
+                  "pipelineAllData.JobEditorComponent.current_Version"
+                    | BDBtranslate
+                }}
+                -
+                <strong>{{ jobVersion?.currentVersion }}</strong>
+              </div>
+              <div
+                class="text-secondary mt-2"
+                *ngIf="jobVersion?.latestVersion"
+              >
+                {{
+                  "pipelineAllData.JobEditorComponent.latest_Version"
+                    | BDBtranslate
+                }}
+                -
+                <strong>{{ jobVersion?.latestVersion }}</strong>
+              </div>
+            </div>
+          </mat-menu>
+          <lib-button
+            mattooltip1=" {{
+              'pipelineAllData.toolTip.log_Panel' | BDBtranslate
+            }} "
+            icon="pipeline_message"
+            buttonType="icon"
+            *ngIf="jobInfo"
+            (onClick)="openCloseRightPanel()"
+          >
+            <!-- <mat-icon
+                            >speaker_notes</mat-icon> -->
+          </lib-button>
+          <lib-button
+            *ngIf="jobInfo"
+            (onClick)="gotoMonitoring()"
+            icon="pipeline_moniter"
+            mattooltip1=" {{
+              'pipelineAllData.sameNames.job_Monitoring' | BDBtranslate
+            }} "
+            buttonType="icon"
+          ></lib-button>
+          <!-- <button mat-icon-button class="editor-btns editor-btn-blue" *ngIf="jobInfo"
+                        (click)="gotoMonitoring()">
+                        <mat-icon
+                            mattooltip1=" {{ 'pipelineAllData.sameNames.job_Monitoring' | BDBtranslate }} ">assessment</mat-icon>
+                    </button> -->
+          <!-- <button *ngIf="jobInfo && jobInfo?.jobsBaseInfoId === 'jobBaseInfo_16717008130934126'"
+                        [disabled]="(jobInfo?.isRunning && !jobInfo?.isPreviewModeEnabled) || disableSaveButton()"
+                        mat-icon-button (click)="previewMode()" class="editor-btns"
+                        [class]="jobInfo?.isPreviewModeEnabled ? 'editor-btn-red' : 'editor-btn-green'">
+                        <mat-icon mattooltip1=" {{ 'pipelineAllData.toolTip.stop_Development_mode' | BDBtranslate }} "
+                            *ngIf="jobInfo?.isPreviewModeEnabled"> stop </mat-icon>
+                        <mat-icon mattooltip1=" {{ 'pipelineAllData.toolTip.development_mode' | BDBtranslate }} "
+                            *ngIf="!jobInfo?.isPreviewModeEnabled"> bug_report </mat-icon>
+                    </button> -->
+          <lib-button
+            *ngIf="
+              jobInfo &&
+              jobInfo?.jobsBaseInfoId === 'jobBaseInfo_16717008130934126' &&
+              !jobInfo?.isPreviewModeEnabled
+            "
+            [disabled]="
+              (jobInfo?.isRunning && !jobInfo?.isPreviewModeEnabled) ||
+              disableSaveButton()
+            "
+            icon="pipeline_deployment"
+            mattooltip1=" {{
+              'pipelineAllData.toolTip.development_mode' | BDBtranslate
+            }} "
+            buttonType="icon"
+            (click)="previewMode()"
+          ></lib-button>
+          <lib-button
+            *ngIf="
+              jobInfo &&
+              jobInfo?.jobsBaseInfoId === 'jobBaseInfo_16717008130934126' &&
+              jobInfo?.isPreviewModeEnabled
+            "
+            [disabled]="
+              (jobInfo?.isRunning && !jobInfo?.isPreviewModeEnabled) ||
+              disableSaveButton()
+            "
+            icon="pipeline_stop"
+            mattooltip1=" {{
+              'pipelineAllData.toolTip.stop_Development_mode' | BDBtranslate
+            }} "
+            buttonType="icon"
+            (click)="previewMode()"
+          ></lib-button>
+          <!-- <button *ngIf="jobInfo"
+                        [disabled]="jobInfo?.isPreviewModeEnabled || disableSaveButton() || updateActivateLoader"
+                        mat-icon-button class="editor-btns"
+                        [class]="(jobInfo?.isRunning && !jobInfo?.isPreviewModeEnabled) ? 'editor-btn-red' : 'editor-btn-green'"
+                        (click)="activateOrDeactivateJob()">
+                        <mat-icon mattooltip1=" {{ 'pipelineAllData.toolTip.deactivate_Job' | BDBtranslate }} "
+                            *ngIf="jobInfo?.isRunning && !jobInfo?.isPreviewModeEnabled">
+                            pause</mat-icon>
+                        <mat-icon mattooltip1=" {{ 'pipelineAllData.toolTip.activate_Job' | BDBtranslate }}"
+                            *ngIf="!jobInfo?.isRunning && !jobInfo?.isPreviewModeEnabled">
+                            play_arrow</mat-icon>
+                        <mat-icon mattooltip1=" {{ 'pipelineAllData.toolTip.activate_Job' | BDBtranslate }}"
+                            *ngIf="jobInfo?.isRunning && jobInfo?.isPreviewModeEnabled">
+                            play_arrow</mat-icon>
+                    </button> -->
+          <lib-button
+            icon="pipeline_pause"
+            iconColor="danger"
+            (onClick)="activateOrDeactivateJob()"
+            mattooltip1=" {{
+              'pipelineAllData.toolTip.deactivate_Job' | BDBtranslate
+            }} "
+            buttonType="icon"
+            [disabled]="
+              jobInfo?.isPreviewModeEnabled ||
+              disableSaveButton() ||
+              updateActivateLoader
+            "
+            *ngIf="
+              jobInfo && jobInfo?.isRunning && !jobInfo?.isPreviewModeEnabled
+            "
+          >
+          </lib-button>
+          <lib-button
+            icon="pipeline_play"
+            iconColor="success"
+            (onClick)="activateOrDeactivateJob()"
+            mattooltip1=" {{
+              'pipelineAllData.toolTip.activate_Job' | BDBtranslate
+            }}"
+            buttonType="icon"
+            [disabled]="
+              jobInfo?.isPreviewModeEnabled ||
+              disableSaveButton() ||
+              updateActivateLoader
+            "
+            *ngIf="!jobInfo?.isRunning && !jobInfo?.isPreviewModeEnabled"
+          >
+          </lib-button>
+          <lib-button
+            icon="pipeline_play"
+            iconColor="success"
+            (onClick)="activateOrDeactivateJob()"
+            mattooltip1=" {{
+              'pipelineAllData.toolTip.activate_Job' | BDBtranslate
+            }}"
+            buttonType="icon"
+            [disabled]="
+              jobInfo?.isPreviewModeEnabled ||
+              disableSaveButton() ||
+              updateActivateLoader
+            "
+            *ngIf="jobInfo?.isRunning && jobInfo?.isPreviewModeEnabled"
+          >
+          </lib-button>
+          <!-- <button *ngIf="jobInfo" [disabled]="saveJobFlag || disableSaveButton()" mat-icon-button
+                        class="editor-btns editor-btn-biz" (click)="updateJob()">
+                        <mat-icon
+                            mattooltip1=" {{ 'pipelineAllData.toolTip.update_Job' | BDBtranslate }}  ">save</mat-icon>
+                    </button> -->
+          <lib-button
+            buttonType="icon"
+            icon="pipeline_save"
+            *ngIf="jobInfo"
+            [disabled]="saveJobFlag || disableSaveButton()"
+            (click)="updateJob()"
+            mattooltip1=" {{
+              'pipelineAllData.toolTip.update_Job' | BDBtranslate
+            }}  "
+          ></lib-button>
+          <lib-button *ngIf="jobInfo?.jobsBaseInfoId === 'jobBaseInfo_16717008130934126'" buttonType="icon" icon="genai" (click)="openCloseChatpanel()"></lib-button>
+        </ng-container>
+      </div>
+    </lib-container>
+    <lib-container
+      *ngIf="jobInfo?.jobsBaseInfoId === 'jobBaseInfo_16717008130934126'"
+      class="editor-container job-editor-container-create-btn h-100 w-100 ml-2"
+    >
+      <lib-button
+        icon="add"
+        buttonType="icon"
+        mattooltip1="Add Tasks"
+        (onClick)="toggleJobPanel()"
+      ></lib-button>
+    </lib-container>
+  </div>
+
+  <div
+    [ngStyle]="
+      navigatorLan === 'ar'
+        ? { right: '0px', left: 'auto', 'border-radius': '10px 0 0 10px' }
+        : { left: '0px', right: 'auto', 'border-radius': '0 10px 10px 0' }
+    "
+    class="box-top box-top-align box-top-1"
+    *ngIf="
+      (!loaderSpinner || !jobInfo) &&
+      jobInfo?.jobsBaseInfoId === 'jobBaseInfo_16717008130934126' &&
+      showOpenTaskPanel
+    "
+  >
+    <button
+      mat-icon-button
+      (click)="openCloseCompPanel()"
+      [ngClass]="
+        navigatorLan === 'ar'
+          ? 'editor-btn-collapse-rev'
+          : 'editor-btn-collapse'
+      "
+      class="editor-btns"
+    >
+      <mat-icon
+        mattooltip1=" {{
+          'pipelineAllData.toolTip.show_Tasks' | BDBtranslate
+        }} "
+        >last_page</mat-icon
+      >
+    </button>
+  </div>
+
+  <!-- <div class="box-top box-top-5" [ngStyle]="taskPanelStyle" [@LtoRDrawerAnimation]="taskPanel"
+        *ngIf="!loaderSpinner && jobInfo?.jobsBaseInfoId === 'jobBaseInfo_16717008130934126' && jobInfo">
+        <form class="task-form">
+            <div class="d-flex align-items-center">
+                <div class="input-group input-group-sm search-container">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text" id="inputGroup-sizing-sm"><mat-icon
+                                class="search-icon">search</mat-icon></span>
+                    </div>
+                    <input type="text" class="form-control" aria-label="Small" aria-describedby="inputGroup-sizing-sm"
+                        [formControl]="searchTask" (keyup)="keyUp.next($event)"
+                        placeholder="{{'pipelineAllData.placeHolder.search_Task' | BDBtranslate }}" name="search"
+                        [matAutocomplete]="auto">
+                </div>
+                <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete" (optionSelected)="findTask($event)">
+                    <mat-option *ngFor="let option of searchOptions" [value]="option">
+                        {{option}}
+                    </mat-option>
+                </mat-autocomplete>
+                <button mat-icon-button (click)="openCloseCompPanel(); propPannelWidth()"
+                    class="editor-btns editor-btn-collapse ml-1">
+                    <mat-icon
+                        mattooltip1="{{ 'pipelineAllData.toolTip.close_Tasks' | BDBtranslate }}  ">first_page</mat-icon>
+                </button>
+            </div>
+        </form>
+        <div class="px-2 py-1 font-size-14 bizvizColor">
+            <mat-slide-toggle color="primary" [(ngModel)]="autoConnectComponent"> {{
+                "pipelineAllData.JobEditorComponent.auto_connect_task_on_drag" | BDBtranslate }}</mat-slide-toggle>
+        </div>
+        <div class="task_list_container" [style.height]="'calc(100% - 70px)'">
+            <app-task-list-expansion [data]="systemTasks" [autoConnectComponent]="autoConnectComponent"
+                [error]="'Loading Tasks!'"></app-task-list-expansion>
+        </div>
+    </div> -->
+
+  <div
+    class="box-top box-top-6"
+    [ngStyle]="rightPanelStyle"
+    [@RtoLDrawerAnimation]="rightPanel"
+    *ngIf="!loaderSpinner"
+  >
+    <lib-container class="editor-container h-100 w-100">
+      <ng-container
+        *ngIf="
+          (jobPanel &&
+          !loaderSpinner &&
+          jobInfo?.jobsBaseInfoId === 'jobBaseInfo_16717008130934126' &&
+          jobInfo)
+        "
+      >
+        <div>
+          <div class="d-flex justify-content-end mb-2">
+            <lib-button
+              (onClick)="toggleJobPanel()"
+              buttonType="icon"
+              icon="close"
+            ></lib-button>
+          </div>
+        <div [style.width]="'calc(100% - 13px)'" class="input-group input-group-sm search-container-pipeline mt-2 mb-2 ml-2">
+          <div class="input-group-prepend">
+            <span class="input-group-text" id="inputGroup-sizing-sm">
+              <lib-custom-icon [width]="15" [height]="15" name="search"></lib-custom-icon>
+            </span>
+          </div>
+        <input type="text" class="form-control" aria-label="Small" aria-describedby="inputGroup-sizing-sm"
+              [formControl]="searchTask" (keyup)="keyUp.next($event)"
+               name="search"
+              [matAutocomplete]="auto">
+              </div>
+        <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete" (optionSelected)="findTask($event)">
+            <mat-option *ngFor="let option of searchOptions" [value]="option">
+                {{option}}
+            </mat-option>
+        </mat-autocomplete>
+          <!-- <lib-search
+            class="width-30"
+            (filterValue)="applyFilter($event)"
+          ></lib-search> -->
+        </div>
+        <app-task-list-expansion
+          [data]="systemTasks"
+          [autoConnectComponent]="autoConnectComponent"
+          [error]="'Loading Tasks!'"
+        ></app-task-list-expansion>
+      </ng-container>
+      <ng-container *ngIf="openLogsPanel && !loaderSpinner && jobInfo">
+        <div class="log-container d-flex align-items-center bizvizColor">
+          <!-- <mat-icon>speaker_notes</mat-icon> -->
+          <lib-button buttonType="icon" icon="pipeline_message"></lib-button>
+          <strong class="ml-2">
+            {{ "pipelineAllData.JobEditorComponent.log" | BDBtranslate }}
+          </strong>
+          <span class="dp-header-spacer"></span>
+          <lib-button
+            buttonType="icon"
+            icon="refresh"
+            mattooltip1=" {{
+              'pipelineAllData.toolTip.refresh_Logs' | BDBtranslate
+            }} "
+            (onClick)="refreshLogs()"
+          >
+          </lib-button>
+          <lib-button
+            buttonType="icon"
+            icon="close"
+            (onClick)="openCloseRightPanel()"
+          >
+          </lib-button>
+        </div>
+        <mat-tab-group
+          class="log-tab-group"
+          mat-stretch-tabs="true"
+          [(selectedIndex)]="logTabIndex"
+        >
+          <mat-tab
+            label=" {{ 'pipelineAllData.label.logs' | BDBtranslate }} "
+            class="h-100"
+          >
+            <app-job-log-panel
+              class="h-100"
+              [jobInfo]="jobInfo"
+            ></app-job-log-panel>
+          </mat-tab>
+          <mat-tab
+            label=" {{ 'pipelineAllData.label.job_Status' | BDBtranslate }} "
+            class="h-100"
+          >
+            <app-job-advance-log
+              class="h-100"
+              [jobInfo]="jobInfo"
+            ></app-job-advance-log>
+          </mat-tab>
+        </mat-tab-group>
+      </ng-container>
+      <ng-container *ngIf="chatPanel && !loaderSpinner && jobInfo">
+          <app-chat-interface [jobStatus]="jobInfo?.isPreviewModeEnabled" (expandScreen)="receiveScreen($event)" (sendMetaData)="receiveMetaData($event)" (closePanel)="chatPanelClose($event)" 
+                              (activeteJob)="activeteJob($event)" (updateJob)="dynamicUpdateJob($event)" (clearFlow)="clearEntireFlow()"
+          ></app-chat-interface>
+      </ng-container>
+    </lib-container>
+  </div>
+
+  <!-- <div class="box-top box-top-6" [ngStyle]="rightPanelStyle" [@RtoLDrawerAnimation]="rightPanel"
+        *ngIf="!loaderSpinner && jobInfo">
+        <lib-container class="editor-container h-100 w-100">
+            
+        </lib-container>
+    </div> -->
+
+  <div
+    [style.height]="'calc(100vh - 40px)'"
+    id="dp-editor-container"
+    class="w-100 h-100 overflow-auto"
+  >
+    <div
+      [style.background]="'#fff'"
+      [style.color]="'var(--biz-primary-color)'"
+      [style.z-index]="'2'"
+      [ngStyle]="{'width':sidebarValue === 'close' ? '100%' : 'calc(100% - 220px)' }"
+      class="h-100 position-fixed d-flex justify-content-center align-items-center"
+      *ngIf="loaderSpinner"
+    >
+      <mat-spinner strokeWidth="3" [diameter]="30"></mat-spinner>
+      <strong class="ml-2">
+        {{ "pipelineAllData.sameNames.loading" | BDBtranslate }}...</strong
+      >
+    </div>
+    <div (dragProgress)="onDragProgress($event)">
+      <app-flow-chart
+        [jobBaseInfoId]="jobInfo?.jobsBaseInfoId"
+        [jobRunningStatus]="jobInfo?.isRunning"
+        [rule]="ruleInfo"
+        [event]="selectedEvent"
+        [data]="flowchartData"
+        (enableSavePipelineFlag)="checkForLinkUpdate($event)"
+        [selectSuccess]="opSelected"
+        (onUnselect)="onUnselectComponent($event)"
+        (onSelect)="onComponentSelect($event)"
+        (onLinkDelete)="onDeleteLink($event)"
+        (copiedComponentData)="saveCopiedCompDataToLocalStorage($event)"
+        (pasteCopiedComponent)="copyDataToService($event)"
+        (checkValidEventConnection)="checkConnection($event)"
+        (previewData)="previewComponentData($event)"
+        (componentDynamicDrap)="formatDynamicFlowChart($event)"
+      >
+      </app-flow-chart>
+    </div>
+  </div>
+
+  <div
+    class="dp-property-panel-org"
+    [style.transition]="'all 0.15s ease-in-out 0s'"
+    [ngStyle]="propPanelStyle"
+  >
+    <div *ngIf="!hideProperty" class="w-100 h-100">
+      <app-job-property-component
+        [size]="screenSize"
+        (splitScreenChange)="splitpropertypanel($event)"
+        [jobInfo]="jobInfo"
+        [component]="selectedTask"
+        (onFlowChartChange)="changeFlowChart($event)"
+        (onOperatorInvocationChange)="changeOperatorColor($event)"
+        (onFlowChartInputChange)="changeInputFlowChart($event)"
+        (onFlowChartLinkDelete)="deleteLinkWithIndex($event)"
+        (onSave)="getPropertyFormData($event)"
+        (onConfChange)="confChangedEvent($event)"
+        (onDelete)="deleteSelectedItem($event)"
+        (componentActionChange)="compActionEvent($event)"
+        (onComponentNameChange)="updateEventOrComponent($event)"
+      >
+      </app-job-property-component>
+    </div>
+    <!-- <div class="error-content" *ngIf="hideProperty">
+            No properties found!
+        </div> -->
+  </div>
+</div>

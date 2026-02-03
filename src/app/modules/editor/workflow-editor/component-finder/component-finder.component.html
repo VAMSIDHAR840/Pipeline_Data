@@ -1,0 +1,75 @@
+<div class="h-100 d-flex flex-column">
+    <div class="d-flex align-items-center">
+        <b> {{"pipelineAllData.ComponentFinderComponent.object_Browser" | BDBtranslate
+            }}</b>
+        <span class="dp-header-spacer"></span>
+        <!-- <button mat-icon-button class="editor-btns editor-btn-blue ml-1" (click)="closeComponent()">
+            <mat-icon mattooltip1="{{ 'pipelineAllData.sameNames.close' | BDBtranslate }}">close</mat-icon>
+        </button> -->
+        <lib-button buttonType="icon" icon="close" (onClick)="closeComponent()" mattooltip1="{{ 'pipelineAllData.sameNames.close' | BDBtranslate }}">
+        </lib-button>
+    </div>
+    <!-- <mat-progress-bar mode="indeterminate" *ngIf="loader"></mat-progress-bar> -->
+    
+    <form class="task-form font-size-14 px-1">
+        <!-- <div class="input-group input-group-sm search-container">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" id="inputGroup-sizing-sm"><mat-icon
+                            class="search-icon">search</mat-icon></span>
+                </div>
+                <input type="text" class="form-control" aria-label="Small" aria-describedby="inputGroup-sizing-sm"
+                    (keyup)="keyUp.next($event)"
+                    placeholder="{{'pipelineAllData.placeHolder.search_Component' | BDBtranslate }}" name="search"
+                    [matAutocomplete]="auto">
+            </div> -->
+
+        <lib-search class="width-30" (filterValue)="applyFilter($event)"></lib-search>
+        <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete">
+            <mat-option *ngFor="let option of searchOptions" [value]="option"
+                (onSelectionChange)="findComponent(option)">
+                {{option}}
+            </mat-option>
+        </mat-autocomplete>
+    </form>
+    <!-- <div class="px-2 py-1 font-size-14 bizvizColor">
+                <mat-slide-toggle color="primary" [(ngModel)]="autoConnectComponent">{{ "pipelineAllData.EditorComponent.auto_connect_event_on_drag" | BDBtranslate }}</mat-slide-toggle>
+            </div> -->
+    <app-custom-loader *ngIf="loader" [row]="4" [hideTitle]="true"></app-custom-loader>
+    <ng-container *ngIf="pipelineList && pipelineList.length">
+        <div class="pipeline-list-warpper overflow-auto">
+            <ng-container *ngFor="let pipeline of pipelineList; let i = index">
+                <div class="dp-ex-panel" *ngIf="pipeline?.pipelineDefinition?.name">
+                    <div class="hover-transform dp-ex-panel-title" (click)="setCurrentPanel(i)">
+                        <span>{{pipeline.pipelineDefinition.name |
+                            slice:0:20}}{{pipeline.pipelineDefinition.name.length >
+                            20 ?
+                            '...' : ''}}</span>
+                        <lib-custom-icon name="arrow_down"></lib-custom-icon>
+                    </div>
+                    <div [@panelState]="pipeline.state" class="dp-ex-panel-content"
+                        [ngClass]="currentPanel===i ? 'dp-panel-show' : 'dp-panel-hide' ">
+                        <app-custom-loader *ngIf="loader1" [row]="2" [hideTitle]="true"></app-custom-loader>
+                        <div class="exp-panel-container" *ngIf="pipeline.components.length">
+                            <div *ngFor="let c1 of pipeline.components" class="exp-panel-content"
+                                [dragScope]="'component'"
+                                [draggable]="(c1?.type?.componentId === 'comp_15429708103189102' || c1?.type?.componentId === 'comp_17361568916223939' || c1?.type?.componentId === 'comp_15456250333401748') ? false: true"
+                                [dragEnabled]="(c1?.type?.componentId === 'comp_15429708103189102' || c1?.type?.componentId === 'comp_17361568916223939' ||  c1?.type?.componentId === 'comp_15456250333401748') ? false: true" (onDragStart)="onDragStart($event, c1)" (onDragEnd)="onDragEnd($event, event)"
+                                [dragData]="(c1?.type?.componentId === 'comp_15429708103189102' || c1?.type?.componentId === 'comp_17361568916223939' || c1?.type?.componentId === 'comp_15456250333401748') ? '' : c1.type"> <div>
+                                    <div [class]="(c1?.type?.componentId === 'comp_15429708103189102' || c1?.type?.componentId === 'comp_17361568916223939' || c1?.type?.componentId === 'comp_15456250333401748') ? 'component-icon-disabled' : 'component-icon transformImg'"
+                                        [mattooltip1]="(c1?.type?.componentId === 'comp_15429708103189102' || c1?.type?.componentId === 'comp_17361568916223939' || c1?.type?.componentId === 'comp_15456250333401748') ? '' : c1.type? c1.type.name : c1.displayName">
+                                        <img width="60" height="60"
+                                            [src]="getComponentImage(c1.type? c1?.type?.componentId : c1?.type?.componentId)">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pt-3 pb-3 text-center" *ngIf="(!pipeline.components.length && !loader1)">
+                            {{"pipelineAllData.ComponentFinderComponent.no_Components" | BDBtranslate }} </div>
+                    </div>
+                </div>
+            </ng-container>
+        </div>
+    </ng-container>
+    <div class="h-100 d-flex align-items-center justify-content-center" *ngIf="pipelineLength === 0 && !loader">
+        {{"pipelineAllData.ComponentFinderComponent.no_Pipelines" | BDBtranslate }} </div>
+</div>

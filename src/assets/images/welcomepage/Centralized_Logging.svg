@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="85" height="79" viewBox="0 0 85 79">
+  <g id="Group_1929" data-name="Group 1929" transform="translate(-240 -898)">
+    <g id="Rectangle_5277" data-name="Rectangle 5277" transform="translate(240 898)" fill="none" stroke="#ececec" stroke-width="1">
+      <rect width="85" height="79" rx="6" stroke="none"/>
+      <rect x="0.5" y="0.5" width="84" height="78" rx="5.5" fill="none"/>
+    </g>
+    <g id="Group_1845" data-name="Group 1845" transform="translate(1957.504 -54.1)">
+      <path id="Path_4750" data-name="Path 4750" d="M51.68,55.86H21.487A3.2,3.2,0,0,1,18.3,52.673V30.287A3.2,3.2,0,0,1,21.487,27.1H51.68a3.2,3.2,0,0,1,3.187,3.187V52.753A3.18,3.18,0,0,1,51.68,55.86Z" transform="translate(-1715 946.6)" fill="#fff" stroke="#0d78bf" stroke-linecap="round" stroke-miterlimit="10" stroke-width="1.5"/>
+      <path id="Path_4751" data-name="Path 4751" d="M19.1,45.745l5.019-.08L27.146,32.6l2.31,16.093,1.514-4.78,4.063.717L36.547,33.8l2.47,14.021H54.7" transform="translate(-1715.163 945.482)" fill="#fff" stroke="#0d78bf" stroke-linecap="round" stroke-miterlimit="10" stroke-width="1.5"/>
+      <g id="Icon_feather-search" data-name="Icon feather-search" transform="translate(-1676.679 986.128)">
+        <path id="Path_4753" data-name="Path 4753" d="M25.275,14.888A10.388,10.388,0,1,1,14.888,4.5,10.388,10.388,0,0,1,25.275,14.888Z" transform="translate(-4.5 -4.5)" fill="none" stroke="#0d78bf" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        <path id="Path_4754" data-name="Path 4754" d="M30.623,30.623l-5.648-5.648" transform="translate(-7.251 -7.251)" fill="none" stroke="#0d78bf" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      </g>
+    </g>
+  </g>
+</svg>

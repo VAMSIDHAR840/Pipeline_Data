@@ -1,0 +1,128 @@
+<div *ngIf="!loader">
+    <form [formGroup]="configDetails">
+        <div style="margin-top: 1rem;" formGroupName="dockerConfig" class="radio-job-change">
+            <mat-radio-group formControlName="confType">
+                <mat-radio-button (change)="setDockerConfig('low')" value="low">
+                    Low
+                </mat-radio-button>
+                <mat-radio-button (change)="setDockerConfig('medium')" value="medium">
+                    Medium
+                </mat-radio-button>
+                <mat-radio-button (change)="setDockerConfig('high')" value="high">
+                    High
+                </mat-radio-button>
+            </mat-radio-group>
+            <div class="card m-2">
+                <div class="pt-2 card-body">
+                    <fieldset>
+                        <legend style="font-weight: 700;" class="legend-label">
+                            Limit
+                        </legend>
+                        <div class="d-flex">
+                            <div class="w-50 ml-2 mr-2">
+                                <mat-form-field class="w-100">
+                                    <mat-label>{{"pipelineAllData.placeHolder.CPU_min" | BDBtranslate}}</mat-label>
+                                    <input matInput (keyup)="keyUpInput('cpuLimit')" formControlName="cpuLimit"
+                                        required>
+                                    <mat-error *ngIf="dockerConfig.get('cpuLimit')?.hasError('required')">
+                                        {{"pipelineAllData.CreateJobDialogComponent.CPU_is_required" | BDBtranslate}}
+                                    </mat-error>
+                                    <mat-error *ngIf="dockerConfig.get('cpuLimit')?.hasError('min')">
+                                        {{"pipelineAllData.CreateJobDialogComponent.minimum_100_is_required" |
+                                        BDBtranslate}}
+                                    </mat-error>
+                                </mat-form-field>
+                            </div>
+
+                            <div class="w-50 ml-2 mr-2">
+                                <mat-form-field class="w-100">
+                                    <mat-label>{{"pipelineAllData.placeHolder.memory_min" | BDBtranslate}}</mat-label>
+                                    <input matInput (keyup)="keyUpInput('memoryLimit')" formControlName="memoryLimit"
+                                        required>
+                                    <mat-error
+                                        *ngIf="dockerConfig.get('memoryLimit')?.hasError('required')">
+                                        {{"pipelineAllData.CreateJobDialogComponent.memory_is_required" | BDBtranslate}}
+                                    </mat-error>
+                                    <mat-error *ngIf="dockerConfig.get('memoryLimit')?.hasError('min')">
+                                        {{"pipelineAllData.CreateJobDialogComponent.minimum_250_is_required" |
+                                        BDBtranslate}}
+                                    </mat-error>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Request Section -->
+                    <fieldset>
+                        <legend style="font-weight: 700;" class="legend-label">
+                            {{"pipelineAllData.CreateJobDialogComponent.request" | BDBtranslate}}
+                        </legend>
+                        <div class="d-flex">
+                            <!-- CPU Request -->
+                            <div class="w-33 ml-2 mr-2">
+                                <mat-form-field class="w-100">
+                                    <mat-label>
+                                        {{"pipelineAllData.CreateJobDialogComponent.CPU" | BDBtranslate}}
+                                        ({{"pipelineAllData.CreateJobDialogComponent.min_100_max" | BDBtranslate}}
+                                        {{dockerConfig.get('cpuLimit')?.value}})
+                                    </mat-label>
+                                    <input matInput formControlName="cpuRequest" required>
+                                    <mat-error
+                                        *ngIf="dockerConfig.get('cpuRequest')?.hasError('required')">
+                                        {{"pipelineAllData.CreateJobDialogComponent.CPU_is_required" | BDBtranslate}}
+                                    </mat-error>
+                                    <mat-error
+                                        *ngIf="dockerConfig.get('cpuRequest')?.hasError('min') || dockerConfig.get('cpuRequest')?.hasError('max')">
+                                        {{"pipelineAllData.CreateJobDialogComponent.min_100_Max" | BDBtranslate}}
+                                        {{dockerConfig.get('cpuLimit')?.value}}
+                                        {{"pipelineAllData.CreateJobDialogComponent.is_required" | BDBtranslate}}
+                                    </mat-error>
+                                </mat-form-field>
+                            </div>
+
+                            <!-- Memory Request -->
+                            <div class="w-33 ml-2 mr-2">
+                                <mat-form-field class="w-100">
+                                    <mat-label>
+                                        {{"pipelineAllData.CreateJobDialogComponent.memory" | BDBtranslate}}
+                                        ({{"pipelineAllData.CreateJobDialogComponent.min_250_max" | BDBtranslate}}
+                                        {{dockerConfig.get('memoryLimit')?.value}})
+                                    </mat-label>
+                                    <input matInput formControlName="memoryRequest" required>
+                                    <mat-error
+                                        *ngIf="dockerConfig.get('memoryRequest')?.hasError('required')">
+                                        {{"pipelineAllData.CreateJobDialogComponent.memory_is_required" | BDBtranslate}}
+                                    </mat-error>
+                                    <mat-error
+                                        *ngIf="dockerConfig.get('memoryRequest')?.hasError('min') || dockerConfig.get('memoryRequest')?.hasError('max')">
+                                        {{"pipelineAllData.CreateJobDialogComponent.min_250_and_Max" | BDBtranslate}}
+                                        {{dockerConfig.get('memoryLimit')?.value}}
+                                        {{"pipelineAllData.CreateJobDialogComponent.is_required" | BDBtranslate}}
+                                    </mat-error>
+                                </mat-form-field>
+                            </div>
+
+                            <!-- Instances -->
+                            <div class="w-33 ml-2 mr-2">
+                                <mat-form-field class="w-100">
+                                    <mat-label>
+                                        {{"pipelineAllData.CreateJobDialogComponent.instances_min_1" | BDBtranslate}}
+                                    </mat-label>
+                                    <input type="number" matInput formControlName="instances" required>
+                                    <mat-error *ngIf="dockerConfig.get('instances')?.hasError('required')">
+                                        {{"pipelineAllData.CreateJobDialogComponent.instances_is_required" |
+                                        BDBtranslate}}
+                                    </mat-error>
+                                    <mat-error *ngIf="dockerConfig.get('instances')?.hasError('min')">
+                                        {{"pipelineAllData.CreateJobDialogComponent.minimum_1_is_required" |
+                                        BDBtranslate}}
+                                    </mat-error>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

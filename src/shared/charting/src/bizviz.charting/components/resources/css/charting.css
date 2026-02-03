@@ -1,0 +1,2900 @@
+/******************** Containers ******************************/
+#WatermarkDiv{
+	background-color: transparent;
+	position: absolute;
+	height: 100%;
+	width: 100%;
+	margin: 0;
+	border: none;
+}
+#mainDiv{
+	position: absolute;
+	display: block;
+	height: 100%;
+	width: 100%;
+	left: 0;
+	top: 0;
+}
+.draggableWidgetDiv {
+	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+	-webkit-user-select: none;
+	-moz-user-select: none;
+    user-select: none;
+}
+.draggableWidgetDiv p{
+	margin: 0;
+	padding: 0;
+}
+.svg_chart_container {
+	left: 0;
+	top: 0;
+	position: absolute;
+}
+/******************** Scrollbar ******************************/
+::-webkit-scrollbar {
+	width: 7px !important;
+	height: 7px !important;
+}
+::-webkit-scrollbar-corner,
+::-webkit-scrollbar-track {
+	background-color: #d3d3d3 !important;
+	border: 4px rgba(238, 238, 238, 0.8) !important;
+}
+::-webkit-scrollbar-thumb {
+	background-color: rgba(193, 193, 193, 0.8) !important;
+	-webkit-border-radius: 2px !important;
+}
+::-webkit-scrollbar-thumb:hover {
+	background-color: rgba(169, 169, 169, 0.8) !important;
+}
+
+
+::-webkit-scrollbar-track {
+    background-color: #d3d3d3 !important;
+}
+::-webkit-scrollbar {
+    width: 6px !important;
+    height: 6px !important;
+	border-radius: 0px !important;
+	background-color: #d3d3d3 !important;
+}
+::-webkit-scrollbar-thumb {
+    width: 6px !important;
+	border-radius: 2px !important;
+	background-color: #999999 !important;
+}
+::-webkit-scrollbar-thumb:hover {
+    background-color: #808080 !important;
+}
+/******************** Scroller in Mobile devices ******************************/
+.hideScrollBar::-webkit-scrollbar {
+	display:none;
+	overflow-x: hidden !important;
+}
+.iPhoneScrollBar {
+	overflow-y: scroll !important;
+	-webkit-overflow-scrolling: touch;
+}
+.mobileViewCSS {
+	/* Added to resolve component disappear issue while scrolling in browser of mobile devices */	
+	overflow-y: scroll !important;
+	-webkit-overflow-scrolling: touch;
+	-webkit-transform: translate3d(0,0,0);
+	transform: translate3d(0, 0, 0);
+	/* perspective: 1000; */
+	/* -webkit-perspective: 1000; */
+}
+/******************** TimeSeries Range Text boxes ******************************/
+.textBox-time-Interval {
+	border-radius: 0;
+	width: 110px;
+	height: 20px;
+	font-family: Roboto;
+	font-size: 13px;
+	border: 0 solid #bbbbbb;
+	text-align: center;
+	vertical-align: text-top;
+}
+.timeSeries-RangeSelector {
+	width: 24px;
+	height: 19px;
+	display: inline-block;
+	border-radius: 0;
+	font-size: 13px;
+	font-weight: normal;
+	font-family: Roboto;
+	text-align: center;
+	border: 1px solid #bbbbbb;
+	margin: 4px;
+	cursor: pointer;
+}
+.timeSeries-RangeSelector-Container {
+	width: 100%;
+	height: 27px;
+	top: 0;
+	left: 0;
+	background: #bbbbbb;
+	position: absolute;
+	display: -webkit-box !important;
+}
+.timeSeries-RangeSelector:hover {
+	opacity: 1;
+	background-color: #eeeeee;
+	font-weight: bold;
+}
+.timeSeries-pointShapeHighlighter {
+	-webkit-transition: all 0.1s ease-out;
+	-moz-transition: all 0.1s ease-out;
+	-ms-transition: all 0.1s ease-out;
+	-o-transition: all 0.1s ease-out;
+	transition: all 0.1s ease-out;
+}
+.timeSeries-pointShapeHighlighter:HOVER {
+	opacity: 0.9;
+	stroke-width: 5;
+}
+.timeSeries-stackHighlighter:hover {
+	opacity: 0.7;
+	-webkit-transition: all .1s ease-out;
+	transition: all .1s ease-out;
+	
+}
+/******************** TextBox summary container ******************************/
+.textBoxDiv pre{
+	display: block;
+	padding: 10px;
+	margin: 0;
+	font-size: inherit;
+	font-family: inherit;
+	line-height: 1.5;
+	color: inherit;
+	word-break: break-all;
+	word-wrap: break-word;
+	background-color: transparent;
+	border: none;
+	border-radius: 0;
+	overflow: auto;
+}
+.textBoxDiv pre code{
+	padding: 0;
+	font-size: inherit;
+	font-family: inherit;
+	color: inherit;
+	white-space: pre-wrap;
+	background-color: transparent;
+	border-radius: 0;
+}
+/******************** Show Data ******************************/
+.PopDisableDiv{
+	background: rgba(0,0,0,0.25);
+	width: 100%;
+	height: 100%;
+	left: 0;
+	top: 0;
+	position: absolute;
+	z-index: 999;
+}
+.contextMenuShowDataDiv{
+	position: absolute;
+	padding: 0;
+	border: none;
+	background: #ffffff;
+	z-index: 1000;
+}
+.contextMenuShowDataDivHeader{
+	top: 0;
+	left: 0;
+	background: rgba(255, 255, 255, 1);
+}
+.contextMenuShowDataDivTitle{
+	width: calc(100% - 35px);
+	height: 30px;
+	float: left;
+	padding: 8px 10px;
+	overflow:hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+.contextMenuShowDataDivClose{
+	cursor: pointer;
+	float: right;
+	height: 30px;
+	width: 30px;
+	right: 0;
+	top: 0;
+	position: absolute;
+}
+.contextMenuShowDataClose{
+	padding: 5px 5px 5px 6px;
+	color: #000000;
+	font-size: 14px;
+	border-radius: 50%;
+	background: #eee;
+	position: absolute;
+	height: 26px;
+	width: 26px;
+	right: 2px;
+	top: 2px;
+}
+.contextMenuShowDataClose:hover{
+	color: rgba(255, 0, 0, 1);
+	-webkit-box-shadow: 0 -1px 1px 0 rgba(0, 0, 0, 0.25) inset;
+	-moz-box-shadow: 0 -1px 1px 0 rgba(0, 0, 0, 0.25) inset;
+	box-shadow: 0 -1px 1px 0 rgba(0, 0, 0, 0.25) inset;
+}
+.contextMenuShowDataTable{
+	left: 0;
+	position: absolute;
+}
+/******************** Chart Legend ******************************/
+.legend {
+	width: 100%;
+	border-collapse: collapse;
+	empty-cells: show;
+	border-spacing: 0;
+	opacity: 1;
+	background-color: #ffffff;
+	border-top: 1px dotted rgba(0,0,0,0.2);
+	box-shadow: 0 2px 4px -1px rgba(0,0,0,0.2);
+	-webkit-box-shadow: 0 2px 4px -1px rgba(0,0,0,0.2);
+}
+.legend td {
+	font-size: 11px;
+	padding: 5px 0 5px 5px;
+	background-color: #ffffff;
+}
+.legend td > span, .topfloatinglegend label > span, .middlefloatinglegend label > span {
+	display: inline-block;
+	width: 40px;
+	height: 10px;
+	margin-right: 6px;
+}
+.topfloatinglegend {
+	float: left;
+	overflow: hidden;
+	padding-top : 2px;
+	white-space: nowrap;
+	display: inline-block;
+}
+.topfloatinglegend:hover {
+		overflow-x: scroll;
+}
+.middlefloatinglegend {
+	height: 200px;
+	overflow: hidden;
+	/* white-space: nowrap; */
+	display: inline-block;
+}
+.topfloatinglegend label, .middlefloatinglegend label {
+	font-size: 11px;
+	padding: 5px 0 5px 5px;
+}
+ .top-button, .bottom-button {
+	width: 30px;
+	text-align: center;
+	margin-left: 30px;
+	transform: rotate(90deg);
+	-webkit-transform: rotate(90deg);
+ }
+ .right-button, .left-button {
+	float: left;
+	width: 25px;
+	text-align: center;
+ }
+ 
+ /***Leaflet Tooltip***************/
+ .leaflet-container a.leaflet-popup-close-button{
+ 	display : none !important;
+ }
+ .leaflet-popup-tip{
+	 width : 36px !important;
+	 height : 36px !important;
+	 margin : -26px auto 0 !important;
+ }
+ .leaflet-popup-tip-container{
+ 	 height : 18px !important;
+ }
+ .leaflet-popup{
+ 	margin-bottom : 27px !important;
+ }
+ /* .leaflet-popup-content-wrapper{
+ 	padding : 0px 16px !important;
+ 	border-radius : 8px !important;
+ }
+ .leaflet-popup-content{
+ 	padding : 0px !important;
+ } */
+ .leaflet-popup-content p{
+ 	margin : 5px !important;
+ }
+ .leaflet-popup-content-wrapper, .leaflet-popup-tip{
+ 	box-shadow : 0 8px 16px 0 rgb(0 0 0 / 12%) !important;
+ }
+/******************** Chart Tooltip ******************************/
+.toolTip, .bdtooltip {
+	border-collapse: collapse;
+	border-spacing: 0;
+	background-color: #ffffff;
+	empty-cells: show;
+	border-radius: 0;
+	box-sizing: border-box;
+	box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.12);
+	-webkit-box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.12);
+	-moz-box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.12);
+}
+.toolTipDiv {
+	position: absolute;
+	font-family: Roboto;
+	font-size: 12px;
+	font-weight: normal;
+	border: 0 solid #e0dfdf;
+	max-height: 313px;
+	/*overflow: auto;*/
+}
+.toolTipDiv[placement^=top]:before {
+				content: "";
+				display: inline-block;
+				position: absolute;
+				bottom: 0;
+				right: 50%;
+				margin-right : -18px;
+			    border-style: solid;
+			    border-width: 18px 18px 0;
+				border-top-color: #ffffff;
+				color: transparent;
+}
+.toolTipDiv[placement^=top-right]:before {
+				content: "";
+				display: inline-block;
+				position: absolute;
+				bottom: 0;
+				right: 20px;
+				margin-right : 0px;
+			    border-style: solid;
+			    border-width: 18px 18px 0;
+				border-top-color: #ffffff;
+				color: transparent;
+}
+.toolTipDiv[placement^=top-left]:before {
+				content: "";
+				display: inline-block;
+				position: absolute;
+				bottom: 0;
+				right: calc(100% - 56px);
+				margin-right : 0px;
+			    border-style: solid;
+			    border-width: 18px 18px 0;
+				border-top-color: #ffffff;
+				color: transparent;
+}
+.toolTipDiv[placement^=bottom]:after {
+				content: "";
+				display: inline-block;
+				position: absolute;
+			    top: 0px;
+			    right: 50%;
+			    margin-right : -18px;
+			    border-width: 0 18px 18px;
+			    border-color: transparent transparent #ffffff transparent;
+			    border-style: solid;
+}
+.toolTipDiv[placement^=bottom-right]:after {
+				content: "";
+				display: inline-block;
+				position: absolute;
+			    top: 0px;
+			    right: 20px;
+			    margin-right : 0px;
+			    border-width: 0 18px 18px;
+			    border-color: transparent transparent #ffffff transparent;
+			    border-style: solid;
+}
+.toolTipDiv[placement^=bottom-left]:after {
+				content: "";
+				display: inline-block;
+				position: absolute;
+			    top: 0px;
+			    right: calc(100% - 56px);
+			    margin-right : 0px;
+			    border-width: 0 18px 18px;
+			    border-color: transparent transparent #ffffff transparent;
+			    border-style: solid;
+}
+.toolTipDiv[placement^=top]>.chart-tooltip.bdtooltip {
+				margin: 18px 8px 18px 8px;
+}			
+.toolTipDiv[placement^=bottom]>.chart-tooltip.bdtooltip {
+				margin: 18px 8px 18px 8px;
+}
+.toolTipDivForCustom {
+	position: absolute;
+	margin: 18px 8px 18px 8px;
+	background-color: white;
+	padding: 5px;
+	border: 0 solid #e0dfdf;
+	box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.12);
+	-webkit-box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.12);
+	-moz-box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.12);
+}
+.toolTipDivForCustom[placement^=top]:before {
+				content: "";
+				display: inline-block;
+				position: absolute;
+				bottom: -18px;
+				right: 50%;
+				margin-right: -18px;
+			    border-style: solid;
+			    border-width: 18px 18px 0;
+				border-top-color: #ffffff;
+				color: transparent;
+}
+.toolTipDivForCustom[placement^=top-right]:before {
+				content: "";
+				display: inline-block;
+				position: absolute;
+				bottom: -18px;
+				right: 12px;
+				margin-right : 0px;
+			    border-style: solid;
+			    border-width: 18px 18px 0;
+				border-top-color: #ffffff;
+				color: transparent;
+}
+.toolTipDivForCustom[placement^=top-left]:before {
+				content: "";
+				display: inline-block;
+				position: absolute;
+				bottom: -18px;
+				right: calc(100% - 48px);
+				margin-right : 0px;
+			    border-style: solid;
+			    border-width: 18px 18px 0;
+				border-top-color: #ffffff;
+				color: transparent;
+}
+/* .minMax{
+	margin: 13px 8px 8px 8px;
+	box-shadow: 0 5px 15px -5px rgba(0, 0, 0, 0.5);
+	-webkit-box-shadow: 0 5px 15px -5px rgba(0, 0, 0, 0.5);
+	-moz-box-shadow: 0 5px 15px -5px rgba(0, 0, 0, 0.5);
+}
+.minMax[placement^=bottom]:before {
+				content: "";
+				display: inline-block;
+				position: absolute;
+			    top: -10px;
+			    left: 30%;
+			    border-width: 0 14px 14px;
+			    border-color: transparent transparent #ffffff transparent;
+			    border-style: solid;
+} */
+.toolTipDivForCustom[placement^=bottom]:after {
+				content: "";
+				display: inline-block;
+				position: absolute;
+			    top: -18px;
+			    right: 50%;
+			    margin-right: -18px;
+			    border-width: 0 18px 18px;
+			    border-color: transparent transparent #ffffff transparent;
+			    border-style: solid;
+}
+.toolTipDivForCustom[placement^=bottom-right]:after {
+				content: "";
+				display: inline-block;
+				position: absolute;
+			    top: -18px;
+			    margin-right: 0px;
+			    right: 12px;
+			    border-width: 0 18px 18px;
+			    border-color: transparent transparent #ffffff transparent;
+			    border-style: solid;
+}
+.toolTipDivForCustom[placement^=bottom-left]:after {
+				content: "";
+				display: inline-block;
+				position: absolute;
+			    top: -18px;
+			    right: calc(100% - 48px);
+			    margin-right : 0px;
+			    border-width: 0 18px 18px;
+			    border-color: transparent transparent #ffffff transparent;
+			    border-style: solid;
+}
+.toolTipDivForCustom[placement^=top]>.tooltipCustom {
+				/*margin: 13px 30px 13px 0px;*/
+}			
+.toolTipDivForCustom[placement^=bottom]>.tooltipCustom {
+			/*	margin: 13px 30px 13px 0px;*/
+}
+.toolTipDivForCustom p {
+	margin: 5px;
+}
+.minMax{
+	margin: 18px 8px 8px 8px;
+	min-width: 110px;
+	text-align: center;
+	box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.12);
+	-webkit-box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.12);
+	-moz-box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.12);
+}
+.minMax[placement^=bottom]:after {
+				content: "";
+				display: inline-block;
+				position: absolute;
+			    top: -16px;
+			    left: 60%;
+			    border-width: 0 18px 18px;
+			    border-color: transparent transparent #ffffff transparent;
+			    border-style: solid;
+}
+.settingIcon{
+	margin: 20px 20px 20px 20px;
+	min-width: 110px;
+	max-width : 450px;
+    text-align: center;
+	box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.12);
+	-webkit-box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.12);
+	-moz-box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.12);
+}
+.settingIcon[placement^=top]:after {
+				content: "";
+				display: inline-block;
+				position: absolute;
+			    bottom: -20px;
+			    left: 50%;
+			    margin-left: -19px;
+			    border-width: 20px 19px 0;
+			    border-color: #ffffff transparent transparent transparent;
+			    border-style: solid;
+}
+.settingIcon[placement^=top-right]:after {
+				content: "";
+				display: inline-block;
+				position: absolute;
+			    bottom: -20px;
+			    left: calc(100% - 40px);
+			    margin-left: -19px;
+			    border-width: 20px 19px 0;
+			    border-color: #ffffff transparent transparent transparent;
+			    border-style: solid;
+}
+.settingIcon[placement^=top-left]:after {
+				content: "";
+				display: inline-block;
+				position: absolute;
+			    bottom: -20px;
+			    left: 40px;
+			    margin-left: -19px;
+			    border-width: 20px 19px 0;
+			    border-color: #ffffff transparent transparent transparent;
+			    border-style: solid;
+}
+.settingIcon[placement^=bottom]:after {
+				content: "";
+				display: inline-block;
+				position: absolute;
+			    top: -20px;
+			    left: 50%;
+			    margin-left: -19px;
+			    border-width: 0 19px 20px;
+			    border-color: transparent transparent #ffffff transparent;
+			    border-style: solid;
+}
+.settingIcon[placement^=bottom-right]:after {
+				content: "";
+				display: inline-block;
+				position: absolute;
+			    top: -20px;
+			    left: calc(100% - 40px);
+			    margin-left: -19px;
+			    border-width: 0 19px 20px;
+			    border-color: transparent transparent #ffffff transparent;
+			    border-style: solid;
+}
+.settingIcon[placement^=bottom-left]:after {
+				content: "";
+				display: inline-block;
+				position: absolute;
+			    top: -20px;
+			    left: 40px;
+			    margin-left: -19px;
+			    border-width: 0 19px 20px;
+			    border-color: transparent transparent #ffffff transparent;
+			    border-style: solid;
+}
+.settingIcon[placement^=left-top]:after {
+				content: "";
+				display: inline-block;
+				position: absolute;
+			    top: 30px;
+			    margin-top : -19px;
+			    margin-left : -20px;
+			    left: 0%;
+			    border-width: 19px 20px 19px 0px;
+			    border-color: transparent #ffffff transparent transparent;
+			    border-style: solid;
+}
+.settingIcon[placement^=left-middle]:after {
+				content: "";
+				display: inline-block;
+				position: absolute;
+			    top: 50%;
+			    margin-top : -19px;
+			    margin-left : -20px;
+			    left: 0%;
+			    border-width: 19px 20px 19px 0px;
+			    border-color: transparent #ffffff transparent transparent;
+			    border-style: solid;
+}
+.settingIcon[placement^=left-bottom]:after {
+				content: "";
+				display: inline-block;
+				position: absolute;
+			    top: calc(100% - 30px);
+			    margin-top : -19px;
+			    margin-left : -20px;
+			    left: 0%;
+			    border-width: 19px 20px 19px 0px;
+			    border-color: transparent #ffffff transparent transparent;
+			    border-style: solid;
+}
+.settingIcon[placement^=right-top]:after {
+				content: "";
+				display: inline-block;
+				position: absolute;
+			    top: 30px;
+			    margin-top : -19px;
+			    margin-left : 0px;
+			    left: 100%;
+			    border-width: 19px 0px 19px 20px;
+			    border-color: transparent transparent transparent #ffffff;
+			    border-style: solid;
+}
+.settingIcon[placement^=right-middle]:after {
+				content: "";
+				display: inline-block;
+				position: absolute;
+			    top: 50%;
+			    margin-top : -19px;
+			    margin-left : 0px;
+			    left: 100%;
+			    border-width: 19px 0px 19px 20px;
+			    border-color: transparent transparent transparent #ffffff;
+			    border-style: solid;
+}
+.settingIcon[placement^=right-bottom]:after {
+				content: "";
+				display: inline-block;
+				position: absolute;
+			    top: calc(100% - 30px);
+			    margin-top : -19px;
+			    margin-left : 0px;
+			    left: 100%;
+			    border-width: 19px 0px 19px 20px;
+			    border-color: transparent transparent transparent #ffffff;
+			    border-style: solid;
+}
+.datagridIcon{
+	margin: 20px 20px 20px 20px;
+	min-width: 110px;
+	max-width : 450px;
+    text-align: center;
+	box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.12);
+	-webkit-box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.12);
+	-moz-box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.12);
+}
+.datagridIcon[placement^=bottom]:after {
+				content: "";
+				display: inline-block;
+				position: absolute;
+			    top: -21px;
+			    left: 50%;
+			    margin-left: -19px;
+			    border-width: 0 19px 20px;
+			    border-color: transparent transparent #ffffff transparent;
+			    border-style: solid;
+}
+.trendToolTipDiv {
+	position: absolute;
+	font-family: Roboto;
+	font-size: 12px;
+	font-weight: normal;
+	border: 0 solid #e0dfdf;
+	max-height: 313px;
+	overflow: auto;
+}
+.trendToolTipDiv[placement^=bottom]:after {
+				content: "";
+				display: inline-block;
+				position: absolute;
+			    top: 4px;
+			    left: 50%;
+  				margin-left: -5px;
+			    border-width: 0 10px 10px;
+			    border-color: transparent transparent #ffffff transparent;
+			    border-style: solid;
+}
+.trendToolTipDiv[placement^=bottom]>.chart-tooltip.toolTip {
+				margin: 13px 8px 8px 8px;
+}
+.trendToolTipDiv[placement^=top]:after {
+	content: "";
+	display: inline-block;
+	position: absolute;
+	bottom:2px;
+	left: 50%;
+	margin-left: -5px;
+	border-width: 10px 10px 0px;
+	border-color: #ffffff transparent transparent transparent;
+	border-style: solid;
+}
+
+.trendToolTipDiv[placement^=top]>.chart-tooltip.toolTip {
+	margin: 13px 8px 8px 8px;
+}
+.chart-tooltip {
+	border-collapse: collapse;
+	border-spacing: 0;
+	background-color: #fff;
+	empty-cells: show;
+	opacity: 1;
+}
+.chart-tooltip tr {
+	border-bottom: 1px solid #e0dfdf;
+}
+.chart-tooltip tr:hover, 
+.chart-tooltip tr:focus {
+	cursor: default;
+	background-color: #ffffff;
+}
+.chart-tooltip-head {
+	background-color: #ffffff;
+	font-weight: bold;
+}
+.chart-tooltip-sub-head {
+	background-color: #ffffff;
+	font-weight: normal;
+}
+.chart-tooltip th {
+	background-color: #ecf0f1;
+	font-size: 12px;
+	padding: 2px 5px;
+	text-align: left;
+	color: #FFF;
+}
+.chart-tooltip td {
+	font-size: 12px;
+	padding: 3px 6px;
+	background-color: #fff;
+	border-left: 1px solid #e0dfdf;
+}
+.chart-tooltip td:first-child{
+	border: none;
+}
+.chart-tooltip td:last-child {
+	border: none;
+	border-left: 1px solid #e0dfdf;
+}
+.chart-tooltip td > span {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	margin-right: 6px;
+}
+.chart-tooltip td.value {
+	text-align: right;
+}
+.chart-tooltip colorspan {
+	width: 10px;
+	height: 10px;
+}
+.mobileviewTooltip {
+	float: left;
+	overflow: hidden;
+	/* padding : 1px; */
+	white-space: nowrap;
+	display: inline-block;
+	overflow-x: auto;
+}
+.mobileviewTooltip::-webkit-scrollbar {
+	display:none;
+}
+.mobileviewTooltip-iPhoneScrollBar {
+	overflow-x: scroll !important;
+	-webkit-overflow-scrolling: touch;
+}
+ .mobiletooltip-right-button, .mobiletooltip-left-button {
+	float: left;
+	width: 25px;
+	padding: 2px;
+	font-weight: 600;
+	height: 25px;
+	text-align: center;
+ }
+.tooltip_bg {
+	fill: #ecf0f1;
+	stroke: black;
+	stroke-width: 1;
+	opacity: 0.9;
+	padding: 5px;
+	/* radius: 3px; */
+}
+.sentimentTweetDiv {
+	padding-bottom: 2px;
+	margin: 2px;
+	background: #f2f2f2;
+	border-radius: 2px;
+}
+.sentimentTweetDiv p {
+	margin: 5px;
+}
+/******************** Decomposition Context Level ******************************/
+#contexleveldiv{
+	display: none;
+	z-index: 1000;
+	float: left;
+	padding: 5px;
+	margin: 0;
+	font-size: 14px;
+	background-color: #ffffff;
+	background-clip: padding-box;
+	border: 1px solid rgba(255, 255, 255, 1);
+	border-radius: 10px;
+	-webkitbox-shadow: 2px 2px 10px 2px rgba(0, 0, 0, 0.2);
+	-moz-box-shadow: 2px 2px 10px 2px rgba(0, 0, 0, 0.2);
+	box-shadow: 2px 2px 10px 2px rgba(0, 0, 0, 0.2);
+}
+#contexleveldiv tr {
+	padding: 5px;
+	margin: 1px;
+	text-shadow: none;
+	cursor: pointer;
+}
+#contexleveldiv td {
+	padding: 5px;
+    border-radius: 15px;
+    border-bottom: 1px solid #F5F5F5;
+}
+#contexleveldiv td:hover {
+	color: #808080;
+}
+/******************** Context Menu ******************************/
+#chartContextMenu li:hover,
+#chartContextMenu li a:hover {
+	background: #f8f8f8;
+	color: #000000;
+}
+.dropdown-menu-context-menu {
+	display: none;
+	z-index: 1000;
+	float: left;
+	min-width: 160px;
+	padding: 1px 0 1px 0;
+	margin: 0;
+	font-size: 14px;
+	list-style: none;
+	background-color: #ffffff;
+	background-clip: padding-box;
+	border: 1px solid rgba(255, 255, 255, 1);
+	border-radius: 10px;
+	-webkitbox-shadow: 2px 2px 10px 2px rgba(0, 0, 0, 0.2);
+	-moz-box-shadow: 2px 2px 10px 2px rgba(0, 0, 0, 0.2);
+	box-shadow: 2px 2px 10px 2px rgba(0, 0, 0, 0.2);
+}
+.dropdown-menu-context-menu>li {
+	padding: 5px;
+	margin: 1px;
+	border: 1px solid #fdfdfd;
+	line-height: 1;
+	text-shadow: none;
+	border-radius: 15px;
+	cursor: pointer;
+}
+.dropdown-menu-context-menu>li>span {
+	font-size: 16px;
+	padding: 0 5px;
+	color: #000000;
+	cursor: pointer;
+}
+.dropdown-menu-context-menu>li>a {
+	display: block;
+	cursor: pointer;
+	width: 80%;
+	float: right;
+	padding-left: 2px;
+	line-height: 1.50;
+	clear: both;
+	font-weight: 400;
+	white-space: nowrap;
+	font-size: 12px;
+	text-decoration: initial;
+	text-align: left;
+	color: rgb(68, 68, 68);
+	vertical-align: top;
+}
+/******************** FilterSaver Component ******************************/
+.filterSaver-selectedBtn {
+	border-bottom: 2px !important;
+	border-bottom-color:#0D78BF !important;
+	border-bottom-style: solid !important;
+	border-bottom-left-radius: 0 !important;
+	border-bottom-right-radius: 0 !important;
+	color: #0D78BF !important;
+}
+.filterSaver-slctdBtn{
+	border-bottom: 2px !important;
+	border-bottom-color: #0D78BF !important;
+	border-bottom-style: solid !important;
+	border-bottom-left-radius: 0 !important;
+	border-bottom-right-radius: 0 !important;
+	color: #0D78BF !important;
+}
+ .filterSaver-contantDiv {
+	width: inherit;
+} 
+.filterSaver-contantDiv > span {
+	padding: 2px;
+	padding-left: 4px;
+	height: inherit;
+	float: left;
+	text-align: left;
+	border-left: 1px solid rgba(204, 204, 204, 0.5);
+	word-wrap: break-word;
+	overflow: hidden;
+}
+.filterSaver-spanBottomBorder > span{
+	border-bottom: 1px solid rgba(204, 204, 204, 0.5);
+}
+.filterSaver-leftSpan {
+	width: 40% !important;
+}
+.titleSpan {
+	padding: 5px !important;
+}
+.filterSaver-rightSpan {
+	width: 60% !important;
+	margin-left: -4px;
+}
+.filterSaver-DelPopUpBtns {
+ 	display: inline-block;
+	position: relative;
+	cursor: pointer;
+	min-height: 30px;
+	min-width: 75px;
+	vertical-align: middle;
+	-webkit-box-align: center;
+	-webkit-align-items: center;
+	align-items: center;
+	text-align: center;
+	border-radius: 2px;
+	user-select: none;
+	outline: none;
+	border: 0;
+	padding: 0 6px;
+	margin: 0 8px;
+	color: #ffffff;
+	white-space: nowrap;
+	text-decoration: none;
+	overflow: hidden;
+	-webkit-transition: box-shadow .4s cubic-bezier(.25,.8,.25,1),background-color .4s cubic-bezier(.25,.8,.25,1);
+	transition: box-shadow .4s cubic-bezier(.25,.8,.25,1),background-color .4s cubic-bezier(.25,.8,.25,1);
+}
+.filterSaver-li-label {
+	width: calc(100% - 30px);
+    text-align: left;
+    padding-left: 4px;
+    vertical-align: middle;
+    display: flex;
+    float: left;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    background: transparent;
+    margin-bottom: 0;
+}
+.filterSaver-li-controlBtn {
+	display: flex;
+    align-items: center;
+    float: left;
+    width: 30px;
+    height: 30px;
+    text-align: center;
+    vertical-align: middle;
+    min-width: 20px;
+    background: transparent;
+    padding: 2px 5px 2px 5px;
+}
+.filterSaver-li {
+	height: 30px;
+    width: 100%;
+    border-radius: 2px;
+    padding: 0;
+    float: left;
+    display: flex;
+    align-items: center;
+    list-style: none;
+    overflow: hidden;
+    vertical-align: middle;
+    margin-top: 2px;
+    cursor: pointer;
+    background: rgba(0, 0, 0,0.05);
+    border-bottom: 1px solid #eeeeee !important;
+}
+.filterSaver-filterInfo-li {
+	height: 30px;
+    width: 100%;
+    border-radius: 2px;
+    padding: 0;
+    float: left;
+    display: flex;
+    align-items: center;
+    list-style: none;
+    overflow: hidden;
+    vertical-align: middle;
+    margin-top: 2px;
+    cursor: pointer;
+    background-color: #eeeeee;
+	transition: 0.4s;
+    border-bottom: 1px solid #eeeeee !important;
+}
+.filterSaver-flterInfo-li {
+	height: 30px;
+    width: 100%;
+    border-radius: 2px;
+    padding: 0;
+    float: left;
+    display: flex;
+    align-items: center;
+    list-style: none;
+    overflow: hidden;
+    vertical-align: middle;
+    margin-top: 2px;
+    cursor: pointer;
+    background-color: #EAEAEA;
+	transition: 0.4s;
+    border-bottom: 1px solid #EAEAEA !important;
+}
+.filterSaver-filterInfo-li:hover {
+	background-color: #cccccc;
+}
+.filterSaver-flterInfo-li:hover {
+	background-color: #cccccc;
+}
+.filterSaver-li:nth-of-type(2n){
+	background: rgba(255,255,255,0);
+}
+.filterSaver-li:hover {
+	background: rgba(0,0,0,0.1);
+}
+.filterSaverListDiv {
+	height: calc(100% - 30px);
+ 	width: 100%;
+ 	background: #ffffff;
+ 	border-radius: 1px;
+ 	border: none;
+ 	padding: 2px;
+ 	border-bottom: 1px solid rgba(0, 102, 132, 1);
+ 	border-bottom-right-radius: 0px;
+	border-bottom-left-radius: 0px;
+}
+.filterSaverListDiv ul {
+	height: calc(100% - 30px);
+	max-height: 245px;
+	min-height: 245px;
+    width: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+.filterSaverControlBtn {
+	width: 49%;
+	height: 25px;
+	border: none;
+	display: inline-block;
+	text-align: center;
+	outline: none;
+	background: #ffffff;
+	color: #000000;
+	border-radius: 2px;
+	-webkit-font-smoothing: antialiased;
+	box-shadow: rgba(0, 0, 0, 0.14) 0px 0px 2px 0px, rgba(0, 0, 0, 0.01) 0px 0px 0px 1px;
+}
+.filterSaver-mainContainer {
+	background: #ffffff;
+	height: calc(100% - 30px);
+	width: 100%;
+	padding: 2px;
+}
+.filterSvaer-controlBtn-container {
+	height: 30px;
+}
+.filterSaver-filterInfoListContainer{
+	height: calc(100% - 60px);
+	background: rgb(255, 255, 255);
+    border-radius: 5px 5px 0px 0px;
+    padding: 4px 0px;
+    border-bottom: 1px solid rgb(0, 102, 132);
+}
+.filterSaver-filterInfoListCont{
+	height: calc(100% - 60px);
+	background: rgb(255, 255, 255);
+    border-radius: 5px 5px 0px 0px;
+    padding: 4px 0px;
+    border-bottom: none !important;
+}
+.filterSaver-criteriaNameDiv {
+	float: left;
+	height: 30px;
+    padding: 2px 4px;
+    width: 100%;
+}
+.filterSaver-crtriaNameDiv {
+	float: left;
+	height: 30px;
+    padding: 2px 4px;
+    width: 100%;
+}
+.filterSaver-criteriaNameDiv input{
+	float: left;
+    width: 100%;
+    height: 25px;
+    outline: none;
+    border: none;
+    padding: 0px 8px;
+    border-radius: 2px;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 2px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+    transition: box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1) 0s;
+}
+.filterSaver-crtriaNameDiv input{
+	float: left;
+    width: 100%;
+    height: 25px;
+    outline: none;
+    border: none;
+    padding: 0px 8px;
+    border-radius: 2px;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px -1px 0px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 0px;
+    transition: box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1) 0s;
+}
+.filterSaver-crtriaNameDiv input{
+	float: left;
+    width: 100%;
+    height: 25px;
+    outline: none;
+    border: none;
+    padding: 0px 8px;
+    border-radius: 2px;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 0px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 0px !important;
+    transition: box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1) 0s;
+}
+.filterSaver-filterInfo-ul {
+	height: calc(100% - 60px);
+	max-height: 185px;
+    min-height: 185px;
+    width: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+.filterSaver-filterInfo-li-label {
+	width: calc(100% - 30px);
+    text-align: left;
+    padding-left: 4px;
+    vertical-align: middle;
+    display: flex;
+    float: left;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    background: transparent;
+    margin-bottom: 0;
+}
+.filterSaver-save-btn-container {
+	background: #ffffff;
+	height: 30px;
+	width: 80%;
+	padding: 3px;
+	margin-left: 10%;
+}
+.filterSaver-save-btn {
+    width: 90px;
+    border: hidden;
+    border-radius: 2px;
+    display: inline-block;
+    text-align: center;
+    background: rgb(0, 102, 132);
+    color: rgb(255, 255, 255);
+    margin-left: 2px;
+}
+.filterDisplayInfoDiv {
+	display: block;
+	background-color: #ffffff !important;
+	width: 100%;
+    min-height: 30px;
+    padding: 2px 10px;
+    box-shadow: none !important;
+    -webkit-box-shadow:none !important;
+    margin: 0px !important;
+    border: none !important;
+    border-radius: 0px !important;
+    text-align: left !important;
+    transition:0.5s ease-out;
+}
+.filterDisplayInfoSpan-left {
+	width: 35%;
+    padding: 2px 2px;
+    float: left;
+    border-right: 1px solid rgba(204,204,204, 0.5);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+.filterDisplayInfoSpan-right {
+	width: 65%;
+    float: left;
+    padding: 2px 6px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+.filterSaver-emptyListAlert {
+	height: calc(100% - 30px);
+	min-height: 245px;
+	max-height: 245px;
+	padding: 20px;
+	border-bottom: 1px solid rgba(0, 102, 132, 1);
+	border-bottom-right-radius: 0px;
+	border-bottom-left-radius: 0px;
+}
+.filterSaver-emptyListAlrt {
+	height: calc(100% - 30px);
+	min-height: 245px;
+	max-height: 245px;
+	padding: 20px;
+	border-bottom: none !important;
+	border-bottom-right-radius: 0px;
+	border-bottom-left-radius: 0px;
+}
+.filterSaver-emptyListAlert span{
+	width: 70%;
+    text-align: center;
+    display: inline;
+    padding: 15px;
+}
+.filterSaver-deleteCriteriaPopUp-bgDiv {
+	position: absolute;
+    width: 100%;
+    left: 0px;
+    top: 0px;
+    background: rgba(0,0,0,0.1);
+}
+.filterSaver-deleteCriteriaPopUp{
+	position: absolute;
+	width: 85%;
+    height: 150px;
+    top: 25%;
+    left: 7%;
+    box-shadow: 0 5px 15px rgba(0,0,0, 0.5);
+}
+/******************** DataSearch Component ******************************/
+.dataSearchDiv{
+	position: absolute;
+	width: 100%;
+	overflow: hidden;
+}
+.inputNLQDiv{
+	float: left;
+	width: 70%;
+	min-width: calc(100% - 200px);
+	max-width: calc(100% - 100px);
+	outline: none;
+	border: none;
+	display: inline-block;
+	border-right: 0 solid #fafafa;
+	background: transparent;
+}
+.inputNLQText{
+	float: left;
+	width: 100%;
+	height: 95%;
+	outline: none;
+	border: none;
+	padding: 5px 6px;
+	background: transparent;
+	box-shadow: none;
+	-webkit-box-shadow: none;
+}
+.inputNLQText::-ms-clear {
+    display: none;
+}
+.inputNLQClear{
+	position: relative;
+	display: none;
+	text-align: center;
+	width: 25px;
+	height: 25px;
+	min-width: 25px;
+	padding: 5px;
+	border: none;
+	font-size: 12px;
+	background: transparent;
+	cursor: pointer;
+}
+.NLQButtonContainer{
+	display: inline-block;
+	width: 30%;
+	min-width: 100px;
+	max-width: 200px;
+}
+.NLQButtonContainerIcon{
+	width: calc(25% - 2px);
+	height: calc(100% - 4px);
+	float: left;
+	text-align: center;
+	border-radius: 2px;
+	background: rgba(0,0,0,0.06);
+	margin: 1px;
+}
+.inputNLPSearch,
+.inputNLPSave,
+.inputNLPList,
+.inputNLPDataStore{
+	display: inline;
+	padding: 5px;
+	background: transparent;
+	cursor: pointer;
+}
+.dataStoreListDiv{
+	display: block;
+	position: absolute;
+	overflow: hidden;
+	padding: 0;
+	border-top-width: 0 !important;
+	z-index: 999;
+}
+.dataStoreListDiv ul{
+	min-height: 100px;
+	max-height: calc(100% - 32px);
+	width: 100%;
+	overflow-y: auto;
+	overflow-x: hidden;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+.searchTextContainer{
+	width: 100%;
+	height: 30px;
+	padding: 1px;
+}
+.searchTextContainer input{
+	background: rgba(255, 255, 255, 0.1);
+	height: inherit;
+	width: 100%;
+	padding: 0 8px;
+	outline: none;
+	float: left;
+	border: none;
+	border-radius: 2px;
+	box-shadow: inset rgba(0, 0, 0, 0.5) 0 0 5px -1px;
+}
+.dataStore-li {
+	height: 30px;
+	width: 100%;
+	border-radius: 2px;
+	padding: 0;
+	float: left;
+	display: flex;
+	align-items: center;
+	list-style: none;
+	overflow: hidden;
+	vertical-align: middle;
+	margin-top: 2px;
+	cursor: pointer;
+	background: rgba(0, 0, 0,0.05);
+	border-bottom: 1px solid #eeeeee !important;
+}
+.dataStore-li-label{
+	width: calc(100% - 30px);
+	text-align: left;
+	padding: 0;
+	vertical-align: middle;
+	display: flex;
+	float: left;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	background: transparent;
+	margin-bottom: 0;
+	font-weight: normal;
+}
+.dataStore-li-apply{
+	display: flex;
+	align-items: center;
+	float: left;
+	width: 30px;
+	height: 30px;
+	text-align: center;
+	vertical-align: middle;
+	min-width: 20px;
+	background: transparent;
+	padding: 2px 5px 2px 5px;
+	color: inherit;
+}
+.dataStore-li-selected {
+	pointer-events: none;
+	background: rgba(0, 0, 0, 0.1);
+}
+.dataStore-li-selected .dataStore-li-label {
+	font-weight: bold !important;
+}
+.dataStore-li:nth-of-type(2n){
+	background: rgba(255,255,255,0);
+}
+.nlq-suggestion-div{
+	display: block;
+	position: absolute;
+	overflow: hidden;
+	border-top-width: 0 !important;
+	z-index: 999;
+}
+.nlq-suggestion-btnContainer{
+	width: 100%;
+	height: 30px;
+	padding: 2px 0 2px 0;
+	background: rgba(0, 0, 0, 0.05);
+}
+.savedQueryBtn,
+.savedDSInfoBtn{
+	width: calc(50% - 8px);
+	margin: 0 0 0 5px;
+	height: 26px;
+	border: none;
+	display: inline-block;
+	text-align: center;
+	outline: none;
+	background: rgba(255, 255, 255, 0.75);
+	user-select: none;
+	padding: 0 5px;
+	color: inherit;
+	font-weight: normal;
+	cursor: pointer;
+	border-radius: 2px;
+	border-bottom: 2px solid #fff;
+	-webkit-font-smoothing: antialiased;
+	box-shadow: rgba(0, 0, 0, 0.14) 0 1px 0 0;
+}
+.nlq-query-suggestion,
+.nlq-field-suggestion{
+	position: absolute;
+	width: 100%;
+	height: calc(100% - 32px);
+	max-height: calc(100% - 32px);
+	margin: 0;
+	padding: 0 5px;
+	overflow-x: hidden;
+	overflow-y: auto;
+}
+.ds-info-list > i,
+.ds-info-list > i{
+	display: table-cell;
+	vertical-align: middle;
+	padding: 2px 5px 0 5px;
+}
+.ds-info-list > span,
+.ds-info-list > span{
+	display: table-cell;
+	color: inherit;
+	text-align: left;
+	padding: 0;
+	user-select: none;
+	cursor: pointer;
+}
+.nlq-field-suggestion-facts,
+.nlq-field-suggestion-measures
+{
+	display: inline-block;
+	width: 50%;
+	float: left;
+	padding: 0 2px 0 2px;
+}
+.nlq-field-suggestion-facts > .ds-info-list > i{
+	color: #4caf50 !important;
+}
+.nlq-field-suggestion-measures > .ds-info-list > i{
+	color: #ff9800 !important;
+}
+.ds-info-list{
+	margin: 0 0 1px 0;
+	padding: 5px 0;
+	user-select: none;
+	border-bottom: 1px solid #eeeeee !important;
+	word-break: break-all;
+}
+.ds-savedquery-list{
+	background: rgba(0, 0, 0,0.05);
+}
+.nlq-query-suggestion > p:nth-of-type(2n){
+	background: rgba(255,255,255,0);
+}
+.dataStore-li:hover,
+.nlq-field-suggestion-facts > p:hover,
+.nlq-field-suggestion-measures > p:hover,
+.nlq-query-suggestion > p:hover,
+.nlq-query-suggestion > p:nth-of-type(2n):hover {
+	background: rgba(0,0,0,0.1);
+}
+/**Added for animation in timeline svg rounded path stack*/
+@keyframes timeline-rounded-stack {
+  from {
+  	transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+/**Added for animation in barchart svg rounded path bar*/
+@keyframes barchart-rounded-bar {
+  from {
+  	transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+/******************** Chart DataLoading icon ******************************/
+.loaderImage {
+	position: absolute;
+	cursor: pointer;
+	width: 16px;
+	height: 16px;
+}
+.loaderImageContent {
+	position: absolute;
+	background: rgba(255,255,255,0.95);
+	float: left;
+	overflow: auto;
+	font-size: 12px;
+	font-family: Roboto;
+	padding: 0 5px 0 5px;
+	border-radius: 2px;
+	box-shadow: 0 2px 2px 0 rgba(0,0,0,0.14), 0 3px 1px -2px rgba(0,0,0,0.12), 0 1px 5px 0 rgba(0,0,0,0.2);
+	-webkit-box-shadow: 0 2px 2px 0 rgba(0,0,0,0.14), 0 3px 1px -2px rgba(0,0,0,0.12), 0 1px 5px 0 rgba(0,0,0,0.2)
+}
+.loaderImageContentArrow {
+	position: absolute;
+	height: 0;
+	width: 0;
+	background: transparent;
+	border-left: 10px solid transparent;
+	border-right: 10px solid transparent;
+	border-bottom: 10px solid rgba(0,0,0,0.1);
+}
+.loaderImageContentMsg {
+	padding:5px;
+	background:#fff;
+	border-bottom: 1px solid #fafafa;
+}
+.ui-widget {
+	font-family: Roboto;
+	font-size: 12px;
+}
+#web-conn-loader {
+	z-index: 9999999999;
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	width: 100%;
+	height: 100%;
+	opacity: 0.3;
+	display: none;
+	background: #2dc3e8;
+	cursor: wait;
+}
+/******************** Loader ******************************/
+@keyframes ball-clip-rotate {
+	0% {
+		transform: rotate(0deg);
+	}
+	50% {
+		transform: rotate(180deg);
+	}
+	100% {
+		transform: rotate(360deg);
+	}
+}
+.loader {
+	z-index: 9999999999;
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	width: 100%;
+	height: 100%;
+	opacity: 0.3;
+	display: none;
+	background: #2dc3e8;
+	cursor: wait;
+}
+.la-ball-clip-rotate {
+	position: relative;
+	top: 50%;
+	left: 50%;
+}
+.la-ball-clip-rotate > div {
+	position: relative;
+	box-sizing: content-box;
+	color: #fff;
+	background: #fff;
+	border-color: #fff;
+	border-style: solid;
+	border-width: 0;
+}
+.la-ball-clip-rotate:after {
+	display: table;
+	line-height: 0;
+	clear: both;
+	content: "";
+}
+.la-ball-clip-rotate.la-dark > div {
+	color: #444;
+	background: #444;
+	border-color: #444;
+}
+.la-ball-clip-rotate {
+	width: 32px;
+	height: 32px;
+}
+.la-ball-clip-rotate > div {
+	display: inline-block;
+	width: 28px;
+	height: 28px;
+	margin: 0;
+	float: left;
+	background: transparent !important;
+	border-style: solid;
+	border-width: 2px;
+	border-bottom-color: transparent !important;
+	border-radius: 100%;
+	animation: ball-clip-rotate .75s linear infinite;
+}
+.la-ball-clip-rotate.la-sm {
+	width: 16px;
+	height: 16px;
+}
+.la-ball-clip-rotate.la-sm > div {
+	width: 14px;
+	height: 14px;
+	margin: 0;
+	border-width: 1px;
+}
+.la-ball-clip-rotate.la-lg {
+	width: 48px;
+	height: 48px;
+}
+.la-ball-clip-rotate.la-lg > div {
+	width: 42px;
+	height: 42px;
+	margin: 0;
+	border-width: 3px;
+}
+.la-ball-clip-rotate.la-2x {
+	width: 64px;
+	height: 64px;
+}
+.la-ball-clip-rotate.la-2x > div {
+	width: 56px;
+	height: 56px;
+	margin: 0;
+	border-width: 4px;
+}
+/******************** PagingDG Filters ******************************/
+.PagingDGFilter {
+	border: 1px solid #ccc;
+	height: 20px;
+	padding: 1px;
+	font-size: 14px;
+	margin-left: 3px;
+	-moz-border-radius: 3px;
+	-webkit-border-radius: 3px;
+	border-radius: 3px;
+	box-sizing: border-box;
+}
+.PDFieldsFilter {
+	width: 25%;
+}
+.PDOperatorFilter {
+	width: 14%;
+}
+.PDFilterTextBox {
+	width: 20%;
+	height: 20px;
+}
+.PDFilterButton {
+	width: 14%;
+}
+.PDResetFilterButton {
+	width: 14%;
+}
+/******************** Datagrid Alerts and MicroCharts ******************************/
+.arrow-up-alert {
+	width: 0;
+	height: 0;
+	border-left: 10px solid transparent;
+	border-right: 10px solid transparent;
+}
+.arrow-down-alert {
+	width: 0;
+	height: 0;
+	border-left: 10px solid transparent;
+	border-right: 10px solid transparent;
+	position: absolute;
+	top: 8px;
+}
+.arrow-line-alert {
+	height: 10px;
+	left: 6px;
+	top: 10px;
+	width: 8px;
+	position: absolute;
+}
+.arrow-neutral-alert {
+	height: 8px;
+	left: 1px;
+	position: absolute;
+	top: 5px;
+	width: 18px;
+}
+.arrow-lineDown-alert {
+	height: 10px;
+	left: 6px;
+	position: absolute;
+	top: 1px;
+	width: 8px;
+}
+.imageDiv {
+	position: relative;
+	width: 50%;
+	margin: 0 auto;
+}
+.imageDiv:hover {
+	opacity: .75;
+}
+.bar {
+	width: 2px;
+	margin-Left: 1px;
+	display: inline-block;
+	position: relative;
+	vertical-align: baseline;
+}
+.bar:hover {
+	opacity: 1;
+	color: #FF0000;
+}
+/******************** WordCloud rotated text ******************************/
+.rotated {
+	transform: rotate(270deg);
+	-webkit-transform: rotate(270deg);
+	-moz-transform: rotate(270deg);
+	-o-transform: rotate(270deg);
+	display: inline-block;
+}
+.rotated:before {
+	content: '';
+	padding: 50% 0;
+	display: block;
+	position: relative;
+	float: left;
+}
+/******************** Common Icons ******************************/
+select:focus,
+a:focus {
+	outline: none;
+}
+.clear {
+	clear: both;
+}
+.cursor-hand {
+	cursor: pointer;
+}
+.bdmenuicon {
+	color: #006684;
+	font-size: 15px;
+}
+/**add below class for removing mouse events for svg paths in svgshape and svgimage**/
+.svgPointer{
+	pointer-events: none;
+}
+.minmaxImage,
+.menuSettingImage,
+.legendIcon,
+.loaderImageRotation{
+	padding: 1.5px;
+}
+/**date picker styles**/
+/* #ui-datepicker-div { */
+/*     width: 350px !important; */
+/* } */
+
+
+.ui-datepicker {
+    width: 350px !important;
+    padding: 2px 0 10px !important;
+    border-radius: 4px;
+    -webkit-box-shadow: rgb(0 0 0 / 12%) 0px 8px 16px 0px;
+    -moz-box-shadow: rgb(0 0 0 / 12%) 0px 8px 16px 0px;
+  /*  box-shadow: rgb(0 0 0 / 12%) 0px 8px 16px 0px; */ 
+    background: #ffffff !important;
+    border: none !important;
+}
+.ui-datepicker th{
+	max-width : 46px !important;
+	padding : 16px 10px 16px 10px !important;
+}
+
+.ui-widget{
+    font-family: 'BizvizFontRegular' !important;
+}
+.ui-datepicker table{
+	font-size: 14px !important;
+}
+.ui-datepicker-header {
+    height: 48px;
+    border-radius: 4px;
+    padding: 0 !important;
+    margin: 0;
+    border: none;
+    background: #ffffff !important;
+}
+.ui-datepicker-header .ui-datepicker-prev .ui-icon,
+.ui-datepicker-header .ui-datepicker-next .ui-icon {
+    display: none;
+}
+.ui-datepicker-header .ui-datepicker-prev.ui-state-hover,
+.ui-datepicker-header .ui-datepicker-next.ui-state-hover {
+    border: none !important;
+    background: none !important;
+    color: #ffffff !important;
+    font-weight: normal !important;
+}
+.ui-datepicker-header .ui-datepicker-next {
+    padding-top: 12px;
+    right: 16px !important;
+    top: 0px !important;
+}
+.ui-datepicker-header .ui-datepicker-prev {
+    padding-top: 12px;
+    left: 16px !important;
+    top: 0px !important;
+}
+.ui-datepicker-header .ui-datepicker-prev:before {
+    content: url(./images/left-arrow.svg);
+}
+.ui-datepicker-header .ui-datepicker-next:before {
+    content: url(./images/right-arrow.svg);
+}
+.ui-datepicker-title {
+    font-size: 16px !important;
+    font-weight: normal !important;
+    font-stretch: normal !important;
+    font-style: normal !important;
+    line-height: 1.5 !important;
+    letter-spacing: normal !important;
+    text-align: center !important;
+    color: #282830 !important;
+    padding: 14px 0 0 0 !important;
+}
+.ui-datepicker-calendar {
+    margin: 0 14px 0 14px !important;
+    width: calc(100% - 28px) !important;
+    background: #ffffff !important;
+}
+.ui-datepicker-calendar thead tr th {
+	font-family: 'BizvizFont' !important;
+	font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #282830 !important;
+    background: #ffffff !important;
+    height: 32px;
+    width: 32px;
+}
+.ui-datepicker-calendar tbody tr {
+    height: 32px !important;
+    background: #ffffff !important;
+}
+.ui-datepicker-calendar tbody tr td {
+    height: 36px !important;
+    width: 46px !important;
+    padding: 2px 0 2px 0 !important;
+}
+.ui-datepicker-calendar tbody tr td.ui-datepicker-other-month {
+    background: #ffffff !important;
+}
+
+.ui-datepicker th:nth-child(1){
+	padding-left : 0px  !important;
+}
+.ui-datepicker th:nth-child(7){
+	padding-right : 0px  !important;
+} 
+.ui-datepicker .ui-datepicker-prev, .ui-datepicker .ui-datepicker-next{
+	width : 24px !important;
+	height : 24px !important;
+}
+.ui-datepicker-calendar tbody tr td a {
+    border: none !important;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    background: none;
+    text-align: center;
+    color: #282830 !important;
+    font-size: 14px !important;
+    font-weight: normal !important;
+    font-stretch: normal;
+    font-style: normal;
+    line-height: 2.25;
+    letter-spacing: normal;
+}
+.ui-datepicker-calendar tbody tr td a:hover {
+	width:32px !important;
+	background-color: rgba(0, 0, 0, 0.1) !important;
+	border-radius: 50% !important;
+	position: relative;
+    right: -7px;
+}
+/* .ui-datepicker-calendar tbody tr td.ui-state-startdate a:hover, */
+/* .ui-datepicker-calendar tbody tr td.ui-state-enddate a:hover { */
+/*     background-color: rgba(0, 0, 0, 0.05) !important; */
+/* } */
+.ui-datepicker-calendar tbody tr td a.ui-state-active {
+	height: 32px !important;
+    width: 32px !important;
+	border-radius: 50% !important;
+    color: #FFFFFF !important;
+    background: #282830 !important;
+}
+/* .ui-datepicker-calendar tbody tr td.ui-datepicker-other-month.ui-datepicker-unselectable.ui-state-disabled.ui-state-enddate-middle span,
+.ui-datepicker-calendar tbody tr td.ui-datepicker-other-month.ui-datepicker-unselectable.ui-state-disabled.ui-state-enddate-middle2 span,
+.ui-datepicker-calendar tbody tr td.ui-datepicker-other-month.ui-datepicker-unselectable.ui-state-disabled.ui-state-startdate-middle span,
+.ui-datepicker-calendar tbody tr td.ui-datepicker-other-month.ui-datepicker-unselectable.ui-state-disabled.ui-state-startdate-middle2 span,
+.ui-datepicker-calendar tbody tr td.ui-datepicker-other-month.ui-datepicker-unselectable.ui-state-disabled.ui-state-startdate.ui-datepicker-current-day span,
+.ui-datepicker-calendar tbody tr td.ui-datepicker-other-month.ui-datepicker-unselectable.ui-state-disabled.ui-state-enddate.ui-datepicker-current-day span{
+	height: 32px !important;
+    background: rgba(0, 0, 0, 0.05) !important;
+    line-height : 2.25 !important;
+    padding : 0px !important;
+} */
+/**commented above style as using below svg method for background**/
+
+.ui-datepicker-calendar tbody tr td.ui-datepicker-other-month.ui-datepicker-unselectable.ui-state-disabled.ui-state-startdate-middle2 span:after,
+.ui-datepicker-calendar tbody tr td.ui-datepicker-other-month.ui-datepicker-unselectable.ui-state-disabled.ui-state-startdate span:after,
+.ui-datepicker-calendar tbody tr td.ui-datepicker-other-month.ui-datepicker-unselectable.ui-state-disabled.ui-state-enddate-middle2 span:after,
+.ui-datepicker-calendar tbody tr td.ui-datepicker-other-month.ui-datepicker-unselectable.ui-state-disabled.ui-state-startdate.ui-datepicker-current-day span:after{
+	content: url(./images/squaredate.svg);
+	height : 32px !important;
+    width: 46px !important;
+    position: absolute;
+    margin-top : -6px;
+    margin-left:-31px;
+}
+.ui-datepicker-calendar tbody tr td.ui-datepicker-other-month.ui-datepicker-unselectable.ui-state-disabled.ui-state-enddate-middle span:after,
+.ui-datepicker-calendar tbody tr td.ui-datepicker-other-month.ui-datepicker-unselectable.ui-state-disabled.ui-state-enddate span:after,
+.ui-datepicker-calendar tbody tr td.ui-datepicker-other-month.ui-datepicker-unselectable.ui-state-disabled.ui-state-startdate-middle span:after,
+.ui-datepicker-calendar tbody tr td.ui-datepicker-other-month.ui-datepicker-unselectable.ui-state-disabled.ui-state-enddate.ui-datepicker-current-day span:after{
+	content: url(./images/squaredate.svg);
+	height : 32px !important;
+    width: 46px !important;
+    position: absolute;
+    margin-top : -6px;
+    margin-left:-27px;
+}
+/* .ui-datepicker-calendar tbody tr td.ui-state-startdate a,
+.ui-datepicker-calendar tbody tr td.ui-state-enddate a {
+	height: 32px !important;
+    background: rgba(0, 0, 0, 0.05) !important;
+} */
+.ui-datepicker-calendar tbody tr td.ui-state-startdate-middle a:after{
+	content: url(./images/squaredate.svg);
+	height : 32px !important;
+    width: 46px !important;
+    position: absolute;
+    margin-left:-27px;
+}
+.ui-datepicker-calendar tbody tr td.ui-state-enddate-middle a:after{
+	content: url(./images/squaredate.svg);
+	height : 32px !important;
+    width: 46px !important;
+    position: absolute;
+    margin-left:-27px;
+}
+.ui-datepicker-calendar tbody tr td.ui-state-startdate-middle2 a:after{
+	content: url(./images/squaredate.svg);
+	height : 32px !important;
+    width: 46px !important;
+    position: absolute;
+    margin-left:-31px;
+}
+.ui-datepicker-calendar tbody tr td.ui-state-enddate-middle2 a:after{
+	content: url(./images/squaredate.svg);
+	height : 32px !important;
+    width: 46px !important;
+    position: absolute;
+    margin-left:-31px;
+}
+/* .ui-datepicker-calendar tbody tr td.ui-state-startmaxdate a:after { */
+/* 	content: url(./images/square-left.svg); */
+/*     width: 47px !important; */
+/*     position: relative; */
+/*     top: -31px; */
+/*     right: -2px; */
+/* } */
+/* .ui-datepicker-calendar tbody tr td.ui-state-endmaxdate a:after { */
+/* 	content: url(./images/square-left.svg); */
+/*     width: 47px !important; */
+/*     position: relative; */
+/*     top: -31px; */
+/*     left: -7px; */
+/* } */
+.ui-datepicker-calendar tbody tr td.ui-datepicker-current-day.ui-state-startdate a:after {
+    content: url(./images/square-left.svg);
+    height : 32px !important;
+    width: 46px !important;
+    position: absolute;
+    right: -11px;
+}
+.ui-state-active.ui-state-startdate a:after {
+    content: url(./images/square-left.svg);
+    height : 32px !important;
+    width: 46px !important;
+    position: absolute;
+    right: -11px;
+}
+/*     top: -31px; */
+.ui-datepicker-calendar tbody tr td.ui-datepicker-current-day.ui-state-enddate a:after {
+    content: url(./images/square-right.svg);
+    height : 32px !important;
+    width: 46px !important;
+    position: absolute;
+    left: -11px;
+}
+.ui-state-active.ui-state-enddate a:after {
+    content: url(./images/square-right.svg);
+    height : 32px !important;
+    width: 46px !important;
+    position: absolute;
+    left: -11px;
+}
+.ui-datepicker-calendar tbody tr td.ui-state-active.ui-state-enddate a,
+.ui-datepicker-calendar tbody tr td.ui-state-active.ui-state-startdate a {
+    height: 32px !important;
+    width: 32px !important;
+    font-weight: 600 !important;
+    color: #FFFFFF !important;
+    border-radius: 50% !important;
+    background: #282830 !important;
+    position: relative;
+    right: -7px;
+}
+.ui-datepicker-calendar tbody tr td.ui-datepicker-current-day a {
+    height: 32px !important;
+    width: 32px !important;
+    font-weight: 600 !important;
+    border-radius: 50% !important;
+    background: #282830 !important;
+    position: relative;
+    right: -7px;
+}
+.ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active{
+    border: 0px solid transparent !important;
+}
+.ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default{
+	text-align: center !important;
+	border: 0px solid transparent !important;
+    background: none;
+    font-family:'BizvizFont' !important;
+    font-weight: normal !important;
+}
+.ui-state-disabled, .ui-widget-content .ui-state-disabled, .ui-widget-header .ui-state-disabled{
+	opacity : 1 !important;
+	background-image : none;
+}
+.ui-datepicker-calendar tbody tr td span{
+	color : #6a6b70 !important;
+	opacity : 1;
+}
+.ui-datepicker-prev.ui-corner-all.ui-state-disabled,
+.ui-datepicker-next.ui-corner-all.ui-state-disabled{
+	opacity : 0.35 !important;
+}
+ /* .ui-datepicker-unselectable.ui-state-disabled span{
+ 	color : #282830 !important;
+ }
+  .ui-datepicker-other-month.ui-datepicker-unselectable.ui-state-disabled span{
+  	color : #6a6b70 !important;
+  } */
+/******************** Checkbox and Radio Styles ******************************/
+/* .dropdown-menu {
+	display:none;
+	z-index: 1000;
+	float: left;
+	min-width: 160px;
+	padding: 5px 0;
+	margin: 2px 0 0;
+	font-size: 14px;
+	list-style: none;
+	background-color: #fff;
+	background-clip: padding-box;
+	border: 1px solid rgba(0, 0, 0, .15);
+	border-radius: 4px;
+	box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
+}
+.dropdown-menu>li>a {
+	padding: 3px 20px;
+	clear: both;
+	font-weight: 400;
+	line-height: 1.428571;
+	color: #333;
+	white-space: nowrap;
+	font-size: 14px;
+	margin-top: -21px;
+	margin-left: -9px;
+	text-decoration: initial;
+	color: rgb(68, 68, 68);
+} */
+/** TODO Checkbox and Radio button UI update across all components, uncomment when scaling issue fixed **/
+
+@keyframes click-wave {
+	0% {
+		height: 40px;
+		width: 40px;
+		opacity: 0.35;
+		position: relative;
+	}
+	100% {
+		height: 200px;
+		width: 200px;
+		margin-left: -80px;
+		margin-top: -80px;
+		opacity: 0;
+	}
+}
+input[type="checkbox"].option-input-cr {
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	-ms-appearance: none;
+	-o-appearance: none;
+	appearance: none;
+	right: 0;
+	top: 2px;
+	bottom: 0;
+	/*left: 2px;*/
+	height: 20px !important;
+	width: 20px !important;
+	background: rgba(255, 255, 255, 0.75);
+	border: 1px solid #494950 !important;
+	border-radius:4px !important;
+	color: #fff;
+	cursor: pointer;
+	display: inline-block;
+	margin-right: 0rem;
+	outline: none;
+	position: relative;
+	z-index: 1000;
+	user-select: none;
+	margin:0;
+	
+}
+input[type="checkbox"].option-input-cr:hover{
+	/*background: #eee;*/
+}
+input[type="checkbox"].option-input-cr:checked {
+	/*
+	background-color: #494950 !important;
+		border: 1px double #494950 !important;
+		*/
+		content: '';
+  	width: 100%;
+  	height: 100%;
+  	opacity: 1;
+	background-image:url(./images/checked.svg);
+	background-repeat: no-repeat;
+  	background-position: center;
+		/*border: 1px double #494950 !important;*/
+}
+input[type="checkbox"].option-input-cr:checked::before {
+	
+}
+input[type="checkbox"].option-input-cr:checked::after {
+	/*background-color: #494950 !important;*/
+	content: '';
+  	width: 100%;
+  	height: 100%;
+  	opacity: 0;
+	background-image:url(./images/checked.svg);
+	background-repeat: no-repeat;
+  	background-position: center;
+		/*border: 1px double #494950 !important;*/
+	margin:0;
+}
+
+/*toggle checkbox css ui*/
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+}
+
+.switch input { 
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: relative;
+  cursor: pointer;
+  display: inline-block;
+  vertical-align: middle;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: #2196F3;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #2196F3;
+}
+
+/* Rounded sliders */
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+/*single checkbox UI*/
+.chechboxcontainer {
+  display: block;
+  position: relative;
+  padding-left: 35px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  font-size: 22px;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+/* Hide the browser's default checkbox */
+.chechboxcontainer input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+/* Create a custom checkbox */
+.checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 25px;
+  width: 25px;
+  background-color: #eee;
+}
+
+/* On mouse-over, add a grey background color */
+.chechboxcontainer:hover input ~ .checkmark {
+  background-color: #ccc;
+}
+
+/* When the checkbox is checked, add a blue background */
+.chechboxcontainer input:checked ~ .checkmark {
+  background-color: #2196F3;
+}
+
+/* Create the checkmark/indicator (hidden when not checked) */
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+/* Show the checkmark when checked */
+.chechboxcontainer input:checked ~ .checkmark:after {
+  display: block;
+}
+
+/* Style the checkmark/indicator */
+.chechboxcontainer .checkmark:after {
+  left: 9px;
+  top: 5px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 3px 3px 0;
+  -webkit-transform: rotate(45deg);
+  -ms-transform: rotate(45deg);
+  transform: rotate(45deg);
+}
+
+
+
+/*CSS for listfilter UI enhancement*/
+
+.select-checkbox:before {
+   content:"" !important;
+}
+
+.select-checkbox {
+  border: 1px double #494950 !important;
+  height: 20px;
+  width: 20px;
+  display: inline-block;
+  cursor:pointer;
+  border-radius:4px;
+  margin-left: 14px;
+}
+.select-checkbox:hover {
+	/*background: #eee;*/
+}
+.select-checkbox.bd-checked {
+	/*
+	background-color: #494950 !important;
+		border: 1px double #494950 !important;
+		*/
+	content: '';
+  	width: 20px;
+  	height: 20px;
+  	opacity: 1;
+	background-image:url(./images/checked.svg);
+	background-repeat: no-repeat;
+  	background-position: center;
+  	margin-left: 14px;
+		/*border: 1px double #494950 !important;*/
+}
+.select-checkbox:checked::before {
+	
+}
+.select-checkbox:checked::after {
+	/*background-color: #494950 !important;*/
+	content: '';
+  	width: 100%;
+  	height: 100%;
+  	opacity: 0;
+	background-image:url(./images/checked.svg);
+	background-repeat: no-repeat;
+  	background-position: center;
+		/*border: 1px double #494950 !important;*/
+	margin:0;
+}
+
+/*CSS for combofilter UI enhancement*/
+
+.select-checkbox-combo:before {
+   content:"" !important;
+}
+
+.select-checkbox-combo {
+  border: 1px double #494950 !important;
+  height: 20px;
+  width: 20px;
+  display: inline-block;
+  cursor:pointer;
+  border-radius:4px;
+  margin-left: 14px;
+  background-color: rgba(255, 255, 255, 0.75);
+}
+.select-checkbox-combo:hover {
+	/*background: #eee;*/
+}
+.select-checkbox-combo.bd-checked {
+	/*
+	background-color: #494950 !important;
+		border: 1px double #494950 !important;
+		*/
+	content: '';
+  	width: 20px;
+  	height: 20px;
+  	opacity: 1;
+	background-image:url(./images/checked.svg);
+	background-repeat: no-repeat;
+  	background-position: center;
+  	margin-left: 14px;
+		/*border: 1px double #494950 !important;*/
+}
+.select-checkbox-combo:checked::before {
+	
+}
+.select-checkbox-combo:checked::after {
+	/*background-color: #494950 !important;*/
+	content: '';
+  	width: 100%;
+  	height: 100%;
+  	opacity: 0;
+	background-image:url(./images/checked.svg);
+	background-repeat: no-repeat;
+  	background-position: center;
+		/*border: 1px double #494950 !important;*/
+	margin:0;
+}
+
+
+
+.enhancelist{
+	
+	height:48px !important;
+	/*background-color: #ffffff !important;*/
+	padding: 0px 16px !important;
+	border:none !important;
+    align-items: center !important;
+    /*display: flex !important;*/
+    border-bottom: 0.06em solid #EFF0F0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border-radius:0 !important;
+	
+
+}
+
+.selectedFilterLi{
+	/*
+    background:rgba(0, 0, 0, 0.2) !important;
+    color:#494950 !important;
+    */
+}
+
+.ehancelabel{
+	/*
+	height:24px !important;
+	font-size:16px !important;
+	vertical-align: top !important;
+	color:#494950 !important;
+	*/
+	margin-left: 22px !important;
+	
+	
+}
+
+.ehanceCheckboxLabel
+{
+	height:24px !important;
+	/*color:#494950 !important;
+	font-size:16px !important;
+	*/
+	vertical-align: text-top !important;
+	margin-left:22px !important;
+}
+
+/*
+.option-input-cr.cr-radio {
+	border-radius: 50%;
+}
+.option-input-cr.cr-radio::after {
+	border-radius: 50%;
+}
+*/
+.option-input-cr:focus {
+	outline: none !important;
+	outline-offset: 0 !important;
+}
+
+/*combofilter css*/
+
+.comboItem{
+	height:48px !important;
+	/*background-color:#FFFFFF !important;*/
+	align-items: center !important;
+	padding: 0px 16px !important;
+	border-bottom: 0.06em solid #EFF0F0 !important; 
+}
+
+.comboItemss{
+	height:48px !important;
+	/*background-color:#FFFFFF !important;*/
+	align-items: center !important;
+	padding: 0px 16px 0px 16px !important;
+	border-bottom: 0.06em solid #EFF0F0 !important; 
+}
+
+
+
+input[type=checkbox].combofiltercheckbox{
+    -webkit-appearance: none;
+	-moz-appearance: none;
+	-ms-appearance: none;
+	-o-appearance: none;
+	appearance: none;
+	position: relative;
+	right: 0;
+	bottom: 0;
+	height: 20px !important;
+	min-width: 20px !important;
+	background: rgba(255, 255, 255, 0.75);
+	border: 1px solid #494950 !important;
+	border-radius:4px !important;
+	color: #fff;
+	cursor: pointer;
+	display: inline-block;
+	margin-right: 0rem;
+	outline: none;
+	position: relative;
+	z-index: 1000;
+	user-select: none;
+	margin:0 !important;
+
+}
+
+input[type="checkbox"].combofiltercheckbox:checked {
+	/*
+	background-color: #494950 !important;
+		border: 1px double #494950 !important;
+		*/
+		content: '';
+  	width: 20px !important;
+  	height: 20px !important;
+  	opacity: 1;
+	background-image:url(./images/checked.svg);
+	background-repeat: no-repeat;
+  	background-position: center;
+		/*border: 1px double #494950 !important;*/
+}
+
+input[type=checkbox].combofiltercheckbox:checked::after{
+    content: '';
+  	width: 100%;
+  	height: 100%;
+  	opacity: 1;
+	background-image:url(./images/checked.svg);
+	background-repeat: no-repeat;
+  	background-position: center;
+}
+
+.enhaceComboLabel{
+	
+	line-height:24px !important;
+
+	margin:0 !important;
+	margin-left:22px !important;
+}
+
+.enhaceComboLabelNoMargin{
+	
+	line-height:24px !important;
+	margin:0 !important;
+}
+
+/*hirerachical filter*/
+
+.hfclass .tree-node{
+	height:48px !important;
+	background-color:#FFFFFF !important;
+	align-items: center !important;
+	display:flex !important;
+	padding: 0px 16px !important;
+	border-bottom: 0.06em solid #EFF0F0 !important; 
+}
+
+/*for legend*/
+    .legend-shape{
+    font-size:8px !important;
+    margin-top: 8px !important;
+    margin: 0px 8px !important;
+    vertical-align: initial  !important;
+    }
+    
+   /*enhance combo icon*/
+   
+   .combo-arrow-enhance{
+   /*
+   width:14px;
+   height:8px;
+   overflow:hidden;
+   display:inline-block;
+   vertical-align:top;
+   cursor:pointer;
+   */
+   background:url('images/combo_arrow_enhance.svg') no-repeat center center;
+   }
+   .combo-arrow-single{
+   background:url('images/combo_arrow.png') no-repeat center right;
+   }
+   .combo-arrow-enhance:hover{
+   background:url(images/combo_arrow_enhance-hover.svg) no-repeat center center;
+   }
+   .combo-arrow-enhance-open{
+   width:14px;
+   height:8px;
+   overflow:hidden;
+   display:inline-block;
+   vertical-align:top;
+   cursor:pointer;
+   opacity:1 !important;
+   background:url(images/combo_arrow_enhance_open.svg) no-repeat center center
+   } 
+.textbox-icon{
+   	opacity:1 !important;
+ }
+
+.enhance-radio {
+  display: inline-block;
+  position: relative;
+  padding: 0 6px;
+  margin: 10px 0 0;
+}
+
+.enhance-radio input[type='radio'] {
+  display: none;
+}
+
+.enhance-radio label {
+  color: #666;
+  font-weight: normal;
+}
+
+.enhance-radio label:before {
+  content: " ";
+  display: inline-block;
+  position: relative;
+  top: 5px;
+  margin: 0 5px 0 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #004c97;
+  background-color: transparent;
+}
+
+.enhance-radio input[type=radio]:checked + label:after {
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  position: absolute;
+  top: 9px;
+  left: 4px;
+  content: " ";
+  display: block;
+  background: #004c97;
+}
+/******************** Depricated ******************************/
+/* Create Grid checkmark alert */
+.checkmark {
+	display: inline-block;
+	width: 22px;
+	height: 15px;
+	-ms-transform: rotate(45deg);
+	/* IE 9 */
+	-webkit-transform: rotate(45deg);
+	/* Chrome, Safari, Opera */
+	transform: rotate(45deg);
+}
+.checkmark_stem {
+	position: absolute;
+	width: 5.5px;
+	height: 18px;
+	background-color: #00ff00;
+	left: 10px;
+	top: 0;
+	border-top-right-radius: 0;
+	border-top-left-radius: 7px;
+	border-bottom-right-radius: 4px;
+}
+.checkmark_kick {
+	position: absolute;
+	width: 10px;
+	height: 6px;
+	background-color: #00ff00;
+	left: 5px;
+	top: 12px;
+	border-bottom-right-radius: 4px;
+	border-bottom-left-radius: 4px;
+}
+/* Create Star using Li*/
+.hexagon-wrapper {
+	text-align: center;
+	margin: 0;
+	position: relative;
+	display: inline-block;
+}
+.hexagon {
+	height: 100%;
+	width: calc(100% * 0.57735);
+	display: inline-block;
+}
+.hexagon:before {
+	position: absolute;
+	top: 0;
+	right: calc((100% / 2) - ((100% * 0.57735) / 2));
+	background-color: inherit;
+	height: inherit;
+	width: inherit;
+	content: '';
+	transform: rotateZ(60deg);
+}
+.hexagon:after {
+	position: absolute;
+	top: 0;
+	right: calc((100% / 2) - ((100% * 0.57735) / 2));
+	background-color: inherit;
+	height: inherit;
+	width: inherit;
+	content: '';
+	transform: rotateZ(-60deg);
+}
+.datagridTbodycss {
+	 font-weight: inherit;
+     font-size: inherit;
+     font-family: inherit;
+     font-style: inherit;
+     text-decoration: inherit;
+     color: inherit;
+}
+.datagridTextwrapTrue {
+	white-space: normal !important;
+	word-wrap: break-word !important;
+	height: auto !important;
+}
+.datagridTextwrapFalse {
+	overflow: hidden !important;
+	word-wrap: break-word !important;
+}
+/*DAS-4 filterchips*/
+.chips {
+  		float: left;
+		display: inline;
+		margin-left: 20px;
+		background: #efefef;
+		padding: 2px 12px;
+		border-radius: 25px;
+		margin-bottom: 5px;
+}
+
+.chips img {
+  float: left;
+  margin: 0 10px 0 -25px;
+  height: 50px;
+  width: 50px;
+  border-radius: 50%;
+}
+
+.closebtn {
+  font-weight: bold;
+  font-size: 20px;
+  cursor: pointer;
+  margin-left:10px;
+  vertical-align: middle;
+  /*background: url(images/chips_cross.svg) no-repeat center center;*/
+}
+
+.chips-title{
+    background: url(images/filterchips_title.svg) no-repeat;
+}
+
+.closebtn:hover {
+  color: #000;
+}
+.main{}
+	.filterchipsContainerDiv ul {
+		margin: 0px;
+		padding: 0px;
+	}
+	.filterchipsContainerDiv ul li{
+		float: left;
+		display: inline;
+		/*margin-left: 16px;*/
+		margin-right: 10px;
+		background: #efefef;
+		padding: 2px 12px;
+		border-radius: 25px;
+		margin-bottom: 5px;
+	}
+	.filterchipsContainerDiv ul li span{
+		font-size: 14px;
+		margin-left: 10px;
+		height: 16px;
+		vertical-align: middle;
+	}
+	.filterchipsContainerDiv button {
+		box-shadow: 1px 1px 5px #ccc;
+		background-color:transparent;
+		outline-style: none;
+	}
+	.bg-gray{
+	    background-color: #EFF0F0;
+    	padding: 6px 10px;
+    	/* margin-bottom: 10px; */
+	}
+	.dropdown-menu.show {
+    display: grid !important;
+}
+@media   (max-width:767px){
+	.filterchipsContainerDiv ul li{
+		float:none;
+		display:block;
+		margin-left: 10px;
+		background: #efefef;
+		padding: 2px 12px;
+		border-radius: 25px;
+		margin-bottom: 5px;
+	}
+	.filterchipsContainerDiv ul li i {
+    font-size: 12px;
+    margin-top: 8px;
+    margin-left: 5px;
+    float: right;
+}
+.filterchipsContainerDiv button {
+    box-shadow: 1px 1px 5px #ccc;
+    width: 100%;
+}
+}
+.dropbtn {
+  background-color: transparent;
+  padding: 6px;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+}
+
+.dropbtn:hover, .dropbtn:focus {
+  background-color: #2980B9;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #fff;
+ /*  max-width: 200px; */
+  overflow: auto;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  z-index: 9999999;
+  border: 1px solid rgba(0,0,0,.15);
+  margin-top:5px;
+}
+
+.dropdown-content a {
+  	float: left;
+    display: inline;
+    margin-left: 20px;
+    background: #efefef;
+    padding: 2px 12px;
+    border-radius: 25px;
+    margin-bottom: 5px;
+}
+
+.dropdown a:hover {background-color: #ddd;}
+
+.show {display: block;}
+
+/**loader is showing even after complete rendering of the dashboard**/
+.ui-loader .ui-corner-all .ui-loader-default .ui-body-a, .ui-loader-icon .ui-icon-loading, .ui-loader-header{
+	display : none !important;
+}
+
+.jcalendar-content{
+	color: #000
+}

@@ -1,0 +1,467 @@
+<mat-toolbar class="setting-toolbar">
+  <span class="dp-header-title bizvizColor"> {{"pipelineAllData.ComponentConfigurationComponent.default_Configuration" | BDBtranslate }} </span>
+</mat-toolbar>
+<mat-tab-group mat-stretch-tabs>
+  <mat-tab>
+    <ng-template mat-tab-label>
+      <img class="rounded-circle mr-2" height="35" src="assets/images/create-popup/pipeline.svg">
+      {{"pipelineAllData.sameNames.pipeline" | BDBtranslate }}
+    </ng-template>
+    <div class="p-3">
+      <nav aria-label="breadcrumb" class="mb-2">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item">{{"pipelineAllData.sameNames.pipeline" | BDBtranslate }}</li>
+          <li class="breadcrumb-item">{{pipelineType | titlecase}}</li>
+          <li class="breadcrumb-item">{{pipelineConf | titlecase}}</li>
+          <li class="breadcrumb-item">{{pipelineConfType | titlecase}}</li>
+        </ol>
+      </nav>
+
+      <div class="d-flex mb-2">
+        <section class="mr-3">
+          <mat-button-toggle-group class="font-size-14" [(ngModel)]="pipelineType" aria-label="Font Style">
+            <mat-button-toggle *ngFor="let c of ['spark', 'docker']" [value]="c">{{c | titlecase}}</mat-button-toggle>
+          </mat-button-toggle-group>
+        </section>
+
+        <section class="mr-3">
+          <mat-button-toggle-group class="font-size-14" [(ngModel)]="pipelineConf" aria-label="Font Style">
+            <mat-button-toggle *ngFor="let c of ['low','medium','high']" [value]="c">{{c |
+              titlecase}}</mat-button-toggle>
+          </mat-button-toggle-group>
+        </section>
+
+        <section class="mr-3">
+          <mat-button-toggle-group class="font-size-14" [(ngModel)]="pipelineConfType" aria-label="Font Style">
+            <mat-button-toggle *ngFor="let c of ['batch', 'realtime']" [value]="c">{{c |
+              titlecase}}</mat-button-toggle>
+          </mat-button-toggle-group>
+        </section>
+      </div>
+
+      <app-custom-loader [row]="4" [hideTitle]="true" *ngIf="progressFlag"></app-custom-loader>
+
+      <ng-container *ngIf="!progressFlag">
+        <div *ngFor="let con of ['low','medium','high']">
+          <div *ngFor="let conType of ['batch', 'realtime']">
+            <form *ngIf="pipelineType === 'spark' && pipelineConfType === conType && pipelineConf === con"
+              [formGroup]="createConfigurationForm" novalidate>
+              <fieldset class="rounded m-0">
+                <legend>{{"pipelineAllData.sameNames.driver" | BDBtranslate }}</legend>
+                <div class="row">
+                  <div class="col-lg-4">
+                    <mat-form-field class="w-100">
+                      <input matInput placeholder="   {{'pipelineAllData.placeHolder.core_min' | BDBtranslate }} " formControlName="core_driver_{{con}}_{{conType}}_S"
+                        required autocomplete="off" (keydown)="checkNumeric($event)">
+                      <mat-error
+                        *ngIf="createConfigurationForm.get('core_driver_'+con+'_'+conType+'_S').hasError('required')">
+                        {{"pipelineAllData.CreateJobDialogComponent.core_is_required" | BDBtranslate }}
+                      </mat-error>
+                      <mat-error
+                        *ngIf="createConfigurationForm.get('core_driver_'+con+'_'+conType+'_S').hasError('min')">
+                        {{"pipelineAllData.CreateJobDialogComponent.minimum_is_required" | BDBtranslate }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-lg-4">
+                    <mat-form-field class="w-100">
+                      <input matInput [numberOnly]="true" placeholder="   {{'pipelineAllData.placeHolder.core_Limit' | BDBtranslate }}  "
+                        formControlName="corelimit_driver_{{con}}_{{conType}}_S" required autocomplete="off">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-lg-4">
+                    <mat-form-field class="w-100">
+                      <input matInput [numberOnly]="true" placeholder="  {{'pipelineAllData.placeHolder.memory_min' | BDBtranslate }}  "
+                        formControlName="memory_driver_{{con}}_{{conType}}_S" required autocomplete="off">
+                      <mat-error
+                        *ngIf="createConfigurationForm.get('memory_driver_'+con+'_'+conType+'_S').hasError('required')">
+                        {{"pipelineAllData.ComponentConfigurationComponent.memory_is_required" | BDBtranslate }}
+                      </mat-error>
+                      <mat-error
+                        *ngIf="createConfigurationForm.get('memory_driver_'+con+'_'+conType+'_S').hasError('min')">
+                         {{"pipelineAllData.ComponentConfigurationComponent.minimum_250_is_required" | BDBtranslate }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                </div>
+              </fieldset>
+              <fieldset class="rounded m-0">
+                <legend>{{"pipelineAllData.ComponentConfigurationComponent.executor" | BDBtranslate }} </legend>
+                <div class="row">
+                  <div class="col-lg-3">
+                    <mat-form-field class="w-100">
+                      <input matInput [numberOnly]="true" placeholder="  {{'pipelineAllData.placeHolder.core_min_1' | BDBtranslate }}  "
+                        formControlName="core_executor_{{con}}_{{conType}}_S" required autocomplete="off">
+                      <mat-error
+                        *ngIf="createConfigurationForm.get('core_executor_'+con+'_'+conType+'_S').hasError('required')">
+                        {{"pipelineAllData.CreateJobDialogComponent.core_is_required" | BDBtranslate }}
+                      </mat-error>
+                      <mat-error
+                        *ngIf="createConfigurationForm.get('core_executor_'+con+'_'+conType+'_S').hasError('min')">
+                        {{"pipelineAllData.ComponentConfigurationComponent.minimum_1_is_required" | BDBtranslate }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-lg-3">
+                    <mat-form-field class="w-100">
+                      <input matInput [numberOnly]="true"
+                        [placeholder]=" ('pipelineAllData.ComponentConfigurationComponent.instances_min_1_max' | BDBtranslate) + createConfigurationForm.value['maxInstances_executor_' + con + '_' + conType + '_S'] + ')' " 
+                        formControlName="instances_executor_{{con}}_{{conType}}_S" required autocomplete="off">
+                      <mat-error
+                        *ngIf="createConfigurationForm.get('instances_executor_'+con+'_'+conType+'_S').hasError('required')">
+                        {{"pipelineAllData.CreateJobDialogComponent.instances_is_required" | BDBtranslate }}
+                      </mat-error>
+                      <mat-error
+                        *ngIf="createConfigurationForm.get('instances_executor_'+con+'_'+conType+'_S').hasError('min') || createConfigurationForm.get('instances_executor_'+con+'_'+conType+'_S').hasError('max')">
+                        {{"pipelineAllData.ComponentConfigurationComponent.minimum_1_Maximum" | BDBtranslate }} {{createConfigurationForm.value['maxInstances_executor_' + con + '_' + conType + '_S']}} {{"pipelineAllData.CreateJobDialogComponent.is_required" | BDBtranslate }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-lg-3">
+                    <mat-form-field class="w-100">
+                      <input matInput [numberOnly]="true" placeholder=" {{'pipelineAllData.placeHolder.memory_min_250' | BDBtranslate }}  "
+                        formControlName="memory_executor_{{con}}_{{conType}}_S" required autocomplete="off">
+                      <mat-error
+                        *ngIf="createConfigurationForm.get('memory_executor_'+con+'_'+conType+'_S').hasError('required')">
+                        {{"pipelineAllData.ComponentConfigurationComponent.memory_is_required" | BDBtranslate }}
+                      </mat-error>
+                      <mat-error
+                        *ngIf="createConfigurationForm.get('memory_executor_'+con+'_'+conType+'_S').hasError('min')">
+                         {{"pipelineAllData.ComponentConfigurationComponent.minimum_250_is_required" | BDBtranslate }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-lg-3">
+                    <mat-form-field class="w-100">
+                      <input matInput [numberOnly]="true" placeholder=" {{'pipelineAllData.placeHolder.max_Instances_min' | BDBtranslate }}  "
+                        (keyup)="inputkeyup($event,1,'instances_executor_'+con+'_'+conType+'_S')"
+                        formControlName="maxInstances_executor_{{con}}_{{conType}}_S" required autocomplete="off">
+                      <mat-error
+                        *ngIf="createConfigurationForm.get('maxInstances_executor_'+con+'_'+conType+'_S').hasError('required')">
+                        {{"pipelineAllData.ComponentConfigurationComponent.max_Instances_is_required" | BDBtranslate }}
+                      </mat-error>
+                      <mat-error
+                        *ngIf="createConfigurationForm.get('maxInstances_executor_'+con+'_'+conType+'_S').hasError('min')">
+                        {{"pipelineAllData.ComponentConfigurationComponent.minimum_1_is_required" | BDBtranslate }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                </div>
+              </fieldset>
+            </form>
+            <form *ngIf="pipelineType === 'docker' && pipelineConfType === conType && pipelineConf === con"
+              [formGroup]="createConfigurationForm" novalidate>
+              <fieldset class="rounded m-0">
+                <legend> {{"pipelineAllData.CreateJobDialogComponent.limit" | BDBtranslate }} </legend>
+                <div class="row">
+                  <div class="col-lg-4">
+                    <mat-form-field class="w-100">
+                      <input matInput [numberOnly]="true" placeholder=" {{'pipelineAllData.placeHolder.memory_min_250' | BDBtranslate }}  "
+                        (keyup)="inputkeyup($event,250,'memory_request_'+con+'_'+conType+'_NS')"
+                        formControlName="memory_limit_{{con}}_{{conType}}_NS" required autocomplete="off">
+                      <mat-error
+                        *ngIf="createConfigurationForm.get('memory_limit_'+con+'_'+conType+'_NS').hasError('required')">
+                        {{"pipelineAllData.ComponentConfigurationComponent.memory_is_required" | BDBtranslate }}
+                      </mat-error>
+                      <mat-error
+                        *ngIf="createConfigurationForm.get('memory_limit_'+con+'_'+conType+'_NS').hasError('min')">
+                        {{"pipelineAllData.ComponentConfigurationComponent.minimum_250_is_required" | BDBtranslate }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-lg-4">
+                    <mat-form-field class="w-100">
+                      <input matInput [numberOnly]="true" placeholder="   {{'pipelineAllData.placeHolder.CPU_min' | BDBtranslate }}  "
+                        (keyup)="inputkeyup($event,100,'cpu_request_'+con+'_'+conType+'_NS')"
+                        formControlName="cpu_limit_{{con}}_{{conType}}_NS" required autocomplete="off">
+                      <mat-error
+                        *ngIf="createConfigurationForm.get('cpu_limit_'+con+'_'+conType+'_NS').hasError('required')">
+                        {{"pipelineAllData.ComponentConfigurationComponent.CPU_is_required" | BDBtranslate }}
+                      </mat-error>
+                      <mat-error
+                        *ngIf="createConfigurationForm.get('cpu_limit_'+con+'_'+conType+'_NS').hasError('min')">
+                       {{"pipelineAllData.ComponentConfigurationComponent.minimum_100_is_required" | BDBtranslate }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-lg-4">
+                    <mat-form-field class="w-100">
+                      <input matInput [numberOnly]="true" placeholder=" {{'pipelineAllData.placeHolder.max_Instances_min' | BDBtranslate }}  "
+                        (keyup)="inputkeyup($event,1,'instances_request_'+con+'_'+conType+'_NS')"
+                        formControlName="maxInstances_limit_{{con}}_{{conType}}_NS" required autocomplete="off">
+                      <mat-error
+                        *ngIf="createConfigurationForm.get('maxInstances_limit_'+con+'_'+conType+'_NS').hasError('required')">
+                        {{"pipelineAllData.ComponentConfigurationComponent.max_Instances_is_required" | BDBtranslate }}
+                      </mat-error>
+                      <mat-error
+                        *ngIf="createConfigurationForm.get('maxInstances_limit_'+con+'_'+conType+'_NS').hasError('min')">
+                        {{"pipelineAllData.CreateJobDialogComponent.minimum_1_is_required" | BDBtranslate }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                </div>
+              </fieldset>
+              <fieldset class="rounded m-0">
+                <legend> {{"pipelineAllData.CreateJobDialogComponent.request" | BDBtranslate }} </legend>
+                <div class="row">
+                  <div class="col-lg-4">
+                    <mat-form-field class="w-100">
+                      <input matInput [numberOnly]="true"
+                        [placeholder]=" ('pipelineAllData.ComponentConfigurationComponent.memory_min_250_max' | BDBtranslate)  + createConfigurationForm.value['memory_limit_' + con + '_' + conType + '_NS']"
+                        formControlName="memory_request_{{con}}_{{conType}}_NS" required autocomplete="off">
+                      <mat-error
+                        *ngIf="createConfigurationForm.get('memory_request_'+con+'_'+conType+'_NS').hasError('required')">
+                        {{"pipelineAllData.ComponentConfigurationComponent.max_Instances_is_required" | BDBtranslate }}
+                      </mat-error>
+                      <mat-error
+                        *ngIf="createConfigurationForm.get('memory_request_'+con+'_'+conType+'_NS').hasError('min') || createConfigurationForm.get('memory_request_'+con+'_'+conType+'_NS').hasError('max')">
+                        {{"pipelineAllData.ComponentConfigurationComponent.minimum_250_Maximum" | BDBtranslate }} {{createConfigurationForm.value['memory_limit_' + con + '_' + conType +
+                        '_NS']}}
+                        {{"pipelineAllData.CreateJobDialogComponent.is_required" | BDBtranslate }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-lg-4">
+                    <mat-form-field class="w-100">
+                      <input matInput [numberOnly]="true"
+                        [placeholder]="  ('pipelineAllData.ComponentConfigurationComponent.CPU_min_100_max' | BDBtranslate ) + createConfigurationForm.value['cpu_limit_' + con + '_' + conType + '_NS'] + ')'"
+                        formControlName="cpu_request_{{con}}_{{conType}}_NS" required autocomplete="off">
+                      <mat-error
+                        *ngIf="createConfigurationForm.get('cpu_request_'+con+'_'+conType+'_NS').hasError('required')">
+                        {{"pipelineAllData.ComponentConfigurationComponent.max_Instances_is_required" | BDBtranslate }}
+                      </mat-error>
+                      <mat-error
+                        *ngIf="createConfigurationForm.get('cpu_request_'+con+'_'+conType+'_NS').hasError('min') || createConfigurationForm.get('cpu_request_'+con+'_'+conType+'_NS').hasError('max')">
+                        Minimum 100 & Maximum {{createConfigurationForm.value['cpu_limit_' + con + '_' + conType +
+                        '_NS']}}
+                        {{"pipelineAllData.CreateJobDialogComponent.is_required" | BDBtranslate }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                  <div class="col-lg-4">
+                    <mat-form-field class="w-100">
+                      <input matInput [numberOnly]="true" placeholder=" {{'pipelineAllData.MonitoringComponent.instances' | BDBtranslate }}  "
+                        [placeholder]=" ('pipelineAllData.ComponentConfigurationComponent.instances_min_1_max' | BDBtranslate) + createConfigurationForm.value['maxInstances_limit_' + con + '_' + conType + '_NS'] + ')'"
+                        formControlName="instances_request_{{con}}_{{conType}}_NS" required autocomplete="off">
+                      <mat-error
+                        *ngIf="createConfigurationForm.get('instances_request_'+con+'_'+conType+'_NS').hasError('required')">
+                        {{"pipelineAllData.ComponentConfigurationComponent.max_Instances_is_required" | BDBtranslate }}
+                      </mat-error>
+                      <mat-error
+                        *ngIf="createConfigurationForm.get('instances_request_'+con+'_'+conType+'_NS').hasError('min') || createConfigurationForm.get('instances_request_'+con+'_'+conType+'_NS').hasError('max')">
+                        {{"pipelineAllData.ComponentConfigurationComponent.minimum_1_Maximum" | BDBtranslate }} {{createConfigurationForm.value['maxInstances_limit_' + con + '_' + conType
+                        +
+                        '_NS']}} {{"pipelineAllData.CreateJobDialogComponent.is_required" | BDBtranslate }}
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                </div>
+              </fieldset>
+            </form>
+          </div>
+        </div>
+
+        <div style="width: fit-content;">
+          <lib-button [classNames]="classPrimary" [disabled]="!createConfigurationForm.valid"  mat-raised-button 
+          mattooltip1=" {{'pipelineAllData.toolTip.save_Pipeline_Configuration' | BDBtranslate }} " (click)="saveConfiguration()">
+          {{"pipelineAllData.sameNames.save" | BDBtranslate }}
+        </lib-button>
+        </div>
+      </ng-container>
+    </div>
+  </mat-tab>
+  <mat-tab>
+    <ng-template mat-tab-label>
+      <img class="rounded-circle" [ngClass]="isArabic ? 'ml-2' : 'mr-2' " height="35" src="assets/images/create-popup/job.svg">
+       {{"pipelineAllData.sameNames.job" | BDBtranslate }}
+    </ng-template>
+    <div class="p-3">
+      <nav aria-label="breadcrumb" class="mb-2">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item">{{"pipelineAllData.sameNames.job" | BDBtranslate }}</li>
+          <li class="breadcrumb-item">{{jobType | titlecase}}</li>
+          <li class="breadcrumb-item">{{jobConf | titlecase}}</li>
+        </ol>
+      </nav>
+
+      <div class="d-flex mb-2">
+        <section class="mr-3">
+          <mat-button-toggle-group class="font-size-14" [(ngModel)]="jobType" aria-label="Font Style">
+            <mat-button-toggle *ngFor="let c of ['spark', 'docker']" [value]="c">{{c | titlecase}}</mat-button-toggle>
+          </mat-button-toggle-group>
+        </section>
+
+        <section class="mr-3">
+          <mat-button-toggle-group class="font-size-14" [(ngModel)]="jobConf" aria-label="Font Style">
+            <mat-button-toggle *ngFor="let c of ['low','medium','high']" [value]="c">{{c |
+              titlecase}}</mat-button-toggle>
+          </mat-button-toggle-group>
+        </section>
+      </div>
+
+      <app-custom-loader [row]="4" [hideTitle]="true" *ngIf="progressFlagJob"></app-custom-loader>
+
+      <ng-container *ngIf="!progressFlagJob">
+
+        <div *ngFor="let conf of ['low','medium','high']">
+          <form *ngIf="jobType === 'spark' && jobConf === conf" [formGroup]="createConfigurationFormJob" novalidate>
+            <fieldset class="rounded m-0">
+              <legend> {{"pipelineAllData.placeHolder.driver" | BDBtranslate }} </legend>
+              <div class="row">
+                <div class="col-lg-6">
+                  <mat-form-field class="w-100">
+                    <input matInput placeholder=" {{'pipelineAllData.placeHolder.core' | BDBtranslate }}  " formControlName="cpu_driver_{{conf}}_S" required
+                      autocomplete="off" (keydown)="checkNumeric($event)">
+                    <mat-error *ngIf="createConfigurationFormJob.get('cpu_driver_'+conf+'_S').hasError('required')">
+                      {{"pipelineAllData.CreateJobDialogComponent.core_is_required" | BDBtranslate }}
+                    </mat-error>
+                    <mat-error *ngIf="createConfigurationFormJob.get('cpu_driver_'+conf+'_S').hasError('min')">
+                      {{"pipelineAllData.CreateJobDialogComponent.minimum_is_required" |  BDBtranslate }}
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+                <div class="col-lg-6">
+                  <mat-form-field class="w-100">
+                    <input matInput [numberOnly]="true" placeholder="   {{'pipelineAllData.placeHolder.memory' | BDBtranslate }}  " formControlName="memory_driver_{{conf}}_S"
+                      required autocomplete="off">
+                    <mat-error *ngIf="createConfigurationFormJob.get('memory_driver_'+conf+'_S').hasError('required')">
+                      {{"pipelineAllData.ComponentConfigurationComponent.memory_is_required" | BDBtranslate }}
+                    </mat-error>
+                    <mat-error *ngIf="createConfigurationFormJob.get('memory_driver_'+conf+'_S').hasError('min')">
+                      {{"pipelineAllData.CreateJobDialogComponent.minimum_512_is_required" | BDBtranslate }}
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+              </div>
+            </fieldset>
+            <fieldset class="rounded m-0">
+              <legend>{{"pipelineAllData.ComponentConfigurationComponent.executor" | BDBtranslate }}</legend>
+              <div class="row">
+                <div class="col-lg-4">
+                  <mat-form-field class="w-100">
+                    <input matInput [numberOnly]="true" placeholder=" {{'pipelineAllData.placeHolder.core' | BDBtranslate }}  " formControlName="cpu_executor_{{conf}}_S"
+                      required autocomplete="off">
+                    <mat-error *ngIf="createConfigurationFormJob.get('cpu_executor_'+conf+'_S').hasError('required')">
+                      {{"pipelineAllData.CreateJobDialogComponent.core_is_required" | BDBtranslate }}
+                    </mat-error>
+                    <mat-error *ngIf="createConfigurationFormJob.get('cpu_executor_'+conf+'_S').hasError('min')">
+                      {{"pipelineAllData.CreateJobDialogComponent.minimum_1_is_required" | BDBtranslate }}
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+                <div class="col-lg-4">
+                  <mat-form-field class="w-100">
+                    <input matInput [numberOnly]="true" placeholder="  {{'pipelineAllData.MonitoringComponent.instances' | BDBtranslate }}  "
+                      formControlName="instances_executor_{{conf}}_S" required autocomplete="off">
+                    <mat-error
+                      *ngIf="createConfigurationFormJob.get('instances_executor_'+conf+'_S').hasError('required')">
+                      {{"pipelineAllData.CreateJobDialogComponent.instance_is_required" | BDBtranslate }}
+                    </mat-error>
+                    <mat-error *ngIf="createConfigurationFormJob.get('instances_executor_'+conf+'_S').hasError('min')">
+                      {{"pipelineAllData.CreateJobDialogComponent.minimum_1_is_required" | BDBtranslate }}
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+                <div class="col-lg-4">
+                  <mat-form-field class="w-100">
+                    <input matInput [numberOnly]="true" placeholder="   {{'pipelineAllData.placeHolder.memory' | BDBtranslate }}  "
+                      formControlName="memory_executor_{{conf}}_S" required autocomplete="off">
+                    <mat-error
+                      *ngIf="createConfigurationFormJob.get('memory_executor_'+conf+'_S').hasError('required')">
+                      {{"pipelineAllData.ComponentConfigurationComponent.memory_is_required" | BDBtranslate }}
+                    </mat-error>
+                    <mat-error *ngIf="createConfigurationFormJob.get('memory_executor_'+conf+'_S').hasError('min')">
+                      {{"pipelineAllData.CreateJobDialogComponent.minimum_512_is_required" | BDBtranslate }}
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+              </div>
+            </fieldset>
+          </form>
+          <form *ngIf="jobType === 'docker' && jobConf === conf" [formGroup]="createConfigurationFormJob" novalidate>
+            <fieldset class="rounded m-0">
+              <legend> {{"pipelineAllData.CreateJobDialogComponent.limit" | BDBtranslate }} </legend>
+              <div class="row">
+                <div class="col-lg-6">
+                  <mat-form-field class="w-100">
+                    <input matInput placeholder=" {{'pipelineAllData.placeHolder.cpu' | BDBtranslate }}  " formControlName="cpu_limit_{{conf}}_NS" required
+                      autocomplete="off" (keydown)="checkNumeric($event)">
+                    <mat-error *ngIf="createConfigurationFormJob.get('cpu_limit_'+conf+'_NS').hasError('required')">
+                      {{"pipelineAllData.ComponentConfigurationComponent.CPU_is_required" | BDBtranslate }}
+                    </mat-error>
+                    <mat-error *ngIf="createConfigurationFormJob.get('cpu_limit_'+conf+'_NS').hasError('min')">
+                     {{"pipelineAllData.ComponentConfigurationComponent.minimum_100_is_required" | BDBtranslate }}
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+                <div class="col-lg-6">
+                  <mat-form-field class="w-100">
+                    <input matInput [numberOnly]="true" placeholder=" {{'pipelineAllData.placeHolder.memory' | BDBtranslate }} " formControlName="memory_limit_{{conf}}_NS"
+                      required autocomplete="off">
+                    <mat-error *ngIf="createConfigurationFormJob.get('memory_limit_'+conf+'_NS').hasError('required')">
+                      {{"pipelineAllData.ComponentConfigurationComponent.memory_is_required" | BDBtranslate }}
+                    </mat-error>
+                    <mat-error *ngIf="createConfigurationFormJob.get('memory_limit_'+conf+'_NS').hasError('min')">
+                      {{"pipelineAllData.ComponentConfigurationComponent.minimum_250_is_required" | BDBtranslate }}
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+              </div>
+            </fieldset>
+            <fieldset class="rounded m-0">
+              <legend> {{"pipelineAllData.CreateJobDialogComponent.request" | BDBtranslate }} </legend>
+              <div class="row">
+                <div class="col-lg-4">
+                  <mat-form-field class="w-100">
+                    <input matInput [numberOnly]="true" placeholder="  {{'pipelineAllData.placeHolder.cpu' | BDBtranslate }} " formControlName="cpu_request_{{conf}}_NS"
+                      required autocomplete="off">
+                    <mat-error *ngIf="createConfigurationFormJob.get('cpu_request_'+conf+'_NS').hasError('required')">
+                      {{"pipelineAllData.ComponentConfigurationComponent.CPU_is_required" | BDBtranslate }}
+                    </mat-error>
+                    <mat-error
+                      *ngIf="createConfigurationFormJob.get('cpu_request_'+conf+'_NS').hasError('min') || createConfigurationFormJob.get('cpu_request_'+conf+'_NS').hasError('max')">
+                      {{"pipelineAllData.CreateJobDialogComponent.min_100_Max" | BDBtranslate }}  {{createConfigurationFormJob.get('cpu_limit_'+conf+'_NS').value}} {{"pipelineAllData.CreateJobDialogComponent.is_required" | BDBtranslate }}
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+                <div class="col-lg-4">
+                  <mat-form-field class="w-100">
+                    <input matInput [numberOnly]="true" placeholder=" {{'pipelineAllData.placeHolder.memory' | BDBtranslate }}  "
+                      formControlName="memory_request_{{conf}}_NS" required autocomplete="off">
+                    <mat-error
+                      *ngIf="createConfigurationFormJob.get('memory_request_'+conf+'_NS').hasError('required')">
+                      {{"pipelineAllData.ComponentConfigurationComponent.memory_is_required" | BDBtranslate }}
+                    </mat-error>
+                    <mat-error
+                      *ngIf="createConfigurationFormJob.get('memory_request_'+conf+'_NS').hasError('min') || createConfigurationFormJob.get('memory_request_'+conf+'_NS').hasError('max')">
+                      {{"pipelineAllData.CreateJobDialogComponent.min_250_and_Max" | BDBtranslate }} {{createConfigurationFormJob.get('memory_limit_'+conf+'_NS').value}} {{"pipelineAllData.CreateJobDialogComponent.is_required" | BDBtranslate }}
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+                <div class="col-lg-4">
+                  <mat-form-field class="w-100">
+                    <input matInput [numberOnly]="true" placeholder=" {{'pipelineAllData.MonitoringComponent.instances' | BDBtranslate }}  "
+                      formControlName="instances_request_{{conf}}_NS" required autocomplete="off">
+                    <mat-error
+                      *ngIf="createConfigurationFormJob.get('instances_request_'+conf+'_NS').hasError('required')">
+                      {{"pipelineAllData.CreateJobDialogComponent.instances_is_required" | BDBtranslate }}
+                    </mat-error>
+                    <mat-error *ngIf="createConfigurationFormJob.get('instances_request_'+conf+'_NS').hasError('min')">
+                      {{"pipelineAllData.CreateJobDialogComponent.minimum_1_is_required" | BDBtranslate }}
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+              </div>
+            </fieldset>
+          </form>
+        </div>
+       <div style="width: fit-content;">
+        <lib-button [classNames]="classPrimary" [disabled]="!createConfigurationFormJob.valid" mat-raised-button 
+        mattooltip1=" {{'pipelineAllData.toolTip.save_Job_Configuration' | BDBtranslate }} " (click)="saveConfigurationJob()">
+        {{"pipelineAllData.sameNames.save" | BDBtranslate }}
+      </lib-button>
+       </div>
+      </ng-container>
+    </div>
+  </mat-tab>
+</mat-tab-group>

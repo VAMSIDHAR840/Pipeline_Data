@@ -1,0 +1,34 @@
+<ng-container *ngFor="let t of components; let i = index">
+  <div class="dp-ex-panel" *ngIf="t.title">
+    <div class="hover-transform dp-ex-panel-title" (click)="setCurrentPanel(i)">
+      <span>{{t.title | BDBtranslate }}</span>
+      <lib-custom-icon name="arrow_down"></lib-custom-icon>
+      <!-- <i class="material-icons dp-ex-panel-icon bizvizColor" [innerText]="currentPanel===i ? 'arrow_drop_up' :
+        'arrow_drop_down' "></i> -->
+    </div>
+    <div [@panelState]="t.state" class="dp-ex-panel-content" [ngClass]="currentPanel===i ? 'dp-panel-show' :
+        'dp-panel-hide' ">
+      <div class="exp-panel-container">
+        <div [draggable] *ngFor="let t1 of t?.data" [dragClass]="'active'" [dragData]="t1" [dragScope]="'component'"
+          [dragEnabled]="(disableScheduler && t1.componentId === 'comp_15106536254503819') ? false : dragEnabled"
+          [ngClass]="t1?.listingName === 'custom' ? 'custom-panel-content' : 'exp-panel-content'"
+          (onDragStart)="onDragStart($event, t1)" (onDragEnd)="onDragEnd($event, t1)">
+          <div>
+            <div [ngClass]="t1?.listingName === 'custom' ? 'custom-component-icon' :[ 'component-icon','transformImg']"
+              [mattooltip1]="getComponentName(t1?.name)">
+              <img [src]="t1?.componentUIMetaData?.icon">
+            </div>
+          </div>
+          <div class="d-flex justify-content-center flex-column align-items-star" *ngIf="t1.listingName === 'custom'">
+            <span class="custom-compoent-name"> {{t1?.name}} </span>
+            <span class="overflow-text custom-compoent-desc"> {{t1?.description}} </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-container>
+
+<div class="no-data-found" *ngIf="components.length === 0">
+  No Components Found!
+</div>

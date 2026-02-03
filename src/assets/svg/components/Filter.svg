@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64.11 64.34">
+  <defs>
+    <style>
+      .cls-1, .cls-2 {
+        fill: none;
+        stroke: #000;
+        stroke-miterlimit: 10;
+      }
+
+      .cls-1 {
+        stroke-width: 2px;
+      }
+
+      .cls-3 {
+        fill: #000;
+      }
+    </style>
+  </defs>
+  <title>filter</title>
+  <g id="Layer_3" data-name="Layer 3">
+    <rect class="cls-1" x="1" y="1" width="37.15" height="55.5"/>
+  </g>
+  <g id="Layer_4" data-name="Layer 4">
+    <line class="cls-2" x1="1" y1="15.07" x2="38.15" y2="15.07"/>
+    <line class="cls-2" x1="1" y1="28.75" x2="38.15" y2="28.75"/>
+    <line class="cls-2" x1="0.43" y1="41.51" x2="38.15" y2="41.51"/>
+  </g>
+  <g id="Layer_5" data-name="Layer 5">
+    <polygon class="cls-3" points="64.11 18.68 16.44 18.68 34.8 39.05 34.8 64.34 47.33 64.34 47.33 38.15 64.11 18.68"/>
+  </g>
+</svg>

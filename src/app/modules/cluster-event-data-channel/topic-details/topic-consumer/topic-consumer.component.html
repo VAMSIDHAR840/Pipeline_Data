@@ -1,0 +1,7 @@
+<div [style.height]="'calc(100vh - 16.6rem)'" class="overflow-auto">
+    <!-- <app-custom-loader [row]="5" [column]="3" *ngIf="loader"></app-custom-loader> -->
+    <div class="h-100" [style.display]="loader? 'none':'block'">
+        <lib-table [tableData]="tableData" [tableColumns]="tableColumns">
+        </lib-table>
+    </div>
+</div>

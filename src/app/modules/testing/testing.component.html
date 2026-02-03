@@ -1,0 +1,1377 @@
+<!-- <mat-toolbar class="mat-elevation-z3 main-toolbar mb-0">
+    <span *ngIf="pipelineInfo" [class]="pipelineInfo?.isRunning ? 'ya-green-bulb' : 'ya-red-bulb'"></span>
+    <span class="font-size-20 mb-1 bizvizColor"> {{"pipelineAllData.TestingComponent.pipeline_Testing" | BDBtranslate }} </span>
+    <mat-icon class="dp-title-icon bizvizColor">navigate_next</mat-icon>
+    <span class="bizvizColor font-size-15">{{pipelineInfo?.pipelineDefinition?.name}}</span>
+    <span class="dp-header-spacer"></span>
+    <button *ngIf="!componentData" mat-icon-button [disableRipple]="true"
+        style="background: url('assets/images/failure.svg') center no-repeat; height: 30px;" class="bizvizColor"
+        (click)="navigate('failure')" mattooltip1=" {{'pipelineAllData.sameNames.failure_Analysis' | BDBtranslate }}  ">
+    </button>
+    <button mat-icon-button *ngIf="!componentData" (click)="navigate('edit')" mattooltip1=" {{'pipelineAllData.sameNames.open_Pipeline' | BDBtranslate }}  "
+        class="bizvizColor height-width-30 mr-2">
+        <mat-icon class="font-size-22">visibility</mat-icon>
+    </button>
+    <button mat-icon-button *ngIf="!componentData" (click)="navigate('monitoring')" mattooltip1=" {{'pipelineAllData.toolTip.pipeline_Monitor' | BDBtranslate }}  "
+        class="bizvizColor height-width-30 mr-2">
+        <mat-icon class="font-size-22">assessment</mat-icon>
+    </button>
+    <button *ngIf="componentData" mat-icon-button mattooltip1="{{'pipelineAllData.sameNames.close' | BDBtranslate }}" class="bizvizColor height-width-30"
+        (click)="closeDrawer()">
+        <mat-icon mattooltip1="{{'pipelineAllData.sameNames.close' | BDBtranslate }}" class="font-size-22">close</mat-icon>
+    </button>
+</mat-toolbar>
+<div class="p-2 h-full d-flex" [style.column-gap]="'.5rem'">
+    <div class="card border-0 h-100 width-20 font-size-13 card-shadow">
+        <div class="m-2">
+            <app-search-bar class="w-100" [placeholder]="  'pipelineAllData.placeHolder.search_Component' | BDBtranslate "
+                (onkeyup)="applyFilter($event)"></app-search-bar>
+        </div>
+        <div class="overflow-auto h-100 pl-2 pr-2">
+            <div class="comp-list-item" *ngFor="let comp of pipelineComponents,let index"
+                (click)="selectTestingComponent(comp)" [attr.aria-selected]="comp == selectedComponent"
+                [class.failed-comp]="comp?.alertAction === 'failed'">
+                <div mat-line class="d-flex align-items-center">
+                    <img class="mr-1" width="30" height="30"
+                        [mattooltip1]="comp?.componentId | getComponent : systemComponents: 'name'"
+                        [src]="comp?.componentId | getComponent : systemComponents: 'icon'">
+                    <span [style.flex]="1" class="ml-1"
+                        [style.color]="comp?.alertAction === 'failed' ? 'red' : '#575757'">{{comp.displayName}}</span>
+                </div>
+            </div>
+        </div>
+        <button type="button" class="btn btn-primary font-size-15 m-2" (click)="runAllTests()"
+            [disabled]="!pipelineComponents.length || pipelineInfo?.isRunning">{{"pipelineAllData.TestingComponent.run_All_Test_Cases" | BDBtranslate }} </button>
+    </div>
+    <div class="card border-0 h-100 width-80 font-size-13 card-shadow">
+        <mat-spinner class="spinnerLoader mt-5" strokeWidth="5" *ngIf="loaderSpinner"></mat-spinner>
+        <div *ngIf="!loaderSpinner && selectedComponent" class="h-100">
+            <div class="d-flex align-items-center m-2" [style.height]="'3rem'">
+                <span class="mx-1 dp-header-spacer">
+                    <img width="30" height="30"
+                        [src]="selectedComponent.componentId | getComponent : systemComponents: 'icon'">
+                    <span class="font-size-15 font-bold ml-2 bizvizColor">{{selectedComponent?.displayName}}</span>
+                </span>
+                <button type="button" class="mx-1 btn btn-primary font-size-15" (click)="createNewTestCase()">{{"pipelineAllData.TestingComponent.create_Test_Case" | BDBtranslate }} </button>
+                <button type="button" class="mx-1 btn btn-primary font-size-15" (click)="stopLaunchComponent()"
+                    [disabled]="!selection?.selected?.length || !isRunning">  {{ (selection?.selected?.length === 1 ? 'pipelineAllData.TestingComponent.stop_Test_Case' : 'pipelineAllData.TestingComponent.stop_Test_Cases') | BDBtranslate }}</button>
+                <button type="button" class="mx-1 btn btn-primary font-size-15" (click)="launchComponent()"
+                    [disabled]="!selection?.selected?.length || pipelineInfo?.isRunning || isRunning">
+                     {{ (selection?.selected?.length === 1 ? 'pipelineAllData.TestingComponent.run_Test_Case' : 'pipelineAllData.TestingComponent.run_Test_Cases') | BDBtranslate }}</button>
+            </div>
+            <mat-tab-group [style.height]="'calc(100% - 4rem)'" [style.border-top]="'1px solid rgba(0,0,0,.125)'"
+                (selectedTabChange)="parentTabChange($event)" [(selectedIndex)]="selTab">
+                <mat-tab [label]="(testCaseData.length === 1 ? 'pipelineAllData.TestingComponent.test_Case' : 'pipelineAllData.TestingComponent.test_Cases') | BDBtranslate" class="h-100">
+                    <mat-progress-bar *ngIf="loaderTestOuterSpinner1" mode="indeterminate"></mat-progress-bar>
+                    <div *ngIf="!loaderTestOuterSpinner1 && testCaseData.length === 0"
+                        class="p-5 text-center font-size-18 text-muted">
+                          {{"pipelineAllData.sameNames.no_Test_Cases_Found" | BDBtranslate }}
+                    </div>
+                    <table class="test-table" *ngIf="!loaderTestOuterSpinner1 && testCaseData.length" mat-table
+                        [dataSource]="dataSource" multiTemplateDataRows>
+                        <ng-container matColumnDef="select">
+                            <th mat-header-cell *matHeaderCellDef>
+                                <mat-checkbox class="mt-2" (change)="$event ? toggleAllRows() : null"
+                                    [checked]="selection.hasValue() && isAllSelected()"
+                                    [indeterminate]="selection.hasValue() && !isAllSelected()"
+                                    [aria-label]="checkboxLabel()">
+                                </mat-checkbox>
+                            </th>
+                            <td mat-cell *matCellDef="let row">
+                                <mat-checkbox class="mt-2" (click)="$event.stopPropagation()"
+                                    (change)="$event ? selection.toggle(row) : null"
+                                    [checked]="selection.isSelected(row)" [aria-label]="checkboxLabel(row)">
+                                </mat-checkbox>
+                            </td>
+                        </ng-container>
+                        <ng-container matColumnDef="testName">
+                            <th mat-header-cell *matHeaderCellDef> <strong> {{"pipelineAllData.TestingComponent.test_Name" | BDBtranslate }}  </strong></th>
+                            <td mat-cell *matCellDef="let element">
+                                <div>
+                                    <div class="text-muted">{{element.testName}}</div>
+                                    <div class="alert m-0 px-1 py-0 font-size-10 width-fit"
+                                        [class]="getCompRunStatus(element) === 'Running' ? 'alert-success' : getCompRunStatus(element) === 'Failed' ? 'alert-danger' : 'alert-secondary'"
+                                        role="alert">
+                                        {{getCompRunStatus(element)}}
+                                    </div>
+                                </div>
+                            </td>
+                        </ng-container>
+                        <ng-container matColumnDef="testDesc">
+                            <th mat-header-cell *matHeaderCellDef> <strong>{{"pipelineAllData.TestingComponent.test_Case_Description" | BDBtranslate }}  </strong></th>
+                            <td mat-cell *matCellDef="let element">
+                                <span class="text-muted">{{element.testDesc}}</span>
+                            </td>
+                        </ng-container>
+                        <ng-container matColumnDef="createdOn">
+                            <th mat-header-cell *matHeaderCellDef> <strong>{{"pipelineAllData.TestingComponent.created_Date" | BDBtranslate }} </strong> </th>
+                            <td mat-cell *matCellDef="let element">
+                                <span class="text-muted"> {{element.createdOn | etcUTCDate:'medium'}}</span>
+                            </td>
+                        </ng-container>
+                        <ng-container matColumnDef="action">
+                            <th mat-header-cell *matHeaderCellDef> </th>
+                            <td mat-cell *matCellDef="let element">
+                                <button mat-icon-button class="editor-btns editor-btn-red"
+                                    (click)="deleteTest(element)">
+                                    <mat-icon mattooltip1=" {{'pipelineAllData.toolTip.delete_Test_Case' | BDBtranslate }} ">delete</mat-icon>
+                                </button>
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="expandedDetail">
+                            <td mat-cell *matCellDef="let element; let i = index"
+                                [attr.colspan]="columnsToDisplayWithExpand.length">
+                                <div class="example-element-detail w-100"
+                                    [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'">
+                                    <form [formGroup]="testCaseForm" class="w-100 my-2 bg-light border rounded">
+                                        <mat-tab-group (selectedTabChange)="tabChange($event, element)"
+                                            [(selectedIndex)]="selTestTab">
+                                            <mat-tab label="{{ 'pipelineAllData.label.test_Case' | BDBtranslate }} ">
+                                                <div class="px-2 pt-3 d-flex flex-wrap"
+                                                    *ngIf="expandedElement && expandedElement === element">
+                                                    <mat-form-field class="col-6">
+                                                        <input matInput placeholder=" {{'pipelineAllData.placeHolder.test_Case_Name' | BDBtranslate}} "
+                                                            formControlName="testName" required autocomplete="off">
+                                                    </mat-form-field>
+                                                    <mat-form-field class="col-6">
+                                                        <input matInput placeholder=" {{'pipelineAllData.placeHolder.test_Case_Description' | BDBtranslate}} "
+                                                            formControlName="testDesc" autocomplete="off">
+                                                    </mat-form-field>
+
+                                                    <div class="col-6 d-flex align-items-center">
+                                                        <mat-form-field class="w-100">
+                                                            <input matInput placeholder=" {{'pipelineAllData.placeHolder.schema' | BDBtranslate}} "
+                                                                formControlName="schemaFileName" autocomplete="off"
+                                                                readonly>
+                                                        </mat-form-field>
+
+                                                        <input type="file" id="file-input" #schemaUpload accept=".json"
+                                                            (change)="onChangeFile($event,control)"
+                                                            (click)="onclickFileUpload($event)" style="display: none;">
+                                                        <button mat-icon-button class="editor-btns editor-btn-blue"
+                                                            (click)="schemaUpload.click()">
+                                                            <mat-icon mattooltip1=" {{'pipelineAllData.sameNames.upload_File' | BDBtranslate }} ">file_upload</mat-icon>
+                                                        </button>
+                                                        <button mat-icon-button *ngIf="showSchemaButtons"
+                                                            class="editor-btns editor-btn-blue"
+                                                            (click)="viewSchema(element)">
+                                                            <mat-icon mattooltip1=" {{'pipelineAllData.toolTip.view_File' | BDBtranslate }} ">visibility</mat-icon>
+                                                        </button>
+                                                        <button mat-icon-button *ngIf="showSchemaButtons"
+                                                            class="editor-btns editor-btn-red" (click)="removeFile()">
+                                                            <mat-icon mattooltip1="{{ 'pipelineAllData.sameNames.remove_File' | BDBtranslate }}">close</mat-icon>
+                                                        </button>
+                                                    </div>
+
+                                                    <mat-form-field class="col-3">
+                                                        <input matInput placeholder=" {{'pipelineAllData.placeHolder.input_Data_Type' | BDBtranslate}} "
+                                                            formControlName="inputDataType" required autocomplete="off">
+                                                    </mat-form-field>
+
+                                                    <mat-form-field class="col-3">
+                                                        <input matInput placeholder=" {{'pipelineAllData.placeHolder.sort_Column_Name' | BDBtranslate}} "
+                                                            formControlName="sortColumn" autocomplete="off">
+                                                    </mat-form-field>
+
+                                                    <mat-form-field class="col-9">
+                                                        <mat-label> {{"pipelineAllData.TestingComponent.comparison_Logic" | BDBtranslate }} </mat-label>
+                                                        <mat-select formControlName="comparisonLogic" multiple required
+                                                            class="font-italic">
+                                                            <mat-option
+                                                                *ngFor="let compLogic of comparisonLogicList | keyvalue"
+                                                                [value]="compLogic.key">
+                                                                {{compLogic.value}}</mat-option>
+                                                        </mat-select>
+                                                    </mat-form-field>
+
+                                                    <mat-form-field class="col-3">
+                                                        <input matInput placeholder=" {{'pipelineAllData.placeHolder.assertion_Method' | BDBtranslate}} "
+                                                            formControlName="assertionMethod" required
+                                                            autocomplete="off">
+                                                    </mat-form-field>
+                                                </div>
+                                                <div class="d-flex align-items-center justify-content-end pr-3 pb-3">
+                                                    <div class="alert alert-info font-size-10 m-0 mr-3 p-1 width-fit"
+                                                        role="alert" *ngIf="element.updatedOn">
+                                                       {{"pipelineAllData.TestingComponent.last_Updated_Date" | BDBtranslate }} : {{element.updatedOn | etcUTCDate:'medium'}}
+                                                    </div>
+                                                    <lib-button [classNames]="classPrimary" color="primary" mat-raised-button
+                                                        [disabled]="testCaseForm.invalid"
+                                                        (click)="update(element)">Update</lib-button>
+                                                </div>
+                                            </mat-tab>
+                                            <mat-tab label="{{ 'pipelineAllData.label.input_Data' | BDBtranslate }} ">
+                                                <mat-progress-bar *ngIf="loaderTestSpinner1"
+                                                    mode="indeterminate"></mat-progress-bar>
+                                                <div class="position-relative">
+                                                    <div class="d-flex io-buttons">
+                                                        <input type="file" #inputfile accept=".json"
+                                                            (change)="uploadIOFile($event, element,'inputData')"
+                                                            (click)="onclickFileUpload($event)" style="display: none;">
+
+                                                        <button mat-icon-button
+                                                            *ngIf="!loaderTestSpinner1 && testCaseForm.value.inputData && testCaseForm.value.inputData.length"
+                                                            class="editor-btns editor-btn-blue"
+                                                            (click)="inputExpand = !inputExpand">
+                                                            <mat-icon *ngIf="!inputExpand"
+                                                                mattooltip1="{{ 'pipelineAllData.sameNames.expand' | BDBtranslate }}">expand_more</mat-icon>
+                                                            <mat-icon *ngIf="inputExpand"
+                                                                mattooltip1="{{ 'pipelineAllData.sameNames.shrink' | BDBtranslate }}">expand_less</mat-icon>
+                                                        </button>
+
+                                                        <button mat-icon-button *ngIf="!loaderTestSpinner1"
+                                                            class="editor-btns editor-btn-blue"
+                                                            (click)="inputfile.click()">
+                                                            <mat-icon mattooltip1="{{ 'pipelineAllData.sameNames.upload_File' | BDBtranslate }}">file_upload</mat-icon>
+                                                        </button>
+
+                                                        <button mat-icon-button
+                                                            *ngIf="!loaderTestSpinner1 && testCaseForm.value.inputData && testCaseForm.value.inputData.length"
+                                                            class="editor-btns editor-btn-red"
+                                                            (click)="removeIO(element,'inputData')">
+                                                            <mat-icon mattooltip1="{{ 'pipelineAllData.sameNames.remove_File' | BDBtranslate }}">close</mat-icon>
+                                                        </button>
+                                                    </div>
+                                                    <div class="m-3 mt-4 p-2 pt-3 border rounded bg-white overflow-auto"
+                                                        [style.height]="'15rem'">
+                                                        <ngx-json-viewer *ngIf="!loaderTestSpinner1"
+                                                            [json]="testCaseForm.get('inputData').value ? testCaseForm.get('inputData').value : []"
+                                                            [expanded]="inputExpand">
+                                                        </ngx-json-viewer>
+                                                    </div>
+                                                </div>
+                                            </mat-tab>
+                                            <mat-tab label="{{ 'pipelineAllData.label.expected_Output' | BDBtranslate }} ">
+                                                <mat-progress-bar *ngIf="loaderTestSpinner2"
+                                                    mode="indeterminate"></mat-progress-bar>
+                                                <div class="position-relative">
+                                                    <div class="d-flex io-buttons">
+                                                        <input type="file" #outputfile accept=".json"
+                                                            (change)="uploadIOFile($event,element,'outputData')"
+                                                            (click)="onclickFileUpload($event)" style="display: none;">
+
+                                                        <button mat-icon-button
+                                                            *ngIf="!loaderTestSpinner2 && testCaseForm.value.outputData && testCaseForm.value.outputData.length"
+                                                            class="editor-btns editor-btn-blue"
+                                                            (click)="outputExpand = !outputExpand">
+                                                            <mat-icon *ngIf="!outputExpand"
+                                                                mattooltip1=" {{ 'pipelineAllData.sameNames.expand' | BDBtranslate }} ">expand_more</mat-icon>
+                                                            <mat-icon *ngIf="outputExpand"
+                                                                mattooltip1=" {{ 'pipelineAllData.toolTip.shrink' | BDBtranslate }} Shrink">expand_less</mat-icon>
+                                                        </button>
+
+                                                        <button mat-icon-button *ngIf="!loaderTestSpinner2"
+                                                            class="editor-btns editor-btn-blue"
+                                                            (click)="outputfile.click()">
+                                                            <mat-icon mattooltip1=" {{ 'pipelineAllData.sameNames.upload_File' | BDBtranslate }} ">file_upload</mat-icon>
+                                                        </button>
+
+                                                        <button mat-icon-button
+                                                            *ngIf="!loaderTestSpinner2 && testCaseForm.value.outputData && testCaseForm.value.outputData.length"
+                                                            class="editor-btns editor-btn-red"
+                                                            (click)="removeIO(element,'outputData')">
+                                                            <mat-icon mattooltip1="{{ 'pipelineAllData.sameNames.remove_File' | BDBtranslate }}">close</mat-icon>
+                                                        </button>
+                                                    </div>
+                                                    <div class="m-3 mt-4 p-2 pt-3 border rounded bg-white overflow-auto"
+                                                        [style.height]="'15rem'">
+                                                        <ngx-json-viewer *ngIf="!loaderTestSpinner2"
+                                                            [json]="testCaseForm.get('outputData').value ? testCaseForm.get('outputData').value : []"
+                                                            [expanded]="outputExpand">
+                                                        </ngx-json-viewer>
+                                                    </div>
+                                                </div>
+                                            </mat-tab>
+                                            <mat-tab label="{{ 'pipelineAllData.label.report' | BDBtranslate }} ">
+                                                <div class="overflow-auto px-2 pb-2" [style.height]="'16rem'">
+                                                    <mat-progress-bar *ngIf="loaderTestSpinner3"
+                                                        mode="indeterminate"></mat-progress-bar>
+                                                    <fieldset class="property-fieldset font-size-14"
+                                                        *ngFor="let report of reportData">
+                                                        <legend class="bizvizColor">{{report.reportId}}</legend>
+                                                        <div class="row">
+                                                            <div class="col-4 font-bold">{{"pipelineAllData.TestingComponent.component_Version" | BDBtranslate }} </div>
+                                                            <div class="col-1">:</div>
+                                                            <div class="col-5 font-bold">{{report.componentVersion}}
+                                                            </div>
+                                                        </div>
+                                                        <div class="row"
+                                                            *ngFor="let td of report.testDescription; let i = index">
+                                                            <div class="col-4">{{td.testName}}</div>
+                                                            <div class="col-1">:</div>
+                                                            <div class="col-5">
+                                                                <span
+                                                                    [class]="td.status === 'Success'? 'text-success':'text-danger'">{{td.status}}</span>
+                                                                <mat-icon *ngIf="td.status !== 'Success'"
+                                                                    mattooltip1="{{ 'pipelineAllData.sameNames.click_for_info' | BDBtranslate }}"
+                                                                    class="failure_icon bizvizColor"
+                                                                    (click)="openFailureReport(report, i)">info
+                                                                </mat-icon>
+                                                            </div>
+                                                        </div>
+                                                        <span class="font-size-13 text-muted float-right">Run Date:
+                                                            {{report.testRunDate |
+                                                            etcUTCDate:'medium'}}</span>
+                                                    </fieldset>
+                                                </div>
+                                            </mat-tab>
+                                        </mat-tab-group>
+
+                                    </form>
+                                </div>
+                            </td>
+                        </ng-container>
+
+                        <tr mat-header-row *matHeaderRowDef="columnsToDisplayWithExpand"></tr>
+                        <tr mat-row *matRowDef="let element; columns: columnsToDisplayWithExpand;"
+                            class="example-element-row" [class.example-expanded-row]="expandedElement === element"
+                            (click)="expandRow(element)">
+                        </tr>
+                        <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="example-detail-row"></tr>
+                    </table>
+                </mat-tab>
+                <mat-tab label="{{ 'pipelineAllData.label.reports' | BDBtranslate }} ">
+                    <mat-progress-bar *ngIf="loaderTestOuterSpinner4" mode="indeterminate"></mat-progress-bar>
+                    <div class="px-2 pb-2">
+                        <fieldset class="property-fieldset font-size-14" *ngFor="let report of reportDataAll">
+                            <legend class="bizvizColor">{{report.testName}}</legend>
+                            <div class="row">
+                                <div class="col-4 font-bold">Component Version</div>
+                                <div class="col-1">:</div>
+                                <div class="col-5 font-bold">{{report.componentVersion}}
+                                </div>
+                            </div>
+                            <div class="row" *ngFor="let td of report.testDescription; let i = index">
+                                <div class="col-4">{{td.testName}}</div>
+                                <div class="col-1">:</div>
+                                <div class="col-5">
+                                    <span
+                                        [class]="td.status === 'Success'? 'text-success':'text-danger'">{{td.status}}</span>
+                                    <mat-icon *ngIf="td.status !== 'Success'" mattooltip1="{{ 'pipelineAllData.sameNames.click_for_info' | BDBtranslate }}"
+                                        class="failure_icon bizvizColor" (click)="openFailureReport(report, i)">info
+                                    </mat-icon>
+                                </div>
+                            </div>
+                            <span class="font-size-13 text-muted float-right">{{"pipelineAllData.TestingComponent.run_Date" | BDBtranslate }}:
+                                {{report.testRunDate |
+                                etcUTCDate:'medium'}}</span>
+                        </fieldset>
+                    </div>
+
+                    <div *ngIf="!loaderTestOuterSpinner4 && reportDataAll.length === 0"
+                        class="p-5 text-center font-size-18 text-muted">
+                          {{"pipelineAllData.sameNames.no_Reports_Found" | BDBtranslate }}
+                    </div>
+                </mat-tab>
+                <mat-tab label="{{ 'pipelineAllData.label.logs' | BDBtranslate }} ">
+                    <mat-progress-bar *ngIf="loaderTestOuterSpinner2" mode="indeterminate"></mat-progress-bar>
+                    <div *ngIf="!loaderTestOuterSpinner2">
+                        <div class="d-flex align-items-center justify-content-between p-2 sticky-top bg-white">
+                            <app-search-bar class="w-100" [placeholder]=" 'pipelineAllData.placeHolder.search_Logs' | BDBtranslate"
+                                (onkeyup)="filterLog($event)"></app-search-bar>
+                            <button type="button" class="btn btn-primary font-size-15 ml-2"
+                                (click)="getComponentLogs()">
+                                <span class="d-flex" mattooltip1="{{ 'pipelineAllData.sameNames.refresh' | BDBtranslate }}">
+                                    <mat-icon class="mr-1">refresh</mat-icon>{{"pipelineAllData.sameNames.refresh" | BDBtranslate }}
+                                </span>
+                            </button>
+                        </div>
+                        <div *ngIf="logList.length > 0">
+                            <ul class="h-100">
+                                <li *ngFor="let log of logList | logfilter: filterargs"
+                                    [ngClass]="{
+                                'text-success':log.logType === 'Info',
+                                'text-danger':(['exception', 'Exception', 'error', 'Error'].indexOf(log.logType) > -1)}">
+                                    <span class="message-style"
+                                        [class.text-dark]="log.logType === 'Info'">{{log.message}}</span>
+                                    <span class="timestamp">{{log.timestamp | date:'medium'}}</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div *ngIf="logList.length === 0" class="p-5 text-center font-size-18 text-muted">
+                            {{"pipelineAllData.sameNames.no_Logs_Found" | BDBtranslate }}
+                        </div>
+                    </div>
+                </mat-tab>
+                <mat-tab label="{{ 'pipelineAllData.label.advance_Logs' | BDBtranslate }} ">
+                    <mat-progress-bar *ngIf="loaderTestOuterSpinner3" mode="indeterminate"></mat-progress-bar>
+                    <div *ngIf="!loaderTestOuterSpinner3">
+                        <div class="d-flex align-items-center justify-content-between p-2 sticky-top bg-white">
+                            <app-search-bar class="w-100" [placeholder]="'pipelineAllData.placeHolder.search_Logs' | BDBtranslate"
+                                (onkeyup)="filterAdvanceLog($event)"></app-search-bar>
+                            <button [style.min-width]="'8rem'" class="btn btn-primary font-size-15 mx-2"
+                                [disabled]="!advanceLogs || !advanceLogs.length"
+                                (click)="expandAllAdvanceLogs = !expandAllAdvanceLogs">
+                                <span class="d-flex justify-content-center" *ngIf="!expandAllAdvanceLogs"
+                                    mattooltip1="{{'pipelineAllData.sameNames.expand_Panels' | BDBtranslate}}"><mat-icon class="mr-1">expand_more</mat-icon>{{"pipelineAllData.sameNames.open_All" | BDBtranslate }}</span>
+                                <span class="d-flex justify-content-center" *ngIf="expandAllAdvanceLogs"
+                                    mattooltip1="{{'pipelineAllData.sameNames.collapse_Panels' | BDBtranslate}}"><mat-icon class="mr-1">expand_less</mat-icon>{{"pipelineAllData.sameNames.close_All" | BDBtranslate }}</span>
+                            </button>
+                            <button type="button" class="btn btn-primary font-size-15"
+                                (click)="getComponentAdvancedLogs()">
+                                <span class="d-flex" mattooltip1="{{ 'pipelineAllData.sameNames.refresh' | BDBtranslate }}">
+                                    <mat-icon class="mr-1">refresh</mat-icon>{{"pipelineAllData.sameNames.refresh" | BDBtranslate }}
+                                </span>
+                            </button>
+                        </div>
+
+                        <div class="w-100 h-100 d-flex flex-column p-1 overflow-auto">
+                            <ng-container *ngFor="let log of advanceLogs">
+                                <mat-accordian class="p-1"
+                                    *ngIf="searchAdvanceLogs !== '' ? filteredAdvanceLogs(log, searchAdvanceLogs) : true">
+                                    <mat-expansion-panel [expanded]="expandAllAdvanceLogs" #expandpanelid
+                                        (click)="logPanelStates()"
+                                        [style.border-left]="(log.status.restarts && log.status.restarts > 0) ? '3px solid #dc3545' : '3px solid transparent'">
+                                        <mat-expansion-panel-header class="pl-3 pr-3">
+                                            <mat-panel-title class="flex-column align-items-start overflow-text">
+                                                <div class="font-size-14 w-100 overflow-text" [ngClass]="{
+                                                    'text-success':((log.status.phase === 'Succeeded' || log.status.phase === 'Running') && !log.status.conditionError),
+                                                    'text-danger':(log.status.phase === 'Pending' || log.status.conditionError),
+                                                    'error':log.logType === 'error'}">{{log.componentName}}</div>
+                                                <div class="font-size-10">{{log.status.createdAt | date:'medium'}}</div>
+                                            </mat-panel-title>
+                                        </mat-expansion-panel-header>
+                                        <div *ngIf="log.status.hasOwnProperty('containerWaitingReason')" class="row">
+                                            <div class="col-sm-5 col-md-5 col-lg-5">
+                                                <span class="font-size-13">{{"pipelineAllData.TestingComponent.container_Waiting_Reason" | BDBtranslate }} </span>
+                                            </div>:
+                                            <div class="col-sm-6 col-md-6 col-lg-6">
+                                                <span class="font-size-13">{{log.status.containerWaitingReason}}</span>
+                                            </div>
+                                        </div>
+                                        <div *ngIf="log.status.hasOwnProperty('containerWaitingMessage')" class="row">
+                                            <div class="col-sm-5 col-md-5 col-lg-5">
+                                                <span class="font-size-13">{{"pipelineAllData.TestingComponent.container_Waiting_Message" | BDBtranslate }} </span>
+                                            </div>:
+                                            <div class="col-sm-6 col-md-6 col-lg-6">
+                                                <span class="font-size-13">{{log.status.containerWaitingMessage}}</span>
+                                            </div>
+                                        </div>
+                                        <div *ngFor="let logContent of log.status.conditions">
+                                            <div class="row">
+                                                <div class="col-sm-5 col-md-5 col-lg-5">
+                                                    <span class="font-size-13">{{logContent.type}}</span>
+                                                </div>:
+                                                <div class="col-sm-6 col-md-6 col-lg-6">
+                                                    <span class="font-size-13">{{logContent.status}}</span>
+                                                </div>
+                                            </div>
+                                            <div *ngIf="logContent.hasOwnProperty('reason')" class="row">
+                                                <div class="col-sm-5 col-md-5 col-lg-5">
+                                                    <span class="font-size-13">{{"pipelineAllData.TestingComponent.reason" | BDBtranslate }} </span>
+                                                </div>:
+                                                <div class="col-sm-6 col-md-6 col-lg-6">
+                                                    <span class="font-size-13">{{logContent.reason}}</span>
+                                                </div>
+                                            </div>
+                                            <div *ngIf="logContent.hasOwnProperty('message')" class="row">
+                                                <div class="col-sm-5 col-md-5 col-lg-5">
+                                                    <span class="font-size-13">{{"pipelineAllData.TestingComponent.message" | BDBtranslate }} </span>
+                                                </div>:
+                                                <div class="col-sm-6 col-md-6 col-lg-6">
+                                                    <span class="font-size-13">{{logContent.message}}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div *ngIf="log.status.hasOwnProperty('phase')" class="row">
+                                            <div class="col-sm-5 col-md-5 col-lg-5">
+                                                <span class="font-size-14">{{"pipelineAllData.TestingComponent.phase" | BDBtranslate }} </span>
+                                            </div>:
+                                            <div class="col-sm-6 col-md-6 col-lg-6">
+                                                <span class="font-size-14">{{log.status.phase}}</span>
+                                            </div>
+                                        </div>
+                                        <div *ngIf="log.status.hasOwnProperty('restarts')" class="row">
+                                            <div class="col-sm-5 col-md-5 col-lg-5">
+                                                <span class="font-size-14">{{"pipelineAllData.sameNames.restarts" | BDBtranslate }} </span>
+                                            </div>:
+                                            <div class="col-sm-6 col-md-6 col-lg-6">
+                                                <span class="font-size-14">{{log.status.restarts}}</span>
+                                            </div>
+                                        </div>
+                                        <div *ngIf="log.status.hasOwnProperty('age')" class="row">
+                                            <div class="col-sm-5 col-md-5 col-lg-5">
+                                                <span class="font-size-14">{{"pipelineAllData.sameNames.age" | BDBtranslate }} </span>
+                                            </div>:
+                                            <div class="col-sm-6 col-md-6 col-lg-6">
+                                                <span class="font-size-14">{{log.status.age}}</span>
+                                            </div>
+                                        </div>
+                                        <div *ngIf="log.status.hasOwnProperty('createdAt')" class="row">
+                                            <div class="col-sm-5 col-md-5 col-lg-5">
+                                                <span class="font-size-14">{{"pipelineAllData.sameNames.created_At" | BDBtranslate }} </span>
+                                            </div>:
+                                            <div class="col-sm-6 col-md-6 col-lg-6">
+                                                <span class="font-size-14">{{log.status.createdAt |
+                                                    date:'medium'}}</span>
+                                            </div>
+                                        </div>
+                                    </mat-expansion-panel>
+                                </mat-accordian>
+                            </ng-container>
+                        </div>
+
+                        <div *ngIf="advanceLogs.length === 0" class="p-5 text-center font-size-18 text-muted">
+                            {{"pipelineAllData.sameNames.no_Logs_Found" | BDBtranslate }}
+                        </div>
+
+                    </div>
+                </mat-tab>
+            </mat-tab-group>
+        </div>
+    </div>
+</div> -->
+
+<div class="h-100 w-100 p-12">
+    <div class="d-flex justify-content-between align-items-center h-32">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0 p-0" style="background: transparent">
+                <li class="breadcrumb-item" (click)="goBack()" style="cursor: pointer;">
+                    Pipelines
+                </li>
+                <li class="breadcrumb-item" aria-current="page">Pipeline Testing </li>
+                <li class="breadcrumb-item" aria-current="page" *ngIf="pipelineInfo">
+                    {{pipelineInfo?.pipelineDefinition?.name}}</li>
+            </ol>
+        </nav>
+        <div class="d-flex align-items-center">
+            <lib-button buttonType="icon" class="mr-2" mattooltip1="Failure Analysis" icon="pipeline_alert" *ngIf="!componentData" (onClick)="navigate('failure')">
+                <!-- <span> Testing </span> -->
+            </lib-button>
+
+            <lib-button buttonType="icon" class="mr-2" icon="eye" mattooltip1="View Pipeline" *ngIf="!componentData" (onClick)="navigate('edit')">
+                <!-- <span> View </span> -->
+            </lib-button>
+
+            <lib-button buttonType="icon" icon="pipeline_moniter" mattooltip1="Pipeline Monitoring" *ngIf="!componentData"
+                (onClick)="navigate('monitoring')">
+                <!-- <span> Monitor </span> -->
+            </lib-button>
+
+            <!-- <lib-button icon="back_arrow" buttonType="icon" (onClick)="navigate('list')"></lib-button> -->
+
+            <button *ngIf="componentData" mat-icon-button
+                mattooltip1=" {{'pipelineAllData.sameNames.close' | BDBtranslate }} "
+                class="bizvizColor height-width-30" (click)="closeDrawer()">
+                <mat-icon mattooltip1=" {{'pipelineAllData.sameNames.close' | BDBtranslate }} "
+                    class="font-size-22">close</mat-icon>
+            </button>
+        </div>
+    </div>
+    <div class="h-100-32 d-flex justify-content-between align-items-center" style="column-gap: 1rem;">
+
+        <div class="h-100 w-75">
+            <lib-container class="h-100">
+                <div *ngIf="!loaderSpinner && selectedComponent" class="h-100">
+                    <div class="d-flex align-items-center" [style.height]="'3rem'">
+                        <span class="mx-1 dp-header-spacer">
+                            <img width="30" height="30"
+                                [src]="selectedComponent.componentId | getComponent : systemComponents: 'icon'">
+                            <span
+                                class="font-size-15 font-bold ml-2 bizvizColor">{{selectedComponent?.displayName}}</span>
+                        </span>
+
+                        <lib-button classNames="biz-btn-primary" class="mr-3" (onClick)="createNewTestCase()">
+                            <span>{{"pipelineAllData.TestingComponent.create_Test_Case" |
+                                BDBtranslate }} </span>
+                        </lib-button>
+                        <!-- <button type="button" class="mx-1 btn btn-primary font-size-15"
+                            (click)="createNewTestCase()">{{"pipelineAllData.TestingComponent.create_Test_Case" |
+                            BDBtranslate }} </button> -->
+
+                        <lib-button classNames="biz-btn-primary" class="mr-3" (onClick)="launchComponent(false)"
+                            [disabled]="!selection?.selected?.length || !isRunning">
+                            <span>{{ (selection?.selected?.length ===
+                                1 ? 'pipelineAllData.TestingComponent.stop_Test_Case' :
+                                'pipelineAllData.TestingComponent.stop_Test_Cases') | BDBtranslate }} </span>
+                        </lib-button>
+                        <!-- <button type="button" class="mx-1 btn btn-primary font-size-15" (click)="stopLaunchComponent()"
+                            [disabled]="!selection?.selected?.length || !isRunning"> {{ (selection?.selected?.length ===
+                            1 ? 'pipelineAllData.TestingComponent.stop_Test_Case' :
+                            'pipelineAllData.TestingComponent.stop_Test_Cases') | BDBtranslate }}</button> -->
+
+                        <lib-button classNames="biz-btn-primary" (onClick)="launchComponent(true)"
+                            [disabled]="!selection?.selected?.length || pipelineInfo?.isRunning || isRunning">
+                            <span>{{ (selection?.selected?.length === 1 ?
+                                'pipelineAllData.TestingComponent.run_Test_Case' :
+                                'pipelineAllData.TestingComponent.run_Test_Cases') | BDBtranslate }} </span>
+                        </lib-button>
+                        <!-- <button type="button" class="mx-1 btn btn-primary font-size-15" (click)="launchComponent()"
+                            [disabled]="!selection?.selected?.length || pipelineInfo?.isRunning || isRunning">
+                            {{ (selection?.selected?.length === 1 ? 'pipelineAllData.TestingComponent.run_Test_Case' :
+                            'pipelineAllData.TestingComponent.run_Test_Cases') | BDBtranslate }}</button> -->
+                    </div>
+                    <mat-tab-group [style.height]="'calc(100% - 4rem)'"
+                        [style.border-top]="'1px solid rgba(0,0,0,.125)'" (selectedTabChange)="parentTabChange($event)"
+                        [(selectedIndex)]="selTab">
+                        <mat-tab
+                            [label]="(testCaseData.length === 1 ? 'pipelineAllData.TestingComponent.test_Case' : 'pipelineAllData.TestingComponent.test_Cases') | BDBtranslate"
+                            class="h-100">
+                            <mat-progress-bar *ngIf="loaderTestOuterSpinner1" mode="indeterminate"></mat-progress-bar>
+                            <lib-container>
+                                <div style="height: inherit;"
+                                    *ngIf="!loaderTestOuterSpinner1 && testCaseData.length === 0"
+                                    class="d-flex align-items-center justify-content-center">
+                                    {{"pipelineAllData.sameNames.no_Test_Cases_Found" | BDBtranslate }}
+                                </div>
+                                <div class="test-table h-100 w-100"
+                                    *ngIf="!loaderTestOuterSpinner1 && testCaseData.length">
+                                    <table class="custom-table" *ngIf="!loaderTestOuterSpinner1 && testCaseData.length"
+                                        mat-table [dataSource]="dataSource" multiTemplateDataRows>
+                                        <ng-container matColumnDef="select">
+                                            <th mat-header-cell *matHeaderCellDef>
+                                                <mat-checkbox color="primary" class="mt-2"
+                                                    (change)="$event ? toggleAllRows() : null"
+                                                    [checked]="selection.hasValue() && isAllSelected()"
+                                                    [indeterminate]="selection.hasValue() && !isAllSelected()"
+                                                    [aria-label]="checkboxLabel()">
+                                                </mat-checkbox>
+                                            </th>
+                                            <td mat-cell color="primary" *matCellDef="let row">
+                                                <mat-checkbox class="mt-2" color="primary"
+                                                    (click)="$event.stopPropagation()"
+                                                    (change)="$event ? selection.toggle(row) : null"
+                                                    [checked]="selection.isSelected(row)"
+                                                    [aria-label]="checkboxLabel(row)">
+                                                </mat-checkbox>
+                                            </td>
+                                        </ng-container>
+                                        <ng-container matColumnDef="testName">
+                                            <th mat-header-cell *matHeaderCellDef> <strong>
+                                                    {{"pipelineAllData.TestingComponent.test_Name" | BDBtranslate }}
+                                                </strong>
+                                            </th>
+                                            <td mat-cell *matCellDef="let element">
+                                                <div>
+                                                    <div class="testing-data-font-style">{{element.testName}}</div>
+                                                    <!-- <div class="alert m-0 px-1 py-0 font-size-10 width-fit"
+                                                        [class]="getCompRunStatus(element) === 'Running' ? 'alert-success' : getCompRunStatus(element) === 'Failed' ? 'alert-danger' : 'alert-secondary'"
+                                                        role="alert">
+                                                        {{getCompRunStatus(element)}}
+                                                    </div> -->
+                                                </div>
+                                            </td>
+                                        </ng-container>
+                                        <ng-container matColumnDef="testDesc">
+                                            <th mat-header-cell *matHeaderCellDef>
+                                                <strong>{{"pipelineAllData.TestingComponent.test_Case_Description" |
+                                                    BDBtranslate }} </strong>
+                                            </th>
+                                            <td mat-cell *matCellDef="let element">
+                                                <span class="testing-data-font-style">{{element.testDesc}}</span>
+                                            </td>
+                                        </ng-container>
+                                        <ng-container matColumnDef="createdOn">
+                                            <th mat-header-cell *matHeaderCellDef>
+                                                <strong>{{"pipelineAllData.TestingComponent.created_Date" | BDBtranslate
+                                                    }}
+                                                </strong>
+                                            </th>
+                                            <td mat-cell *matCellDef="let element">
+                                                <span class="testing-data-font-style"> {{element.createdOn |
+                                                    etcUTCDate:'medium'}}</span>
+                                            </td>
+                                        </ng-container>
+                                        <ng-container matColumnDef="action">
+                                            <th mat-header-cell *matHeaderCellDef> </th>
+                                            <td mat-cell *matCellDef="let element">
+                                                <span (click)="$event.stopPropagation()">
+                                                <div class="d-flex">
+                                                    <lib-button buttonType="icon" icon="pipeline_trash" iconColor="danger"
+                                                        (onClick)="deleteTest(element)"
+                                                        mattooltip1=" {{'pipelineAllData.toolTip.delete_Test_Case' | BDBtranslate }}">
+                                                    </lib-button>
+                                                    <lib-button classNames="biz-btn-primary"
+                                                        (onClick)="ViewReport(element)" mattooltip1="View Report">
+                                                        View
+                                                    </lib-button>
+                                                </div>
+                                                </span>
+                                            </td>
+                                        </ng-container>
+
+                                        <ng-container matColumnDef="expandedDetail">
+                                            <td mat-cell *matCellDef="let element; let i = index"
+                                                [attr.colspan]="columnsToDisplayWithExpand.length">
+                                                <div class="example-element-detail w-100"
+                                                    [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'">
+                                                    <form [formGroup]="testCaseForm" class="w-100 h-100 my-2">
+                                                        <!-- <mat-tab-group (selectedTabChange)="tabChange($event, element)"
+                                                            [(selectedIndex)]="selTestTab">
+                                                            <mat-tab
+                                                                label="{{ 'pipelineAllData.label.test_Case' | BDBtranslate }} "> -->
+                                                        <lib-container>
+                                                            <div class="d-flex flex-wrap">
+                                                                <mat-form-field class="col-6">
+                                                                    <input matInput
+                                                                        placeholder=" {{'pipelineAllData.placeHolder.test_Case_Name' | BDBtranslate}} "
+                                                                        formControlName="testName" required
+                                                                        autocomplete="off">
+                                                                </mat-form-field>
+                                                                <mat-form-field class="col-6">
+                                                                    <input matInput
+                                                                        placeholder=" {{'pipelineAllData.placeHolder.test_Case_Description' | BDBtranslate}} "
+                                                                        formControlName="testDesc" autocomplete="off">
+                                                                </mat-form-field>
+
+                                                                <div class="col-5 mr-4 d-flex align-items-center">
+                                                                    <mat-form-field class="w-75">
+                                                                        <input matInput
+                                                                            placeholder=" {{'pipelineAllData.placeHolder.input_Data_File' | BDBtranslate}} "
+                                                                            autocomplete="off" readonly>
+                                                                    </mat-form-field>
+                                                                    <input type="file" #inputfile accept=".json"
+                                                                        (change)="uploadIOFile($event, element,'inputData')"
+                                                                        (click)="onclickFileUpload($event)"
+                                                                        style="display: none;">
+                                                                    <!-- <button
+                                                                        *ngIf="testCaseForm.value.inputData && testCaseForm.value.inputData.length !== 0"
+                                                                        mat-icon-button
+                                                                        class="editor-btns editor-btn-blue"
+                                                                        (click)="viewInputSchema(element,'input')">
+                                                                        <mat-icon
+                                                                            mattooltip1=" {{'pipelineAllData.toolTip.view_File' | BDBtranslate }} ">visibility</mat-icon>
+                                                                    </button> -->
+                                                                     <lib-button buttonType="icon" icon="eye" *ngIf="testCaseForm.value.inputData && testCaseForm.value.inputData.length !== 0"
+                                                                        (click)="viewInputSchema(element,'input')"  mattooltip1=" {{'pipelineAllData.toolTip.view_File' | BDBtranslate }} "></lib-button>
+                                                                    <!-- <button mat-icon-button *ngIf="!loaderTestSpinner1"
+                                                                        class="editor-btns editor-btn-blue"
+                                                                        (click)="inputfile.click()">
+                                                                        <mat-icon
+                                                                            mattooltip1="{{ 'pipelineAllData.sameNames.upload_File' | BDBtranslate }}">file_upload</mat-icon>
+                                                                    </button> -->
+                                                                    <lib-button buttonType="icon" icon="uploaddata" *ngIf="!loaderTestSpinner1" (click)="inputfile.click()" mattooltip1="{{ 'pipelineAllData.sameNames.upload_File' | BDBtranslate }}"></lib-button>
+                                                                    <!-- <button mat-icon-button
+                                                                        *ngIf="testCaseForm.value.inputData && testCaseForm.value.inputData.length !== 0"
+                                                                        class="editor-btns editor-btn-red"
+                                                                        (click)="removeIO(element,'inputData')">
+                                                                        <mat-icon
+                                                                            mattooltip1="{{ 'pipelineAllData.sameNames.remove_File' | BDBtranslate }}">close</mat-icon>
+                                                                    </button> -->
+                                                                    <lib-button buttonType="icon" icon="close" *ngIf="testCaseForm.value.inputData && testCaseForm.value.inputData.length !== 0" (click)="removeIO(element,'inputData')"
+                                                                     mattooltip1="{{ 'pipelineAllData.sameNames.remove_File' | BDBtranslate }}"> </lib-button>
+                                                                </div>
+                                                                <div class="col-5  d-flex align-items-center">
+                                                                    <mat-form-field class="w-75">
+                                                                        <input matInput
+                                                                            placeholder=" {{'pipelineAllData.placeHolder.expected_Output_Data_File' | BDBtranslate}} "
+                                                                            autocomplete="off" readonly>
+                                                                    </mat-form-field>
+                                                                    <input type="file" #outputfile accept=".json"
+                                                                        (change)="uploadIOFile($event,element,'outputData')"
+                                                                        (click)="onclickFileUpload($event)"
+                                                                        style="display: none;">
+                                                                    <!-- <button
+                                                                        *ngIf="testCaseForm.value.outputData && testCaseForm.value.outputData.length !== 0"
+                                                                        mat-icon-button
+                                                                        class="editor-btns editor-btn-blue"
+                                                                        (click)="viewInputSchema(element,'output')">
+                                                                        <mat-icon
+                                                                            mattooltip1=" {{'pipelineAllData.toolTip.view_File' | BDBtranslate }} ">visibility</mat-icon>
+                                                                    </button> -->
+                                                                    <lib-button buttonType="icon" icon="eye"  *ngIf="testCaseForm.value.outputData && testCaseForm.value.outputData.length !== 0"
+                                                                        (click)="viewInputSchema(element,'output')"  mattooltip1=" {{'pipelineAllData.toolTip.view_File' | BDBtranslate }} "></lib-button>
+                                                                    <!-- <button mat-icon-button *ngIf="!loaderTestSpinner2"
+                                                                        class="editor-btns editor-btn-blue"
+                                                                        (click)="outputfile.click()">
+                                                                        <mat-icon
+                                                                            mattooltip1=" {{ 'pipelineAllData.sameNames.upload_File' | BDBtranslate }} ">file_upload</mat-icon>
+                                                                    </button> -->
+                                                                    <lib-button buttonType="icon" icon="uploaddata" *ngIf="!loaderTestSpinner2" (click)="outputfile.click()" mattooltip1=" {{ 'pipelineAllData.sameNames.upload_File' | BDBtranslate }} "></lib-button>
+                                                                    <!-- <button mat-icon-button
+                                                                        *ngIf="!loaderTestSpinner2 && testCaseForm.value.outputData && testCaseForm.value.outputData.length"
+                                                                        class="editor-btns editor-btn-red"
+                                                                        (click)="removeIO(element,'outputData')">
+                                                                        <mat-icon
+                                                                            mattooltip1="{{ 'pipelineAllData.sameNames.remove_File' | BDBtranslate }}">close</mat-icon>
+                                                                    </button> -->
+                                                                    <lib-button buttonType="icon" icon="close" *ngIf="!loaderTestSpinner2 && testCaseForm.value.outputData && testCaseForm.value.outputData.length"  (click)="removeIO(element,'outputData')"
+                                                                      mattooltip1="{{ 'pipelineAllData.sameNames.remove_File' | BDBtranslate }}"></lib-button>
+                                                                </div>
+                                                                <div class="col-6 d-flex align-items-center">
+                                                                    <mat-form-field class="w-100">
+                                                                        <input matInput
+                                                                            placeholder=" {{'pipelineAllData.placeHolder.schema' | BDBtranslate}} "
+                                                                            formControlName="schemaFileName"
+                                                                            autocomplete="off" readonly>
+                                                                    </mat-form-field>
+                                                                    <input type="file" id="file-input" #schemaUpload
+                                                                        accept=".json"
+                                                                        (change)="onChangeFile($event,'schema')"
+                                                                        (click)="onclickFileUpload($event)"
+                                                                        style="display: none;">
+                                                                    <!-- <button mat-icon-button
+                                                                        class="editor-btns editor-btn-blue"
+                                                                        (click)="schemaUpload.click()">
+                                                                        <mat-icon
+                                                                            mattooltip1=" {{'pipelineAllData.sameNames.upload_File' | BDBtranslate }} ">file_upload</mat-icon>
+                                                                    </button> -->
+                                                                    <lib-button buttonType="icon" icon="uploaddata"  (click)="schemaUpload.click()" mattooltip1=" {{'pipelineAllData.sameNames.upload_File' | BDBtranslate }} "></lib-button>
+                                                                    <!-- <button mat-icon-button 
+                                                                    *ngIf="showSchemaButtons"
+                                                                        class="editor-btns editor-btn-blue"
+                                                                        (click)="viewSchema(element)">
+                                                                        <mat-icon
+                                                                            mattooltip1=" {{'pipelineAllData.toolTip.view_File' | BDBtranslate }} ">visibility</mat-icon>
+                                                                    </button> -->
+                                                                    <lib-button buttonType="icon" icon="eye" *ngIf="showSchemaButtons" (click)="viewSchema(element)" mattooltip1=" {{'pipelineAllData.toolTip.view_File' | BDBtranslate }} "> </lib-button>
+                                                                    <!-- <button mat-icon-button 
+                                                                    *ngIf="showSchemaButtons"
+                                                                        class="editor-btns editor-btn-red"
+                                                                        (click)="removeFile()">
+                                                                        <mat-icon
+                                                                            mattooltip1="{{ 'pipelineAllData.sameNames.remove_File' | BDBtranslate }}">close</mat-icon>
+                                                                    </button> -->
+                                                                    <lib-button buttonType="icon" icon="close" *ngIf="showSchemaButtons" (click)="removeFile()" mattooltip1="{{ 'pipelineAllData.sameNames.remove_File' | BDBtranslate }}"></lib-button>
+                                                                </div>
+
+                                                                <mat-form-field class="col-3">
+                                                                    <input matInput
+                                                                        placeholder=" {{'pipelineAllData.placeHolder.input_Data_Type' | BDBtranslate}} "
+                                                                        formControlName="inputDataType" required
+                                                                        autocomplete="off">
+                                                                </mat-form-field>
+
+                                                                <mat-form-field class="col-3">
+                                                                    <input matInput
+                                                                        placeholder=" {{'pipelineAllData.placeHolder.sort_Column_Name' | BDBtranslate}} "
+                                                                        formControlName="sortColumn" 
+                                                                        autocomplete="off">
+                                                                </mat-form-field>
+
+                                                                <mat-form-field class="col-9">
+                                                                    <mat-label>
+                                                                        {{"pipelineAllData.TestingComponent.comparison_Logic"
+                                                                        | BDBtranslate }} </mat-label>
+                                                                    <mat-select 
+                                                                    formControlName="comparisonLogic"
+                                                                        multiple required>
+                                                                        <mat-option
+                                                                            *ngFor="let compLogic of comparisonLogicList | keyvalue"
+                                                                            [value]="compLogic.key">
+                                                                            {{compLogic.value}}</mat-option>
+                                                                    </mat-select>
+                                                                </mat-form-field>
+
+                                                                <mat-form-field class="col-3">
+                                                                    <input matInput
+                                                                        placeholder=" {{'pipelineAllData.placeHolder.assertion_Method' | BDBtranslate}} "
+                                                                        formControlName="assertionMethod" 
+                                                                        required autocomplete="off">
+                                                                </mat-form-field>
+                                                                <!-- </lib-container> -->
+                                                            </div>
+                                                            <div
+                                                                class="d-flex align-items-center justify-content-end pr-3 pb-3">
+                                                                <div class="alert alert-info font-size-10 m-0 mr-3 p-1 width-fit"
+                                                                    role="alert" *ngIf="element.updatedOn">
+                                                                    {{"pipelineAllData.TestingComponent.last_Updated_Date"
+                                                                    |
+                                                                    BDBtranslate }} : {{element.updatedOn |
+                                                                    etcUTCDate:'medium'}}
+                                                                </div>
+                                                                <lib-button class="ml-3" [classNames]="classPrimary"
+                                                                    [disabled]="testCaseForm.invalid"
+                                                                    (onClick)="update(element)">Update</lib-button>
+                                                            </div>
+                                                        </lib-container>
+
+                                                        <!-- 
+                                                         <mat-tab
+                                                                label="{{ 'pipelineAllData.label.input_Data' | BDBtranslate }} ">
+                                                                <mat-progress-bar *ngIf="loaderTestSpinner1"
+                                                                    mode="indeterminate"></mat-progress-bar>
+                                                                <div class="position-relative">
+                                                                    <div class="d-flex io-buttons">
+                                                                        <input type="file" #inputfile accept=".json"
+                                                                            (change)="uploadIOFile($event, element,'inputData')"
+                                                                            (click)="onclickFileUpload($event)"
+                                                                            style="display: none;">
+
+                                                                        <button mat-icon-button
+                                                                            *ngIf="!loaderTestSpinner1 && testCaseForm.value.inputData && testCaseForm.value.inputData.length"
+                                                                            class="editor-btns editor-btn-blue"
+                                                                            (click)="inputExpand = !inputExpand">
+                                                                            <mat-icon *ngIf="!inputExpand"
+                                                                                mattooltip1="{{ 'pipelineAllData.sameNames.expand' | BDBtranslate }}">expand_more</mat-icon>
+                                                                            <mat-icon *ngIf="inputExpand"
+                                                                                mattooltip1="{{ 'pipelineAllData.sameNames.shrink' | BDBtranslate }}">expand_less</mat-icon>
+                                                                        </button>
+
+                                                                        
+
+                                                                        <lib-button buttonType="icon" icon="delete"
+                                                                            mattooltip1="{{ 'pipelineAllData.sameNames.upload_File' | BDBtranslate }}"
+                                                                            *ngIf="!loaderTestSpinner1"
+                                                                            (onClick)="inputfile.click()">
+                                                                        </lib-button>
+
+                                                                        <button mat-icon-button
+                                                                            *ngIf="!loaderTestSpinner1 && testCaseForm.value.inputData && testCaseForm.value.inputData.length"
+                                                                            class="editor-btns editor-btn-red"
+                                                                            (click)="removeIO(element,'inputData')">
+                                                                            <mat-icon
+                                                                                mattooltip1="{{ 'pipelineAllData.sameNames.remove_File' | BDBtranslate }}">close</mat-icon>
+                                                                        </button>
+                                                                    </div>
+                                                                    <div class="mt-4  border rounded overflow-auto"
+                                                                        [style.height]="'15rem'">
+                                                                        <lib-container>
+                                                                            <ngx-json-viewer *ngIf="!loaderTestSpinner1"
+                                                                                [json]="testCaseForm.get('inputData').value ? testCaseForm.get('inputData').value : []"
+                                                                                [expanded]="inputExpand">
+                                                                            </ngx-json-viewer>
+                                                                        </lib-container>
+
+                                                                    </div>
+                                                                </div>
+                                                            </mat-tab>
+                                                            <mat-tab
+                                                                label="{{ 'pipelineAllData.label.expected_Output' | BDBtranslate }} ">
+                                                                <mat-progress-bar *ngIf="loaderTestSpinner2"
+                                                                    mode="indeterminate"></mat-progress-bar>
+                                                                <div class="position-relative">
+                                                                    <div class="d-flex io-buttons">
+                                                                        <input type="file" #outputfile accept=".json"
+                                                                            (change)="uploadIOFile($event,element,'outputData')"
+                                                                            (click)="onclickFileUpload($event)"
+                                                                            style="display: none;">
+
+                                                                        <button mat-icon-button
+                                                                            *ngIf="!loaderTestSpinner2 && testCaseForm.value.outputData && testCaseForm.value.outputData.length"
+                                                                            class="editor-btns editor-btn-blue"
+                                                                            (click)="outputExpand = !outputExpand">
+                                                                            <mat-icon *ngIf="!outputExpand"
+                                                                                mattooltip1=" {{ 'pipelineAllData.sameNames.expand' | BDBtranslate }} ">expand_more</mat-icon>
+                                                                            <mat-icon *ngIf="outputExpand"
+                                                                                mattooltip1=" {{ 'pipelineAllData.toolTip.shrink' | BDBtranslate }} Shrink">expand_less</mat-icon>
+                                                                        </button>
+
+                                                                       
+
+                                                                        <lib-button buttonType="icon" icon="delete"
+                                                                            *ngIf="!loaderTestSpinner2"
+                                                                            (onClick)="outputfile.click()"
+                                                                            mattooltip1=" {{ 'pipelineAllData.sameNames.upload_File' | BDBtranslate }} ">
+                                                                        </lib-button>
+
+                                                                        <button mat-icon-button
+                                                                            *ngIf="!loaderTestSpinner2 && testCaseForm.value.outputData && testCaseForm.value.outputData.length"
+                                                                            class="editor-btns editor-btn-red"
+                                                                            (click)="removeIO(element,'outputData')">
+                                                                            <mat-icon
+                                                                                mattooltip1="{{ 'pipelineAllData.sameNames.remove_File' | BDBtranslate }}">close</mat-icon>
+                                                                        </button>
+                                                                    </div>
+                                                                    <div class="mt-4 border rounded overflow-auto"
+                                                                        [style.height]="'15rem'">
+                                                                        <lib-container>
+                                                                            <ngx-json-viewer *ngIf="!loaderTestSpinner2"
+                                                                                [json]="testCaseForm.get('outputData').value ? testCaseForm.get('outputData').value : []"
+                                                                                [expanded]="outputExpand">
+                                                                            </ngx-json-viewer>
+                                                                        </lib-container>
+                                                                    </div>
+                                                                </div>
+                                                            </mat-tab>
+                                                            <mat-tab
+                                                                label="{{ 'pipelineAllData.label.report' | BDBtranslate }} ">
+                                                                <lib-container>
+                                                                    <div class="overflow-auto px-2 pb-2"
+                                                                        [style.height]="'16rem'">
+                                                                        <mat-progress-bar *ngIf="loaderTestSpinner3"
+                                                                            mode="indeterminate"></mat-progress-bar>
+                                                                        <fieldset class="property-fieldset font-size-14"
+                                                                            *ngFor="let report of reportData">
+                                                                            <legend class="bizvizColor">
+                                                                                {{report.reportId}}
+                                                                            </legend>
+                                                                            <div class="row">
+                                                                                <div class="col-4 font-bold">
+                                                                                    {{"pipelineAllData.TestingComponent.component_Version"
+                                                                                    | BDBtranslate }} </div>
+                                                                                <div class="col-1">:</div>
+                                                                                <div class="col-5 font-bold">
+                                                                                    {{report.componentVersion}}
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="row"
+                                                                                *ngFor="let td of report.testDescription; let i = index">
+                                                                                <div class="col-4">{{td.testName}}</div>
+                                                                                <div class="col-1">:</div>
+                                                                                <div class="col-5">
+                                                                                    <span
+                                                                                        [class]="td.status === 'Success'? 'text-success':'text-danger'">{{td.status}}</span>
+                                                                                    <mat-icon
+                                                                                        *ngIf="td.status !== 'Success'"
+                                                                                        mattooltip1="{{ 'pipelineAllData.sameNames.click_for_info' | BDBtranslate }}"
+                                                                                        class="failure_icon bizvizColor"
+                                                                                        (click)="openFailureReport(report, i)">info
+                                                                                    </mat-icon>
+                                                                                </div>
+                                                                            </div>
+                                                                            <span
+                                                                                class="font-size-13 text-testing-muted float-right">Run
+                                                                                Date:
+                                                                                {{report.testRunDate |
+                                                                                etcUTCDate:'medium'}}</span>
+                                                                        </fieldset>
+                                                                    </div>
+                                                                </lib-container>
+                                                            </mat-tab>
+                                                        </mat-tab-group>
+                                                        -->
+
+                                                    </form>
+                                                </div>
+                                            </td>
+                                        </ng-container>
+
+                                        <tr class="header-row" mat-header-row
+                                            *matHeaderRowDef="columnsToDisplayWithExpand"></tr>
+                                        <tr mat-row *matRowDef="let element; columns: columnsToDisplayWithExpand;"
+                                            [class.example-expanded-row]="expandedElement === element"
+                                            (click)="expandRow(element)">
+                                        </tr>
+                                        <tr mat-row *matRowDef="let row; columns: ['expandedDetail']"
+                                            class="example-detail-row"></tr>
+                                    </table>
+                                </div>
+                            </lib-container>
+                        </mat-tab>
+                        <mat-tab label="{{ 'pipelineAllData.label.reports' | BDBtranslate }} ">
+                            <lib-container>
+                                <mat-progress-bar *ngIf="loaderTestOuterSpinner4"
+                                    mode="indeterminate"></mat-progress-bar>
+                                <div *ngIf="reportDataAll.length" class="px-2 pb-2 h-100 overflow-x-hidden overflow-auto">
+                                    <fieldset class="property-fieldset font-size-14"
+                                        *ngFor="let report of reportDataAll">
+                                        <legend class="bizvizColor">{{report.testName}}</legend>
+                                        <div class="row">
+                                            <div class="col-4 font-bold">Component Version</div>
+                                            <div class="col-1">:</div>
+                                            <div class="col-5 font-bold">{{report.componentVersion}}
+                                            </div>
+                                        </div>
+                                        <div class="row" *ngFor="let td of report.testDescription; let i = index">
+                                            <div class="col-4">{{td.testName}}</div>
+                                            <div class="col-1">:</div>
+                                            <div class="col-5">
+                                                <span
+                                                    [class]="td.status === 'Success'? 'text-success':'text-danger'">{{td.status}}</span>
+                                                <mat-icon *ngIf="td.status !== 'Success'"
+                                                    mattooltip1="{{ 'pipelineAllData.sameNames.click_for_info' | BDBtranslate }}"
+                                                    class="failure_icon bizvizColor"
+                                                    (click)="openFailureReport(report, i)">info
+                                                </mat-icon>
+                                            </div>
+                                        </div>
+                                        <span
+                                            class="font-size-13 text-testing-muted float-right">{{"pipelineAllData.TestingComponent.run_Date"
+                                            | BDBtranslate }}:
+                                            {{report.testRunDate |
+                                            etcUTCDate:'medium'}}</span>
+                                    </fieldset>
+                                </div>
+
+                                <div class="d-flex align-items-center justify-content-center" style="height: inherit;"
+                                    *ngIf="!loaderTestOuterSpinner4 && reportDataAll.length === 0">
+                                    <div>
+                                        {{"pipelineAllData.sameNames.no_Reports_Found" | BDBtranslate }}
+                                    </div>
+                                </div>
+                            </lib-container>
+                        </mat-tab>
+                        <mat-tab label="{{ 'pipelineAllData.label.logs' | BDBtranslate }} ">
+                            <mat-progress-bar *ngIf="loaderTestOuterSpinner2" mode="indeterminate"></mat-progress-bar>
+                            <div style="height: inherit;">
+                                <lib-container class="h-100">
+                                    <div *ngIf="!loaderTestOuterSpinner2">
+                                        <div class="d-flex align-items-center justify-content-between mb-2 sticky-top">
+                                            <lib-search class="w-50" (filterValue)="filterLog($event)"></lib-search>
+                                            <!-- <button type="button" class="btn btn-primary font-size-15 ml-2"
+                                                (click)="getComponentLogs()">
+                                                <span class="d-flex"
+                                                    mattooltip1="{{ 'pipelineAllData.sameNames.refresh' | BDBtranslate }}">
+                                                    <mat-icon
+                                                        class="mr-1">refresh</mat-icon>{{"pipelineAllData.sameNames.refresh" |
+                                                    BDBtranslate }}
+                                                </span>
+                                            </button> -->
+
+                                            <lib-button classNames="biz-btn-primary w-100"
+                                                (onClick)="getComponentLogs()">
+                                                <span class="d-flex"
+                                                    mattooltip1="{{ 'pipelineAllData.sameNames.refresh' | BDBtranslate }}">
+                                                    {{"pipelineAllData.sameNames.refresh" | BDBtranslate }}
+                                                </span>
+                                            </lib-button>
+
+                                        </div>
+                                        <div *ngIf="logList.length > 0" [style.height]="'calc(100vh - 20rem)'" class="overflow-auto">
+                                            <ul style="padding-left: 16px;margin: 0;" class="h-100">
+                                                <li *ngFor="let log of logList | logfilter: filterargs"
+                                                    [ngClass]="{
+                                                'text-success':log.logType === 'Info',
+                                                'text-danger':(['exception', 'Exception', 'error', 'Error'].indexOf(log.logType) > -1)}">
+                                                    <span class="message-style"
+                                                        [class.text-dark]="log.logType === 'Info'">{{log.message}}</span>
+                                                    <span class="timestamp">{{log.timestamp | date:'medium'}}</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div *ngIf="logList.length === 0" class="logs-no-data-foud-pipeline-test">
+                                            {{"pipelineAllData.sameNames.no_Logs_Found" | BDBtranslate }}
+                                        </div>
+                                    </div>
+                                </lib-container>
+                            </div>
+                        </mat-tab>
+                        <mat-tab label="{{ 'pipelineAllData.label.Component Status' | BDBtranslate }} ">
+                            <mat-progress-bar *ngIf="loaderTestOuterSpinner3" mode="indeterminate"></mat-progress-bar>
+                            <div style="height: inherit;">
+                                <lib-container>
+                                    <div style="height: calc(100% - 26px) !important;" *ngIf="!loaderTestOuterSpinner3">
+                                        <div style="height: 32px;"
+                                            class="d-flex align-items-center justify-content-between sticky-top">
+                                            <lib-search class="w-50" (filterValue)="filterAdvanceLog($event)"></lib-search>
+                                            <div class="d-flex">
+
+
+
+                                                <!-- <button [style.min-width]="'8rem'"
+                                                    
+                                                    [disabled]="!advanceLogs || !advanceLogs.length"
+                                                    (click)="expandAllAdvanceLogs = !expandAllAdvanceLogs">
+                                                    <span class="d-flex justify-content-center"
+                                                        *ngIf="!expandAllAdvanceLogs"
+                                                        mattooltip1="{{'pipelineAllData.sameNames.expand_Panels' | BDBtranslate}}"><mat-icon
+                                                            class="mr-1">expand_more</mat-icon>{{"pipelineAllData.sameNames.open_All"
+                                                        | BDBtranslate }}</span>
+                                                    <span class="d-flex justify-content-center"
+                                                        *ngIf="expandAllAdvanceLogs"
+                                                        mattooltip1="{{'pipelineAllData.sameNames.collapse_Panels' | BDBtranslate}}"><mat-icon
+                                                            class="mr-1">expand_less</mat-icon>{{"pipelineAllData.sameNames.close_All"
+                                                        | BDBtranslate }}</span>
+                                                </button> -->
+
+                                                <lib-button [disabled]="!advanceLogs || !advanceLogs.length"
+                                                    mattooltip1="{{'pipelineAllData.sameNames.expand_Panels' | BDBtranslate}}"
+                                                    *ngIf="!expandAllAdvanceLogs"
+                                                    (onClick)="expandAllAdvanceLogs = !expandAllAdvanceLogs"
+                                                    classNames="biz-btn-primary create-btn">
+                                                    <div class="d-flex align-items-center">
+                                                        <span
+                                                            class="btn-activate mr-1">{{"pipelineAllData.sameNames.open_All"
+                                                            | BDBtranslate }}</span>
+                                                        <lib-custom-icon color="#fff" name="arrow_down" width="20"
+                                                            height="20"></lib-custom-icon>
+                                                    </div>
+                                                </lib-button>
+
+                                                <lib-button [disabled]="!advanceLogs || !advanceLogs.length"
+                                                    *ngIf="expandAllAdvanceLogs" mattooltip1="{{'pipelineAllData.sameNames.collapse_Panels' | BDBtranslate}}"
+                                                    (onClick)="expandAllAdvanceLogs = !expandAllAdvanceLogs"
+                                                    classNames="biz-btn-primary create-btn">
+                                                    <div class="d-flex align-items-center">
+                                                        <span
+                                                            class="btn-activate mr-1">{{"pipelineAllData.sameNames.close_All" | BDBtranslate }}</span>
+                                                        <lib-custom-icon color="#fff" name="arrow_up" width="20"
+                                                            height="20"></lib-custom-icon>
+                                                    </div>
+                                                </lib-button>
+
+                                                <lib-button style="margin-left: 1rem;" classNames="biz-btn-primary"
+                                                    (onClick)="getComponentAdvancedLogs()">
+                                                    <span class="d-flex"
+                                                        mattooltip1="{{ 'pipelineAllData.sameNames.refresh' | BDBtranslate }}">
+                                                        {{"pipelineAllData.sameNames.refresh"
+                                                        |
+                                                        BDBtranslate }}
+                                                    </span>
+                                                </lib-button>
+                                            </div>
+                                        </div>
+
+                                        <div *ngIf="advanceLogs.length > 0" class="w-100 h-100 d-flex flex-column p-1 overflow-auto">
+                                            <ng-container *ngFor="let log of advanceLogs">
+                                                <mat-accordian class="p-1"
+                                                    *ngIf="searchAdvanceLogs !== '' ? filteredAdvanceLogs(log, searchAdvanceLogs) : true">
+                                                    <mat-expansion-panel [expanded]="expandAllAdvanceLogs"
+                                                        #expandpanelid (click)="logPanelStates()"
+                                                        [style.border-left]="(log.status.restarts && log.status.restarts > 0) ? '3px solid #dc3545' : '3px solid transparent'">
+                                                        <mat-expansion-panel-header class="pl-3 pr-3">
+                                                            <mat-panel-title
+                                                                class="flex-column align-items-start overflow-text">
+                                                                <div class="font-size-14 w-100 overflow-text" [ngClass]="{
+                                                            'text-success':((log.status.phase === 'Succeeded' || log.status.phase === 'Running') && !log.status.conditionError),
+                                                            'text-danger':(log.status.phase === 'Pending' || log.status.conditionError),
+                                                            'error':log.logType === 'error'}">{{log.componentName}}
+                                                                </div>
+                                                                <div class="font-size-10">{{log.status.createdAt |
+                                                                    date:'medium'}}</div>
+                                                            </mat-panel-title>
+                                                        </mat-expansion-panel-header>
+                                                        <div *ngIf="log.status.hasOwnProperty('containerWaitingReason')"
+                                                            class="row">
+                                                            <div class="col-sm-5 col-md-5 col-lg-5">
+                                                                <span
+                                                                    class="font-size-13">{{"pipelineAllData.TestingComponent.container_Waiting_Reason"
+                                                                    | BDBtranslate }} </span>
+                                                            </div>:
+                                                            <div class="col-sm-6 col-md-6 col-lg-6">
+                                                                <span
+                                                                    class="font-size-13">{{log.status.containerWaitingReason}}</span>
+                                                            </div>
+                                                        </div>
+                                                        <div *ngIf="log.status.hasOwnProperty('containerWaitingMessage')"
+                                                            class="row">
+                                                            <div class="col-sm-5 col-md-5 col-lg-5">
+                                                                <span
+                                                                    class="font-size-13">{{"pipelineAllData.TestingComponent.container_Waiting_Message"
+                                                                    | BDBtranslate }} </span>
+                                                            </div>:
+                                                            <div class="col-sm-6 col-md-6 col-lg-6">
+                                                                <span
+                                                                    class="font-size-13">{{log.status.containerWaitingMessage}}</span>
+                                                            </div>
+                                                        </div>
+                                                        <div *ngFor="let logContent of log.status.conditions">
+                                                            <div class="row">
+                                                                <div class="col-sm-5 col-md-5 col-lg-5">
+                                                                    <span
+                                                                        class="font-size-13">{{logContent.type}}</span>
+                                                                </div>:
+                                                                <div class="col-sm-6 col-md-6 col-lg-6">
+                                                                    <span
+                                                                        class="font-size-13">{{logContent.status}}</span>
+                                                                </div>
+                                                            </div>
+                                                            <div *ngIf="logContent.hasOwnProperty('reason')"
+                                                                class="row">
+                                                                <div class="col-sm-5 col-md-5 col-lg-5">
+                                                                    <span
+                                                                        class="font-size-13">{{"pipelineAllData.TestingComponent.reason"
+                                                                        | BDBtranslate }} </span>
+                                                                </div>:
+                                                                <div class="col-sm-6 col-md-6 col-lg-6">
+                                                                    <span
+                                                                        class="font-size-13">{{logContent.reason}}</span>
+                                                                </div>
+                                                            </div>
+                                                            <div *ngIf="logContent.hasOwnProperty('message')"
+                                                                class="row">
+                                                                <div class="col-sm-5 col-md-5 col-lg-5">
+                                                                    <span
+                                                                        class="font-size-13">{{"pipelineAllData.TestingComponent.message"
+                                                                        | BDBtranslate }} </span>
+                                                                </div>:
+                                                                <div class="col-sm-6 col-md-6 col-lg-6">
+                                                                    <span
+                                                                        class="font-size-13">{{logContent.message}}</span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div *ngIf="log.status.hasOwnProperty('phase')" class="row">
+                                                            <div class="col-sm-5 col-md-5 col-lg-5">
+                                                                <span
+                                                                    class="font-size-14">{{"pipelineAllData.TestingComponent.phase"
+                                                                    | BDBtranslate }} </span>
+                                                            </div>:
+                                                            <div class="col-sm-6 col-md-6 col-lg-6">
+                                                                <span class="font-size-14">{{log.status.phase}}</span>
+                                                            </div>
+                                                        </div>
+                                                        <div *ngIf="log.status.hasOwnProperty('restarts')" class="row">
+                                                            <div class="col-sm-5 col-md-5 col-lg-5">
+                                                                <span
+                                                                    class="font-size-14">{{"pipelineAllData.sameNames.restarts"
+                                                                    | BDBtranslate }} </span>
+                                                            </div>:
+                                                            <div class="col-sm-6 col-md-6 col-lg-6">
+                                                                <span
+                                                                    class="font-size-14">{{log.status.restarts}}</span>
+                                                            </div>
+                                                        </div>
+                                                        <div *ngIf="log.status.hasOwnProperty('age')" class="row">
+                                                            <div class="col-sm-5 col-md-5 col-lg-5">
+                                                                <span
+                                                                    class="font-size-14">{{"pipelineAllData.sameNames.age"
+                                                                    |
+                                                                    BDBtranslate }} </span>
+                                                            </div>:
+                                                            <div class="col-sm-6 col-md-6 col-lg-6">
+                                                                <span class="font-size-14">{{log.status.age}}</span>
+                                                            </div>
+                                                        </div>
+                                                        <div *ngIf="log.status.hasOwnProperty('createdAt')" class="row">
+                                                            <div class="col-sm-5 col-md-5 col-lg-5">
+                                                                <span
+                                                                    class="font-size-14">{{"pipelineAllData.sameNames.created_At"
+                                                                    | BDBtranslate }} </span>
+                                                            </div>:
+                                                            <div class="col-sm-6 col-md-6 col-lg-6">
+                                                                <span class="font-size-14">{{log.status.createdAt |
+                                                                    date:'medium'}}</span>
+                                                            </div>
+                                                        </div>
+                                                    </mat-expansion-panel>
+                                                </mat-accordian>
+                                            </ng-container>
+                                        </div>
+
+                                        <div class="d-flex align-items-center justify-content-center"
+                                            style="height: inherit;" *ngIf="advanceLogs.length === 0">
+                                            <div>
+                                                {{"pipelineAllData.sameNames.No Component Pods Found!" | BDBtranslate }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </lib-container>
+                            </div>
+                        </mat-tab>
+                    </mat-tab-group>
+                </div>
+            </lib-container>
+        </div>
+
+        <div class="h-100 w-25">
+            <lib-container class="h-100">
+                <div class="d-flex flex-column w-100 h-100">
+                    <lib-search (filterValue)="applyFilter($event)"></lib-search>
+                    <div class="overflow-auto flex-grow-1">
+                        <div class="comp-list-item" *ngFor="let comp of pipelineComponents,let index"
+                            (click)="selectTestingComponent(comp)" [attr.aria-selected]="comp == selectedComponent"
+                            [class.failed-comp]="comp?.alertAction === 'failed'">
+                            <div mat-line class="d-flex align-items-center">
+                                <img class="mr-1" width="30" height="30"
+                                    [mattooltip1]="comp?.componentId | getComponent : systemComponents: 'name'"
+                                    [src]="comp?.componentId | getComponent : systemComponents: 'icon'">
+                                <span [style.flex]="1" class="ml-1"
+                                    [style.color]="comp?.alertAction === 'failed' ? 'var(--biz-btn-danger)' : 'var(--biz-text-color)'">{{comp.displayName}}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end">
+                        <lib-button classNames="biz-btn-primary" (onClick)="runAllTests()"
+                            [disabled]="!pipelineComponents.length || pipelineInfo?.isRunning">
+                            <div class="text-center"> {{"pipelineAllData.TestingComponent.run_All_Test_Cases" |
+                                BDBtranslate
+                                }} </div>
+                        </lib-button>
+                    </div>
+                </div>
+                <!-- <button type="button" class="btn btn-primary font-size-15 m-2" (click)="runAllTests()"
+                    [disabled]="!pipelineComponents.length || pipelineInfo?.isRunning">{{"pipelineAllData.TestingComponent.run_All_Test_Cases"
+                    | BDBtranslate }} </button> -->
+            </lib-container>
+        </div>
+    </div>
+</div>
+
+
+<ng-template #deleteTesting let-row="row">
+    <lib-button buttonType="icon" icon="pipeline_trash" (onClick)="deleteTest(row)"></lib-button>
+</ng-template>

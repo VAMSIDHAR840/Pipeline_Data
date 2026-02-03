@@ -1,0 +1,62 @@
+<div class="cluster-custom-table">
+    <table class="custom-table" *ngIf="selectedPipeline?.events?.length > 0">
+        <thead >
+            <tr>
+                <th scope="col"> {{ 'pipelineAllData.inputName.Name' | BDBtranslate }} </th>
+                <th scope="col"> {{ 'pipelineAllData.placeHolder.event_Name' | BDBtranslate }} </th>
+                <th scope="col">{{ 'pipelineAllData.sameNames.partitions' | BDBtranslate }} </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let event of selectedPipeline.events">
+                <td>{{event.displayName}}</td>
+                <td (click)="showEventDetails(event)"><a
+                        routerLink="/cannelClusterEvents" mattooltip1=" {{'pipelineAllData.toolTip.show_details' | BDBtranslate }} ">
+                        {{event.eventName}}</a>
+                </td>
+                <td>{{event.partitions}}</td>
+            </tr>
+        </tbody>
+    </table>
+    <div *ngIf="selectedPipeline?.events?.length == 0" class="no-event">
+        <p> No Events in pipeline</p>
+    </div>
+    <div class="d-flex justify-content-end" *ngIf="selectedPipeline?.events?.length > 0">
+        <lib-button classNames="biz-btn-primary" style="margin-right: 1rem !important;" (onClick)="flushAllEvent(selectedPipeline.pipelineId)"
+            [disabled]="selectedPipeline.status">{{ 'pipelineAllData.ClusterEventDetailsComponent.Flush All' | BDBtranslate }} </lib-button>
+        <lib-button classNames="biz-btn-primary"  (onClick)="deleteAllEvent(selectedPipeline.pipelineId)"
+            [disabled]="selectedPipeline.status">{{ 'pipelineAllData.ClusterEventDetailsComponent.Delete All' | BDBtranslate }} </lib-button>
+    </div>
+</div>
+<!-- 
+<div class="m-3">
+    <table class="table table-striped border table-sm mb-1" *ngIf="selectedPipeline.events.length > 0">
+        <thead>
+            <tr>
+                <th class="text-center justify-center" scope="col"> {{ 'pipelineAllData.inputName.Name' | BDBtranslate }} </th>
+                <th class="text-center justify-center" scope="col"> {{ 'pipelineAllData.placeHolder.event_Name' | BDBtranslate }} </th>
+                <th class="text-center justify-center" scope="col">{{ 'pipelineAllData.sameNames.partitions' | BDBtranslate }} </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let event of selectedPipeline.events">
+                <td class="text-center justify-center">{{event.displayName}}</td>
+                <td class="text-center justify-center" (click)="showEventDetails(event)"><a
+                        routerLink="/cannelClusterEvents" mattooltip1=" {{'pipelineAllData.toolTip.show_details' | BDBtranslate }} ">
+                        {{event.eventName}}</a>
+                </td>
+                <td class="text-center justify-center">{{event.partitions}}</td>
+            </tr>
+        </tbody>
+    </table>
+    <div *ngIf="selectedPipeline.events.length == 0" class="no-event">
+        <p> No Events in pipeline</p>
+    </div>
+    <div class="d-flex justify-content-end" *ngIf="selectedPipeline.events.length > 0">
+        <lib-button [classNames]="classPrimary" class="ml-1" color="primary" mat-raised-button (click)="flushAllEvent(selectedPipeline.pipelineId)"
+            [disabled]="selectedPipeline.status">{{ 'pipelineAllData.ClusterEventDetailsComponent.Flush All' | BDBtranslate }} </lib-button>
+        <lib-button [classNames]="classPrimary" class="ml-1" color="primary" mat-raised-button (click)="deleteAllEvent(selectedPipeline.pipelineId)"
+            [disabled]="selectedPipeline.status">{{ 'pipelineAllData.ClusterEventDetailsComponent.Delete All' | BDBtranslate }} </lib-button>
+    </div>
+</div>
+-->

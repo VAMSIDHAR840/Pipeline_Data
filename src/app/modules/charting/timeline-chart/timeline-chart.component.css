@@ -1,0 +1,8 @@
+#mainDiv1 {
+    position: relative;
+    display: block;
+    height: 100%;
+    width: 100%;
+    left: 0;
+    overflow: auto;
+}

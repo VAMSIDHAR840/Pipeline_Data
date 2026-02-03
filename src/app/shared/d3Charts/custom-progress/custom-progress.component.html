@@ -1,0 +1,10 @@
+<div class="progress-wrapper" [style.width.px]="size" [style.height.px]="size">
+    <svg [attr.width]="size" [attr.height]="size" class="progress-ring">
+        <circle class="progress-ring__background" [attr.r]="radius" [attr.cx]="center" [attr.cy]="center"
+            [attr.stroke-width]="strokeWidth"></circle>
+        <circle class="progress-ring__progress" [attr.r]="radius" [attr.cx]="center" [attr.cy]="center"
+            [attr.stroke-width]="strokeWidth" [attr.stroke-dasharray]="circumference" [attr.stroke-dashoffset]="offset"
+            [attr.stroke]="progressColor" style="filter: drop-shadow(0px 0px 3px rgba(0, 0, 0, 0.3));"></circle>
+    </svg>
+    <div class="progress-text">{{ nzPercent }}%</div>
+</div>

@@ -1,0 +1,368 @@
+<!-- <mat-sidenav-container autosize [hasBackdrop]="false">
+  <mat-sidenav mode="over" #pushpullnav [style.width]="'45%'" position="end">
+    <app-vcs-push-pull [data]="vcsPipeline" (vcsAction)="vcsActionControl($event)"> </app-vcs-push-pull>
+  </mat-sidenav>
+  <mat-sidenav mode="over" #sharenav [style.width]="'45%'" position="end">
+    <app-share-job-pipeline [data]="sharingPipeline"
+      (shareAction)="shareActionControl($event)"></app-share-job-pipeline>
+  </mat-sidenav>
+  <mat-sidenav-content class="overflow-hidden">
+    <div class="filter-container">
+      <div class="options" *ngIf="!loader">
+        <section>
+          <mat-button-toggle-group class="font-size-13 text-secondary toggle-shadow-box" aria-label="Font Style"
+            [formControl]="pipelineResourceControl" multiple (change)="filterJobListData()">
+            <mat-button-toggle *ngFor="let value of filterResourceLimit" [value]="value.key">
+              <div class="d-flex align-items-center col-g1">
+                <span>{{value.value | BDBtranslate }}</span>
+                <span class="badge badge-light font-size-11 border">
+                  {{ value.key | pipelineListFilterData : 'resourceLimit' : pipelineList}}
+                </span>
+              </div>
+            </mat-button-toggle>
+          </mat-button-toggle-group>
+        </section>
+        <section>
+          <mat-button-toggle-group class="font-size-13 text-secondary toggle-shadow-box" aria-label="Font Style"
+            [formControl]="pipelineStateControl" multiple (change)="filterJobListData()">
+            <mat-button-toggle *ngFor="let value of filteredSatate" [value]="value.key">
+              <div class="d-flex align-items-center col-g1">
+                <span>{{value.value | BDBtranslate }}</span>
+                <span class="badge badge-light font-size-11 border">
+                  {{ value.key | pipelineListFilterData : 'pipelineState' : pipelineList}}
+                </span>
+              </div>
+            </mat-button-toggle>
+          </mat-button-toggle-group>
+        </section>
+        <section>
+          <mat-button-toggle-group class="font-size-13 text-secondary toggle-shadow-box" aria-label="Font Style"
+            [formControl]="pipelineRunningStatusControl" multiple (change)="filterJobListData()">
+            <mat-button-toggle *ngFor="let value of filteredRunningStatus" [value]="value.key">
+              <div class="d-flex align-items-center col-g1">
+                <span>{{value.value | BDBtranslate }}</span>
+                <span class="badge badge-light font-size-11 border">
+                  {{ value.key | pipelineListFilterData : 'isRunning' : pipelineList}}
+                </span>
+              </div>
+            </mat-button-toggle>
+          </mat-button-toggle-group>
+        </section>
+        <button mat-icon-button class="editor-btns editor-btn-blue" (click)="resetFilter(null)">
+          <mat-icon mattooltip1=" {{ 'pipelineAllData.toolTip.clear_filter' | BDBtranslate }} ">clear</mat-icon>
+        </button>
+      </div>
+    </div>
+    <app-custom-loader [row]="7" [column]="5" *ngIf="loader"></app-custom-loader>
+    <div class="height-90 overflow-hidden pr-3 pl-3" *ngIf="!loader">
+      <app-expantion-panel-list [columns]="tableColumns" [data]="pipelineList" (action)="actionControl($event)">
+        <ng-template let-item let-i="index">
+          <div *ngIf="selectedPipeline?.pipelineId === item?.pipelineId" class="text-secondary p-3 bg-light rounded">
+            <app-pipeline-details [data]="selectedPipeline" [users]="pipelineUsers"></app-pipeline-details>
+          </div>
+        </ng-template>
+      </app-expantion-panel-list>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container> -->
+
+<div class="h-100 w-100 p-12">
+  <div class="d-flex justify-content-between align-items-center h-32">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0 p-0" style="background: transparent">
+        <li class="breadcrumb-item">Pipelines</li>
+        <li class="breadcrumb-item" aria-current="page">List</li>
+      </ol>
+    </nav>
+    <!-- <div class="d-flex align-items-center col-g2">
+      <lib-button (click)="createPipeline()" classNames="biz-btn-primary create-btn">
+        <div class="d-flex align-items-center">
+          <span class="btn-activate mr-1">Create</span>
+          <lib-custom-icon color="#fff" name="add" width="20" height="20"></lib-custom-icon>
+        </div>
+      </lib-button>
+    </div> -->
+  </div>
+
+  <div
+    class="h-100-32 d-flex justify-content-between align-items-center"
+    style="column-gap: 1rem"
+  >
+    <div class="h-100" [class]="selectedPipeline ? 'w-75' : 'w-100'">
+      <lib-container class="h-100 w-100">
+        <div class="mb-2 w-100 d-flex align-items-center col-g2">
+          <lib-switch
+            [options]="['Jobs', 'Pipelines']"
+            [selectedOption]="'Pipelines'"
+            (selectionChange)="onSelectionChange($event)"
+          ></lib-switch>
+          <lib-search
+            class="width-30"
+            (filterValue)="applyFilter($event)"
+          ></lib-search>
+          <lib-button
+            (click)="createPipeline()"
+            classNames="biz-btn-primary create-btn"
+          >
+            <div class="d-flex align-items-center">
+              <span class="btn-activate mr-1">Create</span>
+              <lib-custom-icon
+                color="#fff"
+                name="add"
+                width="20"
+                height="20"
+              ></lib-custom-icon>
+            </div>
+          </lib-button>
+          <div
+            class="d-flex align-items-center flex-grow-1 justify-content-end col-g2"
+          >
+            <lib-dropdown-button classNames="biz-btn-primary">
+              <lib-custom-icon
+                dropdown-toggle-content
+                name="filter"
+                [height]="18"
+                [width]="18"
+                color="white"
+              ></lib-custom-icon>
+              <span dropdown-toggle-content class="filter-text">Filters</span>
+              <div
+                dropdown-menu-content
+                style="padding: 16px; width: 215px !important"
+              >
+                <div
+                  class="d-flex justify-content-between align-items-center mb-3"
+                >
+                  <div class="filter-haeding">Filters</div>
+                  <lib-button
+                    icon="close"
+                    (click)="closeFilter()"
+                    buttonType="icon"
+                  ></lib-button>
+                </div>
+                <div *ngFor="let item of filterData">
+                  <div class="filter-haeding mb-3 mt-3">{{ item?.label }}</div>
+                  <div
+                    class="d-flex align-items-center"
+                    *ngFor="let field of item.fields"
+                  >
+                    <input
+                      class="pointer mr-2"
+                      type="checkbox"
+                      [id]="'checkbox-' + field?.key"
+                      [(ngModel)]="field.checked"
+                      (change)="filterJob($event)"
+                    />
+                    <span class="filter-value-color">
+                      {{ field?.label | BDBtranslate }}
+                    </span>
+                  </div>
+                </div>
+                <div class="d-flex mt-4 justify-content-end">
+                  <lib-button
+                    (onClick)="resetFilterPipeline(null)"
+                    classNames="biz-btn-outline-secondary mr-2"
+                    >Reset</lib-button
+                  >
+                  <lib-button
+                    classNames="biz-btn-primary"
+                    (click)="applyFilters()"
+                    >Apply</lib-button
+                  >
+                </div>
+              </div>
+            </lib-dropdown-button>
+            <lib-button icon="refresh" buttonType="icon" (onClick)="getPipelineList()" mattooltip1="Refresh"></lib-button>
+            <!-- <lib-button classNames="biz-btn-primary" (onClick)="navigate('trash')">Trash</lib-button> -->
+            <!-- <lib-button classNames="biz-btn-primary" (onClick)="navigate('overview')">Overview</lib-button> -->
+            <!-- <lib-button icon="refresh" buttonType="icon" (onClick)="getPipelineList()"></lib-button> -->
+          </div>
+        </div>
+        <div class="w-100 pipeline-table" style="height: calc(100% - 36px)">
+          <lib-table
+            [tableColumns]="tableColumns"
+            [tableData]="pipelineList"
+            selectRow="true"
+            (rowAction)="actionControl($event)"
+            [loader]="loader"
+          >
+            <div class="custom-loader" loader>
+              <app-custom-loader [row]="8" [column]="5"></app-custom-loader>
+            </div>
+          </lib-table>
+        </div>
+      </lib-container>
+    </div>
+
+    <div *ngIf="selectedPipeline" class="w-25 h-100">
+      <lib-container class="h-100 w-100">
+        <div
+          class="d-flex align-items-center justify-content-between mb-2 col-g1"
+        >
+          <div class="d-flex align-items-center">
+            <lib-button class="mr-3"
+            classNames="biz-btn-outline-secondary"
+            mattooltip1="View Pipeline"
+            (onClick)="navigate('view', selectedPipeline)"
+            >View</lib-button
+          >
+          <lib-button class="mr-3"
+            [disabled]="selectedPipeline?.isShared"
+            mattooltip1="Share Pipeline"
+            classNames="biz-btn-outline-secondary"
+            (onClick)="openSharePanel(selectedPipeline)"
+            >Share</lib-button
+          >
+          <lib-button
+            classNames="biz-btn-outline-secondary"
+            mattooltip1="Edit Pipeline"
+            [disabled]="selectedPipeline.isRunning"
+            (onClick)="navigate('edit', selectedPipeline)"
+            >Edit</lib-button
+          >
+          </div>
+          <div class="d-flex align-items-center">
+             <lib-button 
+            icon="pipeline_moniter"
+            buttonType="icon"
+            mattooltip1="Pipeline Monitoring"
+            (onClick)="navigate('monitor', selectedPipeline)"
+          ></lib-button>
+          <!-- <lib-button icon="notification_alert" buttonType="icon"
+            mattooltip1=" {{'pipelineAllData.sameNames.failure_Analysis' | BDBtranslate }} "
+            (onClick)="navigate('failure',selectedPipeline)"></lib-button> -->
+            <lib-button class="ml-2"
+            icon="pipeline_pull"
+            buttonType="icon"
+            mattooltip1=" {{
+              'pipelineAllData.toolTip.push_Pull_Pipeline' | BDBtranslate
+            }}"
+            [disabled]="selectedPipeline.isRunning"
+            (onClick)="openPushPullPipeline(selectedPipeline)"
+          ></lib-button>
+          <lib-button class="ml-2"
+            (onClick)="navigate('delete', selectedPipeline)"
+            iconColor="danger"
+            icon="pipeline_trash"
+            buttonType="icon"
+            mattooltip1="Delete Pipeline"
+            [disabled]="selectedPipeline.isRunning || selectedPipeline?.isShared"
+          ></lib-button>
+          </div>
+        </div>
+        <div style="height: calc(100% - 38px)">
+          <app-pipeline-details
+            [data]="selectedPipeline"
+            [users]="pipelineUsers"
+          ></app-pipeline-details>
+        </div>
+      </lib-container>
+    </div>
+  </div>
+
+  <!-- Job name and pin -->
+  <ng-template #jobname let-row="row">
+    <span (click)="$event.stopPropagation()">
+      <div class="d-flex align-items-center">
+        <!-- <lib-button icon="pin" (onClick)="pinPipeline(row)"
+        [iconColor]="row?.pipelineDefinition?.isPinBy?.length > 0 ? 'primary' : 'secondary' "
+        buttonType="icon"></lib-button> -->
+        <lib-custom-icon
+          [mattooltip1]="
+            row._isPinned
+              ? ('pipelineAllData.sameNames.unpin' | BDBtranslate)
+              : ('pipelineAllData.sameNames.pin' | BDBtranslate)
+          "
+          (click)="pinPipeline(row)"
+          name="pin"
+          width="18"
+          height="18"
+          [color]="
+            row?.pipelineDefinition?.isPinBy?.length > 0
+              ? 'primary'
+              : 'secondary'
+          "
+        ></lib-custom-icon>
+        <span class="mx-1">{{ row.pipelineDefinition.name }}</span>
+      </div>
+    </span>
+  </ng-template>
+
+  <!-- running status -->
+  <ng-template #chipList let-row="row">
+    <span
+      style="width: 40px"
+      class="badge p-2 mat-elevation-z2"
+      [class]="row.isRunning ? 'badge-success' : 'badge-secondary'"
+    >
+      <span class="h-100 d-flex align-items-center justify-content-center">
+        {{ row.isRunning ? "UP" : "OFF" }}
+      </span>
+    </span>
+  </ng-template>
+
+  <!-- job actions -->
+  <ng-template #actionsTemplate let-row="row">
+    <span (click)="$event.stopPropagation()">
+      <ng-container>
+        <lib-button
+          [mattooltip1]="
+            row.isRunning
+              ? ('pipelineAllData.sameNames.deactivate_Pipeline' | BDBtranslate)
+              : ('pipelineAllData.sameNames.activate_Pipeline' | BDBtranslate)
+          "
+          class="pipeline-action"
+          *ngIf="row.components.length; else emptyPipeline"
+          (onClick)="activateOrDeactivatePipeline(row)"
+        >
+          <div class="d-flex align-items-center">
+            <lib-custom-icon
+              *ngIf="row.isRunning"
+              name="pipeline_pause"
+              width="13"
+              height="13"
+              color="danger"
+            ></lib-custom-icon>
+            <lib-custom-icon
+              *ngIf="!row.isRunning"
+              name="pipeline_play"
+              width="13"
+              height="13"
+              color="success"
+            ></lib-custom-icon>
+            <span *ngIf="!row.isRunning" class="biz-success ml-1"
+              >Activate</span
+            >
+            <span *ngIf="row.isRunning" class="biz-danger ml-1"
+              >Deactivate</span
+            >
+          </div>
+        </lib-button>
+      </ng-container>
+    </span>
+    <ng-template #emptyPipeline>
+      <lib-button
+        mattooltip1="{{
+          'pipelineAllData.toolTip.empty_Pipeline' | BDBtranslate
+        }}"
+        class="pipeline-action"
+      >
+        <div class="d-flex align-items-center">
+          <lib-custom-icon
+            name="empty"
+            width="13"
+            height="13"
+            color="secondary"
+          ></lib-custom-icon>
+          <span class="ml-1">Empty</span>
+        </div>
+      </lib-button>
+    </ng-template>
+  </ng-template>
+  <!-- Resouce Limt -->
+  <ng-template #resourceLimit let-row="row">
+    <div>
+      {{ row.resourceLimit | capitalizeFirst }}
+    </div>
+  </ng-template>
+</div>

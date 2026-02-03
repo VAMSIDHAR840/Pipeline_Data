@@ -1,0 +1,35 @@
+.no-data-found {
+    padding-top: 45%;
+    text-align: center;
+    font-size: 14px;
+    color: var(--biz-text-color);
+}
+.no-components-pod-found{
+    padding-top: 60% !important;
+}
+::ng-deep .advenlog-panel-btn .biz-btn{
+    padding: 0 38px !important;
+}
+
+::ng-deep .mat-expansion-panel{
+    box-shadow: none !important;
+    border: 1px solid var(--biz-border-primary) !important;
+    background: transparent;
+}
+
+::ng-deep .mat-expansion-indicator::after{
+    color: var(--biz-text-color);
+}
+
+.advance-log-container-font{
+   color: var(--biz-text-color) !important;
+}
+.row{
+    display: flex !important;
+    flex-wrap: wrap !important;
+    margin-left: -15px !important;
+    margin-right: -15px !important;
+}
+::ng-deep .mat-expansion-panel-body{
+    padding: 0 16px 16px !important;
+}

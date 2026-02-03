@@ -1,0 +1,25 @@
+.create-kafka-event{
+    font-size: 16px;
+    font-weight: 700;
+    
+}
+
+.create-kafka-event-down{
+    height: 24px;
+    margin-bottom: 1rem;
+}
+
+.add-event-hint-color{
+    color: var(--biz-text-color) !important;
+}
+
+.mat-autocomplete-panel{
+    background: var(--biz-input-dropdown-backgroud);
+    color: var(--biz-text-color);
+}
+
+.mat-optgroup-label{
+    color: var(--biz-text-color);
+    font-size: 16px;
+    font-weight: 700;
+}

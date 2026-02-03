@@ -1,0 +1,308 @@
+{
+    "dateValues": [
+        {
+            "value": "Asia Pacific (Tokyo)",
+            "key": "ap-northeast-1"
+        },
+        {
+            "value": "Asia Pacific (Seoul)",
+            "key": "ap-northeast-2"
+        },
+        {
+            "value": "Asia Pacific (Osaka-Local)",
+            "key": "ap-northeast-3"
+        },
+        {
+            "value": "Asia Pacific (Singapore)",
+            "key": "ap-southeast-1"
+        },
+        {
+            "value": "Asia Pacific (Sydney)",
+            "key": "ap-southeast-2"
+        },
+        {
+            "value": "Asia Pacific (Malaysia)",
+            "key": "ap-southeast-5"
+        },
+        {
+            "value": "Asia Pacific (Mumbai)",
+            "key": "ap-south-1"
+        },
+        {
+            "value": "Africa (Cape Town)",
+            "key": "af-south-1"
+        },
+        {
+            "value": "Asia Pacific (Hong Kong)",
+            "key": "ap-east-1"
+        },
+        {
+            "value": "Asia Pacific (Hyderabad)",
+            "key": "ap-south-2"
+        },
+        {
+            "value": "Asia Pacific (Jakarta)",
+            "key": "ap-southeast-3"
+        },
+        {
+            "value": "Asia Pacific (Melbourne)",
+            "key": "ap-southeast-4"
+        },
+        {
+            "value": "Canada (Calgary)",
+            "key": "ca-west-1"
+        },
+        {
+            "value": "Canada (Central)",
+            "key": "ca-central-1"
+        },
+        {
+            "value": "Europe (Milan)",
+            "key": "eu-south-1"
+        },
+        {
+            "value": "Europe (Spain)",
+            "key": "eu-south-2"
+        },
+        {
+            "value": "Europe (Zurich)",
+            "key": "eu-central-2"
+        },
+        {
+            "value": "EU Central (Frankfurt)",
+            "key": "eu-central-1"
+        },
+        {
+            "value": "EU (Ireland)",
+            "key": "eu-west-1"
+        },
+        {
+            "value": "EU (London)",
+            "key": "eu-west-2"
+        },
+        {
+            "value": "EU (Paris)",
+            "key": "eu-west-3"
+        },
+        {
+            "value": "EU (Stockholm)",
+            "key": "eu-north-1"
+        },
+        {
+            "value": "Israel (Tel Aviv)",
+            "key": "il-central-1"
+        },
+        {
+            "value": "Middle East (Bahrain)",
+            "key": "me-south-1"
+        },
+        {
+            "value": "Middle East (UAE)",
+            "key": "me-central-1"
+        },
+        {
+            "value": "South America (Sao Paulo)",
+            "key": "sa-east-1"
+        },
+        {
+            "value": "US East (N. Virginia)",
+            "key": "us-east-1"
+        },
+        {
+            "value": "US East (Ohio)",
+            "key": "us-east-2"
+        },
+        {
+            "value": "US West (N. California)",
+            "key": "us-west-1"
+        },
+        {
+            "value": "US West (Oregon)",
+            "key": "us-west-2"
+        }
+    ],
+    "colTypes": [
+        {
+            "value": "String",
+            "key": "string"
+        },
+        {
+            "value": "Long",
+            "key": "long"
+        },
+        {
+            "value": "Integer",
+            "key": "integer"
+        },
+        {
+            "value": "Float",
+            "key": "float"
+        },
+        {
+            "value": "Double",
+            "key": "double"
+        },
+        {
+            "value": "Date",
+            "key": "date"
+        },
+        {
+            "value": "DateTime",
+            "key": "datetime"
+        }
+    ],
+    "compressionCodec": [
+        {
+            "value": "Deflate",
+            "key": "deflate"
+        },
+        {
+            "value": "Snappy",
+            "key": "snappy"
+        }
+    ],
+    "gcsSaveMode": [
+        {
+            "value": "Append",
+            "key": "Append"
+        },
+        {
+            "value": "Overwrite",
+            "key": "Overwrite"
+        }
+    ],
+    "gcsFileFormat": [
+        {
+            "value": "CSV",
+            "key": "csv"
+        },
+        {
+            "value": "JSON",
+            "key": "json"
+        },
+        {
+            "value": "Parquet",
+            "key": "parquet"
+        },
+        {
+            "value": "Avro",
+            "key": "avro"
+        },
+        {
+            "value": "ORC",
+            "key": "ORC"
+        }
+    ],
+    "sandboxWriterFileType": [
+        {
+            "value": "CSV",
+            "key": "csv"
+        },
+        {
+            "value": "JSON",
+            "key": "json"
+        },
+        {
+            "value": "Text",
+            "key": "txt"
+        },
+        {
+            "value": "ORC",
+            "key": "ORC"
+        },
+        {
+            "value": "PARQUET",
+            "key": "parquet"
+        },
+        {
+            "value": "AVRO",
+            "key": "avro"
+        }
+    ],
+    "format": [
+        {
+            "value": "CSV",
+            "key": "csv"
+        },
+        {
+            "value": "JSON",
+            "key": "json"
+        },
+        {
+            "value": "Parquet",
+            "key": "parquet"
+        },
+        {
+            "value": "Avro",
+            "key": "avro"
+        }
+    ],
+    "order": [
+        {
+            "value": "Ascending",
+            "key": "asc"
+        },
+        {
+            "value": "Descending",
+            "key": "desc"
+        }
+    ],
+    "writerSaveMode": [
+        {
+            "value": "Append",
+            "key": "append"
+        }
+    ],
+    "sortValues": [
+        {
+            "value": "Deflate",
+            "key": "deflate"
+        },
+        {
+            "value": "Snappy",
+            "key": "snappy"
+        }
+    ],
+    "joinValues": [
+        {
+            "value": "Inner",
+            "key": "inner"
+        },
+        {
+            "value": "Outer",
+            "key": "outer"
+        },
+        {
+            "value": "Full",
+            "key": "full"
+        },
+        {
+            "value": "Full outer",
+            "key": "fullouter"
+        },
+        {
+            "value": "Left outer",
+            "key": "leftouter"
+        },
+        {
+            "value": "Left",
+            "key": "left"
+        },
+        {
+            "value": "Right outer",
+            "key": "rightouter"
+        },
+        {
+            "value": "Right",
+            "key": "right"
+        },
+        {
+            "value": "Left semi",
+            "key": "leftsemi"
+        },
+        {
+            "value": "Left anti",
+            "key": "leftanti"
+        }
+    ]
+}

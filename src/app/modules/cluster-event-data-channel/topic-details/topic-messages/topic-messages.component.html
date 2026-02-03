@@ -1,0 +1,40 @@
+<div [style.height]="'calc(100vh - 16.6rem)'">
+    <!-- <app-custom-loader [row]="5" [column]="4" *ngIf="loader"></app-custom-loader> -->
+    <div class="h-100" [style.display]="loader? 'none':'block'">
+        <!-- <app-common-list-table class="d-flex flex-column justify-content-between h-100" [data]="tableData"
+            [columns]="tableColumns" [cursor]="true" [expandTable]="'topicMessage'">
+        </app-common-list-table> -->
+        <lib-table [tableData]="tableData" [tableColumns]="tableColumns" expandRow="true"
+            (rowAction)="actionControl($event)">
+            <app-kafka-topic-messages></app-kafka-topic-messages>
+        </lib-table>
+    </div>
+</div>
+
+<!-- CPU allocation -->
+<ng-template #timeStamp let-row="row">
+    <div class="timestamp-text">
+        <!-- {{row?.timeStamp}} -->
+        {{ row?.timeStamp | date: 'MMM d, y, h:mm:ss a' }}
+
+    </div>
+    <!-- <lib-progress-bar class="width-80" [value]="row?.timestamp" -->
+    <!-- [totalValue]="row?.cpuAlloted"></lib-progress-bar> -->
+</ng-template>
+
+<!-- Memory allocation -->
+<ng-template #message let-row="row">
+    <!-- <div style="width: 2% !important;" class="timestamp-text">
+        {{row?.message}}
+    </div> -->
+
+    <span *ngIf="row.message && row.message.length >= 87">
+        {{row?.message.slice(0, 87)}}...
+    </span>
+    <span *ngIf="row.message && row.message.length <= 87">
+        {{row?.message}}
+    </span>
+
+    <!-- <lib-progress-bar class="width-80" [value]="row?.message"
+        [totalValue]="row?.memoryAlloted"></lib-progress-bar> -->
+</ng-template>

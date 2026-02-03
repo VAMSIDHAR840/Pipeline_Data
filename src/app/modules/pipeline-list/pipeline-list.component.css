@@ -1,0 +1,128 @@
+/* .mat-button-toggle {
+    color: #3a6f93;
+}
+
+::ng-deep .mat-tab-label {
+    opacity: 1 !important;
+}
+
+.toggle-shadow-box {
+    border-radius: 10px;
+    border: solid 1px #0d77c300;
+    box-shadow: -5px 2px 14px -9px #8080808f, 5px 2px 14px -9px #8080808f;
+}
+
+.mat-button-toggle.mat-button-toggle-checked {
+    background-color: var(--biz-primary-color);
+    color: #ffffff;
+}
+
+::ng-deep .mat-button-toggle-label-content {
+    line-height: 34px !important;
+}
+
+.filter-container {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+}
+
+.filter-container .options {
+    height: 40px !important;
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    column-gap: .5rem;
+} */
+
+::ng-deep .pipeline-action button{
+    padding: 0 !important;
+}
+
+::ng-deep .pipeline-table tbody tr{
+    height: calc((100vh - 260px) / 10) !important;
+}
+
+.recent-runs-container {
+    display: flex;
+    align-items: center;
+    column-gap: 5px;
+}
+
+.recent-runs {
+    width: 16px;
+    height: 16px;
+    border-radius: 8px;
+    border: 1px solid var(--biz-secondary-color);
+}
+
+::ng-deep {
+    .back-btn .biz-btn {
+        padding: 0 !important;
+    }
+
+    .create-btn {
+        padding-right: 6px !important;
+    }
+
+}
+
+::ng-deep .filter-menu.show{
+    transform: translate3d(-105px, 32px, 0px) !important;
+}
+
+.filter-haeding {
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 16.8px;
+    color: var(--biz-text-color);
+}
+
+.filter-value-color{
+    color: var(--biz-text-color);
+    font-size: 13px;
+}
+
+::ng-deep .filter-menu {
+    z-index: 1021 !important;
+    background: var(--biz-card-bg);
+    border: 1px solid var(--biz-border-color);
+    /* Indujual */
+    top: 6px !important;
+    left: -12px !important;
+  }
+
+.filter-value {
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 14.4px;
+    color: var(--biz-text-color);
+}
+
+input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 14px !important;
+    height: 14px !important;
+    border: 1px solid var(--biz-secondary-color);
+    border-radius: 3px;
+    cursor: pointer;
+    outline: none;
+    position: relative;
+}
+
+input[type="checkbox"]:checked {
+    background-color: var(--biz-progress-bar-primary);
+    border-color: var(--biz-progress-bar-primary);
+}
+
+input[type="checkbox"]:checked::before {
+    content: "\2714";
+    position: absolute;
+    top: 0px;
+    left: 1px;
+    font-size: 13px;
+    color: white;
+}

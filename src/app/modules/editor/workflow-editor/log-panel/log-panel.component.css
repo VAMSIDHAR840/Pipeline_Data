@@ -1,0 +1,82 @@
+    .body-logger {
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .timestamp {
+        font-size: 10px;
+        color: grey;
+        margin-left: 3px;
+    }
+
+    .message-secondary-style {
+        font-size: 14px;
+        word-break: break-word;
+        color: var(--biz-text-color) !important;
+    }
+
+    .message-danger-style {
+        font-size: 14px;
+        word-break: break-word;
+        color: var(--biz-danger-color) !important;
+    }
+
+
+    .logs-list {
+        list-style: none;
+        margin-bottom: 9px;
+        list-style-type: square;
+        padding: 5px 0px 0 30px;
+    }
+
+    .logs-list li {
+        font-size: 14px;
+        margin-right: 10px;
+    }
+
+    .filter-panel {
+        z-index: 1;
+        position: sticky;
+        height: 42px;
+        width: 100%;
+        top: 0;
+        top: 36px;
+        background: transparent !important;
+    }
+
+    .margin-success {
+        margin: 10px 0 0 20px;
+        font-size: 12px;
+    }
+
+    ::ng-deep.margin-success.mat-checkbox.mat-checkbox-checked .mat-checkbox-background {
+        background-color: green;
+    }
+
+    .margin-error {
+        margin: 10px 0 0 20px;
+        font-size: 12px;
+    }
+
+    .width-95 {
+        width: 95%;
+    }
+
+    .no-data-found {
+        padding-top: 45%;
+        text-align: center;
+        font-size: 14px;
+        color: var(--biz-text-color);
+    }
+
+    .no-data-job-found {
+        padding-top: 55% !important;
+    }
+
+    .show-more-logs {
+        list-style-type: none;
+    }
+
+    .show-more-logs div:hover {
+        color: #0d91e9 !important;
+    }

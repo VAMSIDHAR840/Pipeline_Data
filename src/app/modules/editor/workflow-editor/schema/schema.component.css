@@ -1,0 +1,28 @@
+.schema-container {
+    padding: 0 1rem;
+}
+
+.schema-form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+}
+
+.schema-form .mat-form-field {
+    flex: 1;
+    min-width: 20rem;
+}
+
+.actions {
+    margin-bottom: 0.5rem;
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.height-100{
+    height: 100%;
+}

@@ -1,0 +1,16 @@
+.height-32 {
+    height: 32px;
+}
+
+.span-center {
+    line-height: 2.5;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--biz-text-color);
+}
+
+.no-data {
+    text-align: center;
+    font-size: 14px;
+    color: var(--biz-text-color);
+}

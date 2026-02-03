@@ -1,0 +1,80 @@
+.box-prop {
+  z-index: 2 !important;
+}
+
+.box-prop-1 {
+  height: 2.5rem;
+  margin-bottom: 5px;
+}
+
+.box-prop-2 {
+  width: 100%;
+  height: calc(100% - (2.5rem + 5px));
+  /* overflow: auto; */
+}
+
+.max-word {
+  text-overflow: ellipsis;
+  font-size: 14px;
+  padding: 5px;
+}
+
+.prop-name-edit {
+  border: 1px solid var(--biz-border-color);
+  border-radius: 4px;
+}
+
+::ng-deep .mat-tab-label {
+  color: var(--biz-text-color) !important;
+  opacity: 1 !important;
+}
+
+::ng-deep .mat-form-field-underline {
+  background-color: var(--biz-secondary-color) !important;
+}
+::ng-deep .mat-form-field.mat-focused .mat-form-field-ripple {
+  background-color: var(--biz-primary-color) !important;
+}
+::ng-deep .mat-select-value {
+  color: var(--biz-secondary-color) !important;
+}
+
+::ng-deep .mat-form-field-label {
+  color: var(--biz-text-color) !important;
+  opacity: 0.8 !important;
+}
+
+.card {
+  background-color: var(--biz-card-bg) !important;
+  border-color: var(--biz-border-color) !important;
+}
+
+::ng-deep .CodeMirror-gutters {
+  background: var(--biz-alert-background) !important;
+  color: var(--biz-text-color) !important;
+}
+
+::ng-deep .CodeMirror-scroll {
+  background: var(--biz-alert-background) !important;
+  color: var(--biz-text-color) !important;
+}
+
+::ng-deep .card-header {
+  border-bottom: 1px solid var(--biz-secondary-color) !important;
+}
+
+::ng-deep .node-pool .mat-form-field {
+  width: 100% !important;
+}
+
+.node-pool {
+  padding-left: 15px;
+  margin-top: 8px;
+  height: 50px;
+  width: 30%;
+}
+
+::ng-deep .isvisible-btn button {
+  padding: 0 !important;
+  border: none !important;
+}

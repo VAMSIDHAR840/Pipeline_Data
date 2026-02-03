@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="cache-control" content="no-cache, must-revalidate, post-check=0, pre-check=0">
+    <meta http-equiv="expires" content="0">
+    <script
+      type="text/javascript"
+      src="model/url-conf.data?v=4.5.0.20190801.131500"
+    ></script>
+    <script
+      type="text/javascript"
+      src="model/url-api.data?v=4.5.0.20190801.131500"
+    ></script>
+    <script
+      type="text/javascript"
+      src="resources/lib/encryption/encryption.js?v=4.5.0.20190801.131500"
+    ></script>
+    <script
+      type="text/javascript"
+      src="app/bizviz-util.js?v=4.5.0.20190801.131500"
+    ></script>
+    <meta http-equiv="pragma" content="no-cache">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta http-equiv="refresh" content="2">
+    <meta name="keywords" content="automatic redirection">
+    <title>BDB: Decision Platform</title>
+</head>
+<body>
+
+<script>
+    // Get the window.location.origin
+    var origin = window.location.href
+
+    // Set the redirect URL based on your requirements
+    var redirectUrl = origin + 'home/#/signin';  // Change '/new-path' to your desired path
+    // Redirect the user after a 2-second delay
+    setTimeout(function() {
+        window.location.href = redirectUrl;
+    }, 2000);
+</script>
+
+</body>
+</html>

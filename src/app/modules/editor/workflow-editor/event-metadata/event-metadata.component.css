@@ -1,0 +1,13 @@
+.downloadBtn {
+    background: var(--biz-primary-color);
+    color: #fff;
+}
+
+.event-meta-data-col{
+    color: var(--biz-text-color);
+    font-size: 12px;
+}
+
+.card{
+    color: var(--biz-text-color) !important;
+}

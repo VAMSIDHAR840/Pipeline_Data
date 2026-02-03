@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 101 101">
+  <defs>
+    <style>
+      .cls-1, .cls-4 {
+        fill: #000;
+      }
+
+      .cls-2 {
+        fill: #58595b;
+      }
+
+      .cls-3 {
+        fill: #fff;
+      }
+
+      .cls-3, .cls-5 {
+        stroke: #000;
+        stroke-miterlimit: 10;
+      }
+
+      .cls-4 {
+        font-size: 63.22px;
+        font-family: MyriadPro-Regular, Myriad Pro;
+      }
+
+      .cls-5 {
+        fill: none;
+      }
+    </style>
+  </defs>
+  <title>constant</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <circle class="cls-1" cx="24.24" cy="33.59" r="11.36"/>
+    <circle class="cls-2" cx="79.48" cy="51.03" r="11.36"/>
+    <circle class="cls-3" cx="25.24" cy="70.84" r="11.36"/>
+  </g>
+  <g id="Layer_3" data-name="Layer 3">
+    <text class="cls-4" transform="translate(44.14 69.75)">}</text>
+    <rect class="cls-5" x="0.5" y="0.5" width="100" height="100"/>
+  </g>
+</svg>

@@ -1,0 +1,40 @@
+<div class="flowchart-example" style="overflow-x: scroll; width: min-content; display: contents;">
+  <div id="job_chart_container">
+    <div class="flowchart-example-container" id="job_flowchart" droppable [dropScope]="'task'"
+      (onDrop)="onComponentDrop($event)" (dragover)="onDragOver($event)"></div>
+  </div>
+  <div class="menu" *ngIf="(jobBaseInfoId == 'jobBaseInfo_16717008130934126')">
+    <ul class="menu-options">
+      <li *ngIf="isSelectedIsComp">
+        <button class="w-100 text-left" mat-button color="primary" (click)="copyComponentInLoalStorage()">{{"pipelineAllData.sameNames.copy" | BDBtranslate }}</button>
+      </li>
+      <li *ngIf="isSelectedIsComp && !jobStatus">
+        <button class="w-100 text-left" (click)="deleteSelected()" mat-button color="warn"
+          (click)="copyComponentInLoalStorage()">{{"pipelineAllData.headers.delete1" | BDBtranslate }}</button>
+      </li>
+      <li *ngIf="isSelectedIsComp && isIn">
+        <button class="w-100 text-left" mat-button color="primary" (click)="AddIn()">{{"pipelineAllData.sameNames.add_in" | BDBtranslate }} </button>
+      </li>
+      <li *ngIf="isSelectedIsComp && isOut">
+        <button class="w-100 text-left" mat-button color="primary" (click)="AddOut()">{{"pipelineAllData.sameNames.add_out" | BDBtranslate }} </button>
+      </li>
+      <li *ngIf="isSelectedIsComp && removeIn">
+        <button class="w-100 text-left" mat-button color="primary" (click)="removeInLink()">{{"pipelineAllData.sameNames.remove_in" | BDBtranslate }} </button>
+      </li>
+      <li *ngIf="isSelectedIsComp && removeOut">
+        <button class="w-100 text-left" mat-button color="primary" (click)="removeOutLink()">{{"pipelineAllData.sameNames.remove_out" | BDBtranslate }} </button>
+      </li>
+    </ul>
+  </div>
+  <div class="editorMenu" *ngIf="jobBaseInfoId == 'jobBaseInfo_16717008130934126'">
+    <ul class="menu-options">
+      <li>
+        <button class="w-100 text-left" mat-button color="primary"
+          (click)="pasteComponentFromLocalStorage($event)">{{"pipelineAllData.sameNames.paste" | BDBtranslate }}</button>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<app-job-hover-component *ngIf="onHoverTask" [hoverTask]="onHoverTask" (close)="closeHoverDiv()"
+  (clearTimeout)="clearHoverDivTimeout()"></app-job-hover-component>

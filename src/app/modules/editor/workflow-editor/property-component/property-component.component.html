@@ -1,0 +1,772 @@
+<div class="d-flex">
+  <div class="box-prop box-prop-1" [style.margin-left]="nameMarginLeft">
+    <lib-container class="editor-container h-100 w-100">
+      <div class="d-flex align-items-center col-g1">
+        <input
+          *ngIf="isEditName"
+          [class.prop-name-edit]="isEditName"
+          class="max-word"
+          [maxlength]="!isEvent ? 20 : ''"
+          (keypress)="omitSpecials($event)"
+          matInput
+          placeholder=""
+          [(ngModel)]="componentName"
+        />
+        <div *ngIf="!isEditName" class="max-word">{{ componentName }}</div>
+
+        <lib-button
+          *ngIf="!isEditName && !isEvent && !isLink"
+          icon="edit"
+          buttonType="icon"
+          (onClick)="onEditButtonClick()"
+        ></lib-button>
+
+        <lib-button
+          *ngIf="isEditName && !isEvent && !isLink"
+          icon="check"
+          buttonType="icon"
+          (onClick)="updateComponentName()"
+        ></lib-button>
+
+        <lib-button
+          *ngIf="isEditName && !isEvent && !isLink"
+          icon="close"
+          buttonType="icon"
+          (onClick)="
+            isEditName = false; componentName = selectedComponent?.title
+          "
+        ></lib-button>
+        <!-- <button mat-icon-button class="editor-btns editor-btn-blue" *ngIf="!isEditName && !isEvent && !isLink"
+          (click)="onEditButtonClick()">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button class="editor-btns editor-btn-blue" *ngIf="isEditName && !isEvent && !isLink"
+          (click)="updateComponentName()">
+          <mat-icon>done</mat-icon>
+        </button>
+        <button mat-icon-button class="editor-btns editor-btn-blue" *ngIf="isEditName && !isEvent && !isLink"
+          (click)="isEditName = false; componentName = selectedComponent?.title">
+          <mat-icon>clear</mat-icon>
+        </button> -->
+      </div>
+    </lib-container>
+  </div>
+  <span class="dp-header-spacer"></span>
+  <div class="box-prop box-prop-1">
+    <lib-container class="editor-container h-100 w-100">
+      <div class="d-flex align-items-center col-g1">
+        <lib-button
+          *ngIf="!isLink && isEvent && isDBSync"
+          [disabled]="!(isValidDBSyncForm && isDynamicFormValid)"
+          icon="pipeline_save"
+          buttonType="icon"
+          (onClick)="saveDBSyncData()"
+          mattooltip1=" {{
+            'pipelineAllData.sameNames.Save Data Sync' | BDBtranslate
+          }} "
+        ></lib-button>
+        <!-- <button mat-icon-button *ngIf="!isLink && isEvent && isDBSync"
+        [disabled]="!(isValidDBSyncForm && isDynamicFormValid)" class="editor-btns editor-btn-blue"
+        (click)="saveDBSyncData()">
+        <mat-icon mattooltip1=" {{'pipelineAllData.sameNames.save_Data_Sync' | BDBtranslate }} ">offline_pin</mat-icon>
+      </button> -->
+
+        <lib-button
+          *ngIf="!isLink && isEvent && !isDBSync"
+          [disabled]="kafkaEventForm && !kafkaEventForm.valid"
+          icon="pipeline_save"
+          buttonType="icon"
+          (onClick)="saveEventData()"
+          mattooltip1=" {{
+            'pipelineAllData.sameNames.save_Event' | BDBtranslate
+          }} "
+        ></lib-button>
+        <!-- <button mat-icon-button *ngIf="!isLink && isEvent && !isDBSync" class="editor-btns editor-btn-blue"
+        (click)="saveEventData()" [disabled]="kafkaEventForm && !kafkaEventForm.valid">
+        <mat-icon mattooltip1=" {{'pipelineAllData.sameNames.save_Event' | BDBtranslate }} ">offline_pin</mat-icon>
+      </button> -->
+
+        <lib-button
+          *ngIf="!isLink && isEvent && !isDBSync && !pipelineInfo.isRunning"
+          icon="flush"
+          buttonType="icon"
+          (onClick)="flushEvent()"
+          mattooltip1=" {{
+            'pipelineAllData.toolTip.flush_Event_Data' | BDBtranslate
+          }} "
+        ></lib-button>
+        <!-- <button mat-icon-button *ngIf="!isLink && isEvent && !isDBSync && !pipelineInfo.isRunning"
+        class="editor-btns editor-btn-blue" (click)="flushEvent()">
+        <mat-icon
+          mattooltip1=" {{'pipelineAllData.toolTip.flush_Event_Data' | BDBtranslate }} ">remove_from_queue</mat-icon>
+      </button> -->
+
+        <lib-button
+          *ngIf="!isLink && !isEvent && isValidation"
+          [ngStyle]="{ display: loadSpinnerValidation ? 'none' : 'block' }"
+          [disabled]="
+            loadSpinnerValidation ||
+            !(
+              isBasicFormValid &&
+              isDynamicFormValid &&
+              isAdvancedFormValid &&
+              isConfigurationFormValid &&
+              isScriptValid &&
+              isValidationSuccess
+            )
+          "
+          icon="check"
+          buttonType="icon"
+          (onClick)="validateConnection()"
+          mattooltip1=" {{
+            'pipelineAllData.sameNames.validate_Connection' | BDBtranslate
+          }} "
+        ></lib-button>
+        <div class="isvisible-btn">
+          <lib-button *ngIf="!isLink && !isEvent && isValidation">
+            <mat-spinner
+              class="ml-2"
+              *ngIf="loadSpinnerValidation"
+              [diameter]="20"
+            ></mat-spinner>
+          </lib-button>
+        </div>
+        <!-- <button mat-icon-button *ngIf="!isLink && !isEvent && isValidation"
+        [disabled]="loadSpinnerValidation || !(isBasicFormValid && isDynamicFormValid && isAdvancedFormValid && isConfigurationFormValid && isScriptValid && isValidationSuccess)"
+        class="editor-btns editor-btn-blue" (click)="validateConnection()">
+        <mat-icon mattooltip1=" {{ 'pipelineAllData.sameNames.validate_Connection' | BDBtranslate }} "
+          *ngIf="!loadSpinnerValidation" aria-label="validate connection">done_all</mat-icon>
+        <mat-spinner class="ml-2" *ngIf="loadSpinnerValidation" [diameter]="20"></mat-spinner>
+      </button> -->
+
+        <lib-button
+          *ngIf="!isLink && !isEvent"
+          [disabled]="
+            !(
+              isBasicFormValid &&
+              isDynamicFormValid &&
+              isAdvancedFormValid &&
+              isConfigurationFormValid &&
+              isScriptValid &&
+              isValidationSuccess
+            )
+          "
+          icon="pipeline_save"
+          buttonType="icon"
+          (onClick)="saveComponentData()"
+          mattooltip1=" {{
+            'pipelineAllData.toolTip.save_Component_In_Storage' | BDBtranslate
+          }} "
+        ></lib-button>
+        <!-- <button mat-icon-button *ngIf="!isLink && !isEvent"
+        [disabled]="!(isBasicFormValid && isDynamicFormValid && isAdvancedFormValid && isConfigurationFormValid && isScriptValid && isValidationSuccess)"
+        class="editor-btns editor-btn-blue" (click)="saveComponentData()">
+        <mat-icon
+          mattooltip1="{{'pipelineAllData.toolTip.save_Component_In_Storage' | BDBtranslate }} ">offline_pin</mat-icon>
+      </button> -->
+
+        <lib-button
+          *ngIf="
+            !isLink &&
+            !isEvent &&
+            pipelineInfo.isRunning &&
+            !isActive &&
+            basicInfoForm.get('pipelineType').value === 'realtime'
+          "
+          icon="pipeline_play"
+          buttonType="icon"
+          iconColor="success"
+          (onClick)="toggleComponentActivation()"
+          mattooltip1=" {{
+            'pipelineAllData.toolTip.start_Component' | BDBtranslate
+          }} "
+        ></lib-button>
+        <!-- <button mat-icon-button
+        *ngIf="!isLink && !isEvent && pipelineInfo.isRunning && !isActive && basicInfoForm.get('pipelineType').value === 'realtime'"
+        class="editor-btns editor-btn-green" (click)="toggleComponentActivation()">
+        <mat-icon mattooltip1="{{'pipelineAllData.toolTip.start_Component' | BDBtranslate }} ">play_arrow</mat-icon>
+      </button> -->
+
+        <lib-button
+          *ngIf="
+            !isLink &&
+            !isEvent &&
+            pipelineInfo.isRunning &&
+            isActive &&
+            basicInfoForm.get('pipelineType').value === 'realtime'
+          "
+          icon="pipeline_pause"
+          buttonType="icon"
+          iconColor="danger"
+          (onClick)="toggleComponentActivation()"
+          mattooltip1=" {{
+            'pipelineAllData.toolTip.stop_Component' | BDBtranslate
+          }} "
+        ></lib-button>
+        <!-- <button mat-icon-button
+        *ngIf="!isLink && !isEvent && pipelineInfo.isRunning && isActive && basicInfoForm.get('pipelineType').value === 'realtime'"
+        class="editor-btns editor-btn-red" (click)="toggleComponentActivation()">
+        <mat-icon mattooltip1="{{'pipelineAllData.toolTip.stop_Component' | BDBtranslate }} ">pause</mat-icon>
+      </button> -->
+
+        <lib-button
+          *ngIf="showDeleteLinkButton"
+          [disabled]="pipelineInfo.isRunning"
+          iconColor="danger"
+          icon="pipeline_trash"
+          buttonType="icon"
+          (onClick)="deleteConfirmation()"
+          mattooltip1="Delete"
+        ></lib-button>
+        <!-- <button mat-icon-button *ngIf="showDeleteLinkButton" class="editor-btns editor-btn-red"
+        [disabled]="pipelineInfo.isRunning" (click)="deleteConfirmation()">
+        <mat-icon *ngIf="!isLink && isEvent"
+          mattooltip1=" {{ 'pipelineAllData.toolTip.delete_Event' | BDBtranslate }}  ">delete</mat-icon>
+        <mat-icon *ngIf="!isLink && !isEvent"
+          mattooltip1=" {{ 'pipelineAllData.toolTip.delete_Component' | BDBtranslate }}  ">delete</mat-icon>
+        <mat-icon *ngIf="isLink"
+          mattooltip1="{{'pipelineAllData.sameNames.delete_connection' | BDBtranslate }}">delete</mat-icon>
+      </button> -->
+        <lib-button
+          *ngIf="!isLink && screenSize === 'Center'"
+          icon="maximize"
+          buttonType="icon"
+          (onClick)="screenPlacementCenter()"
+          mattooltip1="{{
+            'pipelineAllData.sameNames.resize_Panel' | BDBtranslate
+          }}"
+        ></lib-button>
+        <lib-button
+          *ngIf="!isLink && screenSize === 'Top'"
+          icon="minimize"
+          buttonType="icon"
+          (onClick)="screenPlacementCenter()"
+          mattooltip1="{{
+            'pipelineAllData.sameNames.resize_Panel' | BDBtranslate
+          }}"
+        ></lib-button>
+        <!-- <button mat-icon-button *ngIf="!isLink" class="editor-btns editor-btn-blue" (click)="screenPlacementCenter()">
+        <mat-icon mattooltip1="{{ 'pipelineAllData.sameNames.resize_Panel' | BDBtranslate }}">
+          {{screenSize == 'Center' ?'unfold_more': 'unfold_less'}}</mat-icon>
+      </button> -->
+
+        <lib-button
+          *ngIf="!isLink"
+          icon="close"
+          buttonType="icon"
+          (onClick)="screenPlacementClose()"
+          mattooltip1="{{
+            'pipelineAllData.sameNames.close_Panel' | BDBtranslate
+          }}"
+        ></lib-button>
+        <!-- <button mat-icon-button *ngIf="!isLink" class="editor-btns editor-btn-blue" (click)="screenPlacementClose()">
+        <mat-icon mattooltip1=" {{ 'pipelineAllData.sameNames.close_Panel' | BDBtranslate }} ">close</mat-icon>
+      </button> -->
+      </div>
+    </lib-container>
+  </div>
+</div>
+
+<div class="box-prop box-prop-2 position-relative">
+  <lib-container class="editor-container h-100 w-100">
+    <div *ngIf="isLink">
+      <div class="dp-bd-callout dp-bd-callout-warning">
+        <h6 id="link-functionality-caveat">Basic Information</h6>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item">
+            From => {{ selectedComponent.data.type.linkData.fromType }}:
+            {{ selectedComponent.data.type.linkData.fromOperator }}
+          </li>
+          <li class="list-group-item">
+            From => Connector:
+            {{ selectedComponent.data.type.data.fromConnector }}
+          </li>
+          <li class="list-group-item">
+            To => {{ selectedComponent.data.type.linkData.toType }}:
+            {{ selectedComponent.data.type.linkData.toOperator }}
+          </li>
+          <li class="list-group-item">
+            To => Connector: {{ selectedComponent.data.type.data.toConnector }}
+          </li>
+        </ul>
+      </div>
+    </div>
+    <mat-tab-group
+      *ngIf="!isLink && isEvent && isDBSync"
+      [(selectedIndex)]="selTab"
+      class="width-100 h-100 font-size-15"
+      (selectedTabChange)="loadPreviewData($event)"
+    >
+      <mat-tab label="{{ 'pipelineAllData.label.basic_Info' | BDBtranslate }}">
+        <div class="card m-2">
+          <div class="card-body">
+            <div class="row">
+              <div class="col-6" style="min-height: 100px">
+                <mat-form-field class="input-full-width">
+                  <input
+                    (focus)="showWarning = true"
+                    (blur)="showWarning = false"
+                    id="displayName"
+                    name="displayName"
+                    pattern="^[a-zA-Z0-9._\-]+$"
+                    matInput
+                    [(ngModel)]="eventData.eventInfo.displayName"
+                    autocomplete="off"
+                    placeholder=" {{
+                      'pipelineAllData.placeHolder.display_Name' | BDBtranslate
+                    }} "
+                    #displayName
+                    (input)="validateDName()"
+                    required
+                  />
+                  <mat-hint
+                    >Note: Display Name should be unique and only characters
+                    [a-z, A-Z, 0-9, ._] are allowed.</mat-hint
+                  >
+                  <div
+                    *ngIf="
+                      showWarning &&
+                      displayName.errors &&
+                      (displayName.dirty || displayName.touched)
+                    "
+                    class="showWarning"
+                  >
+                    <div class="arrow-down"></div>
+                    Name cannot be empty.
+                    <br />
+                    characters [a-z, A-Z, 0-9, ., -, _] are only allowed.
+                  </div>
+                </mat-form-field>
+              </div>
+              <div class="col-sm-6" style="min-height: 100px">
+                <mat-form-field class="input-full-width">
+                  <input
+                    disabled
+                    (focus)="showWarning = true"
+                    (blur)="showWarning = false"
+                    id="eventName"
+                    name="eventName"
+                    pattern="^[a-zA-Z0-9._]+$"
+                    matInput
+                    [(ngModel)]="eventData.eventInfo.eventName"
+                    autocomplete="off"
+                    placeholder=" {{
+                      'pipelineAllData.placeHolder.event_Name' | BDBtranslate
+                    }} "
+                    #eventName
+                    required
+                  />
+                  <div
+                    *ngIf="
+                      showWarning &&
+                      eventName.errors &&
+                      (eventName.dirty || eventName.touched)
+                    "
+                    class="showWarning"
+                  >
+                    <div class="arrow-down"></div>
+                    Name cannot be empty.
+                    <br />
+                    characters [a-z, A-Z, 0-9, ., -, _] are only allowed.
+                  </div>
+                </mat-form-field>
+              </div>
+            </div>
+          </div>
+        </div>
+        <app-dynamic-form
+          [controls]="controls"
+          [component]="selectedComponent"
+          [pipelineId]="pipelineInfo.pipelineId"
+          (deleteLink)="deleteFCLink($event)"
+          (onSubmit)="getValidFormData($event)"
+        ></app-dynamic-form>
+      </mat-tab>
+    </mat-tab-group>
+    <mat-tab-group
+      *ngIf="!isLink && isEvent && !isDBSync"
+      [(selectedIndex)]="selTab"
+      class="width-100 h-100 font-size-15"
+      (selectedTabChange)="loadPreviewData($event)"
+    >
+      <mat-tab label="{{ 'pipelineAllData.label.basic_Info' | BDBtranslate }}">
+        <app-event-component
+          [data]="eventData"
+          [kafkaEventForm]="kafkaEventForm"
+        ></app-event-component>
+      </mat-tab>
+      <mat-tab label="{{ 'pipelineAllData.label.meta_Info' | BDBtranslate }}">
+        <app-event-metadata [data]="eventData"></app-event-metadata>
+      </mat-tab>
+      <mat-tab label="{{ 'pipelineAllData.label.preview' | BDBtranslate }}">
+        <div class="h-100 overflow-hidden">
+          <div class="h-100 d-flex flex-column">
+            <app-event-preview
+              class="d-flex flex-column h-100"
+              [data]="eventData"
+            >
+            </app-event-preview>
+          </div>
+        </div>
+      </mat-tab>
+      <mat-tab
+        label="{{ 'pipelineAllData.label.preview_Schema' | BDBtranslate }}"
+      >
+        <app-schema [data]="eventData"></app-schema>
+      </mat-tab>
+    </mat-tab-group>
+    <form [formGroup]="basicInfoForm" class="width-100 h-100">
+      <mat-tab-group
+        *ngIf="!isLink && !isEvent && !isDBSync"
+        [(selectedIndex)]="selTab"
+        class="width-100 h-100 font-size-15"
+        (selectedTabChange)="loadPodData($event)"
+      >
+        <mat-tab
+          label="{{ 'pipelineAllData.label.basic_Information' | BDBtranslate }}"
+        >
+          <div class="m-2 card">
+            <div class="card-body">
+              <!-- <form [formGroup]="basicInfoForm"> -->
+              <div class="d-flex">
+                <div class="col-sm-4">
+                  <mat-form-field class="input-full-width">
+                    <mat-select
+                      id="pipelineType"
+                      formControlName="pipelineTypeValue"
+                      placeholder=" {{
+                        'pipelineAllData.placeHolder.invocation_Type'
+                          | BDBtranslate
+                      }} "
+                      (selectionChange)="changeOperatorColor($event)"
+                    >
+                      <mat-option
+                        *ngFor="let option of pipelineTypeOptions"
+                        [value]="option['key']"
+                        >{{ option.label }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div class="col-sm-3">
+                  <mat-form-field class="input-full-width">
+                    <input
+                      id="deploymentType"
+                      matInput
+                      placeholder=" {{
+                        'pipelineAllData.placeHolder.deployment_Type'
+                          | BDBtranslate
+                      }} "
+                      formControlName="deploymentType"
+                      readonly
+                    />
+                  </mat-form-field>
+                </div>
+                <div class="col-sm-3">
+                  <mat-form-field class="input-full-width">
+                    <input
+                      id="batchWindow"
+                      matInput
+                      placeholder=" {{
+                        'pipelineAllData.placeHolder.batch_Size' | BDBtranslate
+                      }} "
+                      min="1"
+                      type="number"
+                      numberOnly
+                      formControlName="batchWindow"
+                    />
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="d-flex">
+                <div class="col-sm-3">
+                  <mat-form-field class="input-full-width">
+                    <mat-select
+                      id="failoverEvent"
+                      formControlName="failoverEvent"
+                      placeholder=" {{
+                        'pipelineAllData.placeHolder.failover_Event'
+                          | BDBtranslate
+                      }} "
+                      (selectionChange)="changeFailoverEvent($event)"
+                      (openedChange)="searchInputChange($event)"
+                    >
+                      <div class="p-2" autocomplete="off">
+                        <input
+                          type="text"
+                          #failerSearchInput
+                          (keyup)="filterFailureEvent($event)"
+                          placeholder=" {{
+                            'pipelineAllData.placeHolder.search_List'
+                              | BDBtranslate
+                          }} "
+                          name="search"
+                          class="form-control form-control-sm"
+                          aria-describedby="spaceBar2"
+                        />
+                        <small
+                          id="spaceBar2"
+                          class="form-text text-muted font-size-10"
+                          ><i> 'Shift' + 'spacebar' for space </i></small
+                        >
+                      </div>
+                      <mat-select-trigger
+                        *ngIf="!basicInfoForm.value.failoverEvent"
+                      >
+                        <i>None</i>
+                      </mat-select-trigger>
+                      <mat-option value=""
+                        ><i>{{
+                          "pipelineAllData.matOption.none" | BDBtranslate
+                        }}</i></mat-option
+                      >
+                      <mat-option
+                        *ngFor="let option of failoverOptions"
+                        [value]="option['eventName']"
+                      >
+                        {{ option.displayName }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div class="col-sm-3">
+                  <mat-form-field class="input-full-width">
+                    <input
+                      id="containerImageVersion"
+                      matInput
+                      placeholder=" {{
+                        'pipelineAllData.placeHolder.container_Image_Version'
+                          | BDBtranslate
+                      }} "
+                      formControlName="containerImageVersion"
+                      readonly
+                    />
+                  </mat-form-field>
+                </div>
+                <div
+                  class="col-sm-2"
+                  *ngIf="basicInfoForm.get('deploymentType').value === 'spark'"
+                >
+                  <mat-form-field class="input-full-width">
+                    <input
+                      id="partitioningFactor"
+                      matInput
+                      placeholder=" {{
+                        'pipelineAllData.placeHolder.partitioning_Factor'
+                          | BDBtranslate
+                      }} "
+                      numberOnly
+                      formControlName="partitioningFactor"
+                    />
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="d-flex">
+                <div class="col-sm-11" *ngIf="cronExpDiv">
+                  <cron-jobs
+                    formControlName="cronExpression"
+                    [config]="cronConfig"
+                    (change)="onChangeCronExpression()"
+                  >
+                  </cron-jobs>
+                </div>
+              </div>
+              <div class="d-flex">
+                <div class="col-sm-12">
+                  <mat-form-field class="input-full-width">
+                    <mat-label>
+                      {{
+                        "pipelineAllData.sameNames.description" | BDBtranslate
+                      }}
+                    </mat-label>
+                    <textarea
+                      matInput
+                      name="componentDesc"
+                      id="componentDesc"
+                      formControlName="componentDesc"
+                    ></textarea>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="col-sm-4" *ngIf="basicInfoForm.get('pipelineTypeValue').value === 'scheduled'">
+              <mat-form-field  class="w-100">
+                          <input matInput [value]="cronExpression1" formControlName="triggerCron"
+                              (keyup)="cronValueChange($event)"
+                              placeholder=" {{'pipelineAllData.placeHolder.scheduler_time' | BDBtranslate }} "
+                              required>
+                      </mat-form-field>
+                      </div>
+                      <fieldset *ngIf="basicInfoForm.get('pipelineTypeValue').value === 'scheduled'" class="cron-editor-pipeline property-fieldset pl-2 pb-3">
+                          <cron-editor [(cron)]="cronExpression1" [options]="cronOptions1"
+                              (change)="onChangeCron1(control)"
+                              (click)="onChangeCron1(control)"></cron-editor>
+                      </fieldset>
+                      <div class="col-sm-6" *ngIf="basicInfoForm.get('pipelineTypeValue').value === 'scheduled'">
+                          <mat-form-field class="w-100">
+                              <mat-select placeholder="Time Zone" formControlName="timeZoneString"
+                                  (selectionChange)="timeZoneValueChange($event)" required
+                                  panelClass="time-zone-dropdown">
+                                  <ng-container>
+                                      <div class="p-2 option-search-panel" autocomplete="off">
+                                          <input type="text" (keyup)="timeZoneSearch($event)"
+                                              placeholder="{{ 'pipelineAllData.placeHolder.search_List' | BDBtranslate }}"
+                                              class="form-control form-control-sm"
+                                              aria-describedby="spaceBar">
+                                      </div>
+                                  </ng-container>
+                                  <mat-option
+                                      *ngFor="let timeZones of filterdSparkandPysparkTimeZone"
+                                      [value]="timeZones.value">
+                                      {{ timeZones.value }}
+                                  </mat-option>
+                              </mat-select>
+                          </mat-form-field>
+                      </div> 
+              <!-- </form> -->
+            </div>
+          </div>
+        </mat-tab>
+        <mat-tab
+          label="{{ 'pipelineAllData.label.meta_Information' | BDBtranslate }}"
+        >
+          <app-custom-loader
+            [row]="4"
+            [hideTitle]="true"
+            *ngIf="enableLoader"
+          ></app-custom-loader>
+          <app-dynamic-form
+            *ngIf="!enableLoader"
+            [controls]="controls"
+            [component]="selectedComponent"
+            [pipelineId]="pipelineInfo.pipelineId"
+            (onInOutSubmit)="changeFlowChart($event)"
+            (onFlowChartInputChange)="changeFlowChartInput($event)"
+            (deleteLink)="deleteFCLink($event)"
+            (onSubmit)="getValidFormData($event)"
+            (checkScript)="changeScriptValidityFlag($event)"
+          ></app-dynamic-form>
+        </mat-tab>
+        <mat-tab
+          label="{{
+            'pipelineAllData.label.advanced_Meta_Information' | BDBtranslate
+          }}"
+          *ngIf="advancedControls.length > 0"
+        >
+          <app-advanced-dynamic-form
+            [controls]="advancedControls"
+            (onFlowchartChange)="changeFlowChart($event)"
+            (onAdvancedSubmit)="getValidAdvancedFormData($event)"
+          ></app-advanced-dynamic-form>
+        </mat-tab>
+        <mat-tab
+          label="{{ 'pipelineAllData.label.configuration' | BDBtranslate }}"
+          *ngIf="selectedComponent.data.type.componentInstanceId && noScheduler"
+        >
+ <div class="d-flex">
+    <div class="node-pool">
+            <mat-form-field>
+              <mat-select
+                placeholder="Node Pool"
+                formControlName="nodepoolValue"
+              >
+                <mat-option
+                  (onSelectionChange)="nodePoolselected(node?.key, $event)"
+                  *ngFor="let node of nodePools"
+                  [value]="node?.value"
+                >
+                  {{ node?.value }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="node-pool">
+            <mat-form-field>
+              <mat-select placeholder="Offset Mapping" formControlName="offsetValue">
+                <mat-option (onSelectionChange)="nodeOffsetselected($event , node)" 
+                *ngFor="let node of offsetData" [value]="node?.lastUpdatedOn">
+                  {{ node?.lastUpdatedOn }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          </div>
+ <div
+            [style.padding-left]="'15px'"
+            class="position-relative d-flex align-items-center"
+            *ngIf="basicInfoForm.get('pipelineType')?.value === 'realtime'"
+          >
+            <mat-checkbox
+              color="primary"
+              *ngIf="basicInfoForm.get('pipelineType')?.value === 'realtime'"
+              (change)="changeIntelligent($event)"
+              [checked]="basicInfoForm.get('isDynamicAllocationEnabled').value"
+              style="position: relative; top: 10px"
+            >
+              Intelligent Scaling</mat-checkbox
+            >
+          </div>
+          <div class="col-sm-12">
+            <div
+              *ngIf="basicInfoForm.get('isDynamicAllocationEnabled')?.value"
+              class="alert alert-warning d-flex justify-content-between align-items-center p-2 mb-2 my-3"
+              role="alert"
+            >
+              <div class="font-size-13 w-100">
+                Note :
+                <i
+                  >Enable Intelligent Scaling if the maximum instance
+                  configuration is greater than min instance configuration.</i
+                >
+              </div>
+              <mat-icon class="cursor-pointer" (click)="intelligentMsg = false"
+                >cancel</mat-icon
+              >
+            </div>
+          </div>
+          <app-configuration-form
+            [excepoolData]="nodePoolData"
+            [component]="selectedComponent"
+            [pipelineResources]="pipelineResourceLimit"
+            (onConfChange)="setConfChangeFlag($event)"
+            (onConfigSubmit)="getValidConfigFormData($event)"
+          >
+          </app-configuration-form>
+        </mat-tab>
+        <mat-tab
+          label="{{ 'pipelineAllData.label.logs' | BDBtranslate }}"
+          *ngIf="!!this.selectedComponent.data.type.componentInstanceId"
+        >
+          <app-event-statistics
+            [componentId]="selectedComponent.data.type.componentInstanceId"
+          ></app-event-statistics>
+        </mat-tab>
+        <mat-tab
+          label="{{ 'pipelineAllData.label.system_Logs' | BDBtranslate }}"
+          *ngIf="
+            !!selectedComponent.data.type.componentInstanceId &&
+            selectedComponent.data.type.deploymentType === 'docker' &&
+            !hidingDockerComp
+          "
+        >
+          <app-pod-logs
+            [componentId]="selectedComponent.data.type.componentInstanceId"
+            [pipelineId]="pipelineInfo.pipelineId"
+          ></app-pod-logs>
+        </mat-tab>
+        <mat-tab
+          label="{{ 'pipelineAllData.label.summary' | BDBtranslate }}"
+          *ngIf="component"
+        >
+          <div class="m-2 card">
+            <div class="card-body pt-2">
+              <app-summary-component
+                [showAll]="true"
+                [component]="component"
+              ></app-summary-component>
+            </div>
+          </div>
+        </mat-tab>
+      </mat-tab-group>
+    </form>
+  </lib-container>
+</div>

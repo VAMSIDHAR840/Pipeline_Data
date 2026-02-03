@@ -1,0 +1,68 @@
+<div class="m-2 card" [style.overflow-x]="'hidden'"
+    [style.flex-direction]="component['data']['type']['componentId'] === 'comp_16926234005728078' ? 'row' : 'column'">
+    <div class="card-body">
+        <form [formGroup]="form">
+            <div class="d-flex flex-wrap">
+                <ng-container *ngFor="let control of controls;trackBy:identify">
+                    <div *ngIf="control.key" [ngClass]="control.cssClass"
+                        [class.min-width-250]="control.cssClass !== 'col-sm-2' && control.cssClass !== 'col-sm-1'">
+                        <app-dynamic-control [control]="control" [pipelineId]="pipelineId"
+                            [component]="component.data.type" (changeSibling)="changeSiblingControl($event)"
+                            (action)="actionControl($event)" (deleteFlowchartLink)="deleteLink($event)" [form]="form">
+                        </app-dynamic-control>
+                    </div>
+                </ng-container>
+                <div *ngIf="metadataInfo && metadataInfo.profileInfo" class="col-sm-12">
+                    <div>
+                        <div class="sidenav-menu-header">
+                            <p class="mat-title font-size-16">Transformation Details</p>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th scope="col" class="color-name font-weight-500 font-size-14">Steps</th>
+                                        <th scope="col" class="color-name font-weight-500 font-size-14">Action Type</th>
+                                        <th scope="col" class="color-name font-weight-500 font-size-14">Column Names
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let action of metadataInfo.profileInfo">
+                                        <td class="color-name font-weight-500 font-size-14">
+                                            {{action.orderInPreperation}}</td>
+                                        <td class="color-name font-weight-500 font-size-14">{{action.actionType}}</td>
+                                        <td class="color-name font-weight-500 font-size-14">{{action.columnNames}}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="websocket-url"
+                *ngIf="component['data']['type']['componentId'] === 'comp_15319949855262299' && form.value.gUid">
+                <div [style.width]="'calc(100% - 33px)'">{{websocketUrl}}</div>
+                <button mat-icon-button class="editor-btns editor-btn-blue" [class.editor_btn_selected]="isCopied"
+                    (click)="copyWebsocketUrl()">
+                    <mat-icon mattooltip1=" {{'pipelineAllData.toolTip.copy_url' | BDBtranslate }} ">content_copy</mat-icon>
+                </button>
+            </div>
+        </form>
+        <div
+            *ngIf="dataPreps.prperation && dataPreps.prperation.length && dataPreps.id && dataPreps.id === component['id']">
+            <app-dataprep-step-list [data]="dataPrepTableData"></app-dataprep-step-list>
+        </div>
+    </div>
+    <div class="d-flex" *ngIf="component['data']['type']['componentId'] === 'comp_16926234005728078'">
+        <button mat-icon-button (click)="openClosePrivew()" class="editor-btns editor-btn-collapse-rev">
+            <mat-icon *ngIf="openPrivew === 'closed'" mattooltip1=" {{'pipelineAllData.toolTip.open_Preview' | BDBtranslate }} ">first_page</mat-icon>
+            <mat-icon *ngIf="openPrivew !== 'closed'" mattooltip1=" {{'pipelineAllData.toolTip.close_Preview' | BDBtranslate }} ">last_page</mat-icon>
+        </button>
+        <div [ngStyle]="openPrivew === 'closed' ? {display: 'none', width: '0'} : {display: 'block', width: '100%'}"
+            [@RtoLDrawerAnimation]="openPrivew"
+            *ngIf="component['data']['type']['componentId'] === 'comp_16926234005728078'">
+            <app-alert-preview [component]="component['data']['type']" [data]="form.value"></app-alert-preview>
+        </div>
+    </div>
+</div>

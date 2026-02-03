@@ -1,0 +1,28 @@
+
+.cluster-custom-table .custom-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.cluster-custom-table .custom-table thead {
+    border: 1px solid;
+    border-color: var(--biz-container-border-color) !important;
+}
+
+.cluster-custom-table .custom-table th {
+    padding: 8px;
+    text-align: left;
+}
+
+.cluster-custom-table .custom-table td {
+    padding: 8px;
+}
+
+.cluster-custom-table .custom-table th,
+.cluster-custom-table .custom-table td {
+    height: 32px;
+}
+
+.cluster-custom-table .custom-table tbody tr {
+    border: none;
+}

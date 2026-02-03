@@ -1,0 +1,53 @@
+<div class="m-2 card">
+  <div class="card-body" [formGroup]="kafkaEventForm">
+    <mat-spinner class="eventSpinnerLoader" *ngIf="loaderSpinner" strokeWidth="5" [diameter]="50"></mat-spinner>
+    <div class="row" *ngIf="!loaderSpinner">
+      <div class="col-sm-6" style="min-height: 100px;">
+        <mat-form-field class="input-full-width">
+          <input [disabled]="kafkaEventForm.value.isMapped" pattern='^[a-zA-Z0-9._\-]+$' matInput
+            formControlName="displayName" autocomplete="off" placeholder=" {{'pipelineAllData.placeHolder.display_Name' | BDBtranslate }} " #displayName required>
+          <mat-hint *ngIf="kafkaEventForm.value.isMapped"> {{"pipelineAllData.EventComponentComponent.Note_Display_Name_cant_be_updated_for_mapped_events" | BDBtranslate }} </mat-hint>
+          <mat-hint *ngIf="!kafkaEventForm.value.isMapped">{{"pipelineAllData.EventComponentComponent.Note_Display_Name_should_be_unique_and_only_characters_are_allowed" | BDBtranslate }}</mat-hint>
+          <mat-error>
+            <span *ngIf="kafkaEventForm.get('displayName')?.hasError?.('required')">{{"pipelineAllData.EventComponentComponent.display_Name_cant_be_empty" | BDBtranslate }}  </span>
+            <span *ngIf="kafkaEventForm.get('displayName')?.dirty">{{"pipelineAllData.EventComponentComponent.characters_are_only_allowed" | BDBtranslate }} </span>
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="col-sm-6" style="min-height: 100px;">
+        <mat-form-field class="input-full-width">
+          <input pattern='^[a-zA-Z0-9._]+$' matInput formControlName="eventName" autocomplete="off"
+            placeholder=" {{'pipelineAllData.placeHolder.event_Name' | BDBtranslate }} " #eventName required>
+        </mat-form-field>
+      </div>
+      <div class="col-sm-4">
+        <mat-form-field class="input-full-width">
+          <input matInput numberOnly maxlength="3" placeholder=" {{'pipelineAllData.placeHolder.no_of_Partitions' | BDBtranslate }} " formControlName="partitions"
+            required>
+        </mat-form-field>
+      </div>
+      <div class="col-sm-4">
+        <mat-form-field class="input-full-width">
+          <input matInput type="number" numberOnly maxlength="2" placeholder=" {{'pipelineAllData.placeHolder.no_of_Outputs' | BDBtranslate }} "
+            formControlName="maxOutput" required>
+        </mat-form-field>
+      </div>
+      <div class="col-sm-4">
+        <mat-form-field class="input-full-width">
+          <mat-select formControlName="eventDuration" placeholder=" {{'pipelineAllData.placeHolder.event_Duration' | BDBtranslate }} ">
+            <mat-option value="4">{{"pipelineAllData.matOption.short_4_hours" | BDBtranslate }} </mat-option>
+            <mat-option value="8">{{"pipelineAllData.matOption.medium_8_hours" | BDBtranslate }} </mat-option>
+            <mat-option value="12">{{"pipelineAllData.matOption.half_Day_12_hours" | BDBtranslate }} </mat-option>
+            <mat-option value="24">{{"pipelineAllData.matOption.full_Day_24_hours" | BDBtranslate }} </mat-option>
+            <mat-option value="48">{{"pipelineAllData.matOption.long_48_hours" | BDBtranslate }} </mat-option>
+            <mat-option value="168">{{"pipelineAllData.matOption.week_168_hours" | BDBtranslate }} </mat-option>
+          </mat-select>
+          <mat-hint *ngIf="data['eventInfo']['eventDuration']">{{"pipelineAllData.EventComponentComponent.Note_Data_will_be_persisted_for" | BDBtranslate }}  {{data['eventInfo']['eventDuration']}} {{"pipelineAllData.EventComponentComponent.hours" | BDBtranslate }}</mat-hint>
+        </mat-form-field>
+      </div>
+      <div class="col-sm-12 event-check-box row mt-3">
+        <mat-checkbox class="col-6" color="primary" formControlName="isFailover"> {{"pipelineAllData.EventComponentComponent.is_Failover" | BDBtranslate }} </mat-checkbox>
+      </div>
+    </div>
+  </div>
+</div>

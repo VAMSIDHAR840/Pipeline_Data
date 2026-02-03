@@ -1,0 +1,4 @@
+@import url(../../settings.component.css);
+.dbsync-h {
+    height: calc(100% - 48px);
+  }

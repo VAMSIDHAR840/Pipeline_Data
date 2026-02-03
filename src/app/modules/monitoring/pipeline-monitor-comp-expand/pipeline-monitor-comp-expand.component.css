@@ -1,0 +1,4 @@
+::ng-deep .moniter-comp-expand{
+    position: relative;
+    z-index: 0;
+}

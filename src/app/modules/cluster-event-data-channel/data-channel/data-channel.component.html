@@ -1,0 +1,177 @@
+<div style="height: 32px;margin-bottom: 1rem;" class="d-flex align-items-center justify-content-between">
+    <div>Data Channel</div>
+    <lib-button buttonType="icon" mattooltip1="{{'pipelineAllData.sameNames.refresh' | BDBtranslate}}" icon="refresh"
+        (onClick)="getDataChannel()">
+    </lib-button>
+</div>
+<!-- <mat-divider></mat-divider> -->
+<!-- <app-custom-loader [row]="4" [column]="1" [hideTitle]="true" *ngIf="loader"></app-custom-loader> -->
+
+<div *ngIf="channelData" class="overflow-auto h-92">
+    <mat-accordion>
+        <mat-expansion-panel class="mb-2 mat-elevation-z1">
+            <mat-expansion-panel-header>
+                <span class="font-bold biz-secondary">
+                    Broker Info
+                </span>
+            </mat-expansion-panel-header>
+            <div style="padding: 0px 16px;" *ngFor="let item of channelData?.brokerInfos; let i = index">
+                <div class="mb-2 item-container-wrapper biz-secondary">
+                    <div class="d-flex align-items-center">
+                        <div class="info-header">{{item}}</div>
+                        <div class="ml-2">
+                            <div [ngClass]="channelData?.brokerInfo[item].status === true ? 'led-green' : 'led-red'">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span>Partitions</span>
+                        <b>{{channelData?.brokerInfo[item].partitions}}</b>
+                    </div>
+                </div>
+            </div>
+        </mat-expansion-panel>
+    </mat-accordion>
+    <mat-accordion>
+        <mat-expansion-panel class="mb-2 mat-elevation-z1">
+            <mat-expansion-panel-header>
+                <span class="font-bold biz-secondary">
+                    Consumer Info
+                </span>
+            </mat-expansion-panel-header>
+            <div style="padding: 0px 16px;">
+                <div class="mb-2 item-container-wrapper biz-secondary">
+                    <div class="d-flex justify-content-between">
+                        <span>Active</span>
+                        <b>{{channelData?.consumerInfo.activeConsumer}}</b>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span>Rebalancing</span>
+                        <b>{{channelData?.consumerInfo.reBalancingConsumer}}</b>
+                    </div>
+                </div>
+            </div>
+        </mat-expansion-panel>
+    </mat-accordion>
+    <mat-accordion>
+        <mat-expansion-panel class="mb-2 mat-elevation-z1">
+            <mat-expansion-panel-header>
+                <span class="font-bold biz-secondary">
+                    Topic Info
+                </span>
+            </mat-expansion-panel-header>
+            <div style="padding: 0px 16px;">
+                <div class="mb-2 item-container-wrapper biz-secondary">
+                    <div class="d-flex justify-content-between">
+                        <span>Number of topics</span>
+                        <b>{{channelData?.topicInfo.noOfTopics}}</b>
+                    </div>
+                </div>
+            </div>
+        </mat-expansion-panel>
+    </mat-accordion>
+    <mat-accordion>
+        <mat-expansion-panel class="mb-2 mat-elevation-z1">
+            <mat-expansion-panel-header>
+                <span class="font-bold biz-secondary">
+                    Version
+                </span>
+            </mat-expansion-panel-header>
+            <div style="padding: 0px 16px;">
+                <div class="mb-2 item-container-wrapper biz-secondary">
+                    <div class="d-flex justify-content-between">
+                        <span>Kafka version</span>
+                        <b>{{channelData?.kafkaVersion || '-'}}</b>
+                    </div>
+                </div>
+            </div>
+        </mat-expansion-panel>
+    </mat-accordion>
+</div>
+
+<!-- 
+<div class="d-flex align-items-center justify-content-between " [style.height]="'48px'">
+    <div class="font-size-15 font-bold">Data Channel</div>
+    <button mat-icon-button class="editor-btns editor-btn-blue" (click)="getDataChannel()">
+        <mat-icon mattooltip1="{{'pipelineAllData.sameNames.refresh' | BDBtranslate}}">refresh</mat-icon>
+    </button>
+</div>
+<mat-divider></mat-divider>
+<app-custom-loader [row]="4" [column]="1" [hideTitle]="true" *ngIf="loader"></app-custom-loader>
+
+<div [style.height]="'calc(100% - 50px)'" *ngIf="channelData" class="overflow-auto p-2">
+    <mat-accordion>
+        <mat-expansion-panel class="mb-2 mat-elevation-z1">
+            <mat-expansion-panel-header>
+                <span class="font-bold biz-secondary">
+                    Broker Info
+                </span>
+            </mat-expansion-panel-header>
+            <div *ngFor="let item of channelData?.brokerInfos; let i = index">
+                <div class="mb-2 item-container-wrapper biz-secondary">
+                    <div class="d-flex align-items-center">
+                        <div class="info-header">{{item}}</div>
+                        <div class="ml-2">
+                            <div [ngClass]="channelData?.brokerInfo[item].status === true ? 'led-green' : 'led-red'">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-between font-size-12">
+                        <span>Partitions</span>
+                        <b>{{channelData?.brokerInfo[item].partitions}}</b>
+                    </div>
+                </div>
+            </div>
+        </mat-expansion-panel>
+    </mat-accordion>
+    <mat-accordion>
+        <mat-expansion-panel class="mb-2 mat-elevation-z1">
+            <mat-expansion-panel-header>
+                <span class="font-bold biz-secondary">
+                    Consumer Info
+                </span>
+            </mat-expansion-panel-header>
+            <div class="mb-2 item-container-wrapper biz-secondary">
+                <div class="d-flex justify-content-between font-size-12">
+                    <span>Active</span>
+                    <b>{{channelData?.consumerInfo.activeConsumer}}</b>
+                </div>
+                <div class="d-flex justify-content-between font-size-12">
+                    <span>Rebalancing</span>
+                    <b>{{channelData?.consumerInfo.reBalancingConsumer}}</b>
+                </div>
+            </div>
+        </mat-expansion-panel>
+    </mat-accordion>
+    <mat-accordion>
+        <mat-expansion-panel class="mb-2 mat-elevation-z1">
+            <mat-expansion-panel-header>
+                <span class="font-bold biz-secondary">
+                    Topic Info
+                </span>
+            </mat-expansion-panel-header>
+            <div class="mb-2 item-container-wrapper biz-secondary">
+                <div class="d-flex justify-content-between font-size-12">
+                    <span>Number of topics</span>
+                    <b>{{channelData?.topicInfo.noOfTopics}}</b>
+                </div>
+            </div>
+        </mat-expansion-panel>
+    </mat-accordion>
+    <mat-accordion>
+        <mat-expansion-panel class="mb-2 mat-elevation-z1">
+            <mat-expansion-panel-header>
+                <span class="font-bold biz-secondary">
+                    Version
+                </span>
+            </mat-expansion-panel-header>
+            <div class="mb-2 item-container-wrapper biz-secondary">
+                <div class="d-flex justify-content-between font-size-12">
+                    <span>Kafka version</span>
+                    <b>{{channelData?.kafkaVersion || '-'}}</b>
+                </div>
+            </div>
+        </mat-expansion-panel>
+    </mat-accordion>
+</div>
+-->

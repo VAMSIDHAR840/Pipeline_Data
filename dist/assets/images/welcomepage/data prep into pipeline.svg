@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="85" height="79" viewBox="0 0 85 79">
+  <g id="Group_1934" data-name="Group 1934" transform="translate(-674 -898)">
+    <g id="Rectangle_5277" data-name="Rectangle 5277" transform="translate(674 898)" fill="none" stroke="#ececec" stroke-width="1">
+      <rect width="85" height="79" rx="6" stroke="none"/>
+      <rect x="0.5" y="0.5" width="84" height="78" rx="5.5" fill="none"/>
+    </g>
+    <g id="Group_1933" data-name="Group 1933" transform="translate(103.092 13.505)">
+      <line id="Line_750" data-name="Line 750" x2="42.879" transform="translate(592.621 927.98)" fill="none" stroke="#0d78bf" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+      <line id="Line_751" data-name="Line 751" x2="7.281" transform="translate(626.676 930.276)" fill="#86bcdf"/>
+      <path id="Path_5158" data-name="Path 5158" d="M58.245,295.554v16.159l7.575-8.8Z" transform="translate(575.712 625.43)" fill="#fff" stroke="#0d78bf" stroke-width="1"/>
+      <path id="Path_5153" data-name="Path 5153" d="M41.539,295.949s-6.134,0-6.2-5.618-6.815-4.713-6.815-4.713" transform="translate(569.647 630.227)" fill="none" stroke="#0d78bf" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+      <path id="Path_5159" data-name="Path 5159" d="M41.873,303.889s-6.539-.142-6.607,5.522-6.743,4.713-6.743,4.713" transform="translate(570.086 626.504)" fill="none" stroke="#0d78bf" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+      <path id="Path_5152" data-name="Path 5152" d="M24.672,277.831a4.941,4.941,0,1,1-4.941,4.941,4.941,4.941,0,0,1,4.941-4.941" transform="translate(568.552 631.739)" fill="#fff" stroke="#0d78bf" stroke-width="1"/>
+      <path id="Path_5154" data-name="Path 5154" d="M24.672,294.5a4.941,4.941,0,1,1-4.941,4.941,4.941,4.941,0,0,1,4.941-4.941" transform="translate(569.368 627.87)" fill="#fff" stroke="#0d78bf" stroke-width="1"/>
+      <path id="Path_5160" data-name="Path 5160" d="M24.672,310.9a4.941,4.941,0,1,1-4.941,4.942,4.941,4.941,0,0,1,4.941-4.942" transform="translate(570.303 624.956)" fill="#fff" stroke="#0d78bf" stroke-width="1"/>
+      <g id="Group_1932" data-name="Group 1932" transform="translate(1.707)">
+        <path id="Path_5148" data-name="Path 5148" d="M253.112,94.191c0-2.041-6.844-3.694-15.286-3.694S222.54,92.15,222.54,94.191a.978.978,0,0,0,.1.4v5.561l11.676,11.677v9.9h7.027v-9.538l11.677-10.009V95.155l-.44-.009a1.348,1.348,0,0,0,.535-.956" transform="translate(379.138 811.76)" fill="#fff" stroke="#0d78bf" stroke-width="1"/>
+        <path id="Path_5149" data-name="Path 5149" d="M237.826,90.5c8.442,0,15.286,1.654,15.286,3.695s-6.844,3.694-15.286,3.694-15.286-1.654-15.286-3.694,6.844-3.695,15.286-3.695" transform="translate(379.138 811.76)" fill="#fff"/>
+        <path id="Path_5150" data-name="Path 5150" d="M237.826,90.5c8.442,0,15.286,1.654,15.286,3.695s-6.844,3.694-15.286,3.694-15.286-1.654-15.286-3.694S229.384,90.5,237.826,90.5Z" transform="translate(379.138 811.76)" fill="none" stroke="#0d78bf" stroke-linecap="round" stroke-miterlimit="10" stroke-width="1"/>
+        <g id="Ellipse_992" data-name="Ellipse 992" transform="translate(606.514 917.529)" fill="#fff" stroke="#0d78bf" stroke-width="1">
+          <circle cx="10.45" cy="10.45" r="10.45" stroke="none"/>
+          <circle cx="10.45" cy="10.45" r="9.95" fill="none"/>
+        </g>
+        <path id="Path_3863" data-name="Path 3863" d="M155.557,33.891a1.484,1.484,0,0,1,.953-1.385,5.891,5.891,0,0,0-.712-1.716,1.516,1.516,0,0,1-.6.128,1.482,1.482,0,0,1-1.355-2.086,5.874,5.874,0,0,0-1.713-.712,1.483,1.483,0,0,1-2.771,0,5.894,5.894,0,0,0-1.716.712,1.482,1.482,0,0,1-1.355,2.086,1.449,1.449,0,0,1-.6-.128,6.006,6.006,0,0,0-.709,1.718,1.484,1.484,0,0,1,0,2.771A5.891,5.891,0,0,0,145.685,37a1.482,1.482,0,0,1,1.956,1.956,5.935,5.935,0,0,0,1.716.712,1.481,1.481,0,0,1,2.764,0,5.89,5.89,0,0,0,1.716-.712A1.484,1.484,0,0,1,155.794,37a5.908,5.908,0,0,0,.712-1.716,1.491,1.491,0,0,1-.949-1.389m-4.79,2.4a2.4,2.4,0,1,1,2.4-2.4,2.4,2.4,0,0,1-2.4,2.4Z" transform="translate(466.224 894.088)" fill="#fff" stroke="#0d78bf" stroke-width="1"/>
+      </g>
+    </g>
+  </g>
+</svg>

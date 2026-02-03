@@ -1,0 +1,46 @@
+<div class="flowchart-example" style="overflow-x: scroll; width: min-content; display: contents;">
+  <div id="chart_container">
+    <div class="flowchart-example-container" id="dp_flowchart" droppable [dropScope]="'component'"
+      (onDrop)="onComponentDrop($event)" (dragover)="onDragOver($event)"></div>
+  </div>
+  <div class="menu">
+    <ul class="menu-options">
+      <li *ngIf="isSelectedIsComp">
+        <button class="w-100 text-right" [disabled]="disableCopyBtn.notData || disableCopyBtn.multiOut"
+          (click)="copyComponentInLoalStorage()" mat-button color="primary">
+          <div [ngClass]=" navigateLan === 'ar' ? 'd-flex align-items-center justify-content-end' : 'd-flex justify-content-between align-items-center' " class="">
+            <span>{{"pipelineAllData.sameNames.copy" | BDBtranslate }}</span> <mat-icon *ngIf="disableCopyBtn.notData || disableCopyBtn.multiOut" class="font-size-16"
+              [matTooltip]="disableCopyBtn.msg" style="height: 16px;width: 16px;">info</mat-icon>
+          </div>
+        </button>
+      </li>
+      <li *ngIf="isSelectedIsComp && !pipelineStatus">
+        <button class="w-100 text-left" (click)="deleteSelected()" mat-button color="warn">{{"pipelineAllData.sameNames.delete" | BDBtranslate }} </button>
+      </li>
+      <li *ngIf="isSelectedIsComp && (!isLinkToEvent || !isFailureEvent)">
+        <button class="w-100 text-left" mat-button color="primary" (click)="connectEvent('kafkaEvent')">{{"pipelineAllData.sameNames.add_Kafka_Event" | BDBtranslate }} </button>
+      </li>
+      <li *ngIf="isSelectedIsComp && (!isLinkToEvent || !isFailureEvent) && !isScheduler">
+        <button class="w-100 text-left" mat-button color="primary" (click)="connectEvent('syncEvent')">{{"pipelineAllData.sameNames.add_Sync_Event" | BDBtranslate }} </button>
+      </li>
+      <li *ngIf="isSelectedIsComp && isFailure">
+        <button class="w-100 text-left" mat-button color="primary" (click)="ignoreFailure()">{{"pipelineAllData.sameNames.ignore_Failure" | BDBtranslate }} </button>
+      </li>
+      <li *ngIf="!isSelectedIsComp && !pipelineStatus">
+        <button class="w-100 text-left" mat-button color="warn" (click)="deleteSelected()">{{"pipelineAllData.sameNames.delete_Event" | BDBtranslate }} </button>
+      </li>
+    </ul>
+  </div>
+  <div class="editorMenu">
+    <ul class="menu-options">
+      <li>
+        <button class="w-100 text-left" mat-button color="primary"
+          (click)="pasteComponentFromLocalStorage($event)">
+           {{"pipelineAllData.sameNames.paste" | BDBtranslate }} </button>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<app-hover-component *ngIf="onHoverComponent" [hoverComponent]="onHoverComponent" (close)="closeHoverDiv()"
+  (clearTimeout)="clearHoverDivTimeout()"></app-hover-component>

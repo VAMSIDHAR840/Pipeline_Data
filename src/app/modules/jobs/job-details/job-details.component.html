@@ -1,0 +1,432 @@
+<div class="h-100 overflow-auto font-size-12">
+  <div class="detail-card" *ngIf="data">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <strong>
+        {{
+          "pipelineAllData.JobDetailsComponent.job_Details" | BDBtranslate
+        }}</strong
+      >
+    </div>
+    <ul class="list-group">
+      <div class="d-flex justify-content-between p-65rem align-items-center">
+        <div class="mr-4">Name</div>
+        <div class="text-right" [style.font-weight]="600">
+          {{ data.jobDefinition.name }}
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-between p-65rem align-items-center">
+        <div class="mr-4">Job Id</div>
+        <div class="text-right" [style.font-weight]="600">
+          {{ data.jobId }}
+        </div>
+      </div>
+      
+      <div class="d-flex justify-content-between py-2 align-items-center">
+        <div class="mr-4">
+          {{ "pipelineAllData.JobDetailsComponent.tasks" | BDBtranslate }}
+        </div>
+        <div class="text-right" [style.font-weight]="600">
+          {{ data.tasks.length > 0 ? data.tasks.length : "-" }}
+        </div>
+      </div>
+      <div class="d-flex justify-content-between py-2 align-items-center">
+        <div class="mr-4">
+          {{ "pipelineAllData.JobDetailsComponent.created" | BDBtranslate }}
+        </div>
+        <div class="d-flex flex-column align-items-end">
+          <div [style.font-weight]="600">{{ data?._createdUser || "-" }}</div>
+          <div class="font-size-11">
+            {{ data?.createdOn | etcUTCDate : "medium" || "-" }}
+          </div>
+        </div>
+      </div>
+      <div class="d-flex justify-content-between py-2 align-items-center">
+        <div class="mr-4">
+          {{ "pipelineAllData.JobDetailsComponent.updated" | BDBtranslate }}
+        </div>
+        <div class="d-flex flex-column align-items-end">
+          <div [style.font-weight]="600">
+            {{ data?._updateUser?.fullName || "-" }}
+          </div>
+          <div class="font-size-11">
+            {{ data?.updatedOn | etcUTCDate : "medium" || "-" }}
+          </div>
+        </div>
+      </div>
+      <div class="d-flex justify-content-between py-2 align-items-center">
+        <div class="mr-4">
+          {{
+            "pipelineAllData.MonitoringComponent.last_Activated" | BDBtranslate
+          }}
+        </div>
+        <div class="d-flex flex-column align-items-end">
+          <div [style.font-weight]="600">
+            {{ data?._lastActivated?.fullName || "-" }}
+          </div>
+          <div class="font-size-11">
+            {{
+              data?.lastActionLog?.lastActivatedOn
+                | etcUTCDate : "medium" || "-"
+            }}
+          </div>
+        </div>
+      </div>
+      <div class="d-flex justify-content-between py-2 align-items-center">
+        <div class="mr-4">
+          {{
+            "pipelineAllData.MonitoringComponent.last_Deactivated"
+              | BDBtranslate
+          }}
+        </div>
+        <div class="d-flex flex-column align-items-end">
+          <div [style.font-weight]="600">
+            {{ data?._lastDeactivated?.fullName || "-" }}
+          </div>
+          <div class="font-size-11">
+            {{
+              data?.lastActionLog?.lastDeactivatedOn
+                | etcUTCDate : "medium" || "-"
+            }}
+          </div>
+        </div>
+      </div>
+      <ng-container *ngIf="data?.isScheduled">
+        <div class="d-flex justify-content-between py-2 align-items-center">
+          <div class="mr-4">
+            {{
+              "pipelineAllData.JobDetailsComponent.cron_Expression"
+                | BDBtranslate
+            }}
+          </div>
+          <div class="text-right" [style.font-weight]="600">
+            {{ data?.triggerCron || "-" }}
+          </div>
+        </div>
+        <div class="d-flex justify-content-between py-2 align-items-center">
+          <div class="mr-4">
+            {{
+              "pipelineAllData.JobDetailsComponent.trigger_Interval"
+                | BDBtranslate
+            }}
+          </div>
+          <div class="text-right" [style.font-weight]="600">
+            {{ getCronExpression(data?.triggerCron) }}
+          </div>
+        </div>
+      </ng-container>
+      <!-- <ng-container *ngIf="data?.triggerCron && data.isScheduled">
+        <div class="d-flex justify-content-between py-2 align-items-center">
+          <div class="mr-4 d-flex align-items-center">
+            <span> {{ "pipelineAllData.JobDetailsComponent.next_Trigger" | BDBtranslate}} </span>
+            <button mat-icon-button class="ml-1 editor-btns editor-btn-blue" (click)="getNextTriggerTime()">
+              <mat-icon>refresh</mat-icon>
+            </button>
+          </div>
+          <div class="text-right" *ngIf="!nextTriggerTimeLoader" [style.font-weight]="600">
+               {{ data?.triggerCron | nextTriggerTime }}
+          </div>
+        </div>
+      </ng-container> -->
+      <div class="d-flex justify-content-between py-2 align-items-center">
+        <div class="mr-4">
+          {{ "pipelineAllData.sameNames.description" | BDBtranslate }}
+        </div>
+        <div class="text-right" [style.font-weight]="600">
+          {{ data.jobDefinition.desc || "-" }}
+        </div>
+      </div>
+    </ul>
+  </div>
+  <div class="detail-card">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <strong>
+        {{
+          "pipelineAllData.JobDetailsComponent.total_Job_Config" | BDBtranslate
+        }}
+      </strong>
+    </div>
+    <ul class="list-group">
+      <ng-container *ngIf="dockerConfigData || loaderConfig">
+        <div class="d-flex justify-content-between py-2 align-items-center">
+          <div class="mr-4">
+            {{
+              "pipelineAllData.JobDetailsComponent.total_Allocated_Min_CPU"
+                | BDBtranslate
+            }}
+          </div>
+          <div class="text-right" [style.font-weight]="600">
+            <span
+              >{{
+                totalConfig.totalCpuUsed
+                  ? totalConfig.totalCpuUsed.toFixed(2) + " Core"
+                  : "--"
+              }}
+            </span>
+          </div>
+        </div>
+        <div class="d-flex justify-content-between py-2 align-items-center">
+          <div class="mr-4">
+            {{
+              "pipelineAllData.JobDetailsComponent.total_Allocated_Min_Memory"
+                | BDBtranslate
+            }}
+          </div>
+          <div class="text-right" [style.font-weight]="600">
+            <span>{{
+              totalConfig.totalMemoryUsed
+                ? totalConfig.totalMemoryUsed + " MB"
+                : "--"
+            }}</span>
+          </div>
+        </div>
+        <div class="d-flex justify-content-between py-2 align-items-center">
+          <div class="mr-4">
+            {{
+              "pipelineAllData.JobDetailsComponent.total_Allocated_Max_CPU"
+                | BDBtranslate
+            }}
+          </div>
+          <div class="text-right" [style.font-weight]="600">
+            <span
+              >{{
+                totalConfig.totalCpuLimit
+                  ? totalConfig.totalCpuLimit.toFixed(2) + " Core"
+                  : "--"
+              }}
+            </span>
+          </div>
+        </div>
+        <div class="d-flex justify-content-between py-2 align-items-center">
+          <div class="mr-4">
+            {{
+              "pipelineAllData.JobDetailsComponent.total_Allocated_Max_Memory"
+                | BDBtranslate
+            }}
+          </div>
+          <div class="text-right" [style.font-weight]="600">
+            <span>{{
+              totalConfig.totalMomoryLimit
+                ? totalConfig.totalMomoryLimit + " MB"
+                : "--"
+            }}</span>
+          </div>
+        </div>
+      </ng-container>
+      <ng-container *ngIf="sparkConfigData || loaderConfig">
+        <div class="d-flex justify-content-between py-2 align-items-center">
+          <div class="mr-4">
+            {{
+              "pipelineAllData.JobDetailsComponent.total_Allocated_CPU"
+                | BDBtranslate
+            }}
+          </div>
+          <div class="text-right" [style.font-weight]="600">
+            <span
+              >{{
+                totalConfigSpark.totalCpuUsed
+                  ? totalConfigSpark.totalCpuUsed.toFixed(2) + " Core"
+                  : "--"
+              }}
+            </span>
+          </div>
+        </div>
+        <div class="d-flex justify-content-between py-2 align-items-center">
+          <div class="mr-4">
+            {{
+              "pipelineAllData.JobDetailsComponent.total_Allocated_Memory"
+                | BDBtranslate
+            }}
+          </div>
+          <div class="text-right" [style.font-weight]="600">
+            <span
+              >{{
+                totalConfigSpark.totalmemory
+                  ? totalConfigSpark.totalmemory + " MB"
+                  : "--"
+              }}
+            </span>
+          </div>
+        </div>
+      </ng-container>
+      <!-- </li> -->
+    </ul>
+  </div>
+  <div class="detail-card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <strong>Job History</strong>
+    </div>
+    <div class="d-flex justify-content-between align-items-center mb-2">  
+      <div class="d-flex align-items-center">
+        <!-- <app-search-bar class="w-100" [placeholder]="'pipelineAllData.sameNames.search' | BDBtranslate "
+          (onkeyup)="searchValueChange($event)"></app-search-bar> -->
+        <!-- <button mat-icon-button color="primary"
+          mattooltip1="{{'pipelineAllData.sameNames.expand_Panels' | BDBtranslate}}" [disabled]="!historyList.length"
+          *ngIf="!expandAll" (click)="expandAll = !expandAll">
+          <mat-icon>expand_more</mat-icon>
+        </button> -->
+        <!-- <button mat-icon-button color="primary"
+          mattooltip1="{{'pipelineAllData.sameNames.collapse_Panels' | BDBtranslate}}" [disabled]="!historyList.length"
+          *ngIf="expandAll" (click)="expandAll = !expandAll">
+          <mat-icon>expand_less</mat-icon>
+        </button> -->
+        <lib-search
+          class="mr-2"
+          (filterValue)="searchValueChange($event)"
+        ></lib-search>
+        <lib-button
+          buttonType="icon"
+          icon="arrow_down"
+          mattooltip1="{{
+            'pipelineAllData.sameNames.expand_Panels' | BDBtranslate
+          }}"
+          [disabled]="!historyList.length"
+          *ngIf="!expandAll"
+          (click)="expandAll = !expandAll"
+        >
+        </lib-button>
+        <lib-button
+          buttonType="icon"
+          icon="arrow_up"
+          mattooltip1="{{
+            'pipelineAllData.sameNames.collapse_Panels' | BDBtranslate
+          }}"
+          [disabled]="!historyList.length"
+          *ngIf="expandAll"
+          (click)="expandAll = !expandAll"
+        >
+        </lib-button>
+        <lib-button
+          buttonType="icon"
+          icon="refresh"
+          mattooltip1="Refresh History"
+          (click)="getJobHistory()"
+        ></lib-button>
+
+        <lib-button
+          classNames="biz-btn-outline-primary ml-2 biz-btn-sm"
+          (click)="deleteHistory(data)"
+          [disabled]="!historyList.length || data?.isRunning"
+          mattooltip1="{{
+            'pipelineAllData.toolTip.clear_History' | BDBtranslate
+          }}"
+        >
+          {{ "pipelineAllData.sameNames.clear" | BDBtranslate }}</lib-button
+        >
+      </div>
+    </div>
+    <!-- <p class="list-group-item list-group-item-secondary text-center m-0 py-2">
+      {{"pipelineAllData.JobDetailsComponent.history" | BDBtranslate }}
+    </p> -->
+    <section class="history-tab history-tab-align">
+      <ng-container *ngIf="!historyLoader && historyList.length">
+        <ng-container *ngFor="let history of historyList; let $index = index">
+          <mat-accordion *ngIf="$index < historyDisplayCount">
+            <mat-expansion-panel
+              [expanded]="expandAll"
+              class="history-expansion"
+            >
+              <mat-expansion-panel-header
+                class="status {{ history.status.toLowerCase() }}"
+              >
+                <mat-panel-title>
+                  <div class="d-flex align-items-center w-100">
+                        <img class="status-img mr-2" src="assets/images/job/status/{{ history.status }}.svg" />
+                        <span class="history-status-font">{{ history.status === 'Done' ? 'Succeeded' : history.status === 'done1' ? 'Success With Exception' : history.status }}</span>
+                        <div class="dp-header-spacer"></div>
+                    <button
+                      mat-icon-button
+                      class="editor-btns editor-btn-blue"
+                      (click)="viewLogs($event, history)"
+                    >
+                      <mat-icon
+                        mattooltip1="{{
+                          'pipelineAllData.toolTip.view_System_logs'
+                            | BDBtranslate
+                        }}"
+                        >speaker_notes</mat-icon
+                      >
+                    </button>
+                  </div>
+                </mat-panel-title>
+              </mat-expansion-panel-header>
+
+              <div class="expansion-content">
+                <p class="detail" *ngIf="history.completedAt">
+                  <strong>
+                    {{
+                      "pipelineAllData.JobDetailsComponent.completed_at"
+                        | BDBtranslate
+                    }}:</strong
+                  >
+                  <span class="text-right">{{ history.completedAt }}</span>
+                </p>
+                <p class="detail" *ngIf="history.startedAt">
+                  <strong>
+                    {{
+                      "pipelineAllData.JobDetailsComponent.started_at"
+                        | BDBtranslate
+                    }}:</strong
+                  >
+                  <span class="text-right">{{ history.startedAt }}</span>
+                </p>
+                <p class="detail" *ngIf="history.stoppedAt">
+                  <strong>
+                    {{
+                      "pipelineAllData.JobDetailsComponent.stopped_at"
+                        | BDBtranslate
+                    }}:</strong
+                  >
+                  <span class="text-right">{{ history.stoppedAt }}</span>
+                </p>
+                <p class="detail" *ngIf="history.jobDuration">
+                  <strong>
+                    {{
+                      "pipelineAllData.JobDetailsComponent.job_Duration"
+                        | BDBtranslate
+                    }}:</strong
+                  >
+                  <span class="text-right">{{ history.jobDuration }}</span>
+                </p>
+                <p class="detail" *ngIf="history.exception">
+                  <strong>
+                    {{
+                      "pipelineAllData.JobDetailsComponent.exception"
+                        | BDBtranslate
+                    }}</strong
+                  >
+                  <span class="text-right">{{ history.exception }}</span>
+                </p>
+                <p class="detail">
+                  <strong>
+                    {{
+                      "pipelineAllData.JobDetailsComponent.has_Failure"
+                        | BDBtranslate
+                    }}:</strong
+                  >
+                  <span class="text-right">{{
+                    history.hasFailures ? "Yes" : "No"
+                  }}</span>
+                </p>
+              </div>
+            </mat-expansion-panel>
+          </mat-accordion>
+        </ng-container>
+        <p
+          (click)="showMoreHistory()"
+          *ngIf="historyDisplayCount < historyList.length"
+          class="show-more bizvizColor"
+        >
+          <mat-icon>expand_more</mat-icon>
+          {{ "pipelineAllData.sameNames.show_More" | BDBtranslate }}
+        </p>
+      </ng-container>
+      <div class="pt-3" *ngIf="historyLoader">
+        <mat-spinner class="m-auto" [diameter]="50"></mat-spinner>
+      </div>
+    </section>
+    <div class="no-data-job" *ngIf="!historyLoader && !historyList.length">
+      {{ "pipelineAllData.sameNames.no_History_Found" | BDBtranslate }}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,105 @@
+<section class="h-100">
+    <div class="user-list-header">
+        <h4 class="bizvizColor m-0">{{( editMode ? 'pipelineAllData.CreateEditDbsyncComponent.edit' : 'pipelineAllData.CreateEditDbsyncComponent.create' | BDBtranslate) }} </h4>
+        <button mat-icon-button>
+            <mat-icon class="bizvizColor" mattooltip1="{{'pipelineAllData.sameNames.close' | BDBtranslate }}" (click)="closeDrawer()">close</mat-icon>
+        </button>
+    </div>
+    <div class="setting-form-container">
+        <form [formGroup]="dbSyncForm">
+            <mat-form-field class="col-12">
+                <input matInput #input cdkFocusInitial formControlName="connectionName" placeholder=" {{'pipelineAllData.placeHolder.connection_Name' | BDBtranslate }} "
+                    autocomplete="off">
+                <mat-hint position="end"> {{"pipelineAllData.CreateEditDbsyncComponent.max_100_characters" | BDBtranslate }} {{input.value?.length || 0}}/100</mat-hint>
+            </mat-form-field>
+            <mat-form-field [class]="dbSyncForm.get('connectionType').value !== 'srv' ? 'col-10' : 'col-12'">
+                <input matInput formControlName="host" placeholder=" {{'pipelineAllData.placeHolder.host' | BDBtranslate }} " autocomplete="off">
+            </mat-form-field>
+            <mat-form-field class="col-2" *ngIf="dbSyncForm.get('connectionType').value !== 'srv'">
+                <input matInput formControlName="port" numberOnly placeholder=" {{'pipelineAllData.placeHolder.port' | BDBtranslate }} " autocomplete="off">
+            </mat-form-field>
+            <mat-form-field class="col-6">
+                <input matInput formControlName="userName" placeholder=" {{'pipelineAllData.placeHolder.username' | BDBtranslate }} " autocomplete="off">
+            </mat-form-field>
+            <mat-form-field class="col-6">
+                <input matInput formControlName="password" type="password" placeholder=" {{'pipelineAllData.placeHolder.password' | BDBtranslate }} " autocomplete="off">
+            </mat-form-field>
+            <mat-form-field class="col-6">
+                <mat-label> {{ "pipelineAllData.placeHolder.driver" | BDBtranslate }} </mat-label>
+                <mat-select formControlName="driver" required (selectionChange)="driverChange()">
+                    <mat-select-trigger class="d-flex align-items-center justify-content-between"
+                        *ngIf="getDriverImageName(dbSyncForm.value.driver)">
+                        <span>{{dbSyncForm.value.driver}}</span>
+                        <img *ngIf="dbSyncForm.value.driver" [style.height]="'1.5rem'"
+                            src="assets/images/dynamic-image/{{getDriverImageName(dbSyncForm.value.driver)}}.svg">
+                    </mat-select-trigger>
+                    <mat-option
+                    *ngFor="let opt of databaseOptions | keyvalue"
+                        [value]="opt.key">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span>{{opt.value | BDBtranslate }}</span>
+                            <img [style.height]="'1.8rem'"
+                                src="assets/images/dynamic-image/{{getDriverImageName(opt.key)}}.svg"
+                                alt="{{opt.value}}">
+                        </div>
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+            <mat-form-field class="col-6">
+                <mat-label> {{"pipelineAllData.DbsyncComponent.connection_Type" | BDBtranslate }} </mat-label>
+                <mat-select formControlName="connectionType" (selectionChange)="typeChange()">
+                    <mat-option value="standard"> {{"pipelineAllData.matOption.standard" | BDBtranslate }}  </mat-option>
+                    <mat-option value="srv" *ngIf="dbSyncForm.get('driver').value === 'mongodb'">{{"pipelineAllData.matOption.SRV" | BDBtranslate }}  </mat-option>
+                </mat-select>
+            </mat-form-field>
+            <mat-checkbox class="col-6 mb-3 mt-3" formControlName="enableSSL" (change)="checkedSSL()"
+                *ngIf="dbSyncForm.get('driver').value === 'postgresql' || dbSyncForm.get('driver').value === 'clickhouse' || dbSyncForm.get('driver').value === 'mongodb' || dbSyncForm.get('driver').value === 'mysql'">Enable SSL</mat-checkbox>
+            <mat-form-field
+                *ngIf="dbSyncForm.get('enableSSL').value && (dbSyncForm.get('driver').value === 'postgresql' || dbSyncForm.get('driver').value === 'clickhouse' || dbSyncForm.get('driver').value === 'mongodb' || dbSyncForm.get('driver').value === 'mysql')"
+                class="col-6">
+                <mat-label> {{"pipelineAllData.DbsyncComponent.certificate_folder" | BDBtranslate }} </mat-label>
+                <div matSuffix class="d-flex justify-content-between">
+                    <mat-spinner class="ml-2" *ngIf="certificateLoader" [diameter]="20"></mat-spinner>
+                </div>
+                <mat-select formControlName="certificateFolder"
+                    [required]="dbSyncForm.get('driver').value !== 'clickhouse'">
+                    <div class="p-2">
+                        <input type="text" class="form-control form-control-sm" #searchInput
+                            placeholder=" {{'pipelineAllData.placeHolder.search_Certificate' | BDBtranslate }} ">
+                        <small id="spaceBar2" class="form-text text-muted font-size-10"><i> 'Shift' + 'spacebar' for
+                                space
+                            </i></small>
+                    </div>
+                    <ng-container *ngFor="let certificate of certificateList">
+                        <mat-option
+                            *ngIf="searchInput.value !== '' ? certificate.key.toLowerCase().includes(searchInput.value.toLowerCase()) : true"
+                            [value]="certificate.key">
+                            {{ certificate.key }}
+                        </mat-option>
+                    </ng-container>
+                </mat-select>
+            </mat-form-field>
+            <mat-form-field class="col-12">
+                <input matInput formControlName="databaseName" placeholder=" {{'pipelineAllData.placeHolder.database_Name' | BDBtranslate }} " autocomplete="off">
+            </mat-form-field>
+            <mat-form-field class="col-12" *ngIf="dbSyncForm.get('driver').value !== 'snowflake'">
+                <input matInput formControlName="additionalParams" placeholder=" {{'pipelineAllData.placeHolder.additional_Params' | BDBtranslate }}" autocomplete="off">
+            </mat-form-field>
+            <mat-form-field class="col-6" *ngIf="dbSyncForm.get('driver').value === 'snowflake'">
+                <input matInput required formControlName="warehouse" placeholder=" {{'pipelineAllData.placeHolder.snowflake_Warehouse' | BDBtranslate }} "
+                    autocomplete="off">
+            </mat-form-field>
+            <mat-form-field class="col-6" *ngIf="dbSyncForm.get('driver').value === 'snowflake'">
+                <input matInput formControlName="schema" placeholder=" {{'pipelineAllData.placeHolder.snowflake_Schema' | BDBtranslate }} " autocomplete="off">
+            </mat-form-field>
+            <mat-form-field class="col-6" *ngIf="dbSyncForm.get('driver').value === 'snowflake'">
+                <input matInput formControlName="snowflakeRole" placeholder=" {{'pipelineAllData.placeHolder.snowflake_Role' | BDBtranslate }} " autocomplete="off">
+            </mat-form-field>
+        </form>
+    </div>
+    <div class="settings-actions">
+        <button mat-raised-button class="mr-2" (click)="closeDrawer()">{{"pipelineAllData.sameNames.cancel" | BDBtranslate }}</button>
+        <button mat-raised-button class="mr-3" [disabled]="!dbSyncForm.valid" color="primary"
+            (click)="saveOrUpdate()">{{ (editMode ? ('pipelineAllData.sameNames.update' | BDBtranslate ): ('pipelineAllData.sameNames.save' | BDBtranslate) ) }}</button>
+    </div>
+</section>

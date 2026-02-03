@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40.876" height="46.096" viewBox="0 0 40.876 46.096">
+  <g id="Group_2625" data-name="Group 2625" transform="translate(-552 -260.376)">
+    <g id="Path_5457" data-name="Path 5457" transform="translate(552 267.954)" fill="none">
+      <path d="M0,0H40.876V38.518H0Z" stroke="none"/>
+      <path d="M 4 4.000003814697266 L 4 34.51812362670898 L 36.87638092041016 34.51812362670898 L 36.87638092041016 4.000003814697266 L 4 4.000003814697266 M 0 3.814697265625e-06 L 40.87638092041016 3.814697265625e-06 L 40.87638092041016 38.51812362670898 L 0 38.51812362670898 L 0 3.814697265625e-06 Z" stroke="none" fill="#0d78bf"/>
+    </g>
+    <path id="Path_5458" data-name="Path 5458" d="M0,0H38.168" transform="translate(553.468 280.341)" fill="none" stroke="#0d78bf" stroke-width="4"/>
+    <path id="Path_5459" data-name="Path 5459" d="M0,0V7.634" transform="translate(563.45 260.376)" fill="none" stroke="#0d78bf" stroke-width="4"/>
+    <path id="Path_5460" data-name="Path 5460" d="M0,0V7.634" transform="translate(580.479 260.376)" fill="none" stroke="#0d78bf" stroke-width="4"/>
+    <path id="Path_5461" data-name="Path 5461" d="M5.5,0A5.5,5.5,0,1,1,0,5.5,5.5,5.5,0,0,1,5.5,0Z" transform="translate(573.01 286.819)" fill="#0d78bf"/>
+  </g>
+</svg>

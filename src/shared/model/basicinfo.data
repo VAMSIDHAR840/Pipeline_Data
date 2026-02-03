@@ -1,0 +1,12 @@
+{
+    "bizviz_service_url": {
+        "url": "http://115.119.114.10",
+        "port": "8181"
+    },
+    "bizviz_demo": {
+        "useremail": "demo@bdbizviz.com",
+        "acesskey": "BizViz_BNSXAB",
+        "password": "demo",
+        "authtype": "ep"
+    }
+}

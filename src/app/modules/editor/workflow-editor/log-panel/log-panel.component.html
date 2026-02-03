@@ -1,0 +1,37 @@
+<div class="h-100">
+  <div class="p-1" [style.height]="'40px'">
+    <lib-search  (filterValue)="applyFilter($event)"></lib-search>
+  </div>
+  <div class="filter-panel">
+    <mat-checkbox (change)="filterChange()" color="primary" class="margin-success" [(ngModel)]="showSuccess">
+      {{"pipelineAllData.sameNames.green" | BDBtranslate }}  </mat-checkbox>
+    <mat-checkbox (change)="filterChange()" color="warn" class="margin-error" [(ngModel)]="showError"> {{"pipelineAllData.sameNames.red" | BDBtranslate }}  
+    </mat-checkbox>
+  </div>
+  <div *ngIf="logsLoading">
+  <app-custom-loader [row]="4" [hideTitle]="true"></app-custom-loader>
+  </div>
+  <div [style.height]="'calc(100% - 5.5rem)'" *ngIf="logList.length > 0 && !logsLoading">
+    <div class="ml-2 mr-2 mb-2 card body-logger width-95 h-100">
+      <ul class="logs-list height-100">
+        <li *ngFor="let log of logList | logfilter: filterargs" [ngClass]="{
+        'text-success':log.logType === 'info',
+        'text-warning':log.logType === 'warning',
+        'text-danger':(['exception', 'error'].indexOf(log.logType) > -1)}">
+          <span [ngClass]="(log.logType === 'exception' || log.logType === 'error') ? 'message-danger-style' : 'message-secondary-style'">{{log.message}}</span>
+          <span class="timestamp">{{log.timestamp | date:'medium'}}</span>
+        </li>
+        <li class="show-more-logs w-100 text-center" *ngIf="logList.length == numberOfLogs">
+          <div (click)="getLogsByPipelineId(pipelineInfo.pipelineId, true)"
+            class="bizvizColor my-2 d-flex align-items-center justify-content-center cursor-pointer">
+            <mat-icon class="mr-1">expand_more</mat-icon>
+            <span>Show more</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="no-data-found no-data-job-found" *ngIf="logList.length === 0 && !logsLoading">
+    {{"pipelineAllData.sameNames.no_Logs_Found" | BDBtranslate }}
+  </div>
+</div>

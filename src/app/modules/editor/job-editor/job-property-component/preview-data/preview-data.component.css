@@ -1,0 +1,79 @@
+::ng-deep .mat-menu-panel {
+    background: var(--dropdown-background-color) !important;
+    border: 1px solid var(--biz-border-color) !important;
+    span,
+    button {
+      color: var(--biz-text-color) !important;
+    }
+    mat-icon {
+      color: var(--biz-secondary-color) !important;
+    }
+    .mat-menu-item:hover {
+      background-color: var(--biz-dropdown-hover-color) !important;
+      color: var(--biz-primary-color) !important;
+    }
+  }
+.height-32 {
+    height: 32px;
+}
+
+.span-center {
+    line-height: 2.5;
+}
+.disCol-style{
+    margin-left: 4px;
+}
+.preview-key-style{
+    margin-left: 8px;
+}
+.preview-border-bottom {
+    border-width: 0px;
+    border-bottom-width: 1px;
+    border-style: solid;
+    border-color: rgba(0, 0, 0, .12);
+}
+.preview-border-right{
+    padding: 1rem;
+    border-width: 0px;
+    border-right-width: 1px;
+    border-style: solid;
+    border-color: rgba(0, 0, 0, .12);
+}
+::ng-deep.mat-sort-header-container{
+    display: flex;
+    cursor: pointer;
+    align-items: center;
+    letter-spacing: normal;
+    outline: 0;
+    justify-content: space-between;
+}
+
+.tr-header-preview {
+    height: 40px !important;
+    position: sticky;
+    top: 0;
+}
+
+.tr-data-preview {
+    height: 38px !important;
+}
+.preview-border-style {
+    border: 1px solid #ddd !important;
+    padding: 10px !important;
+}
+
+.nowrap {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.resize-handle {
+    cursor: col-resize;
+    position: absolute;
+    right: -16px;
+    top: -16px;
+    bottom: -16px;
+    width: 10px;
+    background-color: transparent;
+}

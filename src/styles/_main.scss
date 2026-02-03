@@ -1,0 +1,66 @@
+$primary-color: var(--biz-primary-color) !default;
+$secondary-color: #6ec1f8 !default;
+$accent-color: #f5f5f5 !default;
+$white-color: #ffffff !default;
+$gray-shade-primary: #f5f5f5 !default;
+$gray: #434343;
+$dark-gray: #434343;
+$black: #000;
+$gray-89: #e3e3e3;
+$gray-36: #5c5c5c;
+$gray-hover: #383838;
+$font-color: #434344;
+// $accent-color: #6a1b9a !default;
+
+.primary-color {
+    color: $primary-color;
+}
+
+.secondary-color {
+    color: $secondary-color;
+}
+.icon-color{
+    color: $gray;
+}
+
+.fs-14 {
+    font-size: 14px !important;
+}
+
+.fs-15 {
+    font-size: 15px !important;
+}
+
+.fs-16 {
+    font-size: 16px !important;
+}
+
+.fs-17 {
+    font-size: 17px !important;
+}
+
+.fs-18 {
+    font-size: 18px !important;
+}
+
+.fs-19 {
+    font-size: 19px !important;
+}
+
+.fs-20 {
+    font-size: 20px !important;
+}
+
+.overflow-hidden {
+    overflow: hidden !important;
+}
+.mat-table {
+    width: 100%;
+}
+
+.h-50 {
+    height: 50px;
+}
+.h-40 {
+    height: 40px;
+}

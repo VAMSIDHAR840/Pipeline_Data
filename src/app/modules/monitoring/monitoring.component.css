@@ -1,0 +1,153 @@
+.h-full {
+    height: calc(96vh - 110px) !important;
+}
+
+.card-shadow {
+    box-shadow: 0 3px 8px #00000040 !important;
+}
+
+.grid-properties {
+    background-color: #b7e2ff !important;
+}
+
+.editor-btn-expose {
+    border-radius: 10px 0px 0px 10px !important;
+    background: var(--biz-primary-color) !important;
+    color: #fff !important;
+}
+
+.co-box-container {
+    width: 100% !important;
+}
+
+.moniter-top-left {
+    position: absolute;
+    top: 25px;
+    right: 7px;
+    z-index: 9999;
+}
+
+.prop-title {
+    position: absolute;
+    left: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.prop-data {
+    position: absolute;
+    right: 5px;
+    font-size: 12px;
+}
+
+.actions {
+    position: absolute !important;
+    right: 0;
+    margin-right: 15px;
+    margin-top: 8px;
+    z-index: 9;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: .7rem;
+}
+
+.comp-list-item {
+    padding: .2rem .5rem;
+    border: 1px solid transparent;
+    margin: .35rem 0;
+    cursor: pointer;
+    border-radius: 6px;
+    border: 1px solid var(--biz-secondary-color);
+}
+
+.comp-list-item[aria-selected="true"] {
+    border-color: var(--biz-primary-color) !important;
+    color: var(--biz-primary-color) !important;
+    transition: .15s ease-in-out;
+}
+
+.failed-comp {
+    border-color: var(--biz-danger-color) !important;
+    color: var(--biz-danger-color) !important;
+}
+
+::ng-deep .ngx-slider .ngx-slider-bubble {
+    font-size: 13px !important;
+}
+
+.progressBar-value {
+    color: #fff;
+    position: absolute;
+    top: 8px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.metrics-data {
+    width: 12px;
+    margin: 0 2px;
+    background-color: #e7e7e7;
+    height: 100%;
+    border-radius: 2px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.metrics-chart-indicator {
+    width: 4px;
+    height: 4px;
+    position: absolute;
+    margin-top: -3px;
+    animation: zoomBlink 1s infinite;
+}
+
+@keyframes zoomBlink {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.35);
+    }
+}
+
+
+.chart-indicator-primary {
+    border: 1px solid #0061ca;
+    background: #0066d4;
+}
+
+.chart-indicator-success {
+    border: 1px solid #237c37;
+    background: #207b35;
+}
+
+.chart-indicator-danger {
+    border: 1px solid #b3202e;
+    background: #ba2836;
+}
+
+::ng-deep.mat-menu-panel {
+    max-width: fit-content !important;
+}
+.no-data-moniter-title{
+    font-size: 14px;
+    color: var(--biz-text-color);
+}
+
+.no-data-moniter-container{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 17rem;
+}
+.width-18{
+    width: 12%;
+}
+.width-60{
+    width: 60%;
+}

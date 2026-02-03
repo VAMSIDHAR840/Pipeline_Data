@@ -1,0 +1,145 @@
+<div class="expantion-container">
+    <div class="expantion-warpper overflow-auto">
+        <div class="exp-list-header px-2">
+            <div class="d-flex align-items-center font-size-14 mr-2" matSort (matSortChange)="sortData($event)">
+                <div class="mr-1 editor-btns"></div>
+                <div class="mt-2 mb-2" *ngFor="let column of columns" [style.width]="column.width"
+                    [mat-sort-header]="column" [disabled]="column?.disableSort" [class]="column.class">
+                    {{column.header | BDBtranslate }}</div>
+            </div>
+        </div>
+        <div class="dp-header-spacer overflow-auto" style="height: calc(100% - 96px) !important;">
+            <mat-accordion>
+                <mat-expansion-panel hideToggle
+                    *ngFor="let row of dataSource?.data?.slice(paginator.pageIndex * paginator.pageSize, (paginator.pageIndex + 1) * paginator.pageSize); let i = index"
+                    [expanded]="row._itemExpand" class="expantion-align m-1" (opened)="actionClicked('selectedRow',row)"
+                    (closed)="actionClicked('deselectedRow',row)" [class]="(row?._borderClass && row?._borderClass[row?._borderState]) ?  (navigatorLan === 'ar' 
+                    ? row?._borderClass[row?._borderState] + '-rt' 
+                    : row?._borderClass[row?._borderState])  : 'border-state-none'">
+                    <mat-expansion-panel-header style="height: 45px;" class="px-1">
+                        <div class="d-flex align-items-center w-100 font-size-14">
+
+                            <div (click)="$event.stopPropagation()" class="mr-1">
+                                <button mat-icon-button class="editor-btns editor-btn-img"
+                                    (click)="actionClicked('pin',row)">
+                                    <img *ngIf="row?._isPinned; else starBorder"
+                                        mattooltip1=" {{'pipelineAllData.sameNames.unpin' | BDBtranslate }} "
+                                        src="assets/images/option-icons/pin_blue.svg" height="20" width="20"
+                                        style="transform: rotate(45deg);">
+                                    <ng-template #starBorder>
+                                        <img mattooltip1=" {{'pipelineAllData.sameNames.pin' | BDBtranslate }} "
+                                            src="assets/images/option-icons/pin_gray.svg" height="20" width="20"
+                                            style="transform: rotate(45deg);">
+                                    </ng-template>
+                                </button>
+                            </div>
+
+                            <div *ngFor="let column of columns" [class]="column.class" [style.width]="column.width"
+                                [style]="column.style">
+
+                                <!-- Multi -->
+                                <div *ngIf="column.multi; else hasChips">
+                                    <div *ngFor="let item of column.columnDef" [style]="item.style"
+                                        [ngClass]="getClass(item, row | tableValue: item)">
+                                        <div class="d-flex align-items-center">
+                                            <mat-icon *ngIf="item.icons"
+                                                [class]="item.icons[row | tableValue: item]?.class">
+                                                {{item.icons[row | tableValue: item].icon}}
+                                            </mat-icon>
+                                            <div> {{row | tableValue: item}}</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- chips -->
+                                <ng-template #hasChips>
+                                    <span *ngIf="column.chip; else hasImg" style="width: 40px;"
+                                        class="badge p-2 mat-elevation-z2"
+                                        [class]="(row | tableValue: column) ? 'badge-success':'badge-secondary'">
+                                        <span class="h-100 d-flex align-items-center justify-content-center">
+                                            {{(row | tableValue: column) ? 'UP' : 'OFF'}}
+                                        </span>
+                                    </span>
+                                </ng-template>
+
+                                <!-- image -->
+                                <ng-template #hasImg>
+                                    <div class="d-flex" *ngIf="column.img; else multiIcons">
+                                        <img height="21" [src]="column.img[row | tableValue: column]">
+                                    </div>
+                                </ng-template>
+
+                                <!-- image -->
+                                <ng-template #multiIcons>
+                                    <div class="d-flex align-items-center col-g2"
+                                        *ngIf="column.multiIcons; else hasAvatar">
+                                        <div *ngFor="let rec of (row | tableValue: column)">
+                                            <div class="record_item record_{{rec.data?.Status ? rec.data?.Status : 'None'}}"
+                                                [mattooltip1]="rec.data ? rec.data : ''">
+                                                <mat-icon *ngIf="rec.icon">{{rec.icon}}</mat-icon>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-template>
+
+                                <!-- avatar name -->
+                                <ng-template #hasAvatar>
+                                    <div *ngIf="column.userAvatar; else hasButtons">
+                                        <app-name-initial-component
+                                            [user]="row | tableValue: column"></app-name-initial-component>
+                                    </div>
+                                </ng-template>
+
+                                <!-- action buttons -->
+                                <ng-template #hasButtons>
+                                    <div *ngIf="column.actionBtn; else nonProp" class="d-flex"
+                                        (click)="$event.stopPropagation()">
+                                        <ng-container *ngFor="let btn of (row | tableValue: column)">
+                                            <button *ngIf="!btn.hide && btn.btnType === 'icon'" mat-icon-button
+                                                [class]="btn.class" [disabled]="btn.disabled"
+                                                (click)="actionClicked(btn.action,row)">
+                                                <mat-icon *ngIf="btn.icon; else imgBtn"
+                                                    mattooltip1="{{ btn.tooltip | BDBtranslate }}">{{btn.icon}}</mat-icon>
+                                                <ng-template #imgBtn>
+                                                    <img mattooltip1="{{btn.tooltip | BDBtranslate }}" [src]="btn.img">
+                                                </ng-template>
+                                            </button>
+                                            <button *ngIf="!btn.hide && btn.btnType === 'flat_icon'" mat-flat-button
+                                                style="min-width: 100px;" [class]="btn.class" [disabled]="btn.disabled"
+                                                (click)="actionClicked(btn.action,row)">
+                                                <div mattooltip1="{{btn.tooltip | BDBtranslate }}"
+                                                    class="d-flex align-items-center">
+                                                    <mat-icon>{{btn.icon}}</mat-icon>
+                                                    <span>{{btn.text | BDBtranslate }}</span>
+                                                </div>
+                                            </button>
+                                        </ng-container>
+                                    </div>
+                                </ng-template>
+
+                                <ng-template #nonProp>
+                                    {{row | tableValue: column}}
+                                </ng-template>
+                            </div>
+                        </div>
+                    </mat-expansion-panel-header>
+                    <ng-container *ngTemplateOutlet="itemTemplate; context: {$implicit: row, index: i}"></ng-container>
+                </mat-expansion-panel>
+            </mat-accordion>
+
+            <div class="no-data-container" *ngIf="!dataSource?.data || !dataSource?.data.length">
+                <mat-icon class="no-data-icon">search_off</mat-icon>
+                <h2 class="no-data-title">{{ "pipelineAllData.sameNames.no_Data_Found" | BDBtranslate }} !</h2>
+                <p class="no-data-message">
+                    {{"pipelineAllData.sameNames.we_couldnt_find_any_data_to_display_Please_try_again" | BDBtranslate}}
+                </p>
+            </div>
+        </div>
+        <mat-paginator class="paginator-h" [length]="paginator.length" [pageSize]="25"
+            [pageSizeOptions]="pageSizeOptions" [showFirstLastButtons]="true">
+        </mat-paginator>
+    </div>
+</div>
+<ng-template #contentTemplate let-item>
+    <ng-content></ng-content>
+</ng-template>

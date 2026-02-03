@@ -1,0 +1,291 @@
+<div     [style.height]="'calc(100vh - 13.8rem)'">
+    <div class="mt-2">
+        <lib-search (filterValue)="applyFilter($event)"></lib-search>
+    </div>
+    <div class="d-flex align-items-center justify-content-end mt-2 job-advenlog-panel-btn">
+        <lib-button class="mr-2" mattooltip1=" {{'pipelineAllData.sameNames.expand_Panels' | BDBtranslate}} "
+            *ngIf="!expandAllAdvanceLogs" (click)="toggleExpandAllAdvanceLogs(true)"
+            classNames="biz-btn-outline-secondary">
+            <div class="d-flex align-items-center">
+                <span class="btn-activate mr-1">{{"pipelineAllData.sameNames.open_All" | BDBtranslate }}</span>
+                <lib-custom-icon name="arrow_down" width="20" height="20"></lib-custom-icon>
+            </div>
+        </lib-button>
+      
+        <lib-button class="mr-2" mattooltip1=" {{'pipelineAllData.sameNames.collapse_Panels' | BDBtranslate}} "
+            *ngIf="expandAllAdvanceLogs" (click)="toggleExpandAllAdvanceLogs(false)"
+            classNames="biz-btn-outline-secondary">
+            <div class="d-flex align-items-center">
+                <span class="btn-activate mr-1">{{"pipelineAllData.sameNames.close_All" | BDBtranslate }}</span>
+                <lib-custom-icon name="arrow_up" width="20" height="20"></lib-custom-icon>
+            </div>
+        </lib-button>
+
+        <lib-button [disabled]="jobInfo?.isRunning|| !advanceLogs.length"
+        mattooltip1=" {{'pipelineAllData.sameNames.force_Kill_orphan_processes' | BDBtranslate}} "
+        (click)="killOrphanPods()"
+        classNames="biz-btn-primary create-btn">
+        <div class="d-flex align-items-center">
+            <span class="btn-activate mr-1">{{"pipelineAllData.sameNames.kill_orphan_processes" | BDBtranslate}}</span>
+            <!-- <lib-custom-icon color="danger" name="delete" width="20" height="20"></lib-custom-icon> -->
+        </div>
+    </lib-button>
+
+    </div>
+    <div *ngIf="logsLoading">
+    <app-custom-loader [row]="4" [hideTitle]="true"></app-custom-loader>
+    </div>
+    <div [style.height]="'calc(100% - 69px)'" *ngIf="advanceLogs && advanceLogs?.length > 0 && !logsLoading">
+        <div class="w-100 h-100 d-flex flex-column p-1 overflow-auto">
+            <ng-container *ngFor="let log of advanceLogs">
+                <mat-accordian class="p-1"
+                    *ngIf="searchAdvanceLogs !== '' ? filteredAdvanceLogs(log, searchAdvanceLogs) : true">
+                    <mat-expansion-panel [expanded]="expandAllAdvanceLogs"
+                        [style.border-left]="(log.status.restarts && log.status.restarts > 0) ? '3px solid #dc3545' : '3px solid transparent'">
+                        <mat-expansion-panel-header class="pl-3 pr-3">
+                            <mat-panel-title class="flex-column align-items-start overflow-text">
+                                <div class="font-size-14 w-100 overflow-text" [ngClass]="{
+                                    'text-success':((log.status.phase === 'Succeeded' || log.status.phase === 'Running') && !log.status.conditionError),
+                                    'text-danger':(log.status.phase === 'Pending' || log.status.conditionError),
+                                    'error':log.logType === 'error'}">{{log.componentName}}</div>
+                                <div class="font-size-10" style="color: grey;">{{log.status.createdAt | date:'medium'}}</div>
+                            </mat-panel-title>
+                        </mat-expansion-panel-header>
+                        <div *ngIf="log.status.hasOwnProperty('containerWaitingReason')" class="row mb-1">
+                            <div class="col-sm-5 col-md-5 col-lg-5 font-bold next-line-text">
+                                <span class="font-size-13 advance-log-container-font">Container Waiting Reason</span>
+                            </div><span class="font-bold advance-log-container-font" style="width: 0;">:</span>
+                            <div class="col-sm-6 col-md-6 col-lg-6 text-muted">
+                                <span class="font-size-13  advance-log-container-font">{{log.status.containerWaitingReason}}</span>
+                            </div>
+                        </div>
+                        <div *ngIf="log.status.hasOwnProperty('containerWaitingMessage')" class="row mb-1">
+                            <div class="col-sm-5 col-md-5 col-lg-5 font-bold next-line-text">
+                                <span class="font-size-13 advance-log-container-font">Container Waiting Message</span>
+                            </div><span class="advance-log-container-font font-bold" style="width: 0;">:</span>
+                            <div class="col-sm-6 col-md-6 col-lg-6 text-muted">
+                                <span class="font-size-13 advance-log-container-font">{{log.status.containerWaitingMessage}}</span>
+                            </div>
+                        </div>
+                        <div *ngFor="let logContent of log.status.conditions">
+                            <div class="row mb-1">
+                                <div class="col-sm-5 col-md-5 col-lg-5 font-bold next-line-text">
+                                    <span class="font-size-13 advance-log-container-font">{{logContent.type}}</span>
+                                </div><span class="advance-log-container-font font-bold" style="width: 0;">:</span>
+                                <div class="col-sm-6 col-md-6 col-lg-6 text-muted">
+                                    <span class="font-size-13 advance-log-container-font">{{logContent.status}}</span>
+                                </div>
+                            </div>
+                            <div *ngIf="logContent.hasOwnProperty('reason')" class="row mb-1">
+                                <div class="col-sm-5 col-md-5 col-lg-5 font-bold next-line-text">
+                                    <span class="font-size-13 advance-log-container-font">Reason</span>
+                                </div><span class="advance-log-container-font font-bold" style="width: 0;">:</span>
+                                <div class="col-sm-6 col-md-6 col-lg-6 text-muted">
+                                    <span class="font-size-13 advance-log-container-font">{{logContent.reason}}</span>
+                                </div>
+                            </div>
+                            <div *ngIf="logContent.hasOwnProperty('message')" class="row mb-1">
+                                <div class="col-sm-5 col-md-5 col-lg-5 font-bold next-line-text">
+                                    <span class="font-size-13 advance-log-container-font">Message</span>
+                                </div><span class="advance-log-container-font font-bold" style="width: 0;">:</span>
+                                <div class="col-sm-6 col-md-6 col-lg-6 text-muted">
+                                    <span class="font-size-13 advance-log-container-font">{{logContent.message}}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div *ngIf="log.status.hasOwnProperty('phase')" class="row mb-1">
+                            <div class="col-sm-5 col-md-5 col-lg-5 font-bold next-line-text">
+                                <span class="font-size-13 advance-log-container-font">Phase</span>
+                            </div><span class="advance-log-container-font font-bold" style="width: 0;">:</span>
+                            <div class="col-sm-6 col-md-6 col-lg-6 text-muted">
+                                <span class="font-size-13 advance-log-container-font">{{log.status.phase}}</span>
+                            </div>
+                        </div>
+                        <div *ngIf="log.status.hasOwnProperty('restarts')" class="row mb-1">
+                            <div class="col-sm-5 col-md-5 col-lg-5 font-bold next-line-text">
+                                <span class="font-size-13 advance-log-container-font">Restarts</span>
+                            </div><span class="advance-log-container-font font-bold" style="width: 0;">:</span>
+                            <div class="col-sm-6 col-md-6 col-lg-6 text-muted">
+                                <span class="font-size-13 advance-log-container-font">{{log.status.restarts}}</span>
+                            </div>
+                        </div>
+                        <div *ngIf="log.status.hasOwnProperty('age')" class="row mb-1">
+                            <div class="col-sm-5 col-md-5 col-lg-5 font-bold next-line-text">
+                                <span class="font-size-13 advance-log-container-font">Age</span>
+                            </div><span class="advance-log-container-font font-bold" style="width: 0;">:</span>
+                            <div class="col-sm-6 col-md-6 col-lg-6 text-muted">
+                                <span class="font-size-13 advance-log-container-font">{{log.status.age}}</span>
+                            </div>
+                        </div>
+                        <div *ngIf="log.status.hasOwnProperty('cpuUsed')" class="row mb-1">
+                            <div class="col-sm-5 col-md-5 col-lg-5 font-bold next-line-text">
+                                <span class="font-size-13 advance-log-container-font">CPU Used</span>
+                            </div><span class="advance-log-container-font font-bold" style="width: 0;">:</span>
+                            <div class="col-sm-6 col-md-6 col-lg-6 text-muted">
+                                <span class="font-size-13 advance-log-container-font">{{log.status.cpuUsed}}</span>
+                            </div>
+                        </div>
+                        <div *ngIf="log.status.hasOwnProperty('memoryUsed')" class="row mb-1">
+                            <div class="col-sm-5 col-md-5 col-lg-5 font-bold next-line-text">
+                                <span class="font-size-13 advance-log-container-font">Memory Used</span>
+                            </div><span class="advance-log-container-font font-bold" style="width: 0;">:</span>
+                            <div class="col-sm-6 col-md-6 col-lg-6 text-muted">
+                                <span class="font-size-13 advance-log-container-font">{{log.status.memoryUsed}}</span>
+                            </div>
+                        </div>
+                        <div *ngIf="log.status.hasOwnProperty('createdAt')" class="row mb-1">
+                            <div class="col-sm-5 col-md-5 col-lg-5 font-bold next-line-text">
+                                <span class="font-size-13 advance-log-container-font">Created At</span>
+                            </div><span class="advance-log-container-font font-bold" style="width: 0;">:</span>
+                            <div class="col-sm-6 col-md-6 col-lg-6 text-muted">
+                                <span class="font-size-13 advance-log-container-font">{{log.status.createdAt | date:'medium'}}</span>
+                            </div>
+                        </div>
+                    </mat-expansion-panel>
+                </mat-accordian>
+            </ng-container>
+        </div>
+    </div>
+
+    <div class="no-data-found" *ngIf="advanceLogs?.length === 0 && !logsLoading">
+        No Job Pods Found!
+    </div>
+</div>
+<!-- 
+<div class="h-100">
+    <div class="p-1" [style.height]="'40px'">
+        <app-search-bar [placeholder]=" 'pipelineAllData.placeHolder.search_Logs' | BDBtranslate " (onkeyup)="applyFilter($event)"></app-search-bar>
+    </div>
+    <div class="d-flex align-items-center" [style.height]="'50px'">
+        <button class="mr-1 ml-1 w-50" mat-raised-button color="primary" mattooltip1=" {{'pipelineAllData.sameNames.expand_Panels' | BDBtranslate}} "
+            *ngIf="!expandAllAdvanceLogs" (click)="toggleExpandAllAdvanceLogs(true)">
+            <mat-icon class="mr-1">expand_more</mat-icon>{{"pipelineAllData.sameNames.open_All" | BDBtranslate }}
+        </button>
+        <button class="mr-1 ml-1 w-50" mat-raised-button color="primary" mattooltip1=" {{'pipelineAllData.sameNames.collapse_Panels' | BDBtranslate}} "
+            *ngIf="expandAllAdvanceLogs" (click)="toggleExpandAllAdvanceLogs(false)">
+            <mat-icon class="mr-1">expand_less</mat-icon> {{"pipelineAllData.sameNames.close_All" | BDBtranslate }} 
+        </button>
+        <button class="mr-1 ml-1 p-0 w-50" mat-raised-button color="warn"
+            [disabled]="jobInfo?.isRunning|| !advanceLogs.length" mattooltip1=" {{'pipelineAllData.sameNames.force_Kill_orphan_processes' | BDBtranslate}} "
+            (click)="killOrphanPods()">
+            <mat-icon class="mr-1">delete</mat-icon>{{"pipelineAllData.sameNames.kill_orphan_processes" | BDBtranslate }} 
+        </button>
+    </div>
+    <app-custom-loader [row]="4" [hideTitle]="true" *ngIf="logsLoading"></app-custom-loader>
+    <div [style.height]="'calc(100% - 90px)'" *ngIf="advanceLogs && advanceLogs?.length > 0 && !logsLoading">
+        <div class="w-100 h-100 d-flex flex-column p-1 overflow-auto">
+            <ng-container *ngFor="let log of advanceLogs">
+                <mat-accordian class="p-1"
+                    *ngIf="searchAdvanceLogs !== '' ? filteredAdvanceLogs(log, searchAdvanceLogs) : true">
+                    <mat-expansion-panel [expanded]="expandAllAdvanceLogs"
+                        [style.border-left]="(log.status.restarts && log.status.restarts > 0) ? '3px solid #dc3545' : '3px solid transparent'">
+                        <mat-expansion-panel-header class="pl-3 pr-3">
+                            <mat-panel-title class="flex-column align-items-start overflow-text">
+                                <div class="font-size-14 w-100 overflow-text" [ngClass]="{
+                                    'text-success':((log.status.phase === 'Succeeded' || log.status.phase === 'Running') && !log.status.conditionError),
+                                    'text-danger':(log.status.phase === 'Pending' || log.status.conditionError),
+                                    'error':log.logType === 'error'}">{{log.componentName}}</div>
+                                <div class="font-size-10">{{log.status.createdAt | date:'medium'}}</div>
+                            </mat-panel-title>
+                        </mat-expansion-panel-header>
+                        <div *ngIf="log.status.hasOwnProperty('containerWaitingReason')" class="row mb-1">
+                            <div class="col-sm-5 col-md-5 col-lg-5 font-bold next-line-text">
+                                <span class="font-size-13 advance-log-container-font">Container Waiting Reason</span>
+                            </div><span class="advance-log-container-font font-bold">:</span>
+                            <div class="col-sm-6 col-md-6 col-lg-6 text-muted">
+                                <span class="font-size-13 advance-log-container-font">{{log.status.containerWaitingReason}}</span>
+                            </div>
+                        </div>
+                        <div *ngIf="log.status.hasOwnProperty('containerWaitingMessage')" class="row mb-1">
+                            <div class="col-sm-5 col-md-5 col-lg-5 font-bold next-line-text">
+                                <span class="font-size-13 advance-log-container-font">Container Waiting Message</span>
+                            </div><span class="advance-log-container-font font-bold">:</span>
+                            <div class="col-sm-6 col-md-6 col-lg-6 text-muted">
+                                <span class="font-size-13 advance-log-container-font">{{log.status.containerWaitingMessage}}</span>
+                            </div>
+                        </div>
+                        <div *ngFor="let logContent of log.status.conditions">
+                            <div class="row mb-1">
+                                <div class="col-sm-5 col-md-5 col-lg-5 font-bold next-line-text">
+                                    <span class="font-size-13 advance-log-container-font">{{logContent.type}}</span>
+                                </div><span class="advance-log-container-font font-bold">:</span>
+                                <div class="col-sm-6 col-md-6 col-lg-6 text-muted">
+                                    <span class="font-size-13 advance-log-container-font">{{logContent.status}}</span>
+                                </div>
+                            </div>
+                            <div *ngIf="logContent.hasOwnProperty('reason')" class="row mb-1">
+                                <div class="col-sm-5 col-md-5 col-lg-5 font-bold next-line-text">
+                                    <span class="font-size-13 advance-log-container-font">Reason</span>
+                                </div><span class="advance-log-container-font font-bold">:</span>
+                                <div class="col-sm-6 col-md-6 col-lg-6 text-muted">
+                                    <span class="font-size-13 advance-log-container-font">{{logContent.reason}}</span>
+                                </div>
+                            </div>
+                            <div *ngIf="logContent.hasOwnProperty('message')" class="row mb-1">
+                                <div class="col-sm-5 col-md-5 col-lg-5 font-bold next-line-text">
+                                    <span class="font-size-13 advance-log-container-font">Message</span>
+                                </div><span class="advance-log-container-font font-bold">:</span>
+                                <div class="col-sm-6 col-md-6 col-lg-6 text-muted">
+                                    <span class="font-size-13 advance-log-container-font">{{logContent.message}}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div *ngIf="log.status.hasOwnProperty('phase')" class="row mb-1">
+                            <div class="col-sm-5 col-md-5 col-lg-5 font-bold next-line-text">
+                                <span class="font-size-13 advance-log-container-font">Phase</span>
+                            </div><span class="advance-log-container-font font-bold">:</span>
+                            <div class="col-sm-6 col-md-6 col-lg-6 text-muted">
+                                <span class="font-size-13 advance-log-container-font">{{log.status.phase}}</span>
+                            </div>
+                        </div>
+                        <div *ngIf="log.status.hasOwnProperty('restarts')" class="row mb-1">
+                            <div class="col-sm-5 col-md-5 col-lg-5 font-bold next-line-text">
+                                <span class="font-size-13 advance-log-container-font">Restarts</span>
+                            </div><span class="advance-log-container-font font-bold">:</span>
+                            <div class="col-sm-6 col-md-6 col-lg-6 text-muted">
+                                <span class="font-size-13 advance-log-container-font">{{log.status.restarts}}</span>
+                            </div>
+                        </div>
+                        <div *ngIf="log.status.hasOwnProperty('age')" class="row mb-1">
+                            <div class="col-sm-5 col-md-5 col-lg-5 font-bold next-line-text">
+                                <span class="font-size-13 advance-log-container-font">Age</span>
+                            </div><span class="advance-log-container-font font-bold">:</span>
+                            <div class="col-sm-6 col-md-6 col-lg-6 text-muted">
+                                <span class="font-size-13 advance-log-container-font">{{log.status.age}}</span>
+                            </div>
+                        </div>
+                        <div *ngIf="log.status.hasOwnProperty('cpuUsed')" class="row mb-1">
+                            <div class="col-sm-5 col-md-5 col-lg-5 font-bold next-line-text">
+                                <span class="font-size-13 advance-log-container-font">CPU Used</span>
+                            </div><span class="advance-log-container-font font-bold">:</span>
+                            <div class="col-sm-6 col-md-6 col-lg-6 text-muted">
+                                <span class="font-size-13 advance-log-container-font">{{log.status.cpuUsed}}</span>
+                            </div>
+                        </div>
+                        <div *ngIf="log.status.hasOwnProperty('memoryUsed')" class="row mb-1">
+                            <div class="col-sm-5 col-md-5 col-lg-5 font-bold next-line-text">
+                                <span class="font-size-13 advance-log-container-font">Memory Used</span>
+                            </div><span class="advance-log-container-font font-bold">:</span>
+                            <div class="col-sm-6 col-md-6 col-lg-6 text-muted">
+                                <span class="font-size-13 advance-log-container-font">{{log.status.memoryUsed}}</span>
+                            </div>
+                        </div>
+                        <div *ngIf="log.status.hasOwnProperty('createdAt')" class="row mb-1">
+                            <div class="col-sm-5 col-md-5 col-lg-5 font-bold next-line-text">
+                                <span class="font-size-13 advance-log-container-font">Created At</span>
+                            </div><span class="advance-log-container-font font-bold">:</span>
+                            <div class="col-sm-6 col-md-6 col-lg-6 text-muted">
+                                <span class="font-size-13 advance-log-container-font">{{log.status.createdAt | date:'medium'}}</span>
+                            </div>
+                        </div>
+                    </mat-expansion-panel>
+                </mat-accordian>
+            </ng-container>
+        </div>
+    </div>
+
+    <div class="no-data-found" *ngIf="advanceLogs?.length === 0 && !logsLoading">
+         {{"pipelineAllData.sameNames.no_Logs_Found" | BDBtranslate }}
+    </div>
+</div>
+-->

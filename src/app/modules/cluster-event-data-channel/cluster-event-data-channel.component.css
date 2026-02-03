@@ -1,0 +1,16 @@
+.topic-option ::ng-deep label {
+    margin: 0 !important;
+}
+.h-96{
+    height: 95% !important;
+    padding-top: 6px;
+}
+.cluster-font-bold{
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--biz-secondary-color) !important;
+}
+.cluster-font-normal{
+    font-size: 14px;
+    color: var(--biz-secondary-color) !important;
+}

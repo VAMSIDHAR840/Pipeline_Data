@@ -1,0 +1,124 @@
+<mat-toolbar class="setting-toolbar">
+    <span class="dp-header-title bizvizColor"> {{"pipelineAllData.DbsyncComponent.data_Sync" | BDBtranslate }}
+    </span>
+    <span class="dp-header-spacer"></span>
+    <button (click)="createSettingNew()" [disabled]="!!dataSyncDetail" class="height-width-25 ml-2"
+        [class]="!!dataSyncDetail ? 'disabled': 'backgroundbtn'" mat-icon-button
+        mattooltip1=" {{'pipelineAllData.toolTip.create_Data_Sync_Connection' | BDBtranslate }} " mat-raised-button>
+        <mat-icon class="material-icons font-size-18" aria-label="create seting">add</mat-icon>
+    </button>
+</mat-toolbar>
+
+<div class="d-flex" *ngIf="loader">
+    <div class="width-60  p-3">
+        <app-custom-loader [type]="'card'" [hideTitle]="true"></app-custom-loader>
+    </div>
+    <div class="width-40">
+        <app-custom-loader [row]="4"></app-custom-loader>
+    </div>
+</div>
+
+<mat-sidenav-container *ngIf="!loader" class="dbsync-h" autosize [hasBackdrop]="false">
+    <mat-sidenav mode="over" #formNav [style.width]="'60%'" position="end">
+        <app-create-edit-dbsync (settingsAction)="settingsActionControl($event)"></app-create-edit-dbsync>
+    </mat-sidenav>
+    <mat-sidenav-content class="p-3 h-100">
+        <div *ngIf="dataSyncDetail" class="d-flex h-100" [style.column-gap]="'1rem'">
+            <div class="width-60 p-3 mat-elevation-z2 d-flex flex-column">
+                <div class="text-right">
+                    <mat-slide-toggle class="bizvizColor" color="primary" (change)="toggleConnection(dataSyncDetail)"
+                        [checked]="dataSyncDetail?.isChecked"
+                        [mattooltip1]="'pipelineAllData.toolTip.' + (dataSyncDetail?.isChecked ? 'disconnect' : 'connect') | BDBtranslate" >
+                    </mat-slide-toggle>
+                </div>
+                <div class="d-flex justify-content-center">
+                    <img [src]="(imgPath + dataSyncDetail?.driver.trim() + '.svg') || ''" height="120" width="120">
+                </div>
+                <div class="w-100 pl-2 pr-2 h-100 overflow-auto">
+                    <div class="m-auto row font-size-14">
+                        <div class="col-4 p-2 mb-2">
+                            <div class="font-weight-bold mt-2 mb-2">{{"pipelineAllData.DbsyncComponent.connection_Name" | BDBtranslate }}  </div>
+                            <div class="text-secondary d-flex align-items-center">
+                                {{dataSyncDetail?.connectionName ||
+                                '--'}}
+                                <p class="status-icon phase ml-2"
+                                    [class]="dataSyncDetail?.isActive === true? 'led-green' : 'led-red'">
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-4 p-2 mb-2">
+                            <div class="font-weight-bold mt-2 mb-2 mr-2">{{"pipelineAllData.placeHolder.driver" | BDBtranslate }}  </div>
+                            <div class="text-secondary">{{dataSyncDetail?.driver || '--'}}</div>
+                        </div>
+                        <div class="col-4 p-2 mb-2">
+                            <div class="font-weight-bold mt-2 mb-2 mr-2">{{"pipelineAllData.DbsyncComponent.connection_Type" | BDBtranslate }}  </div>
+                            <div class="text-secondary">{{dataSyncDetail?.connectionType || '--'}}
+                            </div>
+                        </div>
+                        <div class="col-4 p-2 mb-2">
+                            <div class="font-weight-bold mt-2 mb-2 mr-2">{{"pipelineAllData.placeHolder.host" | BDBtranslate }}   </div>
+                            <div class="text-secondary">{{selectedRow.host ||'-'}}</div>
+                        </div>
+                        <div class="col-4 p-2 mb-2">
+                            <div class="font-weight-bold mt-2 mb-2 mr-2">{{"pipelineAllData.placeHolder.port" | BDBtranslate }}   </div>
+                            <div class="text-secondary">{{selectedRow.port ||'-'}}</div>
+                        </div>
+                        <div class="col-4 p-2 mb-2">
+                            <div class="font-weight-bold mt-2 mb-2 mr-2">{{"pipelineAllData.placeHolder.username" | BDBtranslate }}   </div>
+                            <div class="text-secondary">{{selectedRow.userName ||'-'}}</div>
+                        </div>
+                        <div class="col-4 p-2 mb-2">
+                            <div class="font-weight-bold mt-2 mb-2 mr-2">{{"pipelineAllData.placeHolder.database_Name" | BDBtranslate }}   </div>
+                            <div class="text-secondary">{{selectedRow.databaseName ||'-'}}</div>
+                        </div>
+                        <div class="col-4 p-2 mb-2" *ngIf="selectedRow.driver !== 'snowflake'">
+                            <div class="font-weight-bold mt-2 mb-2 mr-2">{{"pipelineAllData.placeHolder.additional_Params" | BDBtranslate }}   </div>
+                            <div class="text-secondary">{{selectedRow.additionalParams ||'-'}}</div>
+                        </div>
+                        <div class="col-4 p-2 mb-2" *ngIf="selectedRow.driver === 'snowflake'">
+                            <div class="font-weight-bold mt-2 mb-2 mr-2">{{"pipelineAllData.DbsyncComponent.snow_flakeware_House" | BDBtranslate }}   </div>
+                            <div class="text-secondary">{{selectedRow.warehouse ||'-'}}</div>
+                        </div>
+                        <div class="col-4 p-2 mb-2" *ngIf="selectedRow.driver === 'snowflake'">
+                            <div class="font-weight-bold mt-2 mb-2 mr-2">{{"pipelineAllData.DbsyncComponent.snow_Flake_Schema" | BDBtranslate }}   </div>
+                            <div class="text-secondary">{{selectedRow.schema ||'-'}}</div>
+                        </div>
+                        <div class="col-4 p-2 mb-2" *ngIf="selectedRow.driver === 'snowflake'">
+                            <div class="font-weight-bold mt-2 mb-2 mr-2">{{"pipelineAllData.DbsyncComponent.snow_Flake_Role" | BDBtranslate }}   </div>
+                            <div class="text-secondary">{{selectedRow.snowflakeRole ||'-'}}</div>
+                        </div>
+                        <div class="col-4 p-2 mb-2">
+                            <div class="font-weight-bold mt-2 mb-2 mr-2">{{"pipelineAllData.DbsyncComponent.enabel_SSL" | BDBtranslate }}   </div>
+                            <div class="text-secondary">{{selectedRow.enableSSL ||'-'}}</div>
+                        </div>
+                        <div class="col-4 p-2 mb-2" *ngIf="selectedRow.enableSSL">
+                            <div class="font-weight-bold mt-2 mb-2 mr-2">{{"pipelineAllData.DbsyncComponent.certificate_folder" | BDBtranslate }}   </div>
+                            <div class="text-secondary">{{selectedRow.certificateFolder ||'-'}}</div>
+                        </div>
+                    </div>
+                </div>
+                <mat-divider></mat-divider>
+                <div class="text-right">
+                    <button mat-icon-button mattooltip1=" {{'pipelineAllData.toolTip.edit_Setting' | BDBtranslate }} " onclick="this.blur()"
+                        (click)="editSetting(dataSyncDetail)">
+                        <mat-icon class="bizvizColor" aria-label="edit">edit</mat-icon>
+                    </button>
+                    <button mat-icon-button mattooltip1=" {{'pipelineAllData.toolTip.delete_Setting' | BDBtranslate }} " onclick="this.blur()"
+                        (click)="deleteSetting(dataSyncDetail?.connectionId)" [disabled]="dataSyncDetail?.isChecked">
+                        <mat-icon [class]="dataSyncDetail?.isChecked ? 'disabled' : 'bizvizColor'" aria-label="delete">
+                            delete</mat-icon>
+                    </button>
+                </div>
+            </div>
+            <div class="width-40 mat-elevation-z2">
+                <mat-toolbar class="bizvizColor" [style.height]="'48px'">{{"pipelineAllData.DbsyncComponent.pipeline_Using_Data_Sync" | BDBtranslate }}  </mat-toolbar>
+                <app-common-list-table class="dbsync-h overflow-auto d-flex flex-column justify-content-between"
+                    [data]="tableData" [columns]="tableColumns" [hidePaginator]="true" (action)="actionControl($event)">
+                </app-common-list-table>
+            </div>
+        </div>
+        <div *ngIf="!dataSyncDetail" class="h5 dp-no-content no-data">
+              {{"pipelineAllData.sameNames.no_Data_Sync_Connection_Found" | BDBtranslate }}
+        </div>
+    </mat-sidenav-content>
+</mat-sidenav-container>

@@ -1,0 +1,43 @@
+<section>
+  <div class="position-sticky fixed-top bg-white text-right">
+    <button mat-icon-button (click)="closePopup()">
+      <mat-icon mattooltip1="{{'pipelineAllData.sameNames.close' | BDBtranslate }}" class="font-weight-bold text-dark">close</mat-icon>
+    </button>
+  </div>
+  <div>
+    <h5 class="text-center font-weight-bold">{{ "pipelineAllData.CreatePopupComponent.name" | BDBtranslate}}</h5>
+  </div>
+  <div class="options p-3">
+    <div class="option-container p-4 rounded mb-3">
+      <div class="d-flex justify-content-center align-items-center">
+        <div class="mx-2">
+          <img src="assets/images/create-popup/job.svg" class="rounded" height="27" width="27" alt="Job" />
+        </div>
+        <h3 class="font-size-18 font-weight-bold bizvizColor"> {{ "pipelineAllData.CreatePopupComponent.create_job" | BDBtranslate}} </h3>
+      </div>
+      <p class="mt-2 rounded p-3 mb-2 bg-light text-dark font-weight-bold font-size-14">
+        {{ "pipelineAllData.CreatePopupComponent.job1" | BDBtranslate}} <span class="bizvizColor">{{ "pipelineAllData.CreatePopupComponent.job2" | BDBtranslate}}</span> {{ "pipelineAllData.sameNames.and" | BDBtranslate}} <span
+          class="bizvizColor">{{ "pipelineAllData.CreatePopupComponent.job3" | BDBtranslate}}</span> {{ "pipelineAllData.CreatePopupComponent.job4" | BDBtranslate}} <span class="bizvizColor">{{ "pipelineAllData.CreatePopupComponent.job5" | BDBtranslate}}</span> {{ "pipelineAllData.CreatePopupComponent.job6" | BDBtranslate}}
+      </p>
+      <div class="text-center d-flex align-items-center justify-content-center">
+        <lib-button [classNames]="classPrimary" (click)="selectNav('job')" >{{ "pipelineAllData.sameNames.create" | BDBtranslate}} </lib-button>
+      </div>
+    </div>
+    <div class="option-container p-4 rounded mb-3">
+      <div class="d-flex justify-content-center align-items-center">
+        <div class="mx-2">
+          <img src="assets/images/create-popup/pipeline.svg" class="rounded" height="27" width="27" alt="Pipeline" />
+        </div>
+        <h3 class="font-size-18 font-weight-bold bizvizColor">{{ "pipelineAllData.sameNames.pipeline" | BDBtranslate}} </h3>
+      </div>
+      <p class="mt-2 rounded p-3 mb-2 bg-light text-dark font-size-14 font-weight-bold">
+        {{ "pipelineAllData.CreatePopupComponent.pipeline1" | BDBtranslate}} <span class="bizvizColor">{{ "pipelineAllData.CreatePopupComponent.pipeline2" | BDBtranslate}}</span> and
+        <span class="bizvizColor">{{ "pipelineAllData.CreatePopupComponent.pipeline3" | BDBtranslate}}</span> {{ "pipelineAllData.CreatePopupComponent.pipeline4" | BDBtranslate}} <span class="bizvizColor">{{ "pipelineAllData.CreatePopupComponent.pipeline5" | BDBtranslate}}</span> {{ "pipelineAllData.CreatePopupComponent.pipeline6" | BDBtranslate}} <span class="bizvizColor">
+          {{ "pipelineAllData.CreatePopupComponent.pipeline7" | BDBtranslate}} </span> {{ "pipelineAllData.CreatePopupComponent.pipeline8" | BDBtranslate}}
+      </p>
+      <div class="text-center d-flex align-items-center justify-content-center">
+        <lib-button [classNames]="classPrimary"  (click)="selectNav('pipeline')" >{{ "pipelineAllData.sameNames.create" | BDBtranslate}}</lib-button>
+      </div>
+    </div>
+  </div>
+</section>

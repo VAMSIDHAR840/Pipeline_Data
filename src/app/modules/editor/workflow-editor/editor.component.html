@@ -1,0 +1,712 @@
+<div class="position-relative h-100">
+  <div
+    class="box-top box-top-align"
+    [style.width]="boxWidth18 + 'rem'"
+    *ngIf="!loaderSpinner && pipelineInfo"
+  >
+    <lib-container class="editor-container h-100 w-100">
+      <div
+        class="d-flex align-items-center justify-content-between px-2 h-100 col-g3"
+      >
+        <lib-custom-icon name="data_pipeline"></lib-custom-icon>
+        <div class="d-flex align-items-center">
+          <span
+            *ngIf="
+              pipelineInfo &&
+              (pipelineInfo?.isRunning == true ||
+                pipelineInfo?.isRunning == false)
+            "
+            class="{{ isPipelineRunning ? 'ya-green-bulb' : 'ya-red-bulb' }}"
+          ></span>
+          <span class="w-100 overflow-hidden">
+            <span *ngIf="pipelineName.length > 22" [mattooltip1]="pipelineName"
+              >{{ pipelineName | slice : 0 : 22 }}...
+            </span>
+            <span *ngIf="22 >= pipelineName.length">{{ pipelineName }}</span>
+          </span>
+        </div>
+        <lib-button
+          *ngIf="!pipelineInfo?.isRunning"
+          icon="edit"
+          buttonType="icon"
+          mattooltip1=" {{ 'pipelineAllData.sameNames.edit' | BDBtranslate }} "
+          (onClick)="updatePipelineName('Edit')"
+        ></lib-button>
+        <lib-button
+          *ngIf="pipelineInfo?.isRunning"
+          icon="eye"
+          buttonType="icon"
+          mattooltip1=" {{ 'pipelineAllData.sameNames.view' | BDBtranslate }} "
+          (onClick)="updatePipelineName('View')"
+        ></lib-button>
+        <!-- <button (click)="updatePipelineName(pipelineInfo?.isRunning ? 'View':'Edit')" mat-icon-button
+        class="editor-btns editor-btn-blue">
+        <mat-icon *ngIf="!pipelineInfo?.isRunning" mattooltip1=" {{'pipelineAllData.sameNames.edit' | BDBtranslate }} ">
+          edit </mat-icon>
+        <mat-icon *ngIf="pipelineInfo?.isRunning" mattooltip1=" {{'pipelineAllData.sameNames.view' | BDBtranslate }} ">
+          visibility </mat-icon>
+      </button> -->
+      </div>
+    </lib-container>
+  </div>
+  <!-- [@drawerAnimation]="buttonsToggle" -->
+  <div
+    class="box-top box-top-align box-top-2"
+    [ngStyle]="{ right: navigatorLan === 'ar' ? '19rem' : '1rem' }"
+  >
+    <lib-container class="editor-container h-100 w-100">
+      <div class="d-flex align-items-center col-g1">
+        <ng-container *ngIf="!loaderSpinner && pipelineInfo">
+          <!-- <lib-button *ngIf="buttonsToggle === 'open'" [icon]="'arrow_forward'" buttonType="icon"
+            mattooltip1=" {{'pipelineAllData.sameNames.hide_options' | BDBtranslate }} "
+            (onClick)="toggleOptions()"></lib-button>
+          <lib-button *ngIf="buttonsToggle !== 'open'" [icon]="'arrow_left'" buttonType="icon"
+            mattooltip1=" {{'pipelineAllData.sameNames.show_options' | BDBtranslate }} "
+            (onClick)="toggleOptions()"></lib-button> -->
+
+          <!-- <ng-container *ngIf="optionTogglerActive"> -->
+          <lib-button
+            icon="pipeline_zoomin"
+            buttonType="icon"
+            mattooltip1=" {{
+              'pipelineAllData.sameNames.zoom_In' | BDBtranslate
+            }} "
+            (onClick)="zoomIn($event)"
+          ></lib-button>
+
+          <!-- <button mat-icon-button class="editor-btns editor-btn-blue" (click)="zoomIn($event)">
+              <mat-icon mattooltip1=" {{'pipelineAllData.sameNames.zoom_In' | BDBtranslate }} ">zoom_in</mat-icon>
+            </button> -->
+          <span class="font-size-14">{{
+            possibleZooms[currentZoom] * 100 + "%"
+          }}</span>
+
+          <lib-button
+            icon="pipeline_zoomOut"
+            buttonType="icon"
+            mattooltip1=" {{
+              'pipelineAllData.sameNames.zoom_Out' | BDBtranslate
+            }} "
+            (onClick)="zoomOut($event)"
+          ></lib-button>
+          <!-- <button mat-icon-button class="editor-btns editor-btn-blue" (click)="zoomOut($event)">
+              <mat-icon mattooltip1=" {{'pipelineAllData.sameNames.zoom_Out' | BDBtranslate }} ">zoom_out</mat-icon>
+            </button> -->
+
+          <lib-button
+            *ngIf="!fullScreenFlag"
+            icon="maximize"
+            buttonType="icon"
+            mattooltip1=" {{
+              'pipelineAllData.sameNames.full_Screen' | BDBtranslate
+            }} "
+            (onClick)="viewFullScreen($event)"
+          ></lib-button>
+
+          <lib-button
+            *ngIf="fullScreenFlag"
+            icon="minimize"
+            buttonType="icon"
+            mattooltip1=" {{
+              'pipelineAllData.sameNames.restore' | BDBtranslate
+            }} "
+            (onClick)="exitFullScreen($event)"
+          ></lib-button>
+
+          <!-- <button mat-icon-button class="editor-btns editor-btn-blue"
+              (click)="!fullScreenFlag ? viewFullScreen() : exitFullScreen()">
+              <mat-icon *ngIf="!fullScreenFlag"
+                mattooltip1=" {{'pipelineAllData.sameNames.full_Screen' | BDBtranslate }}  "
+                aria-label="View full screen">fullscreen</mat-icon>
+              <mat-icon *ngIf="fullScreenFlag" mattooltip1=" {{'pipelineAllData.sameNames.restore' | BDBtranslate }} "
+                aria-label="View full screen">fullscreen_exit</mat-icon>
+            </button> -->
+
+          <lib-button
+            icon="pipeline_alignments"
+            buttonType="icon"
+            mattooltip1=" {{
+              'pipelineAllData.sameNames.format_Flowchart' | BDBtranslate
+            }} "
+            (onClick)="formatFlowchart()"
+          ></lib-button>
+          <!-- <button mat-icon-button class="editor-btns editor-btn-blue" (click)="formatFlowchart()">
+              <mat-icon
+                mattooltip1=" {{'pipelineAllData.sameNames.format_Flowchart' | BDBtranslate }}  ">format_align_center</mat-icon>
+            </button> -->
+
+          <lib-button
+            icon="pipeline_failure_alert"
+            buttonType="icon"
+            mattooltip1=" {{
+              'pipelineAllData.toolTip.pipeline_Failure_Alert_History'
+                | BDBtranslate
+            }} "
+            (onClick)="pipelineComponentHistory()"
+          ></lib-button>
+          <!-- <button mat-icon-button class="editor-btns editor-btn-blue" (click)="pipelineComponentHistory()">
+              <mat-icon
+                mattooltip1=" {{'pipelineAllData.toolTip.pipeline_Failure_Alert_History' | BDBtranslate }}  ">history</mat-icon>
+            </button> -->
+
+          <lib-button
+            icon="pipeline_overview"
+            buttonType="icon"
+            mattooltip1=" {{
+              'pipelineAllData.toolTip.pipeline_Overview' | BDBtranslate
+            }} "
+            (onClick)="showPipelineOverview()"
+          ></lib-button>
+          <!-- <button mat-icon-button class="editor-btns editor-btn-blue" (click)="showPipelineOverview()">
+              <mat-icon *ngIf="!overviewLoader"
+                mattooltip1=" {{ 'pipelineAllData.toolTip.pipeline_Overview' | BDBtranslate }} ">layers</mat-icon>
+              <mat-spinner class="ml-2" *ngIf="overviewLoader" [diameter]="20"></mat-spinner>
+            </button> -->
+
+          <lib-button
+            icon="pipeine_setting"
+            buttonType="icon"
+            mattooltip1=" {{
+              'pipelineAllData.toolTip.pipeline_Component_Configuration'
+                | BDBtranslate
+            }} "
+            (onClick)="openConfiguration()"
+          ></lib-button>
+          <!-- <button mat-icon-button class="editor-btns editor-btn-img" (click)="openConfiguration()">
+              <img mattooltip1=" {{'pipelineAllData.toolTip.pipeline_Component_Configuration' | BDBtranslate }} "
+                src="assets/images/component-icons/spc.svg" alt="SPC Icon">
+            </button> -->
+
+          <lib-button
+            [disabled]="pipelineInfo.isShared || pipelineInfo.isRunning"
+            iconColor="danger"
+            icon="pipeline_trash"
+            buttonType="icon"
+            mattooltip1=" {{
+              'pipelineAllData.toolTip.delete_pipeline' | BDBtranslate
+            }} "
+            (onClick)="deletePipeline()"
+          ></lib-button>
+          <!-- <button [disabled]="pipelineInfo.isShared || pipelineInfo.isRunning" mat-icon-button
+              class="editor-btns editor-btn-red" (click)="deletePipeline()">
+              <mat-icon mattooltip1=" {{'pipelineAllData.toolTip.delete_pipeline' | BDBtranslate }} ">delete</mat-icon>
+            </button> -->
+          <!-- </ng-container> -->
+          <lib-button
+            icon="pipeline_object"
+            buttonType="icon"
+            mattooltip1=" {{
+              'pipelineAllData.toolTip.search_Component_In_Pipelines'
+                | BDBtranslate
+            }} "
+            (onClick)="toggleFinder()"
+          ></lib-button>
+          <!-- <button mat-icon-button class="editor-btns editor-btn-blue" [class.editor_btn_selected]="finderPanel"
+            (click)="toggleFinder()">
+            <mat-icon mattooltip1=" {{ 'pipelineAllData.toolTip.search_Component_In_Pipelines' | BDBtranslate }}  ">
+              find_in_page </mat-icon>
+          </button> -->
+
+          <lib-button
+            [disabled]="pipelineInfo.isRunning"
+            icon="pipeline_pull"
+            buttonType="icon"
+            mattooltip1=" {{
+              'pipelineAllData.toolTip.push_Pull_Pipeline' | BDBtranslate
+            }} "
+            (onClick)="pushPullPipeline()"
+          ></lib-button>
+          <!-- <button mat-icon-button class="editor-btns editor-btn-img" (click)="pushPullPipeline()"
+            [disabled]="pipelineInfo.isRunning">
+            <img mattooltip1=" {{'pipelineAllData.toolTip.push_Pull_Pipeline' | BDBtranslate }}  "
+              src="assets/images/pullPush.svg" alt="Pull & Push">
+          </button> -->
+
+          <lib-button
+            icon="pipeline_test"
+            buttonType="icon"
+            mattooltip1=" {{
+              'pipelineAllData.sameNames.pipeline_Testing' | BDBtranslate
+            }} "
+            (onClick)="gotoTestingPage()"
+          ></lib-button>
+          <!-- <button mat-icon-button class="editor-btns editor-btn-img" (click)="gotoTestingPage()"
+            [disabled]="!activatePipelineIcon">
+            <img mattooltip1=" {{'pipelineAllData.sameNames.pipeline_Testing' | BDBtranslate }} "
+              src="assets/images/test_framework.svg" height="30">
+          </button> -->
+
+          <lib-button
+            [disabled]="pipelineInfo.isRunning || !newVersions.length"
+            icon="pipeline_download"
+            buttonType="icon"
+            [matMenuTriggerFor]="menu"
+            #menuTrigger="matMenuTrigger"
+            (mouseenter)="mouseEnter()"
+            (mouseleave)="mouseLeave()"
+            [class.notification-message]="newVersions.length"
+            style="transform: rotate(180deg)"
+            (onClick)="updateAllTags()"
+          ></lib-button>
+          <!-- <button mat-icon-button class="editor-btns editor-btn-blue"
+            [disabled]="pipelineInfo.isRunning || !newVersions.length" [matMenuTriggerFor]="menu"
+            #menuTrigger="matMenuTrigger" (mouseenter)="mouseEnter()" (mouseleave)="mouseLeave()"
+            (click)="updateAllTags()">
+            <mat-icon [class.notification]="newVersions.length"
+              style="transform: rotate(180deg);">system_update</mat-icon>
+          </button> -->
+          <mat-menu #menu="matMenu" [hasBackdrop]="false" xPosition="before">
+            <div
+              class="font-size-12 mx-2 text-center"
+              (mouseenter)="mouseEnterMenu()"
+              (mouseleave)="mouseLeave()"
+            >
+              <div
+                *ngIf="!newVersions.length; else noVersionUpdate"
+                class="alert alert-success p-1 mb-0"
+                role="alert"
+              >
+                {{
+                  "pipelineAllData.EditorComponent.components_are_up_to_date_no_updates_available"
+                    | BDBtranslate
+                }}
+              </div>
+              <ng-template #noVersionUpdate>
+                <div class="alert alert-warning p-1 mb-1" role="alert">
+                  {{
+                    "pipelineAllData.EditorComponent.component_new_version_available_to_update"
+                      | BDBtranslate
+                  }}
+                </div>
+                <div class="overflow-auto" style="max-height: 18rem">
+                  <table class="text-secondary">
+                    <tr>
+                      <th class="text-left">
+                        {{
+                          "pipelineAllData.EditorComponent.component"
+                            | BDBtranslate
+                        }}
+                      </th>
+                      <th class="px-1">
+                        {{
+                          "pipelineAllData.JobEditorComponent.current_Version"
+                            | BDBtranslate
+                        }}
+                      </th>
+                      <th>
+                        {{
+                          "pipelineAllData.JobEditorComponent.latest_Version"
+                            | BDBtranslate
+                        }}
+                      </th>
+                    </tr>
+                    <tr *ngFor="let item of newVersions">
+                      <td class="text-left">{{ item.displayName }}</td>
+                      <td class="px-1">{{ item.currentVersion }}</td>
+                      <td>{{ item.latestVersion }}</td>
+                    </tr>
+                  </table>
+                </div>
+              </ng-template>
+            </div>
+          </mat-menu>
+
+          <lib-button
+            icon="pipeline_alert"
+            buttonType="icon"
+            mattooltip1=" {{
+              'pipelineAllData.sameNames.failure_Analysis' | BDBtranslate
+            }} "
+            (onClick)="gotoFailurePage()"
+          ></lib-button>
+          <!-- <button mat-icon-button class="editor-btns editor-btn-img" (click)="gotoFailurePage()">
+            <img mattooltip1=" {{'pipelineAllData.sameNames.failure_Analysis' | BDBtranslate }}  "
+              src="assets/images/failure.svg" height="30">
+          </button> -->
+
+          <lib-button
+            icon="pipeline_moniter"
+            buttonType="icon"
+            mattooltip1=" {{
+              'pipelineAllData.sameNames.pipeline_Monitoring' | BDBtranslate
+            }} "
+            (onClick)="gotoMonitoring()"
+          ></lib-button>
+          <!-- <button mat-icon-button class="editor-btns editor-btn-blue" (click)="gotoMonitoring()">
+            <mat-icon
+              mattooltip1=" {{'pipelineAllData.sameNames.pipeline_Monitoring' | BDBtranslate }}  ">assessment</mat-icon>
+          </button> -->
+
+          <lib-button
+            icon="pipeline_message"
+            buttonType="icon"
+            mattooltip1=" {{
+              'pipelineAllData.toolTip.log_Panel' | BDBtranslate
+            }} "
+            (onClick)="toggleLog()"
+          ></lib-button>
+          <!-- <button mat-icon-button class="editor-btns editor-btn-blue" [class.editor_btn_selected]="openLogsPanel"
+            (click)="toggleLog()">
+            <mat-icon mattooltip1=" {{'pipelineAllData.toolTip.log_Panel' | BDBtranslate }}  ">speaker_notes</mat-icon>
+          </button> -->
+
+          <!-- <lib-button icon="events" buttonType="icon"
+            mattooltip1=" {{'pipelineAllData.toolTip.event_Panel' | BDBtranslate }} "
+            (onClick)="toggleEvent()"></lib-button> -->
+          <!-- <button mat-icon-button class="editor-btns editor-btn-blue" [class.editor_btn_selected]="openEventPanel"
+            (click)="toggleEvent()">
+            <mat-icon mattooltip1=" {{'pipelineAllData.toolTip.event_Panel' | BDBtranslate }}  ">flash_on</mat-icon>
+          </button> -->
+
+          <lib-button
+            *ngIf="!activateLoader && pipelineInfo?.isRunning"
+            [disabled]="updateLoader || activateLoader || updateActivateLoader"
+            icon="pipeline_pause"
+            buttonType="icon"
+            iconColor="danger"
+            mattooltip1=" {{
+              'pipelineAllData.sameNames.deactivate_Pipeline' | BDBtranslate
+            }} "
+            (onClick)="activateOrDeactivatePipeline()"
+          ></lib-button>
+          <lib-button
+            *ngIf="!activateLoader && !pipelineInfo?.isRunning"
+            [disabled]="updateLoader || activateLoader || updateActivateLoader"
+            icon="pipeline_play"
+            buttonType="icon"
+            iconColor="success"
+            mattooltip1=" {{
+              'pipelineAllData.sameNames.activate_Pipeline' | BDBtranslate
+            }} "
+            (onClick)="activateOrDeactivatePipeline()"
+          ></lib-button>
+          <mat-spinner
+            class="ml-2"
+            *ngIf="activateLoader"
+            [diameter]="20"
+          ></mat-spinner>
+
+          <!-- <button [class]="pipelineInfo?.isRunning ? 'editor-btn-red' : 'editor-btn-green'"
+            [disabled]="updateLoader || activateLoader || updateActivateLoader" mat-icon-button class="editor-btns"
+            (click)="activateOrDeactivatePipeline()">
+            <mat-icon mattooltip1=" {{'pipelineAllData.sameNames.deactivate_Pipeline' | BDBtranslate }}  "
+              *ngIf="!activateLoader && pipelineInfo?.isRunning">
+              pause</mat-icon>
+            <mat-icon mattooltip1=" {{'pipelineAllData.sameNames.activate_Pipeline' | BDBtranslate }}  "
+              *ngIf="!activateLoader && !pipelineInfo?.isRunning">
+              play_arrow</mat-icon>
+            <mat-spinner class="ml-2" *ngIf="activateLoader" [diameter]="20"></mat-spinner>
+          </button> -->
+
+          <lib-button
+            *ngIf="!updateLoader"
+            [disabled]="savePipelineFlag || updateLoader"
+            icon="pipeline_save"
+            buttonType="icon"
+            mattooltip1=" {{
+              'pipelineAllData.toolTip.update_Pipeline' | BDBtranslate
+            }} "
+            (onClick)="updatePipeline()"
+          ></lib-button>
+          <mat-spinner
+            class="ml-2"
+            *ngIf="updateLoader"
+            [diameter]="20"
+          ></mat-spinner>
+          <!-- <button [disabled]="savePipelineFlag || updateLoader" mat-icon-button class="editor-btns editor-btn-biz"
+            (click)="updatePipeline()">
+            <mat-icon mattooltip1=" {{'pipelineAllData.toolTip.update_Pipeline' | BDBtranslate }} "
+              *ngIf="!updateLoader">save</mat-icon>
+            <mat-spinner class="ml-2" *ngIf="updateLoader" [diameter]="20"></mat-spinner>
+          </button> -->
+        </ng-container>
+      </div>
+    </lib-container>
+
+    <lib-container
+      class="editor-container editor-container-create-btn h-100 w-100 ml-2"
+    >
+      <lib-button
+        icon="add"
+        buttonType="icon"
+        mattooltip1="Add Compoent/Event"
+        (onClick)="toggleComponentPanel()"
+      ></lib-button>
+    </lib-container>
+  </div>
+
+  <div
+    class="box-top box-top-align box-top-1"
+    [ngStyle]="
+      navigatorLan === 'ar'
+        ? { left: '0px', right: 'auto', 'border-radius': '0 10px 10px 0' }
+        : { right: '0px', left: 'auto', 'border-radius': '10px 0 0 10px' }
+    "
+    *ngIf="!loaderSpinner && pipelineInfo && showOpenCompPanel"
+  >
+    <button
+      mat-icon-button
+      (click)="openCloseCompPanel(); propPannelWidth()"
+      [ngClass]="
+        navigatorLan === 'ar'
+          ? 'editor-btn-collapse-rev'
+          : 'editor-btn-collapse'
+      "
+      class="editor-btns"
+    >
+      <mat-icon
+        mattooltip1=" {{
+          'pipelineAllData.toolTip.show_Components' | BDBtranslate
+        }}  "
+        >last_page</mat-icon
+      >
+    </button>
+  </div>
+
+  <!-- <div class="box-top box-top-5" [ngStyle]="compPanelStyle" [@LtoRDrawerAnimation]="compPanel" *ngIf="!loaderSpinner">
+    <lib-container class="editor-container h-100 w-100">
+
+    </lib-container>
+  </div> -->
+
+  <div
+    class="box-top box-top-6"
+    [ngStyle]="rightPanelStyle"
+    [@RtoLDrawerAnimation]="rightPanel"
+    *ngIf="!loaderSpinner"
+  >
+    <lib-container class="editor-container h-100 w-100">
+      <!-- component panel -->
+      <ng-container *ngIf="componentPanel">
+        <div class="d-flex justify-content-end">
+          <lib-button
+            (onClick)="toggleComponentPanel()"
+            buttonType="icon"
+            icon="close"
+          ></lib-button>
+        </div>
+        <mat-tab-group mat-stretch-tabs="true">
+          <mat-tab label="Components">
+            <!--  <form class="task-form font-size-14">
+                <div class="d-flex align-items-center">
+                <div class="input-group input-group-sm search-container">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text" id="inputGroup-sizing-sm"><mat-icon
+                        class="search-icon">search</mat-icon></span>
+                  </div>
+                  <input type="text" class="form-control" aria-label="Small" aria-describedby="inputGroup-sizing-sm"
+                    [formControl]="searchComponent" (keyup)="keyUp.next($event)"
+                    placeholder="{{'pipelineAllData.placeHolder.search_Component' | BDBtranslate }}" name="search"
+                    [matAutocomplete]="auto">
+                </div>
+                <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete" (optionSelected)="findComponent($event)">
+                  <mat-option *ngFor="let option of searchOptions" [value]="option">
+                    {{option}}
+                  </mat-option>
+                </mat-autocomplete>
+                <button mat-icon-button (click)="openCloseCompPanel(); propPannelWidth()"
+                  class="editor-btns editor-btn-collapse ml-1">
+                  <mat-icon
+                    mattooltip1=" {{'pipelineAllData.toolTip.close_Components' | BDBtranslate }} ">first_page</mat-icon>
+                </button>
+              </div>
+              </form> -->
+              <div [style.width]="'calc(100% - 13px)'" class="input-group input-group-sm search-container-pipeline mt-2 mb-2 ml-2">
+                <div class="input-group-prepend">
+                  <span class="input-group-text" id="inputGroup-sizing-sm">
+                    <lib-custom-icon [width]="15" [height]="15" name="search"></lib-custom-icon>
+                  </span>
+                </div>
+              <input type="text" class="form-control" aria-label="Small" aria-describedby="inputGroup-sizing-sm"
+                    [formControl]="searchComponent" (keyup)="keyUp.next($event)"
+                     name="search"
+                    [matAutocomplete]="auto">
+                    </div>
+              <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete" (optionSelected)="findComponent($event)">
+                <mat-option *ngFor="let option of searchOptions" [value]="option">
+                  {{option}}
+                </mat-option>
+              </mat-autocomplete>
+            <!-- <div class="m-2"> -->
+              <!-- <lib-search
+                class="width-30"
+                (filterValue)="applyFilter($event)"
+              ></lib-search> -->
+            <!-- </div> -->
+            <div [style.height]="'calc(100vh - 15.7rem)'">
+              <app-ng-expansion-panel
+                [autoConnectComponent]="autoConnectComponent"
+                [disableScheduler]="this.pipelineInfo.isBatchPipeline"
+                [data]="systemComponents"
+                [error]="'Loading Components!'"
+              ></app-ng-expansion-panel>
+            </div>
+            <!-- <div class="px-2 py-1 font-size-14 bizvizColor">
+              <mat-slide-toggle color="primary" [(ngModel)]="autoConnectComponent">{{
+                "pipelineAllData.EditorComponent.auto_connect_event_on_drag" | BDBtranslate }}</mat-slide-toggle>
+            </div> -->
+            <!-- <div class="task_list_container mt-2" [style.height]="'calc(100% - 44px)'">
+              <mat-tab-group mat-stretch-tabs="true">
+                <mat-tab label=" {{ 'pipelineAllData.label.system' | BDBtranslate }} ">
+                  <app-ng-expansion-panel [autoConnectComponent]="autoConnectComponent" [data]="systemComponents"
+                    [error]="'Loading Components!'"></app-ng-expansion-panel>
+                </mat-tab>
+                <mat-tab label=" {{ 'pipelineAllData.label.custom' | BDBtranslate }} ">
+                  <app-ng-expansion-panel [autoConnectComponent]="autoConnectComponent" [data]="customComponents"
+                    [error]="'No components found!'"></app-ng-expansion-panel>
+                </mat-tab>
+              </mat-tab-group>
+            </div> -->
+          </mat-tab>
+          <mat-tab label="Events">
+            <!-- event panel -->
+            <app-event-panel
+              [pipeline]="pipelineInfo"
+              (closeComponent)="toggleEvent()"
+              [component]="selectedComponent"
+              (onSave)="onSaveEventProperty($event)"
+              (onDelete)="deleteSelectedItem($event)"
+              (updatePipeline)="updatePipeline()"
+            ></app-event-panel>
+          </mat-tab>
+        </mat-tab-group>
+      </ng-container>
+
+      <!-- component finder -->
+      <app-component-finder
+        *ngIf="finderPanel"
+        (closeComponent)="toggleFinder()"
+        [pipelineId]="pipelineInfo?.pipelineId"
+        [system]="systemComponents"
+        [custom]="customComponents"
+      ></app-component-finder>
+
+      <!-- logs panel -->
+      <ng-container *ngIf="openLogsPanel">
+        <div class="log-container d-flex align-items-center">
+          <lib-button
+            buttonType="icon"
+            icon="pipeline_message"
+          ></lib-button>
+          <strong class="log-text-color">Log</strong>
+          <span class="dp-header-spacer"></span>
+          <lib-button
+            buttonType="icon"
+            icon="refresh"
+            mattooltip1=" {{
+              'pipelineAllData.toolTip.refresh_Logs' | BDBtranslate
+            }}"
+            (onClick)="refreshLogs(true)"
+          >
+          </lib-button>
+          <lib-button
+            buttonType="icon"
+            icon="close"
+            mattooltip1=" {{
+              'pipelineAllData.sameNames.close' | BDBtranslate
+            }}"
+            (onClick)="toggleLog()"
+          >
+          </lib-button>
+        </div>
+        <mat-tab-group
+          class="log-tab-group"
+          mat-stretch-tabs="true"
+          [(selectedIndex)]="logTabIndex"
+        >
+          <mat-tab
+            label=" {{ 'pipelineAllData.label.logs' | BDBtranslate }} "
+            class="h-100"
+          >
+            <app-log-panel
+              class="h-100"
+              [pipelineInfo]="pipelineInfo"
+            ></app-log-panel>
+          </mat-tab>
+          <mat-tab
+            label=" {{
+              'pipelineAllData.label.component_Status' | BDBtranslate
+            }} "
+            class="h-100"
+          >
+            <app-advance-log-panel
+              class="h-100"
+              [pipelineInfo]="pipelineInfo"
+            ></app-advance-log-panel>
+          </mat-tab>
+        </mat-tab-group>
+      </ng-container>
+    </lib-container>
+  </div>
+
+  <div
+    [style.height]="'calc(100vh - 40px)'"
+    id="dp-editor-container"
+    class="w-100 h-100 overflow-auto"
+  >
+    <div
+      [style.background]="'#fff'"
+      [style.color]="'var(--biz-primary-color)'"
+      [style.z-index]="'2'"
+      [ngStyle]="{ 'width' : sidebarValue === 'close' ? '100%' : 'calc(100% - 220px)' }"
+      class="h-100 position-fixed d-flex justify-content-center align-items-center"
+      *ngIf="loaderSpinner"
+    >
+      <mat-spinner strokeWidth="3" [diameter]="30"></mat-spinner>
+      <strong class="ml-2"
+        >{{ "pipelineAllData.sameNames.loading" | BDBtranslate }}...</strong
+      >
+    </div>
+    <div (dragProgress)="onDragProgress($event)">
+      <app-ng-flowchart
+        *ngIf="overlayLoaderHideContent"
+        [rule]="ruleInfo"
+        [data]="flowchartData"
+        [pipelineInfo]="pipelineInfo"
+        [event]="selectedEvent"
+        [selectSuccess]="opSelected"
+        [pipelineRunningStatus]="pipelineInfo?.isRunning"
+        (onUnselect)="onUnselectComponent($event)"
+        (onSelect)="onComponentSelect($event)"
+        (onLinkDelete)="onDeleteLink($event)"
+        (copiedComponentData)="saveCopiedCompDataToLocalStorage($event)"
+        (pasteCopiedComponent)="copyDataToService($event)"
+        (checkValidEventConnection)="checkConnection($event)"
+        (enableSavePipelineFlag)="checkForLinkUpdate($event)"
+        (pipelineHistory)="pipelineHistorys($event)"
+        (addEvent)="addEventForComponent($event)"
+        (removeLogPanel)="logPanel($event)"
+      >
+      </app-ng-flowchart>
+    </div>
+  </div>
+
+  <div
+    class="dp-property-panel-org"
+    [style.transition]="'all 0.15s ease-in-out 0s'"
+    [ngStyle]="propPanelStyle"
+  >
+    <div *ngIf="!hideProperty" class="w-100 h-100">
+      <app-property-component
+        *ngIf="selectedComponent !== undefined"
+        [size]="screenSize"
+        [pipelineInfo]="pipelineInfo"
+        (splitScreenChange)="splitpropertypanel($event)"
+        [component]="selectedComponent"
+        (onFlowChartChange)="changeFlowChart($event)"
+        (onOperatorInvocationChange)="changeOperatorColor($event)"
+        (onFlowChartInputChange)="changeInputFlowChart($event)"
+        (onFlowChartLinkDelete)="deleteLinkWithIndex($event)"
+        (onSave)="getPropertyFormData($event)"
+        (onConfChange)="confChangedEvent($event)"
+        (onDelete)="deleteSelectedItem($event)"
+        (componentActionChange)="compActionEvent($event)"
+        (onComponentNameChange)="updateEventOrComponent($event)"
+      >
+      </app-property-component>
+    </div>
+    <!-- <div class="error-content" *ngIf="hideProperty">
+      No properties found!
+    </div> -->
+  </div>
+</div>

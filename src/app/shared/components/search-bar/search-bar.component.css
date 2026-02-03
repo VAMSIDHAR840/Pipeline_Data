@@ -1,0 +1,47 @@
+.search-container {
+    border: 1px solid #d7d7d7 !important;
+    border-radius: 3rem !important;
+    font-size: 14px !important;
+    background-color: #fff;
+    align-items: center;
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out
+}
+
+.search-container:focus-within .input-group-prepend span {
+    color: #80bdff !important;
+}
+
+.search-container:focus-within {
+    border-color: #80bdffa6 !important;
+    box-shadow: 0 0 0 0.2rem #80bdff52 !important;
+}
+
+.search-container input {
+    font-size: 15px !important;
+    background-color: transparent !important;
+    border: none !important;
+    height: 2em;
+    margin-left: -34px !important;
+    padding-left: 34px !important;
+}
+
+.search-container input:focus {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.search-container .input-group-prepend span {
+    color: #7e7e7e !important;
+    background-color: transparent !important;
+    border: none !important;
+}
+
+.search-icon {
+    font-size: 20px;
+    height: 18px;
+    width: 18px;
+}
+
+::ng-deep .cdk-overlay-pane {
+    margin-top: 1px !important;
+}

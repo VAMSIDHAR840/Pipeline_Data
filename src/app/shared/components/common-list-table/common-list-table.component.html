@@ -1,0 +1,151 @@
+<table mat-table multiTemplateDataRows [dataSource]="dataSource" class="w-100" matSort
+    (matSortChange)="sortData($event)">
+    <ng-container matColumnDef="{{column.columnDef}}" *ngFor="let column of columns">
+        <!-- data header -->
+        <th mat-header-cell *matHeaderCellDef mat-sort-header [disabled]="column.disableSort" class="table-header-cell"
+            [class]="column.class ? column.class : ''">
+            {{column.header | BDBtranslate}}
+        </th>
+        <td mat-cell *matCellDef="let row" class="table-value-cell" [class]="column.class ? column.class : ''"
+            [style]="column.style ? column.style : ''">
+            <!-- link data clickable -->
+            <a *ngIf="column.click" class="cursor-pointer" (click)="actionControl('click', row)"
+                [mattooltip1]="column.tooltip | BDBtranslate ">
+                {{row | tableValue: column}}</a> 
+            <!-- status indicator -->
+            <div *ngIf="column.activeStatus"
+                [ngClass]="(row[column.columnDef] ==='Running' || row[column.columnDef] === true) ? 'led-green' : 'led-red'">
+            </div>
+            <!-- Progress Bar -->
+            <div class="ml-1 mr-1" *ngIf="column.progressBar">
+                <div class="rounded text-light mt-1 mb-1 text-small text-center mat-elevation-z2"
+                    [style.background-image]="row[column.columnDef] | bg_color : row[column.progressBar]">
+                    {{row[column.columnDef] | numberDecimal }} / {{row[column.progressBar] | numberDecimal}}
+                </div>
+            </div>
+            <!-- image -->
+            <div *ngIf="column.img">
+                <img height="20" [src]="row | tableValue: column">
+            </div>
+            <!-- data loader  -->
+            <div *ngIf="column.data_loader">
+                <mat-spinner *ngIf="row.data_loader" class="m-auto" [diameter]="20"></mat-spinner>
+                <span *ngIf="!row.data_loader">{{row | tableValue: column}}</span>
+            </div>
+            <!-- icon and value -->
+            <div *ngIf="column.icon" class="d-flex justify-content-center align-items-center">
+                <mat-icon class="mr-1"
+                    [style.color]="column.icon[(row | tableValue: column).toLowerCase()].color">{{column.icon[(row |
+                    tableValue: column).toLowerCase()].name}}</mat-icon>
+                <span *ngIf="column.icon.columnValue">{{row | tableValue: column}}</span>
+            </div>
+            <!-- value image and value -->
+            <div *ngIf="column.img_value" class="d-flex align-items-center"
+                [class]="!column.img_value.value ? 'justify-content-center' : ''">
+                <img [src]="row | tableValue: column : imgData" height="30" width="30" alt="">
+                <span class="ml-1" *ngIf="column.img_value.value">{{row | tableValue: column}}</span>
+            </div>
+            <!-- chips -->
+            <span *ngIf="column.chip" class="badge chip-size mat-elevation-z2"
+                [class]="(row | tableValue: column) ? 'badge-success':'badge-secondary'">
+                <span class="h-100 d-flex align-items-center justify-content-center">
+                    {{(row | tableValue: column) ? 'UP' : 'OFF'}}
+                </span>
+            </span>
+            <!-- tag List -->
+            <div class="p-2 text-left" *ngIf="column.tagList">
+                <mat-chip-list aria-label="Fish selection">
+                    <mat-chip class="font-size-12 h-auto"
+                        *ngFor="let item of (row | tableValue: column).slice(0, row._tagListItems)">{{item}}</mat-chip>
+                </mat-chip-list>
+                <a class="cursor-pointer ml-1 pl-2 mt-2"
+                    (click)="$event.stopPropagation(); row._tagListItems = row._tagListItems === 3 ? row[column?.columnDef]?.length : 3"> {{row._tagListItems === 3 ? ('pipelineAllData.sameNames.show_More' | BDBtranslate) : ('pipelineAllData.sameNames.show_Less' | BDBtranslate)}}</a>
+            </div>
+            <!-- avatar name -->
+            <div *ngIf="column.userAvatar">
+                <app-name-initial-component [user]="(row | tableValue: column)"></app-name-initial-component>
+            </div>
+            <!-- sub value -->
+            <div *ngIf="column._sub_value">
+                <div>{{row | tableValue: column}}</div>
+                <div *ngIf="row._sub_value" class="alert alert-primary font-size-10 px-1 py-0 my-1"
+                    style="width: fit-content;" role="alert">
+                    {{row._sub_value}}
+                </div>
+            </div>
+            <!-- value string length -->
+            <div *ngIf="column.stringLength">
+                <span *ngIf="(row | tableValue: column) && (row | tableValue: column).length > row._stringLength">
+                    {{(row | tableValue: column).slice(0, row._stringLength)}}...
+                    <!-- <a class="cursor-pointer"
+                        (click)="row._stringLength = row[column?.columnDef]?.length">show more</a> -->
+                </span>
+                <span *ngIf="(row | tableValue: column) && (row | tableValue: column).length <= row._stringLength">
+                    {{row | tableValue: column}}
+                </span>
+            </div>
+            <!-- normal value -->
+            <span
+                *ngIf="!column.img_value && !column.userAvatar && !column.icon && !column.chip && !column.tagList && !column.stringLength && !column.img && !column.progressBar && !column.activeStatus 
+                && !column.click && column.columnDef !== 'actions' && column.columnDef !== 'expand' && !column._sub_value && !column.data_loader"
+                [mattooltip1]="column.tooltip">
+                {{row | tableValue: column}}
+            </span>
+            <!-- actions  -->
+            <div *ngIf="column.columnDef === 'actions'">
+                <ng-container *ngFor="let action of row.actions">
+                    <button mat-icon-button (click)="actionControl(tableActions[action].action, row)">
+                        <mat-icon [mattooltip1]="tableActions[action]?.tooltip === 'Monitor' ? ('pipelineAllData.label.monitor' | BDBtranslate) 
+                        : tableActions[action]?.tooltip === 'View' ? ('pipelineAllData.sameNames.view' | BDBtranslate ) 
+                        : tableActions[action]?.tooltip === 'Delete' ? ('pipelineAllData.sameNames.delete' | BDBtranslate ) 
+                        : tableActions[action]?.tooltip === 'Restore' ? ('pipelineAllData.sameNames.restore' | BDBtranslate ) : tableActions[action]?.tooltip"
+                            [style.color]="tableActions[action].color">{{tableActions[action]?.icon}}</mat-icon>
+                    </button>
+                </ng-container>
+            </div>
+            <button *ngIf="column.columnDef === 'expand' && expandTable" mat-icon-button
+                (click)="actionControl('selectRow', row);  $event.stopPropagation()">
+                <mat-icon *ngIf="expandedElement !== row">keyboard_arrow_down</mat-icon>
+                <mat-icon *ngIf="expandedElement === row">keyboard_arrow_up</mat-icon>
+            </button>
+        </td>
+    </ng-container>
+
+    <ng-container matColumnDef="expandedDetail">
+        <td mat-cell *matCellDef="let row;" class="p-0" [attr.colspan]="displayedColumns.length">
+            <div class="example-element-detail" [@detailExpand]="row == expandedElement ? 'expanded' : 'collapsed'">
+                <ng-container *ngIf="row == expandedElement">
+                    <!-- job monitoring instance and pipeline monitoring component instance -->
+                    <app-instance-logs
+                        *ngIf="expandTable === 'jobInstanceMonitor' || expandTable === 'compInstanceMonitor'"
+                        class="w-100"></app-instance-logs>
+                    <!-- pipeline monitoring component expantion details -->
+                    <app-pipeline-monitor-comp-expand *ngIf="expandTable === 'pipelineMonitor'"
+                        class="w-100"></app-pipeline-monitor-comp-expand>
+                    <!-- cluster events expantion details -->
+                    <app-cluster-event-details [data]="row" *ngIf="expandTable === 'clusterEvents'"
+                        (action)="clusterEventAction($event)" class="w-100"></app-cluster-event-details>
+                    <!-- Kafka topic messages -->
+                    <app-kafka-topic-messages *ngIf="expandTable === 'topicMessage'"
+                        class="w-100"></app-kafka-topic-messages>
+                </ng-container>
+            </div>
+        </td>
+    </ng-container>
+    <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="value-row example-element-row"
+        [style.background]="(cursor && selectRow == row) ? '#005b761a':''"
+        [class]="row?.rowBorderLeft ? ((navigateLan === 'ar') ? 'br-' + row?.rowBorderLeft : 'bl-' + row?.rowBorderLeft) 
+            : ((navigateLan === 'ar') ? 'br-none' : 'bl-none')"
+ [class.cursor-pointer]="cursor"
+        [class.example-expanded-row]="expandedElement === row" (click)="actionControl('selectRow', row)"></tr>
+    <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="example-detail-row"></tr>
+</table>
+<div class="no-data-container" *ngIf="!dataSource?.filteredData || !dataSource?.filteredData.length">
+    <mat-icon class="no-data-icon">search_off</mat-icon>
+    <h2 class="no-data-title">{{ "pipelineAllData.sameNames.no_Data_Found" | BDBtranslate }}</h2>
+    <p class="no-data-message">{{"pipelineAllData.sameNames.we_couldnt_find_any_data_to_display_Please_try_again" | BDBtranslate}}</p>
+</div>
+<div *ngIf="hidePaginator"></div>
+<mat-paginator *ngIf="!hidePaginator" style="z-index: 9;" class="sticky-bottom paginator-bg border-top" [pageSize]="25"
+    [pageSizeOptions]="[10, 25, 50, 100]" showFirstLastButtons></mat-paginator>

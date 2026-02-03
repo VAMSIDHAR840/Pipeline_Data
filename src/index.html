@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>BDB Pipeline</title>
+  <script src="assets/lib/tooltip/popper.min.js"></script>
+  <script src="assets/lib/tooltip/tippy-bundle.umd.min.js"></script>
+  <link rel="stylesheet" href="assets/lib/tooltip/tooltip.style.css">
+  <script>
+    (function () { // Scoping function for platform integration...
+      if (window.sessionStorage.getItem('bvz_authInfo') !== 'null' && window.sessionStorage.getItem('bvz_authInfo') !== null) {
+        const parentPath = parent.window['appRootPath'].includes('/admin')
+        const href = parentPath ? '/admin/datapipeline/datapipeline/' : '/datapipeline/datapipeline/';
+        document.write(`<base href="${href}">`);
+        // document.write('<link rel="stylesheet" type="text/css" href="../shared/brand/styles/brand-styles.css" />');
+        // document.write('<link rel="stylesheet" type="text/css" href="../shared/resources/lib/tooltip/tooltip.style.css" />');
+        // document.write('<link rel="stylesheet" type="text/css" href="../shared/brand/fonts/font.css" />');
+        document.write('<script type="text/javascript" src="../shared/app/bizviz-sdk.js"><\/script>');
+        document.write('<script type="text/javascript" src="../shared/resources/lib/tooltip/popper.min.js"><\/script>');
+        document.write('<script type="text/javascript" src="../shared/resources/lib/tooltip/tippy-bundle.umd.min.js"><\/script>');
+      } else {
+        document.write('<base href="/">');
+        document.write('<script src="assets/config/url.data"><\/script>');
+        document.write('<link rel="stylesheet" type="text/css" href="assets/lib/bizviz-fonts/font.css" />');
+      }
+    })();
+  </script>
+  <meta http-equiv="cache-control" content="no-cache, must-revalidate, post-check=0, pre-check=0">
+  <meta http-equiv="expires" content="0">
+  <meta http-equiv="pragma" content="no-cache">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <!-- <meta name="viewport" content="width=device-width, initial-scale=1"> -->
+  <link rel="icon" type="image/x-icon" href="assets/images/logo.png">
+  <script src="assets/lib/jquery/jquery-3.6.0.min.js"></script>
+  <script src="assets/lib/jquery/jquery-migrate-3.2.2.min.js"></script>
+  <script src="assets/lib/jquery/jquery-ui.js"></script>
+  <script src="assets/lib/jquery/jQuery.blockUI.min.js"></script>
+  <script src="assets/lib/jquery.flowchart/jquery.flowchart.js"></script>
+  <script src="assets/lib/xlsx/xlsx.core.min.js"></script>
+  <script src="assets/lib/bootstrap/bootstrap.min.js"></script>
+  <script src="assets/lib/json-editor/jsoneditor.min.js"></script>
+  <!-- <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"> -->
+  <link rel="stylesheet" href="assets/lib/jquery.flowchart/jquery.flowchart.min.css">
+  <link rel="stylesheet" href="assets/lib/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/lib/json-editor/jsoneditor.min.css">
+  <link href="assets/charts/charting.min.css" rel="stylesheet" type="text/css" />
+  <script type="text/javascript" src="assets/charts/ExportPlugin.js"></script>
+  <script type="text/javascript" src="assets/charts/Widget.js"></script>
+  <script type="text/javascript" src="assets/charts/Chart.js"></script>
+  <script type="text/javascript" src="assets/charts/FrameworkUtil.js"></script>
+  <script type="text/javascript" src="assets/charts/HistogramChart.js"></script>
+  <script type="text/javascript" src="assets/charts/PieChart.js"></script>
+  <script type="text/javascript" src="assets/charts/BarChart.js"></script>
+  <script type="text/javascript" src="assets/charts/LineChart.js"></script>
+  <script type="text/javascript" src="assets/charts/TreeMapChart.js"></script>
+  <script type="text/javascript" src="assets/charts/charting.js"></script>
+  <script type="text/javascript" src="assets/charts/TimelineChart.js"></script>
+</head>
+
+<body>
+  <app-root></app-root>
+</body>
+
+</html>

@@ -1,0 +1,16 @@
+<mat-toolbar class="setting-toolbar">
+  <span class="dp-header-title bizvizColor"> {{"pipelineAllData.ListComponentComponent.list_Components" | BDBtranslate }} </span>
+  <span class="dp-header-spacer"></span>
+  <app-search-bar [placeholder]=" 'pipelineAllData.placeHolder.search_Component' | BDBtranslate " (onkeyup)="applyFilter($event)"></app-search-bar>
+  <button class="height-width-25 ml-2 backgroundbtn" routerLinkActive="active-link"
+    routerLink="/settings/config/list-component/add" routerLinkActive="active" mat-icon-button
+    mattooltip1="{{'pipelineAllData.toolTip.create_Component' | BDBtranslate }}" mat-raised-button>
+    <mat-icon class="material-icons font-size-18">add</mat-icon>
+  </button>
+</mat-toolbar>
+<app-custom-loader [row]="5" [column]="6" *ngIf="loader"></app-custom-loader>
+
+<div class="joblist-h m-3 mat-elevation-z1 overflow-auto" [style.display]="loader? 'none':'block'">
+  <app-common-list-table class="d-flex flex-column justify-content-between h-100" [data]="tableData"
+      [columns]="tableColumns" (action)="actionControl($event)"> </app-common-list-table>
+</div>

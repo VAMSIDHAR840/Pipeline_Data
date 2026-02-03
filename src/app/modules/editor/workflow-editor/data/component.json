@@ -1,0 +1,228 @@
+[
+  {
+    "name": "S3",
+    "type": "Data Reader",
+    "icon": "assets/svg/components/Input.svg",
+    "options": {
+      "input": 0,
+      "output": 1
+    }
+  },
+  {
+    "name": "HDFS",
+    "type": "Data Reader",
+    "icon": "assets/svg/components/Input.svg",
+    "options": {
+      "input": 0,
+      "output": 1
+    }
+  },
+  {
+    "name": "SFTP",
+    "type": "Data Reader",
+    "icon": "assets/svg/components/Input.svg",
+    "options": {
+      "input": 0,
+      "output": 1
+    }
+  },
+  {
+    "name": "Cassandra",
+    "type": "Data Reader",
+    "icon": "assets/svg/components/Input.svg",
+    "options": {
+      "input": 0,
+      "output": 1
+    }
+  },
+  {
+    "name": "JDBC",
+    "type": "Data Reader",
+    "icon": "assets/svg/components/Input.svg",
+    "tooltip": "JDBC (MYSQL, MSSQL, ORACLE, POSTGRE)",
+    "options": {
+      "input": 0,
+      "output": 1
+    }
+  },
+  {
+    "name": "Elastic Search",
+    "type": "Data Reader",
+    "icon": "assets/svg/components/Input.svg",
+    "options": {
+      "input": 0,
+      "output": 1
+    }
+  },
+  {
+    "name": "S3",
+    "type": "Data Writer",
+    "icon": "assets/svg/components/Input.svg",
+    "options": {
+      "input": 1,
+      "output": 0
+    }
+  },
+  {
+    "name": "HDFS",
+    "type": "Data Writer",
+    "icon": "assets/svg/components/Input.svg",
+    "options": {
+      "input": 1,
+      "output": 0
+    }
+  },
+  {
+    "name": "SFTP",
+    "type": "Data Writer",
+    "icon": "assets/svg/components/Input.svg",
+    "options": {
+      "input": 1,
+      "output": 0
+    }
+  },
+  {
+    "name": "Cassandra",
+    "type": "Data Writer",
+    "icon": "assets/svg/components/Input.svg",
+    "options": {
+      "input": 1,
+      "output": 0
+    }
+  },
+  {
+    "name": "JDBC",
+    "type": "Data Writer",
+    "icon": "assets/svg/components/Input.svg",
+    "options": {
+      "input": 1,
+      "output": 0
+    }
+  },
+  {
+    "name": "Elastic Search",
+    "type": "Data Writer",
+    "icon": "assets/svg/components/Input.svg",
+    "options": {
+      "input": 1,
+      "output": 0
+    }
+  },
+  {
+    "name": "Aggregation",
+    "type": "Transformation",
+    "icon": "assets/svg/components/GroupBy.svg",
+    "options": {
+      "input": 1,
+      "output": 1
+    }
+  },
+  {
+    "name": "Date Formatter",
+    "type": "Transformation",
+    "icon": "assets/svg/components/DateOperation.svg",
+    "options": {
+      "input": 1,
+      "output": 1
+    }
+  },
+  {
+    "name": "Split",
+    "type": "Transformation",
+    "icon": "assets/svg/components/Filter.svg",
+    "options": {
+      "input": 1,
+      "output": 1
+    }
+  },
+  {
+    "name": "Replace Text",
+    "type": "Transformation",
+    "icon": "assets/svg/components/ReplaceText.svg",
+    "options": {
+      "input": 1,
+      "output": 1
+    }
+  },
+  {
+    "name": "Join",
+    "type": "Transformation",
+    "icon": "assets/svg/components/Input.svg",
+    "options": {
+      "input": 1,
+      "output": 1
+    }
+  },
+  {
+    "name": "R Model",
+    "type": "ML Model Runners",
+    "icon": "assets/svg/components/GroupBy.svg",
+    "options": {
+      "input": 1,
+      "output": 1
+    }
+  },
+  {
+    "name": "Spark Model",
+    "type": "ML Model Runners",
+    "icon": "assets/svg/components/DateOperation.svg",
+    "options": {
+      "input": 1,
+      "output": 1
+    }
+  },
+  {
+    "name": "Ingestion",
+    "type": "ML Model Runners",
+    "icon": "assets/svg/components/Filter.svg",
+    "options": {
+      "input": 1,
+      "output": 1
+    }
+  },
+  {
+    "name": "SFTP Monitor",
+    "type": "ML Model Runners",
+    "icon": "assets/svg/components/ReplaceText.svg",
+    "options": {
+      "input": 1,
+      "output": 1
+    }
+  },
+  {
+    "name": "API Ingestion",
+    "type": "ML Model Runners",
+    "icon": "assets/svg/components/Input.svg",
+    "options": {
+      "input": 1,
+      "output": 1
+    }
+  },
+  {
+    "name": "WS Listener",
+    "type": "Websocket",
+    "icon": "assets/svg/components/GroupBy.svg",
+    "options": {
+      "input": 1,
+      "output": 1
+    }
+  },
+  {
+    "name": "WS Broadcast",
+    "type": "Websocket",
+    "icon": "assets/svg/components/DateOperation.svg",
+    "options": {
+      "input": 1,
+      "output": 1
+    }
+  },
+  {
+    "name": "Azure",
+    "type": "Data Reader",
+    "icon": "assets/svg/components/Input.svg",
+    "options": {
+      "input": 0,
+      "output": 1
+    }
+  }
+]

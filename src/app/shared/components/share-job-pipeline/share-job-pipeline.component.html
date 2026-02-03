@@ -1,0 +1,286 @@
+<div class="h-100 w-100 p-12">
+    <div [style.height]="'calc(100% - 39px)'" class="wrapper-content">
+        <div class="share-heading mb-2">
+            <span> Manage Access : {{ data.type === 'Pipeline' ? data?.data?.pipelineDefinition?.name :
+                data?.data?.jobDefinition?.name }} </span>
+            <lib-button buttonType="icon" class="float-right"
+                mattooltip1="{{'pipelineAllData.sameNames.close' | BDBtranslate }}" icon="close"
+                (onClick)="closeDrawer()">
+            </lib-button>
+        </div>
+        <div class="d-flex align-items-center mb-2">
+            <div class="grant-permission">
+                Grant Permissions
+            </div>
+            <mat-checkbox *ngFor="let access of userAccess" color="primary" class="ml-2" [checked]="access?.selected"
+                (change)="previlegeChange(access?.value, $event)"><span class="mr-3 container-content-right">
+                    {{access?.label }}</span></mat-checkbox>
+        </div>
+        <div [style.height]="'calc(100% - 72px)'" class="d-flex row">
+            <div class="h-100 col-6" style="padding-right: 8px!important;padding-left: 16px !important;">
+                <mat-tab-group id="tabs" mat-align-tabs="start" class="share-tabs"
+                    (selectedTabChange)="onTabChanged($event)">
+                    <mat-tab label="{{ 'pipelineAllData.label.user' | BDBtranslate }} " class="tab1">
+                        <div *ngIf="!displayLoader">
+                            <div class="mb-2 mt-2">
+                                <lib-search (filterValue)="searchUser($event, 'user')"></lib-search>
+                            </div>
+                            <div class="selectionList">
+                                <mat-selection-list #selectionList
+                                    (selectionChange)="onSelectionChange('user', $event)">
+                                    <mat-list-option *ngFor="let item of Filteredusers1" [value]="item"
+                                        [selected]="item?.selected">
+                                        <div class="share-job-font" mat-line>{{ item?.fullName }}</div>
+                                        <mat-divider></mat-divider>
+                                    </mat-list-option>
+                                </mat-selection-list>
+                            </div>
+                        </div>
+                    </mat-tab>
+
+                    <mat-tab label="{{ 'pipelineAllData.label.user_Group' | BDBtranslate }} ">
+                        <div>
+                            <div class="mb-2 mt-2">
+                                <lib-search (filterValue)="searchGroup($event, 'group')"></lib-search>
+                            </div>
+                            <div class="selectionList">
+                                <mat-selection-list #selectionList
+                                    (selectionChange)="onSelectionChange('userGroup', $event)">
+                                    <mat-list-option *ngFor="let item of FilteredUserGroup1" [value]="item"
+                                        [selected]="item?.selected">
+                                        <div class="share-job-font">{{ item?.name }}</div>
+                                        <mat-divider></mat-divider>
+                                    </mat-list-option>
+                                </mat-selection-list>
+                            </div>
+                        </div>
+
+                    </mat-tab>
+                    <mat-tab label="{{ 'pipelineAllData.label.exclude_User' | BDBtranslate }} ">
+                        <div *ngIf="!displayLoader">
+                            <div class="mb-2 mt-2">
+                                <lib-search (filterValue)="searchExcludeUser($event, 'excludedUser')"></lib-search>
+                            </div>
+                            <div class="selectionList">
+                                <mat-selection-list #selectionList
+                                    (selectionChange)="onSelectionChange('excludedUsers', $event)">
+                                    <mat-list-option *ngFor="let item of FilteredExcludeUserGroup1" [value]="item"
+                                        [selected]="item?.selected">
+                                        <div class="share-job-font">{{ item?.fullName }}</div>
+                                        <mat-divider></mat-divider>
+                                    </mat-list-option>
+                                </mat-selection-list>
+                            </div>
+                        </div>
+                    </mat-tab>
+                </mat-tab-group>
+            </div>
+            <div [style.height]="'calc(100% - 8px)'" style="padding-left: 8px!important;padding-right: 16px !important;"
+                class="col-6 mt-1">
+                <div class="h-47 permission-headings">
+                    <div class="mb-2"> Granted Permission</div>
+                    <div [style.height]="'calc(100% - 33px)'">
+                        <lib-table [tableData]="accessPrivileges" [tableColumns]="tableColumns1" [hidePaginator]="true"></lib-table>
+                    </div>
+                </div>
+                <div class="h-47 permission-headings">
+                    <div class="mb-2">Excluded Users</div>
+                    <div [style.height]="'calc(100% - 28.5px)'">
+                        <lib-table [tableData]="FilteredExcludeUserGroup2" [tableColumns]="tableColumns2" [hidePaginator]="true"></lib-table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div>
+    </div>
+    <div class="justify-content-end d-flex mt-2">
+        <lib-button classNames="biz-btn-primary mr-3" (onClick)="savePrivileges()">
+            Save
+        </lib-button>
+        <lib-button classNames="biz-btn-primary" (onClick)="closeDrawer()">
+            Cancel
+        </lib-button>
+    </div>
+</div>
+
+<ng-template #usergroupClose let-row="row">
+    <div>
+        <lib-button buttonType="icon" icon="close" mattooltip1="Revoke Privileges"
+            (onClick)="revokeUserGroup(row)"></lib-button>
+    </div>
+</ng-template>
+
+<ng-template #includeUserAccess let-row="row">
+    <div class="d-flex align-items-center">
+        <mat-icon>{{ row.type === 'user' ? 'account_circle' : 'supervisor_account'}}</mat-icon>
+        <span class="ml-2">{{row.user}}</span>
+    </div>
+</ng-template>
+
+<ng-template #excludeUserAccess let-row="row">
+    <div class="d-flex align-items-center">
+        <mat-icon>account_circle</mat-icon>
+        <span class="ml-2">{{row.user}}</span>
+    </div>
+</ng-template>
+
+<ng-template #excludedClose let-row="row">
+    <div>
+        <lib-button mattooltip1="Include User" (onClick)="excludeUserData(row)">
+            <mat-icon>group_add</mat-icon>
+        </lib-button>
+    </div>
+</ng-template>
+
+<!-- <section class="share-container">
+    <div class="user-list-header">
+        <h4 class="bizvizColor m-0">Share {{data?.type == 'Job' ? data?.data?.jobDefinition?.name :
+            data?.data?.pipelineDefinition?.name}} {{data?.type}}</h4>
+        <button mat-icon-button>
+            <mat-icon class="bizvizColor" mattooltip1="{{'pipelineAllData.sameNames.close' | BDBtranslate }}" (click)="closeDrawer()">close</mat-icon>
+        </button>
+    </div>
+    <div class="user-list-container">
+        <div class="mat-typography user-list">
+            <mat-tab-group class="h-100" mat-stretch-tabs="ture" backgroundColor="var(--biz-primary-color)" [selectedIndex]="activeTab"
+                (selectedIndexChange)="sectedIndexChange($event)" (selectedTabChange)="onChange($event)">
+                <mat-tab label="{{ 'pipelineAllData.label.user' | BDBtranslate }} ">
+                    <div class="spinner-div" *ngIf="showLoader">
+                        <mat-spinner class="mx-auto" style="top: 30%">
+                        </mat-spinner>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center user-list-tab-container"
+                        *ngIf="!showLoader">
+                        <div class="user-container">
+                            <app-search-bar [placeholder]=" 'pipelineAllData.placeHolder.search_User' | BDBtranslate"
+                                (onkeyup)="searchUser($event, 'user')"></app-search-bar>
+                            <select multiple [(ngModel)]="usersLeft" class="user-list-select border rounded">
+                                <ng-container *ngFor="let user of users">
+                                    <option class="user-list-option"
+                                        *ngIf="searchValue['user'] !== '' ? user.fullName.toLowerCase().includes(searchValue['user']) : true"
+                                        [value]="user">{{user.fullName}}
+                                    </option>
+                                </ng-container>
+                            </select>
+                        </div>
+                        <div class="action-list">
+                            <button mat-icon-button mat-raised-button [disableRipple]="true"
+                                mattooltip1=" {{'pipelineAllData.toolTip.select_User' | BDBtranslate }} " class="col-12" (click)="selectUser()">
+                                <i class="material-icons bizvizColor">keyboard_arrow_right</i>
+                            </button>
+                            <button mat-icon-button mat-raised-button [disableRipple]="true" mattooltip1=" {{'pipelineAllData.toolTip.select_All' | BDBtranslate }} "
+                                class="col-12 mt-1" (click)="selectAllUsers()">
+                                <i class="material-icons bizvizColor">fast_forward</i>
+                            </button>
+                            <button mat-icon-button mat-raised-button [disableRipple]="true"
+                                mattooltip1=" {{'pipelineAllData.toolTip.deselect_User' | BDBtranslate }} " class="col-12 mt-1" (click)="deselectUser()">
+                                <i class="material-icons bizvizColor">keyboard_arrow_left</i>
+                            </button>
+                            <button mat-icon-button mat-raised-button [disableRipple]="true" mattooltip1=" {{'pipelineAllData.toolTip.deselect_All' | BDBtranslate }} "
+                                class="col-12 mt-1" (click)="deselectAllUsers()">
+                                <i class="material-icons bizvizColor">fast_rewind</i>
+                            </button>
+                        </div>
+                        <select multiple [(ngModel)]="usersRight" class="user-list-select border rounded">
+                            <option class="user-list-option" *ngFor="let user of selectedUsers" [value]="user">
+                                {{user.fullName}}
+                            </option>
+                        </select>
+                    </div>
+                </mat-tab>
+                <mat-tab label="{{ 'pipelineAllData.label.user_Group' | BDBtranslate }} ">
+                    <div class="spinner-div" *ngIf="showLoader">
+                        <mat-spinner class="mx-auto" style="top: 30%" value="30">
+                        </mat-spinner>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center user-list-tab-container"
+                        *ngIf="!showLoader">
+                        <div class="user-container">
+                            <app-search-bar [placeholder]=" 'pipelineAllData.placeHolder.search_Group' | BDBtranslate"
+                                (onkeyup)="searchUser($event, 'group')"></app-search-bar>
+                            <select multiple [(ngModel)]="groupsLeft" class="user-list-select border rounded">
+                                <ng-container *ngFor="let group of userGroups">
+                                    <option class="user-list-option"
+                                        *ngIf="searchValue['group'] !== '' ? group.name.toLowerCase().includes(searchValue['group']) : true"
+                                        [value]="group">{{group.name}}
+                                    </option>
+                                </ng-container>
+                            </select>
+                        </div>
+                        <div class="action-list">
+                            <button mat-icon-button mat-raised-button [disableRipple]="true"
+                                mattooltip1=" {{'pipelineAllData.toolTip.select_Group' | BDBtranslate }} " class="col-12" (click)="selectGroup()">
+                                <i class="material-icons bizvizColor">keyboard_arrow_right</i>
+                            </button>
+                            <button mat-icon-button mat-raised-button [disableRipple]="true" mattooltip1=" {{'pipelineAllData.toolTip.select_All' | BDBtranslate }} "
+                                class="col-12 mt-1" (click)="selectAllGroups()">
+                                <i class="material-icons bizvizColor">fast_forward</i>
+                            </button>
+                            <button mat-icon-button mat-raised-button [disableRipple]="true"
+                                mattooltip1=" {{'pipelineAllData.toolTip.deselect_Group' | BDBtranslate }} " class="col-12 mt-1" (click)="deselectGroup()">
+                                <i class="material-icons bizvizColor">keyboard_arrow_left</i>
+                            </button>
+                            <button mat-icon-button mat-raised-button [disableRipple]="true" mattooltip1=" {{'pipelineAllData.toolTip.deselect_All' | BDBtranslate }} "
+                                class="col-12 mt-1" (click)="deselectAllGroups()">
+                                <i class="material-icons bizvizColor">fast_rewind</i>
+                            </button>
+                        </div>
+                        <select multiple [(ngModel)]="groupsRight" class="user-list-select border rounded">
+                            <option class="user-list-option" *ngFor="let group of selecteduserGroups" [value]="group">
+                                {{group.name}}</option>
+                        </select>
+                    </div>
+                </mat-tab>
+                <mat-tab label="{{ 'pipelineAllData.label.exclude_User' | BDBtranslate }} ">
+                    <div class="spinner-div" *ngIf="showLoader">
+                        <mat-spinner class="mx-auto" style="top: 30%">
+                        </mat-spinner>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center user-list-tab-container"
+                        *ngIf="!showLoader">
+                        <div class="user-container">
+                            <app-search-bar [placeholder]=" 'pipelineAllData.placeHolder.search_Excluded_User' | BDBtranslate"
+                                (onkeyup)="searchUser($event, 'excludedUser')"></app-search-bar>
+                            <select multiple [(ngModel)]="excludedUsersLeft" class="user-list-select border rounded">
+                                <ng-container *ngFor="let user of excludedUsers">
+                                    <option class="user-list-option"
+                                        *ngIf="searchValue['excludedUser'] !== '' ? user.fullName.toLowerCase().includes(searchValue['excludedUser']) : true"
+                                        [value]="user">
+                                        {{user?.fullName}}
+                                    </option>
+                                </ng-container>
+                            </select>
+                        </div>
+                        <div class="action-list">
+                            <button mat-icon-button mat-raised-button [disableRipple]="true"
+                                mattooltip1=" {{'pipelineAllData.toolTip.exclude_User' | BDBtranslate }} " class="col-12" (click)="excludeUser()">
+                                <i class="material-icons bizvizColor">keyboard_arrow_right</i>
+                            </button>
+                            <button mat-icon-button mat-raised-button [disableRipple]="true"
+                                mattooltip1=" {{'pipelineAllData.toolTip.exclude_All_Users' | BDBtranslate }} " class="col-12 mt-1" (click)="excludeAllUsers()">
+                                <i class="material-icons bizvizColor">fast_forward</i>
+                            </button>
+                            <button mat-icon-button mat-raised-button [disableRipple]="true"
+                                mattooltip1=" {{'pipelineAllData.toolTip.include_User' | BDBtranslate }} " class="col-12 mt-1" (click)="includeUser()">
+                                <i class="material-icons bizvizColor">keyboard_arrow_left</i>
+                            </button>
+                            <button mat-icon-button mat-raised-button [disableRipple]="true"
+                                mattooltip1=" {{'pipelineAllData.toolTip.include_All_Users' | BDBtranslate }} " class="col-12 mt-1" (click)="includeAllUsers()">
+                                <i class="material-icons bizvizColor">fast_rewind</i>
+                            </button>
+                        </div>
+                        <select multiple [(ngModel)]="excludedUsersRight" class="user-list-select border rounded">
+                            <option class="user-list-option" *ngFor="let user of selectedExcludedUsers" [value]="user">
+                                {{user?.fullName}}</option>
+                        </select>
+                    </div>
+                </mat-tab>
+            </mat-tab-group>
+        </div>
+    </div>
+    <div class="w-100 text-right p-2">
+        <lib-button [classNames]="classPrimary" mat-raised-button class="mr-2" (click)="closeDrawer()">{{"pipelineAllData.sameNames.cancel" | BDBtranslate }}</lib-button>
+        <lib-button [classNames]="classPrimary" mat-raised-button color="primary" (click)="savePrivileges()">{{"pipelineAllData.sameNames.save" | BDBtranslate }}</lib-button>
+    </div>
+</section> -->

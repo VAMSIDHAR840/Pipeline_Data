@@ -1,0 +1,10 @@
+<h1 mat-dialog-title>{{data.header}}</h1>
+<div mat-dialog-content>
+  <p>{{data.body}}</p>
+  <p class="bold">{{data.runningPipeline}}</p>
+</div>
+<div mat-dialog-actions flex>
+  <span class="dp-header-spacer"></span>
+  <lib-button classNames="biz-btn-primary" style="margin-right: 1rem;" mat-raised-button (click)="onNoClick()" *ngIf="!!data.optionNegative">{{data.optionNegative}}</lib-button>
+  <lib-button classNames="biz-btn-primary" mat-raised-button color="primary" [mat-dialog-close]="data.optionPositive" cdkFocusInitial>{{data.optionPositive}}</lib-button>
+</div>

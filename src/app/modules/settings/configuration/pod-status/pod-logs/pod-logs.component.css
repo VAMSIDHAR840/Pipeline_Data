@@ -1,0 +1,25 @@
+.pod-log-container {
+    border-radius: 5px;
+    background: #f8f9fa;
+    height: 73%;
+    overflow: auto;
+}
+
+.logs-table {
+    background: transparent !important;
+    width: 100%;
+}
+
+.pod-log-warpper {
+    font-size: 12.5px;
+    color: #6c757d;
+    margin: .4rem 0;
+}
+
+.flex-1 {
+    flex: 1;
+}
+
+::ng-deep.mat-menu-panel {
+    max-width: fit-content !important;
+}

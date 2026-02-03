@@ -1,0 +1,28 @@
+.settings-list-container .active {
+    border-left: 4px solid var(--biz-primary-color) !important;
+    color: var(--biz-primary-color) !important;
+}
+
+.settings-list-container-arabic .active {
+    border-right: 4px solid var(--biz-primary-color) !important;
+    border-left: none !important;
+}
+
+
+.settings-list-container .mat-list-item {
+    border-bottom: 1px solid gainsboro;
+    color: #7c7c7e;
+    font-size: 14px !important;
+    width: 14rem;
+    font-weight: 600;
+    letter-spacing: .3px;
+}
+
+.setting-toolbar {
+    height: 48px;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.setting-h {
+    height: calc(100% - 84px);
+}

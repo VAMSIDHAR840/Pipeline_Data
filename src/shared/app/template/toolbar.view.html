@@ -1,0 +1,720 @@
+<style type="text/css">
+	html, body {
+		font-family: 'BizvizFont';
+		font-size: 12px;
+		font-weight: normal;
+	}
+
+	h1, h2, h3, h4, h5,
+	button, html, input, select, textarea,
+	span, label, div, table, tr, td  {
+		font-family: 'BizvizFont';
+	}
+
+	.bizviz-toolbar {}
+	.bizviz-toolbar .md-toolbar-tools {}
+	.bizviz-toolbar .md-toolbar-tools .nav-logo {
+		position: absolute;
+		top: 0px;
+		left: 0px;
+	}
+	.bizviz-toolbar.bizviz-header .md-toolbar-tools:before {
+    content: '';
+    position: absolute;
+    background: rgba(255, 255, 255, 0.6);
+    width: 100%;
+    height: 50px;
+    z-index: 0;
+    top:0px;
+}
+.bizviz-toolbar.bizviz-header .md-toolbar-tools:before a{
+    z-index: 2;
+    }
+ .bizviz-toolbar.bizviz-header md-toolbar.md-default-theme.md-hue-2:not(.md-menu-toolbar), .bizviz-toolbar.bizviz-header md-toolbar.md-hue-2:not(.md-menu-toolbar) {
+    background-color: transparent;
+    color: rgb(255,255,255);
+/*     background: url(shared/resources/img/loginWalpaper.png); */
+}
+
+.bizviz-header .md-toolbar-tools a {
+    z-index: 10;
+}
+
+.bizviz-header .md-toolbar-tools {
+    background-color: transparent !important;
+    /* background: url(shared/resources/img/loginWalpaper.png); */
+}
+.bizviz-header .md-toolbar-tools md-icon{
+	color: inherit !important;
+}
+
+	/* .bizviz-toolbar.bizviz-header {
+		background: -moz-linear-gradient(0deg, #FFFFFF 0%, #FFFFFF 8%, #006684 47%, #006684 100%); 
+		background: -webkit-gradient(linear, left top, right top, color-stop(0%, #FFFFFF), color-stop(8%, #FFFFFF), color-stop(47%, #006684), color-stop(100%, #006684));
+		background: -webkit-linear-gradient(0deg, #FFFFFF 0%, #FFFFFF 8%, #006684 47%, #006684 100%); 
+		background: -o-linear-gradient(0deg, #FFFFFF 0%, #FFFFFF 8%, #006684 47%, #006684 100%); 
+		background: -ms-linear-gradient(0deg, #FFFFFF 0%, #FFFFFF 8%, #006684 47%, #006684 100%);
+		background: linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 8%, #006684 47%, #006684 100%); 
+		filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#FFFFFF', endColorstr='#006684',GradientType=1 );
+	} */
+	
+	.popover-app-containpopover-apper {
+		overflow-y: auto;
+	}
+
+	.ns-popover-tooltip-theme .ns-popover-tooltip {
+		max-width: 510px;
+	}
+	
+	div.popover-app-container.app-nav-popup {
+		width: 320px;
+		padding: 0 !important;
+	}
+
+	.popover-app {
+		background: #fff;
+	    text-align: left;
+	    white-space: normal;
+	    min-height: 100px;
+        max-height: 534px;
+	    max-width: 510px;
+	    margin: 0 !important;
+	    
+	    padding: 28px !important;
+	}
+	.popover-app .menu-item {
+		display: inline-block;
+		vertical-align: top;
+		color: black;
+		z-index: 999;
+		width: 82px;
+        height: 82px;
+        margin: 8px 2px;
+	}
+	.popover-app .menu-item a {
+		width: 82px;
+		height: 82px;     
+        text-decoration: none;        
+        padding: 5px 0px !important;
+	}
+	.popover-app .menu-item a:hover {
+		border-radius: 4px;
+		background: #f5f5f5;
+	}
+	.popover-app .menu-item .menu-icon {
+		/* vertical-align: top; */
+        height: 50px;
+        width: 50px;
+        padding-left: 16px;
+        padding-right: 16px;
+
+        padding-top: 6px;
+        padding-bottom: 6px;
+	}
+	.popover-app .menu-item .icon {
+	    width: 50px;
+	    height: 50px;
+	}
+	.popover-app .menu-item .menu-icon span {
+		font-size: 36px;
+		color: #90CAF9;
+	}
+	.popover-app .menu-item .menu-text {
+		display: block;
+        width: 84px;
+        height: 20px;
+        line-height: 20px;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+
+        font-size: 13px;
+        text-align: center;
+        color: rgba(0,0,0,0.87);
+	}
+	
+	.popover-user {
+		box-shadow: none;
+		width: 270px;
+	}
+	.popover-help {
+		box-shadow: none;
+		width: 210px;
+	}
+	.popover-help md-card-header,
+	.popover-user md-card-header {
+		padding: 0px;
+		height: 60px;
+	}
+	.popover-help button.md-button,
+	.popover-user button.md-button {
+		text-transform: none !important;
+	}
+	
+	.bizviz-content {
+		background-color: #f9f9f9; 
+	}
+	
+	.bizviz-header {
+		height: 40px;
+	    max-height: 40px;
+	    min-height: 40px;
+	    
+	    z-index: 99;
+		box-shadow: 0 0px 1px -2px rgba(0,0,0,.2), 0 0px 2px 0 rgba(0,0,0,.14), 0 0px 0px 0 rgba(0,0,0,.12);
+	}
+	.bizviz-header .md-toolbar-tools{
+		padding-left: 0px;
+	    height: 40px;
+	    max-height: 40px;
+	}
+	.notification-style{
+		/* max-width: 35px;
+	    max-height: 35px; */
+	        font-size: 12px;
+    overflow: visible;
+	    font-size: 12px;
+	}
+	
+	.noti_count {
+    position: absolute;
+    z-index: 999;
+    top: 0;
+    background: #fd940b;
+    padding: 3px;
+    border-radius: 2px;
+    line-height: 11px;
+    color: #fff;
+    left:20px;
+    font-size: 11px;
+}
+	
+	/*  Material Toast Style  */
+	md-toast.md-custom {
+	    top: 50px;
+	    margin-left: auto;
+	    margin-right: auto;
+	    left: 0;
+	    right: 0;
+	    width: 25%;
+	    min-width: 300px;
+	    max-width: 400px;
+	}
+	md-toast.md-custom.md-info .md-toast-content {
+		background-color: #4CAF50;
+	    color: #FFFFFF;
+	}
+	md-toast.md-custom.md-warning .md-toast-content {
+		background-color: #FF9800;	
+	    color: #FFFFFF;	
+	}
+	md-toast.md-custom.md-error .md-toast-content {
+		background-color: #F44336;
+	    color: #FFFFFF;
+	}
+	/*  Material Toast Style: Ends  */
+	
+	.ns-popover-tooltip-theme {
+		z-index: 99999999;
+	}
+	
+	/* Session Expired Login style */
+	.reinit-session {
+		position: absolute;
+	    top: 0;
+	    right: 0;
+	    left: 0;
+	    bottom: 0;
+	    z-index: 999999999;
+	    width: 100%;
+	    height: 100%;
+	}
+	
+	h1, h2, h3, h4, h5 {
+		font-size: initial;
+	}
+	
+.top_nav_user_btn {
+    box-shadow: none !important;
+    font-size: 12px;
+    background: #f8f8f8 !important;
+    border: 1px solid #c6c6c6;
+    color: #666 !important;
+    height: 30px !important;
+    max-height: 30px !important;
+    min-height: 30px !important;
+    line-height: 25px;
+    margin: 2px 10px !important;
+    margin-bottom: 0px !important;
+        text-transform: none;
+}
+
+.top_nav_user_pop md-card md-card-header md-card-header-text .md-subhead {
+    margin: 0;
+    font-size: 11px;
+    line-height: 21px;
+    text-overflow: ellipsis;
+}
+.ns-popover-tooltip-theme.ns-popover-bottom-placement .triangle {
+    border-bottom-color: transparent !important;
+}
+.ns-popover-tooltip-theme.ns-popover-bottom-placement .triangle:after {
+    border-bottom-color: #ffffff !important;
+}
+.ns-popover-tooltip-theme.ns-popover-right-align .ns-popover-tooltip {
+    margin-right: 0;
+    background: #fff;
+    border: unset !important;
+    border-radius: 0;
+    padding: 0px;
+}
+.top_nav_user_pop md-card md-card-header md-card-avatar+md-card-header-text .md-title {
+    font-size: 13px;
+    margin-top: 5px;
+    line-height: 19px;
+    text-align: initial;
+    text-overflow: ellipsis;
+}
+.top_nav_user_pop md-card-header img {
+    border: 1px solid #d5d5d5;
+    margin-top: 5px;
+    margin-left: 5px;
+}
+
+.top_nav_user_pop md-card md-card-header {
+    border-bottom: 1px solid rgba(0, 102, 132, 0.2);
+    padding: 8px 10px 10px 15px;
+    background: #fafafa;
+}
+.icon-avatar{
+	position: relative;
+    height: 35px;
+    width: 35px;
+    text-align: center;
+    color: #fff;
+    border-radius: 50%;
+    margin: 5px 10px 0px 0px;
+}
+.icon-span{
+    font-size: 24px;
+    line-height: 1;
+    position: relative;
+    top: 5px;
+    text-transform: uppercase;
+}
+.name-icon-span{
+	font-size: 16px;
+    line-height: 26px;
+    position: absolute;
+    left: 8px;
+    width: 26px;
+    height: 26px;
+    text-transform: uppercase;
+}
+.md-name-icon{
+    color: #ffffff !important;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+}
+.dropdown-item{
+	padding: 0 15px;
+    border-bottom: 1px solid rgba(0, 102, 132, 0.2);
+    cursor: pointer;
+    background: #fff;
+    line-height: 40px;
+    display: flex;
+    flex-direction: row;
+    border-left: 2px solid transparent;
+}
+.dropdown-item:hover{
+	text-decoration: none;
+	color: inherit;
+	background: #f5f5f5;
+}
+.userdetials{
+	padding: 0 10px;
+    font-size: 14px;
+    color: initial;
+}
+.popover-user md-card-header {
+    height: 70px;
+}
+.top_nav_user_pop, .top_nav_user_pop md-card {
+    background: #ffffff !important;
+    margin: 0;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+/* notification */
+div.top_head_noti{
+	width: 350px;
+}
+.spacer{
+	flex: 1 1 auto;
+}
+.notif-span{
+	color: #006684;
+}
+.notif-span:hover{
+	text-decoration: none;
+	color: inherit;
+}
+.top_head_noti md-list, .top_head_noti {
+    padding: 0 !important;
+}
+
+.noti_head {
+    background: #ffffff;
+}
+.md-subheader .md-subheader-content{
+	display: flex !important;
+}
+.top_head_noti md-list .md-subheader {
+    border-bottom: 1px solid rgba(0, 102, 132, 0.2);
+    color: #006684;
+}
+
+.nav_head_noti_btm .md-list-item-inner {
+    color: #5a5a5a;
+    font-size: 13px;
+    float: right;
+}
+
+.nav_head_noti_btm div a {
+    color: #636363;
+    text-align: right;
+        border-top: 1px solid #cfcfcf;
+}
+
+.top_head_noti md-list-item {
+    border-bottom: 1px solid rgba(0, 102, 132, 0.2);
+}
+/*.top_head_noti md-list-item:last-child{
+border-bottom: 0px !important;
+background: #e8e8e8 !important;
+}*/
+
+.top_head_noti .layout-column p {
+    font-size: 12px !important;
+    color: #666 !important;
+    padding: 2px 0px 3px 0px;
+}
+
+.top_head_noti .layout-column h4 {
+    font-size: 12px !important;
+    color: #333 !important;
+}
+
+.top_head_noti .layout-column h3 {
+    color: #006684 !important;
+    font-size: 15px !important;
+}
+
+.ns-popover-tooltip-theme.ns-popover-bottom-placement .triangle.noti_tran_c:after {
+    border-bottom-color: #ffffff !important;
+}
+	@media only screen 
+	and (max-device-width : 736px) {
+		.bv-mobile-hide {
+			display: none;
+		}
+		.bizviz .bv-mobile-hide {
+			display: none !important;
+		}
+		#dropDownManager.breadcrumb.dropdown {
+			display: none !important;
+		}
+		.top_nav_user_btn.my-account-mobile{
+			display: none;
+		}
+	}
+	.md-title, .md-subhead {
+	    text-overflow: ellipsis;
+	    overflow: hidden;
+	    white-space: nowrap;
+	    width: 195px;
+	}
+	
+	.bizviz-toolbar.bizviz-header .md-toolbar-tools:before {
+		background: none !important;
+	}
+	
+	.bvz-header-btn-color img{
+		top: -7px;	
+		position: relative;
+	}
+
+	::ng-deep.mat-button-focus-overlay{
+		background-color: transparent !important;
+	}
+	.top_nav_user:hover{
+		background-color: #fff !important;
+	}
+	.top_nav_user md-ripple-container{
+		display: none !important;
+	}
+	md-button:hover, .md-button:hover, ::ng-deep.md-button:hover,
+	.md-button .md-ripple-container, ::ng-deep.md-button .md-ripple-container{
+		background-color:#fff !important;
+	}
+</style>
+
+	<script type="text/ng-template" id="popover-app">
+		<div class="triangle"></div>
+		<div class="ns-popover-tooltip popover-app-container app-nav-popup">
+			<ul class="popover-app">
+				<li class="menu-item" key="0" ng-repeat="menu in vm.menuList"  ng-click="vm.setModuleVariables(menu)">
+					<a ng-href="{{menu.href}}" mat-tooltip="{{menu.title}}" target="{{menu.target}}">
+						<i class="menu-icon">
+							<img class="icon" ng-src="{{menu.icon}}">
+						</i>
+						<div class="menu-text" style="color: rgb(0, 0, 0);">{{ menu.title }}</div>
+					</a>
+				</li>
+			</ul>
+		</div>
+	</script>
+
+	<script type="text/ng-template" id="popover-notification">
+		<div class="triangle noti_tran_c"></div>
+		<div class="ns-popover-tooltip top_head_noti">
+			<md-list flex >
+				<md-subheader class="md-no-sticky noti_head">{{ vm.notificationHead }}
+					<span class="spacer"></span> 
+					<a class="notif-span" ng-href="{{vm.notificationHref}}">See All</a>
+				</md-subheader>
+				<md-list-item
+					class="md-3-line"
+					ng-repeat="item in vm.notifications"
+					 ng-click="vm.directOpenNotification()"
+ 					ng-href="{{vm.notificationHref}}?notifId= +{{item.notificationMessageId.id}}">
+					<div class="md-list-item-text" layout="column">
+						<h3>{{ item.notificationMessageId.notificationType }}</h3>
+						<h4>{{ item.notificationMessageId.subject }}</h4>
+						<p>{{ item.notificationMessageId.message }}</p>
+					</div>
+				</md-list-item>
+				
+				<!-- <md-list-item 
+					ng-href="{{vm.notificationHref}}"
+					ng-click="vm.directOpenNotification()"
+					class="nav_head_noti_btm">
+						See All
+				</md-list-item> -->
+				
+			</md-list>
+		</div>
+	</script>
+	
+	<script type="text/ng-template" id="popover-user">
+		<div class="triangle"></div>
+		<div class="ns-popover-tooltip popover-app-container top_nav_user_pop">
+			<md-card class="popover-user" flex>
+				<md-card-header>
+					<md-card-avatar class="icon-avatar icon-avatar-color">
+						<span class="icon-span">{{ vm.user.fullName | limitTo:1:0 }}</span>
+					</md-card-avatar>
+					<md-card-header-text>
+						<span class="md-title">{{ vm.user.fullName }}</span>
+						<span class="md-subhead">{{ vm.user.email }}</span>
+					</md-card-header-text>
+				</md-card-header>
+				<a class="dropdown-item" ng-href="{{vm.myaccountHref}}">
+      				<span>
+        				<md-icon md-font-set="md" class="bvz-header-btn-color">account_circle</md-icon>
+      				</span>
+      				<span class="userdetials">My Account</span>
+    			</a>
+
+				<a class="dropdown-item" ng-href="{{vm.aboutHref}}">
+      				<span>
+        				<md-icon md-font-set="md" class="bvz-header-btn-color">info</md-icon>
+      				</span>
+      				<span class="userdetials">About</span>
+    			</a>
+
+    			<a class="dropdown-item" ng-click="vm.logout()">
+      				<span>
+        				<md-icon md-font-set="md" class="bvz-header-btn-color">power_settings_new</md-icon>
+      				</span>
+      				<span class="userdetials">Sign Out</span>
+    			</a>
+			</md-card>
+		</div>
+	</script>
+	
+	<script type="text/ng-template" id="popover-help">
+		<div class="triangle"></div>
+		<div class="ns-popover-tooltip popover-app-container top_nav_user_pop">
+			<md-card class="popover-help" flex>
+				<a class="dropdown-item" ng-click="vm.openHelpPage('bdn')">
+      				<span>
+        				<md-icon md-font-set="md" class="bvz-header-btn-color">question_answer</md-icon>
+      				</span>
+      				<span class="userdetials">Developer Network</span>
+    			</a>
+				<a class="dropdown-item" ng-click="vm.openHelpPage('docs')">
+      				<span>
+        				<md-icon md-font-set="md" class="bvz-header-btn-color">library_books</md-icon>
+      				</span>
+      				<span class="userdetials">Documentation</span>
+    			</a>
+				<a class="dropdown-item" ng-click="vm.openHelpPage('video')">
+      				<span>
+        				<md-icon md-font-set="md" class="bvz-header-btn-color">ondemand_video</md-icon>
+      				</span>
+      				<span class="userdetials">Guided Learning</span>
+    			</a>
+				<a class="dropdown-item" ng-click="vm.openHelpPage('legal')">
+      				<span>
+        				<md-icon md-font-set="md" class="bvz-header-btn-color">report</md-icon>
+      				</span>
+      				<span class="userdetials">Legal & Privacy</span>
+    			</a>
+			</md-card>
+		</div>
+	</script>
+<md-toolbar class="bizviz-toolbar md-hue-2 bizviz-header bvz-header-bg-color">
+	<div class="md-toolbar-tools">
+		<a href="/home/#/document"  class="biz-logo"> 
+			<img ng-src="{{vm.logoUrl}}" alt="" style="max-height:40px;padding:5px">
+		</a>
+       	
+       	<span flex></span>
+       	
+       	<!--<md-button class="md-icon-button bv-mobile-hide bvz-header-btn-color"
+	       	ng-if="vm.enabledHomeIcons.dataSearch"
+	       	ng-href="{{vm.searchHref}}"
+	       	mat-tooltip="Data Catalog / AI Search"
+	       	aria-label="Search">
+	       	<md-icon md-font-set="md"> -->
+				<!-- <img src="shared/resources/img/app-icons/home-search.svg" alt="search-icon" /> -->
+				<!--<svg xmlns="http://www.w3.org/2000/svg" width="18.071" height="18.071" viewBox="0 0 18.071 18.071">
+  					<g id="Icon_feather-search" data-name="Icon feather-search" transform="translate(-3.5 -3.5)">
+    					<path id="Path_7" data-name="Path 7" d="M18.417,11.458A6.958,6.958,0,1,1,11.458,4.5,6.958,6.958,0,0,1,18.417,11.458Z" fill="none" stroke="#5c5c5c" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    					<path id="Path_8" data-name="Path 8" d="M28.759,28.759l-3.784-3.784" transform="translate(-8.602 -8.602)" fill="none" stroke="#5c5c5c" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+  					</g>
+				</svg> -->
+				<!--<span class="material-icons">search</span>
+			</md-icon>
+       	</md-button> -->
+       	
+		<md-button class="md-icon-button bv-mobile-hide bvz-header-btn-color"
+			ns-popover
+			ns-popover-template="popover-app"
+			ns-popover-trigger="click"
+			ns-popover-theme="ns-popover-tooltip-theme"
+			ns-popover-timeout="1000"
+			ns-popover-hide-on-inside-click="false"
+			ns-popover-hide-on-outside-click="true"
+			ns-popover-hide-on-button-click="true"
+			ns-popover-placement="bottom|right"
+			ng-if="vm.enabledHomeIcons.apps"
+			mat-tooltip="Apps"
+			aria-label="Favorite" style="margin:0 0px">
+			<md-icon md-font-set="md">
+				<!-- <img src="shared/resources/img/app-icons/home-app.svg" alt="search-icon" /> -->
+				<!--<svg xmlns="http://www.w3.org/2000/svg" width="14.854" height="14.854" viewBox="0 0 14.854 14.854">
+  					<g id="Group_136" data-name="Group 136" transform="translate(-1277.532 -61.071)">
+    					<rect id="Rectangle_12" data-name="Rectangle 12" width="4.369" height="4.369" rx="1" transform="translate(1277.532 61.071)" fill="#5c5c5c"/>
+    					<rect id="Rectangle_143" data-name="Rectangle 143" width="4.369" height="4.369" rx="1" transform="translate(1277.532 66.313)" fill="#5c5c5c"/>
+    					<rect id="Rectangle_146" data-name="Rectangle 146" width="4.369" height="4.369" rx="1" transform="translate(1277.532 71.556)" fill="#5c5c5c"/>
+    					<rect id="Rectangle_15" data-name="Rectangle 15" width="4.369" height="4.369" rx="1" transform="translate(1282.774 61.071)" fill="#5c5c5c"/>
+    					<rect id="Rectangle_144" data-name="Rectangle 144" width="4.369" height="4.369" rx="1" transform="translate(1282.774 66.313)" fill="#5c5c5c"/>
+    					<rect id="Rectangle_147" data-name="Rectangle 147" width="4.369" height="4.369" rx="1" transform="translate(1282.774 71.556)" fill="#5c5c5c"/>
+    					<rect id="Rectangle_18" data-name="Rectangle 18" width="4.369" height="4.369" rx="1" transform="translate(1288.017 61.071)" fill="#5c5c5c"/>
+    					<rect id="Rectangle_145" data-name="Rectangle 145" width="4.369" height="4.369" rx="1" transform="translate(1288.017 66.313)" fill="#5c5c5c"/>
+    					<rect id="Rectangle_148" data-name="Rectangle 148" width="4.369" height="4.369" rx="1" transform="translate(1288.017 71.556)" fill="#5c5c5c"/>
+  					</g>
+				</svg>-->
+				<span class="material-icons">apps</span>
+			</md-icon>
+		</md-button>
+		
+		<!-- <md-button class="md-icon-button notification-style bv-mobile-hide bvz-header-btn-color"
+			ns-popover
+			ns-popover-template="popover-notification"
+			ns-popover-trigger="click"
+			ns-popover-theme="ns-popover-tooltip-theme"
+			ns-popover-timeout="1000"
+			ns-popover-hide-on-inside-click="false"
+			ns-popover-hide-on-outside-click="true"
+			ns-popover-hide-on-button-click="true"
+			ns-popover-placement="bottom|right"
+			aria-label="Favorite"
+			mat-tooltip="Notification"
+			ng-if="vm.isClicked && vm.enabledHomeIcons.notification">		
+			<md-icon md-font-set="md"> -->
+				<!-- <img src="shared/resources/img/app-icons/home-notification.svg" alt="search-icon" /> -->
+				<!--<svg class="header-icon" xmlns="http://www.w3.org/2000/svg" width="19.122" height="18.7" viewBox="0 0 19.122 18.7">
+  					<path id="Icon_material-notifications-active" data-name="Icon material-notifications-active" d="M8.367,5.265,7,3.894a10,10,0,0,0-3.951,7.528H4.963A8.1,8.1,0,0,1,8.367,5.265Zm11.882,6.157h1.918a10.058,10.058,0,0,0-3.951-7.528L16.855,5.265a8.147,8.147,0,0,1,3.395,6.157ZM18.36,11.9c0-2.944-1.573-5.409-4.315-6.061V5.188a1.438,1.438,0,1,0-2.877,0v.652C8.415,6.493,6.852,8.948,6.852,11.9V16.7L4.934,18.614v.959H20.278v-.959L18.36,16.7ZM12.606,22.45a1.68,1.68,0,0,0,.384-.038,1.946,1.946,0,0,0,1.381-1.132,1.925,1.925,0,0,0,.144-.748H10.679A1.932,1.932,0,0,0,12.606,22.45Z" transform="translate(-3.045 -3.75)" fill="#5c5c5c"/>
+				</svg>-->
+				<!--<span class="material-icons">notifications_active</span>
+			</md-icon>
+			<span class="noti_count">{{vm.notificationCount}}<span class="noti_more" ng-if="vm.isExtraCount">+</span></span>
+		</md-button> -->
+		
+		<!--<md-button class="md-icon-button bv-mobile-hide top_nav_noti bvz-header-btn-color"
+			aria-label="Favorite"
+			ng-if="!vm.isClicked && vm.enabledHomeIcons.notification"
+			mat-tooltip="Notification"
+			ng-href="{{vm.notificationHref}}">
+			<md-icon md-font-set="md"> -->
+				<!-- <img src="shared/resources/img/app-icons/home-notification.svg" alt="search-icon" /> -->
+				<!--<svg class="header-icon" xmlns="http://www.w3.org/2000/svg" width="19.122" height="18.7" viewBox="0 0 19.122 18.7">
+  					<path id="Icon_material-notifications-active" data-name="Icon material-notifications-active" d="M8.367,5.265,7,3.894a10,10,0,0,0-3.951,7.528H4.963A8.1,8.1,0,0,1,8.367,5.265Zm11.882,6.157h1.918a10.058,10.058,0,0,0-3.951-7.528L16.855,5.265a8.147,8.147,0,0,1,3.395,6.157ZM18.36,11.9c0-2.944-1.573-5.409-4.315-6.061V5.188a1.438,1.438,0,1,0-2.877,0v.652C8.415,6.493,6.852,8.948,6.852,11.9V16.7L4.934,18.614v.959H20.278v-.959L18.36,16.7ZM12.606,22.45a1.68,1.68,0,0,0,.384-.038,1.946,1.946,0,0,0,1.381-1.132,1.925,1.925,0,0,0,.144-.748H10.679A1.932,1.932,0,0,0,12.606,22.45Z" transform="translate(-3.045 -3.75)" fill="#5c5c5c"/>
+				</svg> -->
+				<!--<span class="material-icons">help</span>
+			</md-icon>
+		</md-button> -->
+		
+		<md-button class="md-icon-button bv-mobile-hide top_nav_help bvz-header-btn-color"
+			ns-popover
+			ns-popover-template="popover-help"
+			ns-popover-trigger="click"
+			ns-popover-theme="ns-popover-tooltip-theme"
+			ns-popover-timeout="1000"
+			ns-popover-hide-on-inside-click="false"
+			ns-popover-hide-on-outside-click="true"
+			ns-popover-hide-on-button-click="true"
+			ns-popover-placement="bottom|right"
+			ng-if="vm.enabledHomeIcons.help"
+			mat-tooltip="Help"
+			aria-label="Help" style="margin:0 0px">
+			<md-icon md-font-set="md">
+				<!-- <img src="shared/resources/img/app-icons/home-help.svg" alt="search-icon" /> -->
+				 <!--<svg class="header-icon" xmlns="http://www.w3.org/2000/svg" width="18.7" height="18.7" viewBox="0 0 18.7 18.7">
+  					<path id="Icon_ionic-md-help-circle" data-name="Icon ionic-md-help-circle" d="M12.725,3.375a9.35,9.35,0,1,0,9.35,9.35A9.355,9.355,0,0,0,12.725,3.375Zm.944,14.969H11.781V16.456h1.888Zm-.009-2.832H11.79c0-3.012,2.805-2.8,2.805-4.666a1.878,1.878,0,0,0-1.87-1.875,1.9,1.9,0,0,0-1.87,1.866H8.985a3.74,3.74,0,0,1,7.48,0C16.465,13.179,13.66,13.444,13.66,15.512Z" transform="translate(-3.375 -3.375)" fill="#5c5c5c"/>
+				</svg> -->
+				<span class="material-icons">help</span>
+			</md-icon>
+			
+		</md-button>
+        <mat-divider class="mr-3" vertical style="height: 20px; border-right: 1px solid #ADADB0;"></mat-divider>
+		<md-button class="mr-0 mat-button pl-0 top_nav_user bvz-header-btn-color"
+			ns-popover
+			ns-popover-template="popover-user"
+			ns-popover-trigger="click"
+			ns-popover-theme="ns-popover-tooltip-theme"
+			ns-popover-timeout="1000"
+			ns-popover-hide-on-inside-click="false"
+			ns-popover-hide-on-outside-click="true"
+			ns-popover-hide-on-button-click="true"
+			ns-popover-placement="bottom|right"
+			ng-if="vm.enabledHomeIcons.profile"
+			aria-label="User Property"
+			style="    display: flex; text-transform: initial;">
+			<!-- <md-icon md-font-set="md" class="md-name-icon md-name-icon-color " style="color:#ffffff !important;"> -->
+				<!-- <img src="shared/resources/img/app-icons/home-user.svg" alt="search-icon" /> -->
+				<!-- <span class="name-icon-span">{{ vm.user.fullName | limitTo:1:0 }}</span>-->
+				<!-- <svg class="header-icon" xmlns="http://www.w3.org/2000/svg" width="17.471" height="19.967" viewBox="0 0 17.471 19.967">
+  					<path id="Icon_awesome-user-tie" data-name="Icon awesome-user-tie" d="M8.735,9.983A4.992,4.992,0,1,0,3.744,4.992,4.991,4.991,0,0,0,8.735,9.983Zm3.736,1.271-1.864,7.464-1.248-5.3,1.248-2.184H6.864l1.248,2.184-1.248,5.3L5,11.255a5.232,5.232,0,0,0-5,5.218v1.622a1.872,1.872,0,0,0,1.872,1.872H15.6a1.872,1.872,0,0,0,1.872-1.872V16.472a5.232,5.232,0,0,0-5-5.218Z" fill="#707070"/>
+				</svg> -->
+				<span class="header-icon">{{vm.user.userName}}</span>
+				<span class=" material-icons icon-button user_letter user-info bvz-header-btn-color">keyboard_arrow_down</span>
+			<!-- </md-icon> -->
+       	</md-button>
+       	
+	</div>
+</md-toolbar>

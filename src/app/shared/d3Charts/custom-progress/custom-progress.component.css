@@ -1,0 +1,28 @@
+.progress-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    font-family: Arial, sans-serif;
+}
+
+.progress-ring {
+    transform: rotate(-90deg);
+}
+
+.progress-ring__background {
+    fill: transparent;
+    stroke: #e6e6e6;
+}
+
+.progress-ring__progress {
+    fill: transparent;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.35s, stroke 0.35s;
+}
+
+.progress-text {
+    position: absolute;
+    font-size: 70%;
+    color: #636363;
+}

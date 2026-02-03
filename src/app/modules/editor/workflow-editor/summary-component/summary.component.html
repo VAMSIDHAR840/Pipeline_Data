@@ -1,0 +1,200 @@
+<section class="summary" style="padding: .5rem 0;" *ngIf="component">
+  <div style="display: flex; align-items: center; column-gap: 1rem;">
+    <!-- COMPONENT IMAGE -->
+    <img [style.width]="(properties && properties.width ? properties.width : 70) +'px'"
+      [style.height]="(properties && properties.height ? properties.height : 70) +'px'" src="{{ component.icon }}"
+      alt="{{ component.displayName }}-image" />
+    <!-- COMPONENT HEADING -->
+    <h2 class="summary-bold-style" style="flex: 1 auto;">{{ component.displayName }}</h2>
+  </div>
+  <!-- COMPONENT DESCRIPTION -->
+  <div style="margin-top: 1rem;">
+    <p style="font-weight: bold; text-transform: capitalize">
+      {{"pipelineAllData.sameNames.description" | BDBtranslate }}
+    </p>
+    <p style="margin: 0" *ngIf="component.componentDesc && !isEditable">
+      {{ component.componentDesc }}
+    </p>
+    <p style="margin: 0; font-style: italic;" *ngIf="!component.componentDesc && !isEditable"
+      class="fallback">
+      {{"pipelineAllData.sameNames.description_not_found" | BDBtranslate }}
+    </p>
+    <textarea *ngIf="isEditable" class="form-control form-control-sm" [(ngModel)]="component.componentDesc"
+      rows="3"></textarea>
+  </div>
+  <!-- COMPONENT BASIC INFORMATION -->
+  <div style="margin-top: 1rem;">
+    <p style="margin: 0; font-weight: bold; text-transform: capitalize">
+       {{"pipelineAllData.SummaryComponent.component_Information" | BDBtranslate }}
+    </p>
+    <p style="margin: 0">
+      {{"pipelineAllData.SummaryComponent.component_Invocation_Type_is" | BDBtranslate }}
+      <span style="font-weight: bold; text-transform: capitalize">{{ component.invocationMethodType
+        }}</span>
+        {{"pipelineAllData.SummaryComponent.and_Deployment_Type_is" | BDBtranslate }} 
+      <span style="font-weight: bold; text-transform: capitalize">{{ component.deploymentType
+        }}</span>.
+    </p>
+    <p style="margin: 0">
+      {{"pipelineAllData.SummaryComponent.Component_Container_image_version_is" | BDBtranslate }} 
+      <span style="font-weight: bold; text-transform: capitalize">{{ component.containerImageVersion
+        }}</span>.
+    </p>
+  </div>
+  <!-- COMPONENT META INFORMATION -->
+  <div style="margin-top: 1rem;">
+    <p style="margin: 0; font-weight: bold; text-transform: capitalize">
+      {{"pipelineAllData.label.meta_Information" | BDBtranslate }}  
+    </p>
+    <p style="margin: 0" *ngIf="component.componentMetaData.tableName">
+      {{"pipelineAllData.SummaryComponent.table_Name_is" | BDBtranslate }}  
+      <span style="font-weight: bold; text-transform: capitalize">{{
+        component.componentMetaData.tableName }}</span>
+    </p>
+    <p style="margin: 0" *ngIf="component.componentMetaData.ingestionType">
+      {{"pipelineAllData.SummaryComponent.ingestion_type_is" | BDBtranslate }}  
+      <span style="font-weight: bold; text-transform: capitalize">{{
+        component.componentMetaData.ingestionType }}</span>
+    </p>
+    <div class="query-script" *ngIf="
+        showAll
+          ? component.componentMetaData.query
+          : component.componentMetaData.query &&
+            (isEditable || (!isEditable && component.editables.query))
+      ">
+      <p [class.text-danger]="isEditable && !component.editables.query" style="margin: 0">
+        {{"pipelineAllData.SummaryComponent.running_query" | BDBtranslate }} :
+      </p>
+      <pre style="
+          margin: 0;
+          padding-left: 0.5rem;
+          border-left: 5px solid rgba(2, 139, 179, 0.275);
+          font-weight: bold;
+          text-transform: capitalize;
+        " [class.isRemoved]="isEditable && !component.editables.query">{{ component.componentMetaData.query }}</pre>
+      <div class="edit-actions" *ngIf="isEditable">
+        <button mat-icon-button class="editor-btns ml-1"
+          [class]="component.editables.query ? 'editor-btn-red' : 'editor-btn-blue'" (click)="toggleEditKey('query')">
+          <mat-icon *ngIf="!component.editables.query" mattooltip1=" {{'pipelineAllData.toolTip.add_Query_Section' | BDBtranslate }} ">check</mat-icon>
+          <mat-icon *ngIf="component.editables.query" mattooltip1=" {{'pipelineAllData.toolTip.remove_Query_Section' | BDBtranslate }} ">delete</mat-icon>
+        </button>
+      </div>
+    </div>
+    <p style="margin: 0" *ngIf="component.componentMetaData.queryType">
+      {{"pipelineAllData.SummaryComponent.query_type_is" | BDBtranslate }} 
+      <span style="font-weight: bold; text-transform: capitalize">{{
+        component.componentMetaData.queryType }}</span>
+    </p>
+    <div class="query-script" *ngIf="
+        showAll
+          ? component.componentMetaData.script
+          : component.componentMetaData.script &&
+            (isEditable || (!isEditable && component.editables.script))
+      ">
+      <p [class.text-danger]="isEditable && !component.editables.script" style="margin: 0">
+        {{"pipelineAllData.SummaryComponent.running_Script" | BDBtranslate }} :
+      </p>
+      <pre style="
+          margin: 0;
+          padding-left: 0.5rem;
+          border-left: 5px solid rgba(2, 139, 179, 0.275);
+          font-weight: bold;
+          text-transform: capitalize;
+        " [class.isRemoved]="isEditable && !component.editables.script">{{ component.componentMetaData.script }}</pre>
+      <div class="edit-actions" *ngIf="isEditable">
+        <button mat-icon-button class="editor-btns ml-1"
+          [class]="component.editables.script ? 'editor-btn-red' : 'editor-btn-blue'" (click)="toggleEditKey('script')">
+          <mat-icon *ngIf="!component.editables.script" mattooltip1=" {{'pipelineAllData.toolTip.add_Script_Section' | BDBtranslate }} ">check</mat-icon>
+          <mat-icon *ngIf="component.editables.script" mattooltip1=" {{'pipelineAllData.toolTip.remove_Script_Section' | BDBtranslate }} ">delete</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- COMPONENT CONFIGURATION INFORMATION -->
+  <div *ngIf="component.configuration" style="margin-top: 1rem;">
+    <p style="margin: 0; font-weight: bold; text-transform: capitalize">
+      {{"pipelineAllData.SummaryComponent.configuration_Information" | BDBtranslate }}  
+    </p>
+    <p style="margin: 0">
+      {{"pipelineAllData.SummaryComponent.resource_Allocation_of_the_component_is" | BDBtranslate }} 
+      <span style="font-weight: bold; text-transform: capitalize">{{ component.configuration.type
+        }}</span>
+    </p>
+    <div style="gap: 5rem; display: flex" class="d-flex configuration" *ngIf="component.deploymentType === 'docker'">
+      <!-- LIMIT -->
+      <div>
+        <p style="margin: 0">
+          {{"pipelineAllData.SummaryComponent.CPU_Limit_is" | BDBtranslate }}  
+          <span style="font-weight: bold; text-transform: capitalize">{{
+            component.configuration.config.limit.cpu }}</span>
+        </p>
+        <p style="margin: 0">
+          {{"pipelineAllData.SummaryComponent.max_instances_allowed_are" | BDBtranslate }} 
+          <span style="font-weight: bold; text-transform: capitalize">{{
+            component.configuration.config.limit.maxInstances }}</span>
+        </p>
+        <p style="margin: 0">
+          {{"pipelineAllData.SummaryComponent.maximum_memory_is" | BDBtranslate }} 
+          <span style="font-weight: bold; text-transform: capitalize">{{
+            component.configuration.config.limit.memory }}</span>
+        </p>
+      </div>
+      <!-- REQUEST -->
+      <div>
+        <p style="margin: 0">
+          {{"pipelineAllData.SummaryComponent.requested_CPU_is" | BDBtranslate }}  
+          <span style="font-weight: bold; text-transform: capitalize">{{
+            component.configuration.config.request.cpu }}</span>
+        </p>
+        <p style="margin: 0">
+          {{"pipelineAllData.SummaryComponent.requested_instances_are" | BDBtranslate }}  
+          <span style="font-weight: bold; text-transform: capitalize">{{
+            component.configuration.config.request.instances }}</span>
+        </p>
+        <p style="margin: 0">
+          {{"pipelineAllData.SummaryComponent.requested_memory_is" | BDBtranslate }}  
+          <span style="font-weight: bold; text-transform: capitalize">{{
+            component.configuration.config.request.memory }}</span>
+        </p>
+      </div>
+    </div>
+    <div style="gap: 5rem; display: flex" class="d-flex configuration" *ngIf="component.deploymentType === 'spark'">
+      <!-- DRIVER -->
+      <div>
+        <p style="margin: 0">
+          {{"pipelineAllData.SummaryComponent.driver_Core_is" | BDBtranslate }}  
+          <span style="font-weight: bold; text-transform: capitalize">{{
+            component.configuration.config.driver.core }}</span>
+        </p>
+        <p style="margin: 0">
+          {{"pipelineAllData.SummaryComponent.memory_used_by_driver_is" | BDBtranslate }} 
+          <span style="font-weight: bold; text-transform: capitalize">{{
+            component.configuration.config.driver.memory }}</span>
+        </p>
+      </div>
+      <!-- EXECUTOR -->
+      <div>
+        <p style="margin: 0">
+          {{"pipelineAllData.SummaryComponent.executor_Core_is" | BDBtranslate }}  
+          <span style="font-weight: bold; text-transform: capitalize">{{
+            component.configuration.config.executor.core }}</span>
+        </p>
+        <p style="margin: 0">
+          {{"pipelineAllData.SummaryComponent.memory_used_by_executor_is" | BDBtranslate }}  
+          <span style="font-weight: bold; text-transform: capitalize">{{
+            component.configuration.config.executor.memory }}</span>
+        </p>
+        <p style="margin: 0">
+          {{"pipelineAllData.SummaryComponent.instances_used_by_executor_is" | BDBtranslate }} 
+          <span style="font-weight: bold; text-transform: capitalize">{{
+            component.configuration.config.executor.instances }}</span>
+        </p>
+        <p style="margin: 0">
+          {{"pipelineAllData.SummaryComponent.max_instances_allowed_for_executor_is" | BDBtranslate }}    
+          <span style="font-weight: bold; text-transform: capitalize">{{
+            component.configuration.config.executor.maxInstances }}</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

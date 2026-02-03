@@ -1,0 +1,70 @@
+<button mat-icon-button class="float-right" (click)="dialogRef.close()">
+    <mat-icon mattooltip1="{{'pipelineAllData.sameNames.close' | BDBtranslate}}" aria-label="Close Popup">close</mat-icon>
+</button>
+<nav>
+    <div class="nav nav-tabs" id="nav-tab" role="tablist">
+        <a *ngIf="data" class="nav-item nav-link w-50 text-center text-muted" [class.active]="data"
+            id="schema-property-tab" data-toggle="tab" href="#schema-property" role="tab"
+            aria-controls="schema-property" aria-selected="true" (click)="refreshCodeMirror()">Schema &
+            properties</a>
+        <a class="nav-item nav-link text-center text-muted" [class]="!data ? 'w-100 active' : 'w-50'"
+            id="schema-sample-tab" data-toggle="tab" href="#schema-sample" role="tab" aria-controls="schema-sample"
+            aria-selected="false" (click)="refreshCodeMirror()">Sample Schema</a>
+    </div>
+</nav>
+<div class="tab-content" id="nav-tabContent">
+    <div *ngIf="data" class="tab-pane fade schema-container" [class.active]="data" [class.show]="data"
+        id="schema-property" role="tabpanel" aria-labelledby="schema-property-tab">
+        <div class="d-flex" style="column-gap: 1rem;">
+            <div class="w-50">
+                <ngx-codemirror class="schema_codeMirror" [(ngModel)]="data.schema" [options]="options">
+                </ngx-codemirror>
+            </div>
+            <div class="w-50">
+                <div class="schema-header d-flex justify-content-center align-items-center">
+                    <span>Type-specific properties</span>
+                </div>
+                <div class="type-container rounded py-2">
+                    <mat-accordion *ngIf="schemaProperty && schemaProperty.length">
+                        <mat-expansion-panel *ngFor="let prop of schemaProperty; let $index = i"
+                            class="history-expansion">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title>
+                                    {{ prop.type }}
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <ngx-codemirror class="property_codeMirror" [(ngModel)]="prop.data"
+                                [attr.id]="'codemirror-' + i" [options]="options">
+                            </ngx-codemirror>
+                        </mat-expansion-panel>
+                    </mat-accordion>
+                    <div class="d-flex justify-content-center align-items-center h-100 text-muted"
+                        *ngIf="!schemaProperty || !schemaProperty.length">{{"pipelineAllData.sameNames.schema_type_not_found" | BDBtranslate }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tab-pane fade schema-container" id="schema-sample" [class.active]="!data" [class.show]="!data"
+        role="tabpanel" aria-labelledby="schema-sample-tab">
+        <div class="d-flex" style="column-gap: 1rem;">
+            <div class="w-50">
+                <div class="schema-header d-flex justify-content-center align-items-center">
+                    <span>Schema</span>
+                </div>
+                <div class="type-container rounded">
+                    <ngx-codemirror class="sampledata_codeMirror" [(ngModel)]="sampleSchema"
+                        [options]="options"></ngx-codemirror>
+                </div>
+            </div>
+            <div class="w-50">
+                <div class="schema-header d-flex justify-content-center align-items-center">
+                    <span>Data</span>
+                </div>
+                <div class="type-container rounded">
+                    <ngx-codemirror class="sampledata_codeMirror" [(ngModel)]="sampleSchemaData"
+                        [options]="options"></ngx-codemirror>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

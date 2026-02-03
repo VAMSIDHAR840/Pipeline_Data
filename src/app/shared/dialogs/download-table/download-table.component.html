@@ -1,0 +1,32 @@
+<h1 mat-dialog-title>
+    {{data.title}}
+    <button mat-icon-button class="float-right" (click)="dialogRef.close()">
+        <mat-icon mattooltip1="{{'pipelineAllData.sameNames.close' | BDBtranslate }}">close</mat-icon>
+    </button>
+</h1>
+<!-- <app-search-bar class="w-100" [placeholder]="'Search Column'" (onkeyup)="applyFilter($event)"></app-search-bar> -->
+<mat-list class="column-list-container">
+    <mat-list-item>
+        <div class="w-100 d-flex justify-content-between align-items-center">
+            <span>Select all</span>
+            <mat-checkbox class="column-checkbox"  [checked]="allComplete" color="accent"
+                [indeterminate]="someComplete()" (change)="setAll($event.checked)"></mat-checkbox>
+        </div>
+    </mat-list-item>
+    <mat-list-item *ngFor="let key of keys">
+        <div class="w-100 d-flex justify-content-between align-items-center">
+            <span>{{key.key}}</span>
+            <mat-checkbox class="column-checkbox" [(ngModel)]="key.selected" color="primary"
+                (ngModelChange)="updateAllComplete()"></mat-checkbox>
+        </div>
+    </mat-list-item>
+</mat-list>
+
+<div mat-dialog-actions class="float-right">
+    <button mat-button (click)="dialogRef.close()">
+        {{"pipelineAllData.sameNames.cancel" | BDBtranslate }}
+    </button>
+    <button mat-button (click)="download()">
+        {{"pipelineAllData.sameNames.download" | BDBtranslate }}
+    </button>
+</div>

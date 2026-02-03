@@ -1,0 +1,85 @@
+<div [style.height]="'calc(100vh - 14.4rem)'" class="overflow-auto">
+    <!-- <app-custom-loader [row]="1" [column]="6" [hideTitle]="true" *ngIf="loader"></app-custom-loader> -->
+
+    <div class="card justify-content-center" style="height: 64px;margin-bottom: 1rem;margin-top: 1rem;" *ngIf="!loader">
+        <div class="d-flex">
+            <div style="width: 16.5%;" class="text-center border-right">
+                <div>{{overViewData?.partitions}}</div>
+                <div>{{ 'pipelineAllData.sameNames.partitions' | BDBtranslate }} </div>
+            </div>
+            <div style="width: 16.5%;" class="text-center border-right">
+                <div>{{overViewData?.replicationFactor}}</div>
+                <div> {{ 'pipelineAllData.TopicOverviewComponent.Replication Factor' | BDBtranslate }} </div>
+            </div>
+            <div style="width: 16.5%;" class="text-center border-right">
+                <div>{{overViewData?.inSyncReplicas}}</div>
+                <div> {{ 'pipelineAllData.TopicOverviewComponent.Sync Replicas' | BDBtranslate }} </div>
+            </div>
+            <div style="width: 16.5%;" class="text-center border-right">
+                <div>{{overViewData?.segmentSize}}</div>
+                <div> {{ 'pipelineAllData.TopicOverviewComponent.Segment Size' | BDBtranslate }}</div>
+            </div>
+            <div style="width: 16.5%;" class="text-center border-right">
+                <div>{{overViewData?.messageCount}}</div>
+                <div> {{ 'pipelineAllData.TopicOverviewComponent.Messages Count' | BDBtranslate }} </div>
+            </div>
+            <div style="width: 16.5%;" class="text-center">
+                <div>{{overViewData?.retentionPeriod}}</div>
+                <div> {{ 'pipelineAllData.TopicOverviewComponent.Retention Period' | BDBtranslate }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- <app-custom-loader [row]="3" [column]="6" *ngIf="loader"></app-custom-loader> -->
+
+    <div [style.display]="loader? 'none':'block'" class="overflow-auto" style="height: calc(100% - 8.2rem);">
+        <!-- <app-common-list-table [style.height]="!tableData.length ? '10rem' : '100%'"
+            class="d-flex flex-column justify-content-between" [data]="tableData" [columns]="tableColumns"
+            [hidePaginator]="true"> </app-common-list-table> -->
+
+        <lib-table [tableColumns]="tableColumns" [tableData]="tableData">
+        </lib-table>
+    </div>
+</div>
+<!-- 
+<div [style.height]="'calc(100vh - 13.6rem)'" class="overflow-auto">
+    <app-custom-loader [row]="1" [column]="6" [hideTitle]="true" *ngIf="loader"></app-custom-loader>
+
+    <div class="card m-2 justify-content-center" style="height: 7rem;" *ngIf="!loader">
+        <div class="d-flex">
+            <div style="width: 16.5%;" class="text-center border-right p-2">
+                <div class="font-size-15 font-bold mb-2">{{overViewData?.partitions}}</div>
+                <div class="font-size-13 text-secondary">{{ 'pipelineAllData.sameNames.partitions' | BDBtranslate }} </div>
+            </div>
+            <div style="width: 16.5%;" class="text-center border-right p-2">
+                <div class="font-size-15 font-bold mb-2">{{overViewData?.replicationFactor}}</div>
+                <div class="font-size-13 text-secondary"> {{ 'pipelineAllData.TopicOverviewComponent.Replication Factor' | BDBtranslate }} </div>
+            </div>
+            <div style="width: 16.5%;" class="text-center border-right p-2">
+                <div class="font-size-15 font-bold mb-2">{{overViewData?.inSyncReplicas}}</div>
+                <div class="font-size-13 text-secondary"> {{ 'pipelineAllData.TopicOverviewComponent.Sync Replicas' | BDBtranslate }} </div>
+            </div>
+            <div style="width: 16.5%;" class="text-center border-right p-2">
+                <div class="font-size-15 font-bold mb-2">{{overViewData?.segmentSize}}</div>
+                <div class="font-size-13 text-secondary"> {{ 'pipelineAllData.TopicOverviewComponent.Segment Size' | BDBtranslate }}</div>
+            </div>
+            <div style="width: 16.5%;" class="text-center border-right p-2">
+                <div class="font-size-15 font-bold mb-2">{{overViewData?.messageCount}}</div>
+                <div class="font-size-13 text-secondary"> {{ 'pipelineAllData.TopicOverviewComponent.Messages Count' | BDBtranslate }} </div>
+            </div>
+            <div style="width: 16.5%;" class="text-center p-2">
+                <div class="font-size-15 font-bold mb-2">{{overViewData?.retentionPeriod}}</div>
+                <div class="font-size-13 text-secondary"> {{ 'pipelineAllData.TopicOverviewComponent.Retention Period' | BDBtranslate }}</div>
+            </div>
+        </div>
+    </div>
+
+    <app-custom-loader [row]="3" [column]="6" *ngIf="loader"></app-custom-loader>
+
+    <div [style.display]="loader? 'none':'block'" class="overflow-auto" style="height: calc(100% - 8rem);">
+        <app-common-list-table [style.height]="!tableData.length ? '10rem' : '100%'"
+            class="d-flex flex-column justify-content-between" [data]="tableData" [columns]="tableColumns"
+            [hidePaginator]="true"> </app-common-list-table>
+    </div>
+</div>
+-->

@@ -1,0 +1,276 @@
+<div class="d-flex">
+  <div
+    class="box-prop box-prop-1 d-flex align-items-center"
+    [style.margin-left]="nameMarginLeft"
+  >
+    <input
+      *ngIf="isEditName"
+      [class.prop-name-edit]="isEditName"
+      class="max-word"
+      (keypress)="omitSpecials($event)"
+      matInput
+      placeholder=""
+      [(ngModel)]="componentName"
+    />
+    <div *ngIf="!isEditName" class="max-word">{{ componentName }}</div>
+    <lib-button
+      *ngIf="!isEditName && !isLink"
+      icon="edit"
+      buttonType="icon"
+      (onClick)="onEditButtonClick()"
+    ></lib-button>
+
+    <lib-button
+      *ngIf="isEditName && !isLink"
+      icon="check"
+      buttonType="icon"
+      (onClick)="updateComponentName()"
+    ></lib-button>
+
+    <lib-button
+      *ngIf="isEditName && !isLink"
+      icon="close"
+      buttonType="icon"
+      (onClick)="isEditName = false; componentName = selectedComponent?.title"
+    ></lib-button>
+
+    <!-- <button mat-icon-button class="editor-btns editor-btn-blue ml-1" *ngIf="!isEditName  && !isLink"
+            (click)="onEditButtonClick()">
+            <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button class="editor-btns editor-btn-blue ml-1" *ngIf="isEditName  && !isLink"
+            (click)="updateComponentName()">
+            <mat-icon>done</mat-icon>
+        </button>
+        <button mat-icon-button class="editor-btns editor-btn-blue ml-1" *ngIf="isEditName  && !isLink"
+            (click)="isEditName = false; componentName = selectedComponent?.title">
+            <mat-icon>clear</mat-icon>
+        </button> -->
+  </div>
+  <span class="dp-header-spacer"></span>
+  <div class="box-prop box-prop-1 d-flex align-items-center">
+    <!-- <button mat-icon-button *ngIf="!isLink  && isValidation" class="editor-btns editor-btn-blue mr-1"
+            [disabled]="loadSpinnerValidation || !(isDynamicFormValid && isAdvancedFormValid && isScriptValid && isValidationSuccess)"
+            (click)="validateConnection()">
+            <mat-icon *ngIf="!loadSpinnerValidation" mattooltip1="{{ 'pipelineAllData.sameNames.validate_Connection' | BDBtranslate }} ">done_all</mat-icon>
+            <mat-spinner class="ml-2" *ngIf="loadSpinnerValidation" [diameter]="20"></mat-spinner>
+        </button> -->
+    <lib-button
+      *ngIf="!isLink && isValidation"
+      [ngStyle]="{ display: loadSpinnerValidation ? 'none' : 'block' }"
+      buttonType="icon"
+      icon="check"
+      [disabled]="
+        loadSpinnerValidation ||
+        !(
+          isDynamicFormValid &&
+          isAdvancedFormValid &&
+          isScriptValid &&
+          isValidationSuccess
+        )
+      "
+      (onClick)="validateConnection()"
+      mattooltip1="{{
+        'pipelineAllData.sameNames.validate_Connection' | BDBtranslate
+      }} "
+    >
+    </lib-button>
+
+    <div class="isvisible-btn">
+          <lib-button *ngIf="!isLink && isValidation">
+            <mat-spinner
+              class="ml-2"
+              *ngIf="loadSpinnerValidation"
+              [diameter]="20"
+            ></mat-spinner>
+          </lib-button>
+        </div>
+
+    <lib-button
+      *ngIf="!isLink"
+      [disabled]="
+        !(
+          isDynamicFormValid &&
+          isAdvancedFormValid &&
+          isScriptValid &&
+          isValidationSuccess
+        )
+      "
+      icon="pipeline_save"
+      buttonType="icon"
+      (onClick)="saveComponentData()"
+      mattooltip1=" {{
+        'pipelineAllData.toolTip.save_Task_In_Storage' | BDBtranslate
+      }} "
+    ></lib-button>
+    <!-- <button mat-icon-button *ngIf="!isLink "
+            [disabled]="!(isDynamicFormValid && isAdvancedFormValid && isScriptValid && isValidationSuccess)"
+            class="editor-btns editor-btn-blue mr-1" (click)="saveComponentData()">
+            <mat-icon mattooltip1="{{ 'pipelineAllData.toolTip.save_Task_In_Storage' | BDBtranslate }} ">offline_pin</mat-icon>
+        </button> -->
+    <lib-button
+      *ngIf="
+        !isLink &&
+        jobInfo?.isRunning &&
+        !isActive &&
+        basicInfoForm.get('pipelineType').value === 'realtime'
+      "
+      icon="pipeline_play"
+      iconColor="success"
+      buttonType="icon"
+      (onClick)="toggleComponentActivation()"
+      mattooltip1=" {{ 'pipelineAllData.toolTip.start_Task' | BDBtranslate }} "
+    ></lib-button>
+    <!-- <button mat-icon-button
+            *ngIf="!isLink  && jobInfo?.isRunning && !isActive && basicInfoForm.get('pipelineType').value === 'realtime'"
+            class="editor-btns editor-btn-blue mr-1" (click)="toggleComponentActivation()">
+            <mat-icon mattooltip1="{{ 'pipelineAllData.toolTip.start_Task' | BDBtranslate }} " class="text-success">play_arrow</mat-icon>
+        </button> -->
+
+    <lib-button
+      *ngIf="
+        !isLink &&
+        jobInfo?.isRunning &&
+        isActive &&
+        basicInfoForm.get('pipelineType').value === 'realtime'
+      "
+      icon="pipeline_pause"
+      iconColor="danger"
+      buttonType="icon"
+      (onClick)="toggleComponentActivation()"
+      mattooltip1=" {{ 'pipelineAllData.toolTip.stop_Task' | BDBtranslate }}  "
+    ></lib-button>
+
+    <!-- <button mat-icon-button
+            *ngIf="!isLink  && jobInfo?.isRunning && isActive && basicInfoForm.get('pipelineType').value === 'realtime'"
+            class="editor-btns editor-btn-blue mr-1" (click)="toggleComponentActivation()">
+            <mat-icon mattooltip1="{{ 'pipelineAllData.toolTip.stop_Task' | BDBtranslate }} " class="text-danger">pause</mat-icon>
+        </button> -->
+
+    <lib-button
+      iconColor="danger"
+      *ngIf="
+        showDeleteLinkButton &&
+        !jobInfo?.isRunning &&
+        jobInfo?.jobsBaseInfoId === 'jobBaseInfo_16717008130934126'
+      "
+      icon="pipeline_trash"
+      buttonType="icon"
+      (onClick)="deleteConfirmation()"
+      [mattooltip1]="
+        (isLink
+          ? 'pipelineAllData.sameNames.delete_connection'
+          : 'pipelineAllData.sameNames.delete_task'
+        ) | BDBtranslate
+      "
+    ></lib-button>
+
+    <!-- <button mat-icon-button
+            *ngIf="showDeleteLinkButton  && !jobInfo?.isRunning && jobInfo?.jobsBaseInfoId === 'jobBaseInfo_16717008130934126'"
+            class="editor-btns editor-btn-red mr-1" (click)="deleteConfirmation()">
+            <mat-icon [mattooltip1]="(isLink ?  'pipelineAllData.sameNames.delete_connection'  : 'pipelineAllData.sameNames.delete_task') | BDBtranslate ">delete</mat-icon>
+        </button> -->
+    <lib-button
+      *ngIf="!isLink && screenSize === 'Center'"
+      icon="maximize"
+      buttonType="icon"
+      (onClick)="screenPlacementCenter()"
+      mattooltip1="{{
+        'pipelineAllData.sameNames.resize_Panel' | BDBtranslate
+      }}"
+    ></lib-button>
+    <lib-button
+      *ngIf="!isLink && screenSize === 'Top'"
+      icon="minimize"
+      buttonType="icon"
+      (onClick)="screenPlacementCenter()"
+      mattooltip1="{{
+        'pipelineAllData.sameNames.resize_Panel' | BDBtranslate
+      }}"
+    ></lib-button>
+
+    <!-- <button mat-icon-button *ngIf="!isLink" class="editor-btns editor-btn-blue mr-1"
+            (click)="screenPlacementCenter()">
+            <mat-icon mattooltip1="{{ 'pipelineAllData.sameNames.resize_Panel' | BDBtranslate }} ">
+                {{screenSize == 'Center' ?'unfold_more': 'unfold_less'}}</mat-icon>
+        </button> -->
+    <lib-button
+      *ngIf="!isLink"
+      icon="close"
+      buttonType="icon"
+      (click)="screenPlacementClose()"
+      mattooltip1="{{ 'pipelineAllData.sameNames.close_Panel' | BDBtranslate }}"
+    ></lib-button>
+
+    <!-- <button mat-icon-button *ngIf="!isLink" class="editor-btns editor-btn-blue mr-1"
+            (click)="screenPlacementClose()">
+            <mat-icon mattooltip1="{{ 'pipelineAllData.sameNames.close_Panel' | BDBtranslate }} ">close</mat-icon>
+        </button> -->
+  </div>
+</div>
+
+<div class="box-prop box-prop-2 position-relative">
+  <mat-tab-group
+    *ngIf="!isLink"
+    class="width-100 h-100"
+    [(selectedIndex)]="selTab"
+    (selectedTabChange)="loadPreviewData($event)"
+  >
+    <mat-tab
+      label="{{ 'pipelineAllData.label.meta_Information' | BDBtranslate }} "
+    >
+      <app-custom-loader
+        [row]="4"
+        [hideTitle]="true"
+        *ngIf="enableLoader"
+      ></app-custom-loader>
+      <app-dynamic-form
+        *ngIf="!enableLoader"
+        [controls]="controls"
+        [component]="selectedComponent"
+        [pipelineId]="jobInfo?.jobId"
+        (onInOutSubmit)="changeFlowChart($event)"
+        (onFlowChartInputChange)="changeFlowChartInput($event)"
+        (deleteLink)="deleteFCLink($event)"
+        (onSubmit)="getValidFormData($event)"
+        (checkScript)="changeScriptValidityFlag($event)"
+      ></app-dynamic-form>
+    </mat-tab>
+    <ng-container
+      *ngIf="jobInfo?.jobsBaseInfoId === 'jobBaseInfo_16717008130934126'"
+    >
+      <mat-tab
+        *ngIf="selectedComponent?.data?.type?.group !== 'Writers'"
+        label="Preview Data"
+      >
+        <div class="h-100 overflow-hidden">
+          <div class="h-100 d-flex flex-column">
+            <app-preview-data
+              class="d-flex flex-column h-100"
+              [jobId]="jobInfo"
+              [selectedTask]="selectedComponent?.data?.type"
+            ></app-preview-data>
+          </div>
+        </div>
+      </mat-tab>
+      <mat-tab
+        *ngIf="selectedComponent?.data?.type?.group !== 'Writers'"
+        label="Preview Schema"
+      >
+        <app-preview-schema
+          [jobId]="jobInfo"
+          [selectedTask]="selectedComponent?.data?.type"
+        ></app-preview-schema>
+      </mat-tab>
+    </ng-container>
+    <mat-tab label="{{ 'pipelineAllData.label.logs' | BDBtranslate }}">
+      <app-task-log-panel
+        [taskId]="selectedComponent?.data?.type?.taskInstanceId"
+      ></app-task-log-panel>
+    </mat-tab>
+    <!-- <mat-tab *ngIf="jobInfo?.isMultipleTask && jobInfo?.jobsBaseInfoId === 'jobBaseInfo_16812925520744926'" 
+    label="{{ 'pipelineAllData.label.configuration' | BDBtranslate }}">
+        <app-job-configuration-form></app-job-configuration-form>
+    </mat-tab> -->
+  </mat-tab-group>
+</div>

@@ -1,0 +1,19 @@
+<mat-progress-bar mode="indeterminate" *ngIf="loader"></mat-progress-bar>
+<section class="schema-container my-4">
+  <div class="d-flex justify-content-between">
+    <span><b> {{"pipelineAllData.SchemaComponent.spark_Schema_Preview" | BDBtranslate }} </b></span>
+    <div class="actions">
+      <lib-button [classNames]="classPrimary" mat-raised-button color="primary" *ngIf="isDownloadable" (click)="downloadJson()">
+         {{"pipelineAllData.sameNames.download" | BDBtranslate }}
+      </lib-button>
+      <lib-button [classNames]="classPrimary" mat-raised-button color="primary" (click)="getSchema()">
+         {{"pipelineAllData.sameNames.refresh" | BDBtranslate }}
+      </lib-button>
+    </div>
+  </div>
+  <mat-form-field appearance="outline" class="height-100 col-12">
+    <mat-label> {{"pipelineAllData.placeHolder.schema" | BDBtranslate }} </mat-label>
+    <textarea cdkTextareaAutosize #autosize="cdkTextareaAutosize" cdkAutosizeMinRows="3" cdkAutosizeMaxRows="500"
+      matInput [value]="schema" readonly></textarea>
+  </mat-form-field>
+</section>

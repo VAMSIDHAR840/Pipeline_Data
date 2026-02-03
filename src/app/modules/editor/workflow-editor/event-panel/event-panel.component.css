@@ -1,0 +1,78 @@
+.h-49 {
+  height: 49% !important;
+}
+.event-panel-sticky {
+  position: sticky;
+  top: 0;
+  background: var(--biz-card-bg);
+  z-index: 999;
+}
+.log-container {
+  padding: 5px 8px;
+  background: #eeeeee;
+  border-radius: 10px 10px 0px 0px;
+  margin-top: 5px;
+  height: 43px;
+}
+
+.dbMsg-container {
+  text-align: center;
+  padding: 25% 0;
+  color: gray;
+}
+
+.event-items {
+  border-radius: 10px;
+  background: #eeeeee;
+  margin: 5px 10px;
+  font-size: 14px;
+  width: calc(100% - 20px) !important;
+  height: 40px;
+}
+
+.event-icon-container {
+  width: 30px;
+  height: 30px;
+  padding: 3px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0px 0px 8px -4px black;
+}
+
+.event-icon {
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  filter: none;
+}
+
+.event-container {
+  padding: 5px 8px;
+  border-radius: 4px;
+  margin: 5px;
+  border: 1px solid var(--biz-container-border-color);
+}
+
+::ng-deep .mat-tab-label {
+  color: var(--biz-text-color) !important;
+  opacity: 1 !important;
+}
+
+::ng-deep .mat-form-field-underline {
+  background-color: var(--biz-secondary-color) !important;
+}
+::ng-deep .mat-form-field.mat-focused .mat-form-field-ripple {
+  background-color: var(--biz-primary-color) !important;
+}
+::ng-deep .mat-select-value {
+  color: var(--biz-secondary-color) !important;
+}
+
+::ng-deep .mat-form-field-label {
+  color: var(--biz-text-color) !important;
+  opacity: 0.8 !important;
+}
+.no-dbsync-connect{
+  font-size: 14px;
+  color: var(--biz-text-color);
+}

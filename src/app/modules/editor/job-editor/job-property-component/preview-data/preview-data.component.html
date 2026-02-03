@@ -1,0 +1,98 @@
+<div class="card">
+  <div class="card-body pt-3">
+    <div class="card-title height-32 d-flex align-items-center m-0">
+      <span class="dp-header-spacer"><b>Data Preview</b></span>
+      <lib-button [classNames]="classPrimary" [disabled]="enableLoader || !tableData?.length"
+        class="mr-2" [matMenuTriggerFor]="menu"> {{"pipelineAllData.sameNames.download" | BDBtranslate }}
+        <!-- <lib-custom-icon ></lib-custom-icon> -->
+        <!-- <mat-icon *ngIf="!isTableData && arrayValues && arrayValues.length && !enableLoader"
+          mattooltip1=" {{'pipelineAllData.sameNames.download_JSON' | BDBtranslate }} "
+          class="button_info">info</mat-icon>
+         {{"pipelineAllData.sameNames.download" | BDBtranslate }}
+        <mat-icon>expand_more</mat-icon></button> -->
+        </lib-button>
+        <mat-menu #menu="matMenu">
+          <button mat-menu-item (click)="downloadData('excel')" *ngIf="isTableData">Download as Excel</button>
+          <button mat-menu-item (click)="downloadData('csv')" *ngIf="isTableData">
+            Download as CSV
+          </button>
+          <button mat-menu-item (click)="downloadData('json')">Download as JSON</button>
+        </mat-menu>
+      <!-- <mat-menu #menu="matMenu">
+        <lib-button [classNames]="classPrimary"  (click)="downloadData('excel')" >{{"pipelineAllData.sameNames.download_as_Excel" | BDBtranslate }}</lib-button>
+        <lib-button [classNames]="classPrimary"  (click)="downloadData('csv')" >
+            {{"pipelineAllData.sameNames.download_as_CSV" | BDBtranslate }}
+        </lib-button>
+        <lib-button [classNames]="classPrimary"  (click)="downloadData('json')"> {{"pipelineAllData.sameNames.download_as_JSON" | BDBtranslate }} </lib-button>
+      </mat-menu> -->
+      <lib-button [classNames]="classPrimary" mattooltip1=" {{'pipelineAllData.sameNames.copy_Data' | BDBtranslate }} "
+        [disabled]="enableLoader || !tableData?.length" class="mr-2" (click)="copyData()"><span> {{"pipelineAllData.sameNames.copy" | BDBtranslate }} </span>
+      </lib-button>
+      <lib-button [classNames]="classPrimary" mattooltip1=" {{'pipelineAllData.sameNames.refresh_Data' | BDBtranslate }} "
+        (click)="refreshData()">
+        <span> {{"pipelineAllData.sameNames.refresh" | BDBtranslate }} </span>
+      </lib-button>
+    </div>
+  </div>
+  <app-custom-loader [row]="4" [column]="4" [hideTitle]="true" *ngIf="enableLoader"></app-custom-loader>
+</div>
+
+<ng-container *ngIf="!isTableData && !enableLoader">
+  <div class="w-100"
+    style="max-height: auto !important;min-height: auto !important;overflow: auto;padding: 1rem !important;">
+    <p *ngFor="let av of arrayValues">{{av}}</p>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="isTableData && !enableLoader">
+  <div class="w-100 mat-elevation-z2" style="max-height: auto !important;min-height: auto !important;overflow: auto;">
+    <table mat-table [dataSource]="dataSource" matSort>
+      <ng-container *ngFor="let disCol of displayedColumns; let colIndex = index" matColumnDef="{{disCol}}">
+        <th class="preview-border-style preview-border-right cursor-pointer nowrap" mat-header-cell *matHeaderCellDef
+          mat-sort-header>
+          <img [src]="'assets/images/dashboard/' + determineIcon(dataSource.data[0][disCol]) + '.svg'" height="14"
+            width="14" alt="">
+          <span class="preview-key-style font-bold nowrap" placement="bottom"
+            containerClass="custom-tooltip">{{disCol}}</span>
+          <span class="resize-handle" (mousedown)="onMouseDown($event, colIndex)"></span>
+        </th>
+        <td class="preview-border-style" mat-cell *matCellDef="let element; let rowIndex = index;">
+          <div [ngStyle]="{'max-width': (startWidth === 0 && currentIndex === 0) ? '450px' : startWidth }"
+            class="td_data nowrap">
+            <div class="nowrap" *ngIf="!isObject(element[disCol])">
+              {{element[disCol] | json}}
+            </div>
+            <div *ngIf="isObject(element[disCol])">
+              <mat-icon *ngIf="!expandedRows[rowIndex + '_' + colIndex]" (click)="toggleExpand(rowIndex, colIndex)"
+                class="material-icons cursor-pointer">chevron_right</mat-icon>
+              <div class="d-flex align-items-center justify-content-stretch">
+                <mat-icon *ngIf="expandedRows[rowIndex + '_' + colIndex]" (click)="toggleExpand(rowIndex, colIndex)"
+                  class="cursor-pointer">expand_more</mat-icon>
+                <strong *ngIf="isObject(element[disCol]) && expandedRows[rowIndex + '_' + colIndex]">object</strong>
+              </div>
+              <div style="margin-left: 25px;" *ngIf="expandedRows[rowIndex + '_' + colIndex]">
+                <div class="nowrap" *ngFor="let pair of getKeyValuePairs(element[disCol])">
+                  <strong>{{pair.key}}:</strong> {{pair.value}}
+                </div>
+              </div>
+              <div class="nowrap" style="margin-top: -28px; margin-left: 28px;"
+                *ngIf="!expandedRows[rowIndex + '_' + colIndex]">
+                {{element[disCol] | json}}
+              </div>
+            </div>
+          </div>
+        </td>
+      </ng-container>
+      <tr class="width-100 px-2 py-0 preview-border-bottom tr-header-preview" mat-header-row
+        *matHeaderRowDef="displayedColumns"></tr>
+      <tr class="width-100 px-2 py-0 preview-border-bottom tr-data-preview" mat-row
+        *matRowDef="let row; columns: displayedColumns">
+      </tr>
+    </table>
+  </div>
+</ng-container>
+<ng-container *ngIf="previewData.length === 0 && !enableLoader">
+  <div class="w-100 d-flex align-items-center justify-content-center" style="max-height: 23rem !important;min-height: 10rem !important;">
+    No Preview found!
+  </div>
+</ng-container>

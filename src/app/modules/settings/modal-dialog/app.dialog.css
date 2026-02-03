@@ -1,0 +1,8 @@
+.dp-header-spacer {
+    flex: 1 1 auto;
+}
+
+.bold {
+    font-weight: 600;
+    font-style: italic;
+}

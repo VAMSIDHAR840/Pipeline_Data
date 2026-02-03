@@ -1,0 +1,19 @@
+.property-fieldset {
+    margin-top: 10px;
+    padding-bottom: 25px;
+}
+
+.saveBtn {
+    float: right;
+    margin: 0 30px 30px 0;
+}
+
+.mw-none {
+    max-width: none;
+    width: 50%;
+}
+.legend-configure{
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--var-text-color) !important;
+}

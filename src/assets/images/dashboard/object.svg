@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="65" height="54" viewBox="0 0 65 54">
+  <g id="Group_2630" data-name="Group 2630" transform="translate(-243 -171)">
+    <circle id="Ellipse_1191" data-name="Ellipse 1191" cx="9.5" cy="9.5" r="9.5" transform="translate(266 171)" fill="#fff"/>
+    <path id="Ellipse_1191_-_Outline" data-name="Ellipse 1191 - Outline" d="M9.5,2A7.5,7.5,0,1,0,17,9.5,7.508,7.508,0,0,0,9.5,2m0-2A9.5,9.5,0,1,1,0,9.5,9.5,9.5,0,0,1,9.5,0Z" transform="translate(266 171)" fill="#0d78bf"/>
+    <path id="Line_780" data-name="Line 780" d="M1,18H-1V0H1Z" transform="translate(275.5 189.5)" fill="#0d78bf"/>
+    <path id="Subtraction_225" data-name="Subtraction 225" d="M-6122.357-7085.5h-2.439a9,9,0,0,1-1.2-4.5v-5a9.01,9.01,0,0,1,9-9h35a9.01,9.01,0,0,1,9,9v5a9,9,0,0,1-1.2,4.5h-2.439A7,7,0,0,0-6075-7090v-5a7.008,7.008,0,0,0-7-7h-35a7.008,7.008,0,0,0-7,7v5a7,7,0,0,0,1.642,4.5Z" transform="translate(6375 7298)" fill="#0d78bf"/>
+    <circle id="Ellipse_1192" data-name="Ellipse 1192" cx="9.5" cy="9.5" r="9.5" transform="translate(243 206)" fill="#fff"/>
+    <path id="Ellipse_1192_-_Outline" data-name="Ellipse 1192 - Outline" d="M9.5,2A7.5,7.5,0,1,0,17,9.5,7.508,7.508,0,0,0,9.5,2m0-2A9.5,9.5,0,1,1,0,9.5,9.5,9.5,0,0,1,9.5,0Z" transform="translate(243 206)" fill="#0d78bf"/>
+    <circle id="Ellipse_1193" data-name="Ellipse 1193" cx="9.5" cy="9.5" r="9.5" transform="translate(266 206)" fill="#fff"/>
+    <path id="Ellipse_1193_-_Outline" data-name="Ellipse 1193 - Outline" d="M9.5,2A7.5,7.5,0,1,0,17,9.5,7.508,7.508,0,0,0,9.5,2m0-2A9.5,9.5,0,1,1,0,9.5,9.5,9.5,0,0,1,9.5,0Z" transform="translate(266 206)" fill="#0d78bf"/>
+    <circle id="Ellipse_1194" data-name="Ellipse 1194" cx="9.5" cy="9.5" r="9.5" transform="translate(289 206)" fill="#fff"/>
+    <path id="Ellipse_1194_-_Outline" data-name="Ellipse 1194 - Outline" d="M9.5,2A7.5,7.5,0,1,0,17,9.5,7.508,7.508,0,0,0,9.5,2m0-2A9.5,9.5,0,1,1,0,9.5,9.5,9.5,0,0,1,9.5,0Z" transform="translate(289 206)" fill="#0d78bf"/>
+  </g>
+</svg>

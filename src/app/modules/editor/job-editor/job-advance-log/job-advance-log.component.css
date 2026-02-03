@@ -1,0 +1,24 @@
+.no-data-found {
+    height: calc(100% - 69px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 14px;
+    color: var(--biz-text-color);
+}
+::ng-deep .mat-expansion-panel{
+    box-shadow: none !important;
+    border: 1px solid var(--biz-border-primary) !important;
+    background: transparent;
+}
+
+::ng-deep .mat-expansion-indicator::after{
+    color: var(--biz-text-color);
+}
+.advance-log-container-font{
+    color: var(--biz-text-color) !important;
+ }
+ ::ng-deep .job-advenlog-panel-btn .biz-btn{
+    padding: 0 38px !important;
+}

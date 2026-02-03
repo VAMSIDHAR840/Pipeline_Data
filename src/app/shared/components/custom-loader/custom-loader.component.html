@@ -1,0 +1,29 @@
+<div class="w-100 h-100 p-2">
+    <ng-container *ngIf="type === 'card'; else tableLoader">
+        <div class="h-100 d-flex" style="column-gap: 15px;" *ngFor="let number of rows">
+            <div *ngFor="let number of columns" class="w-100 h-100">
+                <div class="w-100 h-100">
+                    <div class="w-100 custom_loader_row" *ngIf="!hideTitle" style="height: 25px;"></div>
+                    <div class="w-100 custom_loader_row" style="min-height: 150px; height: calc(100% - 45px);"></div>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+
+    <ng-template #tableLoader>
+        <div class="w-100 p-2 custom-bg rounded">
+            <!-- <div class="title_row row_loader" *ngIf="!hideTitle">
+                <div *ngFor="let number of columns" class="w-100">
+                    <div class="custom_loader_row" style="height: 25px;"> </div>
+                </div>
+            </div> -->
+            <div class="title_row">
+                <div *ngFor="let number of rows" class="row_loader">
+                    <div *ngFor="let number of columns" class="w-100">
+                        <div class="custom_loader_row" style="height: 25px;"> </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ng-template>
+</div>

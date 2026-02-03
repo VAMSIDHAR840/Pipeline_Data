@@ -1,0 +1,91 @@
+<lib-alert *ngIf="instanceType === 'jobInstanceMonitor'"
+    label="Alert: The chart might include data from earlier jobs too." classNames="alert-warning"
+    color="alert-text-warning"></lib-alert>
+<div #chartContainer [style.height]="instanceType === 'jobInstanceMonitor' ? 'calc(218px + 60px + .5rem)' : '280px'">
+    <app-custom-loader [type]="'card'" *ngIf="loader"
+        [column]="instanceType === 'jobInstanceMonitor' ? 2 : 4"></app-custom-loader>
+
+    <div class="position-relative" [style.display]="loader ? 'none' : 'block'">
+        <app-timeline-chart *ngIf="instanceType === 'compInstanceMonitor' || instanceType === 'jobInstanceMonitor'"
+            [data]="chart" divId="monitor1">
+        </app-timeline-chart>
+        <app-timeline-chart *ngIf="instanceType === 'compInstanceMonitor' || instanceType === 'jobInstanceMonitor'"
+            [data]="chart1" divId="monitor2">
+        </app-timeline-chart>
+        <app-timeline-chart *ngIf="instanceType === 'compInstanceMonitor'" [data]="chart2" divId="monitor3">
+        </app-timeline-chart>
+        <div class="instance-log-list card-body p-0" *ngIf="instanceType === 'compInstanceMonitor'"
+            [style.left]="((chartWidth*3) + 15)+'px'" [style.width]="chartWidth+'px'">
+            <div class="d-flex justify-content-between align-items-center bg-light rounded pl-1 pr-1"
+                [style.height]="'40px'">
+                <span class="font-size-13 font-bold"> {{"pipelineAllData.sameNames.component_Logs" | BDBtranslate
+                    }}</span>
+                <lib-button buttonType="icon" icon="refresh" classNames="btn-biz-primary"
+                    mattooltip1="{{'pipelineAllData.toolTip.refresh_Logs' | BDBtranslate }}" class="float-right"
+                    (click)="getComponentLogs(selectedHost)">
+                </lib-button>
+            </div>
+            <mat-progress-bar *ngIf="logLoader" mode="indeterminate"></mat-progress-bar>
+            <div [style.height]="'calc(100% - 40px)'" class="overflow-auto">
+                <ul style="list-style-type:square;" class="pl-3" *ngIf="logList && logList.length">
+                    <li *ngFor="let log of logList"
+                        [ngClass]="{'text-success':log.logType === 'info','text-warning':log.logType === 'warning','text-danger':log.logType === 'exception','error':log.logType === 'error'}">
+                        <span [class.text-dark]="log.logType === 'info'" class="log-message-style" >{{log.message}}</span>
+                        <span class="font-size-10 text-muted ml-1">{{log.timestamp | date:'medium'}}</span>
+                    </li>
+                </ul>
+                <div *ngIf="!logList || !logList.length"
+                    class="h-100 d-flex justify-content-center align-items-center text-muted">
+                    {{"pipelineAllData.sameNames.no_Logs_Found" | BDBtranslate }}
+                </div>
+            </div>
+        </div> 
+    </div>
+</div>
+
+
+<!-- <div class="card m-3">
+    <div class="card-body" #chartContainer
+        [style.height]="instanceType === 'jobInstanceMonitor' ? 'calc(318px + 40px + .5rem)' : '318px'">
+        <app-custom-loader [type]="'card'" *ngIf="loader" [column]="instanceType === 'jobInstanceMonitor' ? 2 : 4"></app-custom-loader>
+        <div *ngIf="!loader && instanceType === 'jobInstanceMonitor'" class="alert alert-warning p-2 mb-2 text-center"
+            role="alert">
+            {{"pipelineAllData.InstanceLogsComponent.alert" | BDBtranslate }}
+        </div>
+        <div class="position-relative" [style.display]="loader ? 'none' : 'block'">
+            <app-timeline-chart *ngIf="instanceType === 'compInstanceMonitor' || instanceType === 'jobInstanceMonitor'"
+                [data]="chart" divId="monitor1">
+            </app-timeline-chart>
+            <app-timeline-chart *ngIf="instanceType === 'compInstanceMonitor' || instanceType === 'jobInstanceMonitor'"
+                [data]="chart1" divId="monitor2">
+            </app-timeline-chart>
+            <app-timeline-chart *ngIf="instanceType === 'compInstanceMonitor'" [data]="chart2" divId="monitor3">
+            </app-timeline-chart>
+            <div class="instance-log-list card-body p-0" *ngIf="instanceType === 'compInstanceMonitor'"
+                [style.left]="((chartWidth*3) - 15)+'px'" [style.width]="chartWidth+'px'">
+                <div class="d-flex justify-content-between align-items-center bg-light rounded pl-1 pr-1"
+                    [style.height]="'40px'">
+                    <span class="font-size-13 font-bold">  {{"pipelineAllData.sameNames.component_Logs" | BDBtranslate }}</span>
+                    <button mat-icon-button [disableRipple]="true" mattooltip1="{{'pipelineAllData.toolTip.refresh_Logs' | BDBtranslate }}" class="float-right"
+                        (click)="getComponentLogs(selectedHost)">
+                        <mat-icon class="bizvizColor" aria-label="refresh"> refresh </mat-icon>
+                    </button>
+                </div>
+                <mat-progress-bar *ngIf="logLoader" mode="indeterminate"></mat-progress-bar>
+                <div [style.height]="'calc(100% - 40px)'" class="overflow-auto">
+                    <ul style="list-style-type:square;" class="pl-3" *ngIf="logList && logList.length">
+                        <li *ngFor="let log of logList"
+                            [ngClass]="{'text-success':log.logType === 'info','text-warning':log.logType === 'warning','text-danger':log.logType === 'exception','error':log.logType === 'error'}">
+                            <span [class.text-dark]="log.logType === 'info'" class="font-size-13">{{log.message}}</span>
+                            <span class="font-size-10 text-muted ml-1">{{log.timestamp | date:'medium'}}</span>
+                        </li>
+                    </ul>
+                    <div *ngIf="!logList || !logList.length"
+                        class="h-100 d-flex justify-content-center align-items-center text-muted font-size-17">
+                        {{"pipelineAllData.sameNames.no_Logs_Found" | BDBtranslate }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> -->

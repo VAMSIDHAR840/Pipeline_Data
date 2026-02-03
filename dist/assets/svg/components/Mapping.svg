@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 59.82 55.61">
+  <defs>
+    <style>
+      .cls-1, .cls-2 {
+        fill: #fff;
+        stroke: #000;
+        stroke-miterlimit: 10;
+      }
+
+      .cls-1 {
+        stroke-width: 2px;
+      }
+
+      .cls-2 {
+        stroke-width: 0.75px;
+      }
+
+      .cls-3 {
+        fill: #000;
+      }
+    </style>
+  </defs>
+  <title>mapping_select</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <polygon class="cls-1" points="15.6 18.87 44.51 18.87 15.85 47.68 43.97 47.68 15.6 18.87"/>
+  </g>
+  <g id="Layer_3" data-name="Layer 3">
+    <rect class="cls-1" x="1" y="11.44" width="14.85" height="14.85"/>
+    <rect class="cls-1" x="43.97" y="11.44" width="14.85" height="14.85"/>
+    <rect class="cls-1" x="43.97" y="39.76" width="14.85" height="14.85"/>
+    <rect class="cls-1" x="1" y="39.76" width="14.85" height="14.85"/>
+    <rect class="cls-2" x="22.52" y="0.38" width="16.52" height="16.52"/>
+  </g>
+  <g id="Layer_5" data-name="Layer 5">
+    <polygon class="cls-3" points="24.94 8.63 28.41 13.23 37.73 6.14 36.9 4.33 29.39 9.76 26.05 5.86 24.94 8.63"/>
+  </g>
+</svg>

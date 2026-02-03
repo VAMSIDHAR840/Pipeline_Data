@@ -1,0 +1,93 @@
+::ng-deep .content .mat-tab-body-content{
+  overflow: hidden !important;
+}
+::ng-deep .mat-form-field-underline {
+  background-color: var(--biz-secondary-color) !important;
+}
+::ng-deep .mat-form-field.mat-focused .mat-form-field-ripple {
+  background-color: var(--biz-primary-color) !important;
+}
+::ng-deep .mat-form-field-label {
+  color: var(--biz-text-color) !important;
+  opacity: 0.8 !important;
+}
+
+.vcs-waring-color {
+  color: var(--biz-notification-warning-color);
+}
+
+::ng-deep .mat-tab-body-wrapper {
+  height: 100% !important;
+}
+.commit-data ::ng-deep .mat-radio-label {
+  margin: 0 !important;
+}
+.commit-data ::ng-deep .mat-radio-label .mat-radio-label-content {
+  width: 100% !important;
+}
+.commit-data:hover {
+  background-color: #e6e6e6;
+}
+.no-table-data {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--biz-secondary-color);
+  font-size: 14px;
+}
+.main-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.main-container .content {
+  flex: 1;
+  /* margin-bottom: 1rem; */
+}
+
+.mat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.heading {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--biz-secondary-color);
+}
+
+.job-chain-container {
+  min-height: 8rem;
+  max-height: 25rem;
+  overflow: auto;
+}
+
+.job-chain-container .job-chain-list {
+  list-style: none;
+}
+
+.job-chain-container .job-chain-list .job {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 50%;
+}
+
+.job-chain-container .fallback-text {
+  margin: 0;
+  padding: 5rem;
+  text-align: center;
+  color: grey;
+  font-weight: 500;
+}
+
+.content-container {
+  display: flex;
+  flex-direction: column;
+  /* height: calc(100vh - 32px - 60px - 80px - 70px - 73px); */
+  overflow: auto;
+}

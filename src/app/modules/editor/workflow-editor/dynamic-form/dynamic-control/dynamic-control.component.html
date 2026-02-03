@@ -1,0 +1,573 @@
+<div class="w-100 d-flex" [formGroup]="form" [ngSwitch]="control.controlType">
+    <!-- Component textbox -->
+    <mat-form-field *ngSwitchCase="'textbox'" class="input-full-width">
+        <!-- <mat-icon class="input-tooltip" *ngIf="control.tooltip" mattooltip1="{{ getInputName(control.tooltip)}}"
+            matSuffix>info</mat-icon> -->
+            <lib-button class="input-tooltip" matSuffix buttonType="icon" icon="info" *ngIf="control.tooltip" mattooltip1="{{ getInputName(control.tooltip)}}"></lib-button>
+        <input [id]="control.key" matInput [type]="control.type" [placeholder]="getInputName(control.label)"
+            [matAutocomplete]="autoGlobal" [formControlName]="control.key"
+            [numberOnly]="control.mask ? (control.mask['isNumber'] ? control.mask['isNumber']['isEnabled'] : false) : false"
+            [maxlength]="control.mask? (control.mask['isNumber'] ? (control.mask['isNumber']['isEnabled'] ? control.mask['isNumber']['maxlength'] : 0) : '') : ''"
+            [min]="control.mask? (control.mask['isNumber'] ? (control.mask['isNumber']['isEnabled'] ? control.mask['isNumber']['range']['min'] : 0) : 1) : 1000000"
+            [max]="control.mask? (control.mask['isNumber'] ? (control.mask['isNumber']['isEnabled'] ? control.mask['isNumber']['range']['max'] : 0) : 1) : 1000000"
+            [readonly]="control.readonly ? control.readonly : false" (keyup)="onChangeInput($event)" autocomplete="off" (focus)="onFieldFocus(control.key)">
+        <mat-autocomplete #autoGlobal="matAutocomplete">
+             <ng-container *ngIf="filteredGlobalVariables?.length > 0">
+            <mat-option class="gvOption" *ngFor="let gv of filteredGlobalVariables;" [value]="gv.value">
+                <span class="gv-name">{{gv.name}}</span> <span class="gv-value">{{gv.value}}</span>
+            </mat-option>
+             </ng-container>
+            <ng-container *ngIf="filteredMetadataSuggestions?.length > 0">
+               <mat-option *ngFor="let suggestion of filteredMetadataSuggestions" [value]="suggestion">
+                    {{ suggestion }}
+               </mat-option>
+            </ng-container>
+        </mat-autocomplete>
+        <mat-error *ngIf="!isValid"> {{ getInputName(control.label) }} {{ "pipelineAllData.CreateJobDialogComponent.is_required" | BDBtranslate }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field *ngSwitchCase="'textboxdisable'" class="input-full-width" style="display: none;">
+            <lib-button class="input-tooltip" matSuffix buttonType="icon" icon="info" *ngIf="control.tooltip" mattooltip1="{{ getInputName(control.tooltip)}}"></lib-button>
+        <input [id]="control.key" matInput [type]="control.type" [placeholder]="getInputName(control.label)"
+            [matAutocomplete]="autoGlobal" [formControlName]="control.key" style="display:none"
+            [numberOnly]="control.mask ? (control.mask['isNumber'] ? control.mask['isNumber']['isEnabled'] : false) : false"
+            [maxlength]="control.mask? (control.mask['isNumber'] ? (control.mask['isNumber']['isEnabled'] ? control.mask['isNumber']['maxlength'] : 0) : '') : ''"
+            [min]="control.mask? (control.mask['isNumber'] ? (control.mask['isNumber']['isEnabled'] ? control.mask['isNumber']['range']['min'] : 0) : 1) : 1000000"
+            [max]="control.mask? (control.mask['isNumber'] ? (control.mask['isNumber']['isEnabled'] ? control.mask['isNumber']['range']['max'] : 0) : 1) : 1000000"
+            [readonly]="control.readonly ? control.readonly : false" (keyup)="onChangeInput($event)" autocomplete="off">
+        <mat-autocomplete #autoGlobal="matAutocomplete">
+            <mat-option class="gvOption" *ngFor="let gv of filteredGlobalVariables;" [value]="gv.value">
+                <span class="gv-name">{{gv.name}}</span> <span class="gv-value">{{gv.value}}</span>
+            </mat-option>
+        </mat-autocomplete>
+        <mat-error *ngIf="!isValid"> {{ getInputName(control.label) }} {{ "pipelineAllData.CreateJobDialogComponent.is_required" | BDBtranslate }}</mat-error>
+    </mat-form-field>
+
+    <!-- Component Query -->
+    <div *ngSwitchCase="'queryeditor'" class="py-1 w-100">
+        <div class="d-flex align-items-center query_label">
+            <span>{{  getInputName(control.label) }}</span>
+            <span *ngIf="control.required">*</span>
+            <!-- <mat-icon class="input-tooltip font-size-22" *ngIf="control.tooltip"
+                mattooltip1="{{ getInputName(control.tooltip) }}">info</mat-icon> -->
+                <span>
+            <lib-button class="input-tooltip" buttonType="icon" icon="info" *ngIf="control.tooltip" mattooltip1="{{ getInputName(control.tooltip) }}"></lib-button>
+                </span>
+        </div>
+        <ngx-codemirror [formControlName]="control.key" [(ngModel)]="control.value"
+            (keydown)="changeScriptFlag(control)" (keyup)="onChangeTextArea(control)" #codemirror [options]="{
+            mode: control.queryMode,
+            indentUnit: control.indentUnit ? control.indentUnit : 2,
+            readOnly: control.readOnly ? true : false,
+            indentWithTabs: true,
+            inputStyle:'textarea',
+            smartIndent: true,
+            lineNumbers: true,
+            lineWrapping: true,
+            foldGutter: true,
+            autoCloseBrackets: true,
+            matchBrackets: true,
+            lint: false,
+            extraKeys: { 'Ctrl-Space': 'autocomplete', 'Ctrl-/': 'toggleComment' },
+            gutters: ['gutter', 'CodeMirror-linenumbers', 'CodeMirror-foldgutter', 'CodeMirror-lint-markers']
+        }">
+        </ngx-codemirror>
+        <mat-error class="query_error" *ngIf="!isValid && form.get(control.key).dirty">{{control.label}} {{ "pipelineAllData.CreateJobDialogComponent.is_required" | BDBtranslate }}</mat-error>
+            
+    </div>
+
+    <!-- Component textareabox -->
+    <mat-form-field *ngSwitchCase="'textareabox'" class="input-full-width">
+        <!-- <mat-icon class="input-tooltip" *ngIf="control.tooltip" mattooltip1="{{ getInputName(control.tooltip) }}"
+            matSuffix>info</mat-icon> -->
+            <lib-button matSuffix buttonType="icon" icon="info" *ngIf="control.tooltip" mattooltip1="{{ getInputName(control.tooltip) }}"></lib-button>
+        <textarea [rows]="control.rows ? control.rows : 3" [id]="control.key" matInput [type]="control.type" cols="30"
+            [placeholder]="getInputName(control.label) " [matAutocomplete]="autoGlobal" [formControlName]="control.key"
+            [readonly]="control.readonly ? control.readonly : false"
+            [numberOnly]="control.mask ? (control.mask['isNumber'] ? control.mask['isNumber']['isEnabled'] : false) : false"
+            [maxlength]="control.mask? (control.mask['isNumber'] ? (control.mask['isNumber']['isEnabled'] ? control.mask['isNumber']['maxlength'] : 0) : '') : ''"
+            [min]="control.mask? (control.mask['isNumber'] ? (control.mask['isNumber']['isEnabled'] ? control.mask['isNumber']['range']['min'] : 0) : 1) : 1000000"
+            [max]="control.mask? (control.mask['isNumber'] ? (control.mask['isNumber']['isEnabled'] ? control.mask['isNumber']['range']['max'] : 0) : 1) : 1000000"
+            (change)="onChangeTextArea(control)" (keydown)="changeScriptFlag(control)" autocomplete="off"></textarea>
+        <mat-autocomplete #autoGlobal="matAutocomplete">
+            <mat-option class="gvOption" *ngFor="let gv of filteredGlobalVariables;" [value]="gv.value">
+                <span>{{gv.name}}</span> <small class="float-right">{{gv.value}}</small>
+            </mat-option>
+        </mat-autocomplete>
+        <mat-error *ngIf="!isValid">{{control.label}} {{ "pipelineAllData.CreateJobDialogComponent.is_required" | BDBtranslate }}</mat-error>
+    </mat-form-field>
+
+    <button mat-icon-button type="button" *ngIf="control['showRegisterSchemaButton']"
+        [disabled]="form.get('producerSchema')?.value === '' || form.get('schema')?.value === ''"
+        mattooltip1=" {{ 'pipelineAllData.toolTip.register_Schema' | BDBtranslate }} " class="editor-btns editor-btn-blue mat-elevation-z1 mt-2"
+        (click)="registerSchema()">
+        <mat-icon aria-label="Register Schema">event_note</mat-icon>
+    </button>
+
+    <div class="d-flex box-top query-btns python-buttons-down"
+        *ngIf="(control.controlType === 'queryeditor' || control.controlType === 'textareabox') && control.key==='script' && getScriptShowButtons">
+        <lib-button buttonType="icon" icon="check" [disabled]="form.get('script').value === ''" mattooltip1=" {{ 'pipelineAllData.toolTip.validate_Script' | BDBtranslate }} "
+             (click)="validateScript()"></lib-button>
+        <lib-button buttonType="icon" class="rotate-arrow" icon="arrow_up_right"  mattooltip1=" {{ 'pipelineAllData.toolTip.pull_Script_from_VCS' | BDBtranslate }} "
+            (click)="pushPullPythonScript('Pull')"></lib-button>
+        <lib-button buttonType="icon" icon="arrow_up_right"
+            [disabled]="form.get('script').value === '' || !control['scriptValid']" mattooltip1=" {{ 'pipelineAllData.toolTip.push_Script_to_VCS' | BDBtranslate }} "
+            (click)="pushPullPythonScript('Push')"> </lib-button>
+    </div>
+
+    <div class="d-flex box-top query-btns" style="color: var(--biz-border-color) !important;" *ngIf="control.controlType === 'queryeditor' && control.key==='dg_schema'">
+        <input type="file" id="file-input" #upload [accept]="control.accept" (change)="onUploadSchema($event,control)"
+            class="d-none">
+        <!-- <button mat-icon-button type="button" (click)="uploadSchema()" class="editor-btns editor-btn-blue">
+            <mat-icon mattooltip1=" {{ 'pipelineAllData.toolTip.upload_Schema' | BDBtranslate }} " aria-label="Upload Schema">cloud_upload</mat-icon>
+        </button> -->
+        <lib-button buttonType="icon" (onClick)="uploadSchema()" icon="uploadbtn" mattooltip1=" {{ 'pipelineAllData.toolTip.upload_Schema' | BDBtranslate }} " ></lib-button>
+        <!-- <button mat-icon-button type="button" class="editor-btns editor-btn-blue" (click)="showTypeInfo(control)"> -->
+            <!-- <mat-icon mattooltip1=" {{ 'pipelineAllData.toolTip.schema_type_properties' | BDBtranslate }} ">info</mat-icon> -->
+            <lib-button buttonType="icon" icon="info" (onClick)="showTypeInfo(control)" mattooltip1=" {{ 'pipelineAllData.toolTip.schema_type_properties' | BDBtranslate }} "></lib-button>
+        <!-- </button> -->
+    </div>
+        <!-- Component Drop down -->
+
+    <mat-form-field *ngSwitchCase="'dropdown'" class="input-full-width">
+        <div matSuffix class="d-flex justify-content-between">
+            <!-- <mat-icon class="input-tooltip" *ngIf="control.tooltip" mattooltip1="{{ getInputName(control.tooltip) }}">info</mat-icon> -->
+             <lib-button  buttonType="icon" icon="info" *ngIf="control.tooltip" mattooltip1="{{ getInputName(control.tooltip) }}"></lib-button>
+            <!-- <mat-icon class="input-tooltip" style="color: rgba(255, 204, 0, 0.65)" *ngIf="hasNoteValue(control)"
+                mattooltip1="{{hasNoteValue(control, true)}}">info</mat-icon> -->
+                <lib-button matSuffix buttonType="icon" icon="info" *ngIf="hasNoteValue(control)"  mattooltip1="{{hasNoteValue(control, true)}}"></lib-button>
+            <mat-spinner class="ml-2" *ngIf="loader || (controlLoader && control.key === 'sheetName')"
+                [diameter]="20"></mat-spinner>
+        </div>
+        <mat-select [id]="control.key" [placeholder]="getInputName(control.label)" [formControlName]="control.key"
+            [disabled]="control.disabled" (selectionChange)="onChangeDropdown(control)">
+            <div *ngIf="control.isDynamic" class="p-2 option-search-panel" autocomplete="off">
+                <input type="text" (keyup)="keyUp.next({event: $event, ctrl: control})" placeholder=" {{ 'pipelineAllData.placeHolder.search_List' | BDBtranslate }}"
+                    class="form-control form-control-sm" aria-describedby="spaceBar" #filterSearchInput>
+                <small id="spaceBar" class="form-text text-muted font-size-10"><i> 'Shift' + 'spacebar' for space
+                    </i></small>
+            </div>
+            <mat-select-trigger class="d-flex align-items-center justify-content-between"
+                *ngIf="getDriverImageName(control?.value)">
+                <span>{{getTriggerValue(control)}}</span>
+                <img *ngIf="control?.value" [style.height]="'1.5rem'"
+                    src="assets/images/dynamic-image/{{getDriverImageName(control?.value)}}.svg">
+            </mat-select-trigger>
+            <mat-option *ngFor="let opt of control.options" [value]="opt[option.key]">
+                <div class="d-flex justify-content-between align-items-center"
+                    *ngIf="getDriverImageName(opt[option.key]); else optionValue">
+                    <span>{{opt[option.value]}}</span>
+                    <img [style.height]="'1.8rem'"
+                        src="assets/images/dynamic-image/{{getDriverImageName(opt[option.key])}}.svg"
+                        alt="{{opt[option.value]}}">
+                </div>
+                <ng-template #optionValue>
+                    {{ opt[option.value] }}
+                </ng-template>
+            </mat-option>
+        </mat-select>
+        <mat-error *ngIf="!isValid">{{ getInputName(control.label) }} {{ "pipelineAllData.CreateJobDialogComponent.is_required" | BDBtranslate }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field *ngSwitchCase="'multiDropdown'" class="input-full-width">
+        <!-- <mat-icon class="input-tooltip" *ngIf="control.tooltip" mattooltip1="{{ getInputName(control.tooltip) }}"
+            matSuffix>info</mat-icon> -->
+            <lib-button matSuffix buttonType="icon" icon="info" *ngIf="control.tooltip" mattooltip1="{{ getInputName(control.tooltip) }}"></lib-button>
+        <mat-select [id]="control.key" [placeholder]="getInputName(control.label)" [formControlName]="control.key"
+            [disabled]="control.disabled" (openedChange)="onChangeMultipleDropdown($event,control)"
+            (selectionChange)="onChangeDropdown(control)" multiple>
+            <div *ngIf="control.isDynamic" class="p-2 option-search-panel" autocomplete="off">
+                <input type="text" #dropDownSelectInput (keyup)="dropDownSelectfilter($event,control)"
+                    placeholder="{{ 'pipelineAllData.inputName.Type' | BDBtranslate}}" name="search" class="form-control form-control-sm"
+                    aria-describedby="spaceBar2">
+                <small id="spaceBar2" class="form-text text-muted font-size-10"><i> 'Shift' + 'spacebar' for space
+                    </i></small>
+            </div>
+            <div class="pl-3 pt-3" *ngIf="control?.options?.length">
+                <mat-checkbox color="primary" (change)="dropDownSelectAll($event,control)" [checked]="prepValuesChecked()">Select All
+                </mat-checkbox>
+            </div>
+            <mat-option *ngFor="let opt of control?.options" [value]="opt[option.key]"
+                (onSelectionChange)="optionSelectionChange($event)">
+                {{opt[option.value]}}
+            </mat-option>
+        </mat-select>
+        <mat-error *ngIf="!isValid">{{control.label}} {{ "pipelineAllData.CreateJobDialogComponent.is_required" | BDBtranslate }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field *ngSwitchCase="'autocomplete'" class="input-full-width">
+        <!-- <mat-icon class="input-tooltip" *ngIf="control.tooltip" mattooltip1="{{ getInputName(control.tooltip) }}"
+            matSuffix>info</mat-icon> -->
+            <lib-button matSuffix buttonType="icon" icon="info" *ngIf="control.tooltip" mattooltip1="{{ getInputName(control.tooltip) }}"></lib-button>
+        <input [id]="control.key" matInput [type]="control.type" [placeholder]="getInputName(control.label)"
+            [formControlName]="control.key" [matAutocomplete]="autoDelimiter"
+            (keydown)="onChangeAutoComplete(control, $event)">
+        <mat-autocomplete #autoDelimiter="matAutocomplete">
+            <mat-option *ngFor="let option of control.options | async" [value]="option">{{option}}</mat-option>
+        </mat-autocomplete>
+        <mat-error *ngIf="!isValid">{{control.label}} {{ "pipelineAllData.CreateJobDialogComponent.is_required" | BDBtranslate }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field *ngSwitchCase="'dateTimePicker'" class="input-full-width">
+        <!-- <mat-icon class="input-tooltip" *ngIf="control.tooltip" mattooltip1="{{ getInputName(control.tooltip) }}"
+            matSuffix>info</mat-icon> -->
+            <lib-button matSuffix buttonType="icon" icon="info" *ngIf="control.tooltip" mattooltip1="{{ getInputName(control.tooltip) }}"></lib-button>
+        <input matInput [ngxMatDatetimePicker]="picker" [max]="maxDate" [placeholder]="getInputName(control.label)"
+            [formControlName]="control.key">
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <ngx-mat-datetime-picker #picker [showSeconds]="trueFlag" [enableMeridian]="trueFlag">
+        </ngx-mat-datetime-picker>
+    </mat-form-field>
+
+    <!-- Component Checkbox -->
+    <div *ngSwitchCase="'checkbox'" class="d-flex my-2 pt-2">
+        <mat-checkbox (change)="onChangeCheckBox(control)" color="primary" class="dp-checkbox" [formControlName]="control.key">
+            {{ getInputName(control.label)}}
+        </mat-checkbox>
+        <!-- <mat-icon class="input-tooltip" *ngIf="control.tooltip" mattooltip1="{{ getInputName(control.tooltip) }}">info</mat-icon> -->
+         <lib-button style="transform: translateY(-2.5px);" buttonType="icon" icon="info" *ngIf="control.tooltip" mattooltip1="{{ getInputName(control.tooltip) }}"></lib-button>
+    </div>
+
+    <div *ngSwitchCase="'file'" class="d-flex align-items-center my-2" style="column-gap: 3px;">
+        <input type="file" id="file-input" #upload [accept]="control.accept" (change)="onChangeFile($event,control)"
+            class="d-none">
+        <!-- <button type="button" mat-icon-button class="editor-btns editor-btn-blue mat-elevation-z1"
+            mattooltip1="{{ 'pipelineAllData.sameNames.choose_File' | BDBtranslate }}" (click)="uploadClick()">
+            <mat-icon aria-label="file upload">file_upload</mat-icon>
+        </button> -->
+        <lib-button class="mt-2" buttonType="icon" icon="uploaddata" mattooltip1="{{ 'pipelineAllData.sameNames.choose_File' | BDBtranslate }}" (onClick)="uploadClick()"></lib-button>
+        <!-- <button mat-icon-button type="button"
+            *ngIf="control.controlType === 'file' && 
+        (['schema', 'validation_schema' , 'azureWriterSchema','gcsWriterSchema', 'esWriterSchema', 'hdfsWriterSchema', 'jdbcWriterSchema', 's3WriterSchema',
+         'sandboxWriterSchema', 'mongodbReaderSchema', 'mongodbWriterSchema', 'dgSchemaFile'].includes(control.key)) && !!control.value"
+            mattooltip1=" {{ 'pipelineAllData.sameNames.view_Schema_File' | BDBtranslate }}  " [hidden]="control.hidden ? control.hidden : false"
+            class="editor-btns editor-btn-blue mat-elevation-z1" (click)="viewSchema(control, control.key)">
+            <mat-icon aria-label="view Json">visibility</mat-icon>
+        </button> -->
+        <lib-button class="mt-2" buttonType="icon" icon="eye" (click)="viewSchema(control, control.key)" [hidden]="control.hidden ? control.hidden : false" *ngIf="control.controlType === 'file' && 
+        (['schema', 'validation_schema' , 'azureWriterSchema','gcsWriterSchema', 'esWriterSchema', 'hdfsWriterSchema', 'jdbcWriterSchema', 'pinot_schema' , 's3WriterSchema', 'lakeWriterSchema' ,
+         'sandboxWriterSchema', 'mongodbReaderSchema', 'mongodbWriterSchema', 'dgSchemaFile'].includes(control.key)) && !!control.value"></lib-button>
+        <!-- <button mat-icon-button type="button" *ngIf="control.controlType === 'file' && !!control.value"
+            mattooltip1="{{ 'pipelineAllData.sameNames.remove_File' | BDBtranslate }}" [hidden]="control.hidden ? control.hidden : false"
+            class="editor-btns editor-btn-red mat-elevation-z1" (click)="removeFile($event,control)">
+            <mat-icon aria-label="Upload Json">close</mat-icon>
+        </button> -->
+        <lib-button class="mt-2" (click)="removeFile($event,control)" mattooltip1="{{ 'pipelineAllData.sameNames.remove_File' | BDBtranslate }}"
+         buttonType="icon" *ngIf="control.controlType === 'file' && !!control.value" 
+         icon="close"></lib-button>
+    </div>
+
+    <div *ngSwitchCase="'button'" class="d-flex align-items-center my-2" style="column-gap: 3px;">
+        <button mat-icon-button type="button" class="editor-btns editor-btn-blue mat-elevation-z1"
+            *ngIf="control.key==='gUidCopy'" [hidden]="control.hidden ? control.hidden : false" mattooltip1=" {{ 'pipelineAllData.toolTip.copy_gUid' | BDBtranslate }} "
+            (click)="copygUid()">
+            <mat-icon aria-label="copy id">content_copy</mat-icon>
+        </button>
+        <button mat-icon-button type="button" class="editor-btns editor-btn-blue mat-elevation-z1"
+            *ngIf="(control.key==='ingestionIdCopy' || control.key==='webhookIngestionIdCopy' || control.key==='ws_ingestionIdCopy') "
+            [hidden]="control.hidden ? control.hidden : false" mattooltip1=" {{ 'pipelineAllData.toolTip.copy_Ingestion_Id' | BDBtranslate }} "
+            (click)="copyIngestionId()">
+            <mat-icon aria-label="copy id">content_copy</mat-icon>
+        </button>
+        <button mat-icon-button type="button" class="editor-btns editor-btn-blue mat-elevation-z1"
+            *ngIf="(control.key==='ingestionSecretCopy' || control.key==='webhookIngestionSecretCopy' || control.key==='ws_ingestionSecretCopy')"
+            [hidden]="control.hidden ? control.hidden : false" mattooltip1=" {{ 'pipelineAllData.toolTip.copy_Ingestion_Secret' | BDBtranslate }} "
+            (click)="copyIngestionSecret()">
+            <mat-icon aria-label="copy secret">content_copy</mat-icon>
+        </button>
+        <button mat-icon-button class="editor-btns editor-btn-blue mat-elevation-z1" type="button"
+            *ngIf="(control.key==='ingestionSecretCopy' || control.key==='webhookIngestionSecretCopy' || control.key=== 'ws_ingestionSecretCopy')"
+            [hidden]="control.hidden ? control.hidden : false" mattooltip1=" {{ 'pipelineAllData.toolTip.refresh_Ingestion' | BDBtranslate }} "
+            (click)="refreshIngestion(control)">
+            <mat-icon aria-label="refresh ingestion">refresh</mat-icon>
+        </button>
+        <button type="button" class="editor-btns editor-btn-blue mat-elevation-z1"
+            *ngIf="control.key==='copyLink' && control['isAPIServerIngestion']" [hidden]="control.hidden"
+            mat-icon-button (click)="copyData()">
+            <mat-icon aria-label="Copy Link" mattooltip1=" {{ 'pipelineAllData.toolTip.copy_Link' | BDBtranslate }} ">content_copy</mat-icon>
+        </button>
+    </div>
+
+    <div class="w-100" *ngSwitchCase="'iterable'">
+        <div class="card">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <div>{{ getInputName(control.label) }}  </div>
+                <div class="iterable-btns m-0 d-flex"
+                    *ngIf="control.key === 'sandboxReaderSelectedCols' || control.key === 'selectedColumns' || control.key === 'selectedCols' || control.key === 'writerSelectedCols' || control.key === 'sandboxWriterSelectedCols' || control.key === 'pyw_selectedCols'">
+                    <input type="file" #file accept=".txt, .csv, .json, .xlsx" (change)="uploadFile($event,control)"
+                        class="d-none">
+                    <!-- <button type="button" mat-icon-button class="editor-btns editor-btn-blue"
+                        mattooltip1="{{ 'pipelineAllData.sameNames.upload_a_CSV_JSON_or_Excel' | BDBtranslate }}" (click)="file.click()">
+                        <mat-icon aria-label="Upload Json">cloud_upload</mat-icon>
+                    </button> -->
+                    <lib-button buttonType="icon" icon="uploadbtn" mattooltip1="{{ 'pipelineAllData.sameNames.upload_a_CSV_JSON_or_Excel' | BDBtranslate }}" (onClick)="file.click()"></lib-button>
+                    <!-- <button type="button" mat-icon-button class="editor-btns editor-btn-blue"
+                        mattooltip1="   {{ 'pipelineAllData.sameNames.download_Data' | BDBtranslate }}  " (click)="copySelectedCols()">
+                        <mat-icon aria-label="Download Data">cloud_download</mat-icon>
+                    </button> -->
+                    <lib-button buttonType="icon" icon="upload" mattooltip1="   {{ 'pipelineAllData.sameNames.download_Data' | BDBtranslate }}  " (click)="copySelectedCols()"></lib-button>
+                    <!-- <button type="button" mat-icon-button class="editor-btns editor-btn-red" mattooltip1=" {{ 'pipelineAllData.sameNames.delete_Data' | BDBtranslate }} "
+                        (click)="clearSelectedCols(control)">
+                        <mat-icon aria-label="clear Data">clear</mat-icon>
+                    </button> -->
+                    <lib-button (onClick)="clearSelectedCols(control)" buttonType="icon" icon="close" mattooltip1=" {{ 'pipelineAllData.sameNames.delete_Data' | BDBtranslate }} "></lib-button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="control-group">
+                    <cdk-virtual-scroll-viewport #scroll appendOnly itemSize="1"
+                        [ngClass]="control.key === 'dataLossProtections' ? 'height-350' : 'height-200'"
+                        (change)="onListChange($event)">
+                        <div [formArrayName]="control.key" *ngFor="let item of control.properties; let index = index;">
+                            <div class="d-flex" [formGroupName]="index"
+                                *ngIf="index > -1 && form.get(control.key)['controls'][index]">
+                                <ng-container *ngFor="let q of item" [ngSwitch]="q.controlType">
+                                    <mat-form-field *ngSwitchCase="'textbox'" class="input-full-width"
+                                        [ngClass]="q.cssClass">
+                                        <input [id]="q.key + index" matInput [type]="q.type" [placeholder]="q.label"
+                                            [formControlName]="q.key"
+                                            [numberOnly]="q.mask ? (q.mask['isNumber'] ? q.mask['isNumber']['isEnabled'] : false) : false"
+                                            [readonly]="q.readonly ? q.readonly : false"
+                                            [maxlength]="q.mask? (q.mask['isNumber'] ? (q.mask['isNumber']['isEnabled'] ? q.mask['isNumber']['maxlength'] : 0) : '') : ''"
+                                            [min]="q.mask? (q.mask['isNumber'] ? (q.mask['isNumber']['isEnabled'] ? q.mask['isNumber']['range']['min'] : 0) : 1) : 1000000"
+                                            [max]="q.mask? (q.mask['isNumber'] ? (q.mask['isNumber']['isEnabled'] ? q.mask['isNumber']['range']['max'] : 0) : 1) : 1000000"
+                                            (change)="onChangeTextBox(q)" autocomplete="off">
+                                        <mat-error *ngIf="!isValid">{{q.label}} is required</mat-error>
+                                    </mat-form-field>
+                                    <mat-form-field *ngSwitchCase="'dropdown'" class="input-full-width"
+                                        [ngClass]="q.cssClass">
+                                        <mat-select [id]="q.key + index" [disabled]="q.disabled"
+                                            [multiple]="q.isMultipleEnabled" [placeholder]="q.label"
+                                            [formControlName]="q.key"
+                                            (selectionChange)="onChangeDropdown(q, true, control, index)"
+                                            autocomplete="off">
+                                            <mat-option *ngFor="let opt of q.options" [value]="opt[option.key]">
+                                                {{opt[option.value]}}
+                                            </mat-option>
+                                        </mat-select>
+                                        <mat-error *ngIf="!isValid">{{q.label}} is required</mat-error>
+                                    </mat-form-field>
+                                    <mat-form-field *ngSwitchCase="'autocomplete'" class="input-full-width"
+                                        [ngClass]="q.cssClass">
+                                        <input [id]="q.key + index" matInput [type]="q.type" [placeholder]="q.label"
+                                            [formControlName]="q.key" [matAutocomplete]="auto"
+                                            (keydown)="onChangeAutoComplete(q, $event)">
+                                        <mat-autocomplete #auto="matAutocomplete">
+                                            <mat-option *ngFor="let option of q.options" [value]="option"> {{option}}
+                                            </mat-option>
+                                        </mat-autocomplete>
+                                        <mat-error *ngIf="!isValid">{{q.label}} is required</mat-error>
+                                    </mat-form-field>
+                                    <mat-form-field *ngSwitchCase="'textareabox'" class="input-full-width desc-text"
+                                        [ngClass]="q.cssClass">
+                                        <textarea [rows]="q.rows ? q.rows : 2"
+                                            [id]="q.key === 'description' ? 'desc-text-' + index : q.key" matInput
+                                            [type]="q.type" cols="30" [placeholder]="q.label" [formControlName]="q.key"
+                                            [readonly]="q.readonly ? q.readonly : false"
+                                            [numberOnly]="q.mask ? (q.mask['isNumber'] ? q.mask['isNumber']['isEnabled'] : false) : false"
+                                            [maxlength]="q.mask? (q.mask['isNumber'] ? (q.mask['isNumber']['isEnabled'] ? q.mask['isNumber']['maxlength'] : 0) : '') : ''"
+                                            [min]="q.mask? (q.mask['isNumber'] ? (q.mask['isNumber']['isEnabled'] ? q.mask['isNumber']['range']['min'] : 0) : 1) : 1000000"
+                                            [max]="q.mask? (q.mask['isNumber'] ? (q.mask['isNumber']['isEnabled'] ? q.mask['isNumber']['range']['max'] : 0) : 1) : 1000000"
+                                            (change)="onChangeTextArea(control)" (input)="onInputChange(index)"
+                                            (keydown)="changeScriptFlag(control)" autocomplete="off"></textarea>
+                                        <mat-error *ngIf="!isValid">{{q.label}} is required</mat-error>
+                                    </mat-form-field>
+                                    <mat-checkbox *ngSwitchCase="'checkbox'" class="dp-checkNestedbox"
+                                        [formControlName]="q.key"> {{q.label}} </mat-checkbox>
+                                    <div [ngClass]="q.cssClass" *ngSwitchCase="'file'"
+                                        class="d-flex align-items-center my-2" style="column-gap: 3px;">
+                                        <input type="file" id="file-input" #upload [accept]="q.accept"
+                                            (change)="onChangeAgentFile($event,q)" class="d-none">
+                                        <!-- <button type="button" mat-icon-button
+                                            class="editor-btns editor-btn-blue mat-elevation-z1"
+                                            mattooltip1="Choose File" (click)="uploadAgentClick(index)">
+                                            <mat-icon aria-label="file upload">file_upload</mat-icon>
+                                        </button> -->
+                                        <lib-button buttonType="icon" icon="uploaddata" mattooltip1="Choose File" (click)="uploadAgentClick(index)"></lib-button>
+                                        <!-- <button mat-icon-button type="button"
+                                            *ngIf="q.controlType === 'file' && (form.value['outputsConfiguration'][index].agentSchema !== '')"
+                                            mattooltip1="View Schema File" [hidden]="q.hidden ? q.hidden : false"
+                                            class="editor-btns editor-btn-blue mat-elevation-z1"
+                                            (click)="viewAgentSchema(index)">
+                                            <mat-icon aria-label="view Json">visibility</mat-icon>
+                                        </button> -->
+                                        <lib-button buttonType="icon" icon="eye" *ngIf="q.controlType === 'file' && (form.value['outputsConfiguration'][index].agentSchema !== '')"
+                                            mattooltip1="View Schema File" [hidden]="q.hidden ? q.hidden : false" (click)="viewAgentSchema(index)"></lib-button>
+                                        <!-- <button mat-icon-button type="button"
+                                            *ngIf="q.controlType === 'file' && (form.value['outputsConfiguration'][index].agentSchema !== '') "
+                                            mattooltip1="Remove File" [hidden]="q.hidden ? q.hidden : false"
+                                            class="editor-btns editor-btn-red mat-elevation-z1"
+                                            (click)="removeAgentFile($event,q,index)">
+                                            <mat-icon aria-label="Upload Json">close</mat-icon>
+                                        </button> -->
+                                        <lib-button buttonType="icon" icon="close" *ngIf="q.controlType === 'file' && (form.value['outputsConfiguration'][index].agentSchema !== '') "
+                                            mattooltip1="Remove File" [hidden]="q.hidden ? q.hidden : false" (click)="removeAgentFile($event,q,index)"></lib-button>
+                                    </div>
+                                </ng-container>
+                                 <lib-button class="mt-2" (click)="removeControl(control, index)" *ngIf="control.isMulti && form.get(control.key)['controls'].length > 1 && !(form.get(control.key)['controls'][index].value | isFormValue)" buttonType="icon" iconColor="danger" mattooltip1="Delete" icon="pipeline_trash" ></lib-button>
+                                 <lib-button class="mt-2"  mattooltip1="Clear" (click)="clearControl(control, index)" *ngIf="control.isMulti && form.get(control.key)['controls'][index].value | isFormValue" buttonType="icon" iconColor="danger" icon="close" ></lib-button>
+                                <!-- <button
+                                    *ngIf="control.isMulti && form.get(control.key)['controls'].length > 1 && !(form.get(control.key)['controls'][index].value | isFormValue)"
+                                    mat-icon-button class="mt-2 editor-btns editor-btn-red mat-elevation-z1"
+                                    (click)="removeControl(control, index)">
+                                    <mat-icon mattooltip1="Delete">delete_outline</mat-icon>
+                                </button>
+                                <button
+                                    *ngIf="control.isMulti && form.get(control.key)['controls'][index].value | isFormValue"
+                                    mat-icon-button class="mt-2 editor-btns editor-btn-red mat-elevation-z1"
+                                    (click)="clearControl(control, index)">
+                                    <mat-icon mattooltip1="Clear">close</mat-icon>
+                                </button> -->
+                            </div>
+                        </div>
+                        <div class="mt-2 pl-3">
+                            <!-- <button type="button" *ngIf="control.isMulti && control.key !== 'dataLossProtections'"
+                                mat-stroked-button color="primary" (click)="addNewRow(control)">
+                                {{control.addButton.label}} </button> -->
+                                <lib-button (click)="addNewRow(control)" *ngIf="control.isMulti && control.key !== 'dataLossProtections'" classNames="biz-btn-primary" >{{control.addButton.label}} </lib-button>
+                            <!-- <button type="button" *ngIf="control.isMulti && control.key === 'dataLossProtections'"
+                                mat-stroked-button color="primary" (click)="addNewDLPRow(control)">
+                                {{control.addButton.label}} </button> -->
+                                <lib-button (click)="addNewDLPRow(control)" *ngIf="control.isMulti && control.key === 'dataLossProtections'" classNames="biz-btn-primary" >{{control.addButton.label}} </lib-button>
+                        </div>
+                    </cdk-virtual-scroll-viewport>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="w-100" *ngSwitchCase="'nestedIterable'">
+        <div class="card">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <div> {{ getInputName(control.label) }} </div>
+            </div>
+            <div class="card-body">
+                <div class="control-group">
+                    <div [formArrayName]="control.key"
+                        *ngFor="let item of form.get(control.key)['controls']; let i = index;">
+                        <div [formGroupName]="i">
+                            <span *ngFor="let q of control.properties[i];" [ngSwitch]="q.controlType">
+                                <mat-form-field *ngSwitchCase="'dropdown'" class="input-full-width"
+                                    [ngClass]="q.cssClass">
+                                    <mat-select [id]="q.key + i" [disabled]="q.disabled"
+                                        [multiple]="q.isMultipleEnabled" [placeholder]="getInputName(q.label)"
+                                        [formControlName]="q.key" autocomplete="off">
+                                        <mat-option *ngFor="let opt of q.options" [value]="opt[option.key]">
+                                            {{opt[option.value]}} </mat-option>
+                                    </mat-select>
+                                    <mat-error *ngIf="!isValid">{{q.label}} {{ "pipelineAllData.CreateJobDialogComponent.is_required" | BDBtranslate }}</mat-error>
+                                </mat-form-field>
+                                <mat-form-field *ngSwitchCase="'textbox'" class="input-full-width"
+                                    [ngClass]="q.cssClass">
+                                    <input [id]="q.key + index" matInput [type]="q.type" [placeholder]="getInputName(q.label)"
+                                        [formControlName]="q.key"
+                                        [numberOnly]="q.mask ? (q.mask['isNumber'] ? q.mask['isNumber']['isEnabled'] : false) : false"
+                                        [readonly]="q.readonly ? q.readonly : false" (change)="onChangeTextBox(q)"
+                                        autocomplete="off">
+                                    <mat-error *ngIf="!isValid">{{q.label}} {{ "pipelineAllData.CreateJobDialogComponent.is_required" | BDBtranslate }}</mat-error>
+                                </mat-form-field>
+                                <mat-form-field *ngSwitchCase="'textareabox'" class="input-full-width"
+                                    [ngClass]="q.cssClass">
+                                    <textarea [rows]="q.rows ? q.rows : 3" [id]="q.key" matInput [type]="q.type"
+                                        cols="30" [placeholder]="getInputName(q.label)" [formControlName]="q.key"
+                                        [readonly]="q.readonly ? q.readonly : false"
+                                        [numberOnly]="q.mask ? (q.mask['isNumber'] ? q.mask['isNumber']['isEnabled'] : false) : false"
+                                        (change)="onChangeTextArea(control)" (keydown)="changeScriptFlag(control)"
+                                        autocomplete="off"></textarea>
+                                    <mat-error *ngIf="!isValid">{{q.label}} {{ "pipelineAllData.CreateJobDialogComponent.is_required" | BDBtranslate }}</mat-error>
+                                </mat-form-field>
+                                <div [formArrayName]="q.key" class="position-relative" *ngIf="q.properties">
+                                    <div class="card">
+                                        <div class="card-header d-flex align-items-center justify-content-between">
+                                            <div>{{ getInputName(q.label) }}</div>
+                                            <div>
+                                                <div class="iterable-btns m-0" style="top: -.5rem;"
+                                                    *ngIf="q.key === 'facts' || q.key === 'fields'">
+                                                    <button type="button" mat-icon-button
+                                                        mattooltip1=" {{ 'pipelineAllData.sameNames.delete' | BDBtranslate }} {{ getInputName(q.label)}}"
+                                                        class="editor-btns editor-btn-red"
+                                                        (click)="clearNestedRows(q, i)">
+                                                        <mat-icon aria-label="clear Data">clear</mat-icon>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-body">
+                                            <div *ngFor="let nested of q.properties; let j = index;">
+                                                <div class="row">
+                                                    <span [formGroupName]="j" class="row col-sm-11">
+                                                        <span *ngFor="let nestedCtrl of nested; let k = index"
+                                                            [ngClass]="nestedCtrl.cssClass"
+                                                            [ngSwitch]="nestedCtrl.controlType">
+                                                            <mat-form-field *ngSwitchCase="'textbox'"
+                                                                class="input-full-width">
+                                                                <input [id]="nestedCtrl.key + i" matInput
+                                                                    [type]="nestedCtrl.type"
+                                                                    [placeholder]="getInputName(nestedCtrl.label)"
+                                                                    [formControlName]="nestedCtrl.key"
+                                                                    autocomplete="off">
+                                                                <mat-error *ngIf="!isValid">{{nestedCtrl.label}} {{ "pipelineAllData.CreateJobDialogComponent.is_required" | BDBtranslate }} </mat-error>
+                                                                   
+                                                            </mat-form-field>
+                                                            <mat-form-field *ngSwitchCase="'dropdown'"
+                                                                class="input-full-width">
+                                                                <mat-select [id]="nestedCtrl.key + i"
+                                                                    [disabled]="nestedCtrl.disabled"
+                                                                    [placeholder]="getInputName(nestedCtrl.label)"
+                                                                    [formControlName]="nestedCtrl.key"
+                                                                    autocomplete="off">
+                                                                    <mat-option *ngFor="let opt of nestedCtrl.options"
+                                                                        [value]="opt[option.key]"> {{opt[option.value]}}
+                                                                    </mat-option>
+                                                                </mat-select>
+                                                                <mat-error *ngIf="!isValid">{{nestedCtrl.label}} {{ "pipelineAllData.CreateJobDialogComponent.is_required" | BDBtranslate }} </mat-error>
+                                                                   
+                                                            </mat-form-field>
+                                                        </span>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="mt-2">
+                                                <button type="button" *ngIf="q.isMulti" mat-stroked-button
+                                                    color="primary" (click)="addNewIterableRow(q, control, i)">
+                                                    {{ getInputName(q.addButton.label) }}
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </span>
+                            <button *ngIf="control.addButton" class="mx-1" type="button" mat-stroked-button
+                                color="primary" (click)="addNextedNewRow(control)">
+                                {{ getInputName(control?.addButton?.label) || getInputName('Add New') }} </button>
+                            <button *ngIf="control.isMulti" mat-icon-button
+                                class="mt-2 mx-1 editor-btns editor-btn-red mat-elevation-z1"
+                                (click)="clearControl(control, i)">
+                                <mat-icon mattooltip1="{{ 'pipelineAllData.sameNames.clear' | BDBtranslate }}">close</mat-icon>
+                            </button>
+                            <button *ngIf="control.isMulti && i !== 0" mat-icon-button
+                                class="mt-2 mx-1 editor-btns editor-btn-red mat-elevation-z1"
+                                (click)="removeControl(control, i)">
+                                <mat-icon mattooltip1="{{ 'pipelineAllData.sameNames.delete' | BDBtranslate }}">delete_outline</mat-icon>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="w-100" *ngSwitchCase="'htmlEditor'">
+        <fieldset class="property-fieldset padding-left-20">
+            <legend class="legend-label-font"> {{getInputName('HTML Editor')}}</legend>
+            <angular-editor [formControlName]="control.key" [config]="editorConfig"></angular-editor>
+        </fieldset>
+    </div>
+</div>
+<div class="w-100 scheduler-part" *ngIf="control.key === 'scheduleTime'">
+    <fieldset class="cron-editor-pipeline property-fieldset w-100">
+        <!-- <legend class="legend-label-font">  {{getInputName('Cron Generator')}}</legend> -->
+        <cron-editor [(cron)]="cronExpression" #cronEditorComponent [options]="cronOptions"
+            (change)="onChangeCron(control)" (click)="onChangeCron(control)"></cron-editor>
+    </fieldset>
+</div>

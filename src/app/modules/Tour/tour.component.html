@@ -1,0 +1,48 @@
+<section class="layer"></section>
+<ng-container *ngIf="tourStarted">
+  <div class="active-tour-item-backdrop"></div>
+
+  <div class="active-tour-item-content p-3">
+    <div class="header">
+      <h3 class="heading">
+        <i *ngIf="activeTourItem?.icon" class="material-icons font-size-22">{{ activeTourItem.icon }}</i>
+        <img [style.filter]="'contrast(0.5)'" *ngIf="activeTourItem?.img" height="40" width="40"
+          [src]="activeTourItem?.img" alt="">
+        {{ activeTourItem?.title | BDBtranslate }}
+      </h3>
+      <button class="position-absolute" [ngStyle]="navigatorLan === 'ar' ? { 'top': '0px', 'left': '0px' } : { 'top': '0px', 'right': '0px' }" mat-icon-button (click)="closeTour()"
+      mattooltip1="{{'pipelineAllData.sameNames.close' | BDBtranslate }}">
+        <mat-icon class="bizvizColor">close</mat-icon>
+      </button>
+    </div>
+    <p class="description">{{ activeTourItem?.desc | BDBtranslate }}</p>
+    <div class="actions">
+      <button *ngIf="activeIndex !== 0" mat-button (click)="tourItemTravel(-1)">
+        {{ "pipelineAllData.sameNames.back" | BDBtranslate }}
+      </button>
+      <button *ngIf="activeIndex < navItemList.length - 1" mat-button (click)="tourItemTravel(1)">
+        {{ "pipelineAllData.sameNames.next" | BDBtranslate }}
+      </button>
+      <button *ngIf="activeIndex === navItemList.length - 1" mat-button (click)="closeTour()">{{"pipelineAllData.Tour.end_tour" | BDBtranslate}}</button>
+    </div>
+  </div>
+</ng-container>
+<ng-container *ngIf="!tourStarted">
+  <section class="overlay">
+    <div class="active-tour-item-content p-3">
+      <div class="header">
+        <h3 class="heading">Data Pipeline Module Tour</h3>
+        <button class="position-absolute" [ngStyle]="navigatorLan === 'ar' ? { 'top': '0px', 'left': '0px' } : { 'top': '0px', 'right': '0px' }" mat-icon-button (click)="closeTour()"
+          mattooltip1="{{'pipelineAllData.sameNames.close' | BDBtranslate }}">
+          <mat-icon class="bizvizColor">close</mat-icon>
+        </button>
+      </div>
+      <p class="description">
+        {{"pipelineAllData.Tour.tourdesc" | BDBtranslate }}
+      </p>
+      <div class="actions">
+        <button mat-button (click)="startTour()">{{"pipelineAllData.Tour.tourstart" | BDBtranslate }} </button>
+      </div>
+    </div>
+  </section>
+</ng-container>

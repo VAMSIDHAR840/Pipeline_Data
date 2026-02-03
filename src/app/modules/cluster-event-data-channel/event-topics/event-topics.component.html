@@ -1,0 +1,5 @@
+<div [style.height]="'calc(100% - 50px)'" class="overflow-auto">
+    <app-common-list-table class="d-flex flex-column justify-content-between h-100" [data]="tableData"
+        [columns]="tableColumns" (action)="actionControl($event)">
+    </app-common-list-table>
+</div>

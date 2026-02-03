@@ -1,0 +1,46 @@
+/* UI-Configuration: Starts */
+
+    var isServerAtOrigin = false;																	// Whether to use origin as server_url
+	var server_url = (isServerAtOrigin) ? window.location.origin : "https://datacenter.labs.bdb.ai";				// Tomcat URL
+	var rest_cfg_domain = (isServerAtOrigin) ? window.location.hostname : "datacenter.labs.bdb.ai";					// Karaf IP
+	var rest_cfg_port = (isServerAtOrigin) ? window.location.port : "";								// Karaf NODE1 Port
+	var rest_cfg_https = (isServerAtOrigin) ? (window.location.protocol.indexOf("https")>=0?true:false) : true;	// SSL Enabled or not
+
+    var appRootPath = "http://localhost:4200/";															// URL where UI loads
+	var appBuildVersion = "4.5.1-2019-10-08T06:53:11.268Z";											// Build version for resource caching
+	var sso_url = (isServerAtOrigin) ? window.location.origin+"/SSO/" : "https://datacenter.labs.bdb.ai/SSO/";  // SSO URL
+	var ingestion_pipeline_url = (isServerAtOrigin) ? window.location.origin : "https://datacenter.labs.bdb.ai";  // Pipeline Ingestion 
+	/* UI URL */
+	var bizviz_camel_ws_domain = (rest_cfg_https ? "wss" : "ws") +"://"+ rest_cfg_domain;			// SSL Enabled or not
+	var bizviz_camelwebsocket =  bizviz_camel_ws_domain +"/appws/bizviz-websocket";					// Platform Web Socket for notification
+
+    var pa_spark_server_ws_url = "//" + rest_cfg_domain + "/sparkws/spark-websocket";				// Web Socket URL
+	var pa_spark_server_ip = "192.168.1.17";														// Spark Server IP
+	var pa_spark_server_port = "18786";																// Spark Jetty Port
+	var pa_spark_server_https = false;																// SSL Enabled or not
+
+    var pa_Karaf_internal_domain = rest_cfg_domain;													// Internal Communication
+	var pa_Karaf_internal_port = "";																// Internal Communication Port
+	var pa_Karaf_internal_ssl = false;
+
+    /* Active App Context */
+	var datacenterContextRoot = "datacenter/";
+	var designerContextRoot = "designer/";
+	var etlContextRoot = "etl/";
+	var formsContextRoot = "forms/";
+	var homeContextRoot = "home/";
+	var predictiveContextRoot = "predictive/";
+	var storyContextRoot = "story/";
+	var surveyContextRoot = "survey/";
+
+    /* Deprecated App Context */
+	var adminContextRoot = "home/";
+	var geospatialContextRoot = "geospatial/";
+	var playContextRoot = "play/";
+	var smbContextRoot = "smb/";
+	var textanalyzerContextRoot = "textanalyzer/";
+	var usersContextRoot = "users/";
+	var datasheetContextRoot ="datasheet/";
+	var ngdatacenterContextRoot = "ngdatacenter/";
+
+/* UI-Configuration: Ends */

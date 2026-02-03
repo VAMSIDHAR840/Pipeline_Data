@@ -1,0 +1,212 @@
+/* ::ng-deep .angular-editor-toolbar {
+  background-color: transparent !important;
+  border: 1px solid var(--biz-secondary-color) !important;
+}
+::ng-deep
+  .angular-editor-toolbar
+  .angular-editor-toolbar-set:not([style*="display:none"]):not(
+    [style*="display: none"]
+  ) {
+  background: transparent !important;
+}
+::ng-deep
+  .angular-editor-toolbar
+  .angular-editor-toolbar-set
+  .angular-editor-button {
+  background-color: var(--biz-container-bg) !important;
+}
+::ng-deep .fa {
+  color: var(--biz-text-color) !important;
+}
+::ng-deep .ae-font .ae-picker-label {
+  background-color: transparent !important;
+  color: var(--biz-text-color) !important;
+}
+::ng-deep .ae-font .ae-picker-label:before {
+  background: transparent !important;
+}
+::ng-deep .ae-font .ae-picker-label svg .ae-stroke {
+  stroke: var(--biz-text-color) !important;
+}
+::ng-deep .angular-editor .angular-editor-wrapper .angular-editor-textarea {
+  color: var(--biz-text-color) !important;
+} */
+.create-dialog {
+  /* border: 1px solid var(--biz-border-color);
+    border-radius: 6px;
+    padding: 1rem; */
+  /* background: var(--biz-input-dropdown-backgroud); */
+  /* margin-right: 0.25rem !important;
+  margin-bottom: 1rem !important; */
+  /* box-shadow: none !important; */
+  /* padding: 0; */
+}
+
+.scheduled-job-dialog{
+  margin-right: 0.25rem !important;
+  margin-bottom: 1rem !important; 
+  box-shadow: none !important;
+  padding: 0;
+  background-color: var(--biz-card-bg) !important;
+  border: none;
+}
+.legend-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--biz-text-color);
+}
+
+.w-33 {
+  width: 33% !important;
+}
+
+::ng-deep .mat-tab-label {
+  color: var(--biz-text-color) !important;
+  opacity: 1 !important;
+}
+
+::ng-deep .mat-form-field-underline {
+  background-color: var(--biz-secondary-color) !important;
+}
+::ng-deep .mat-form-field.mat-focused .mat-form-field-ripple {
+  background-color: var(--biz-primary-color) !important;
+}
+::ng-deep .mat-form-field {
+  color: var(--biz-text-color) !important;
+  opacity: 0.8 !important;
+}
+
+::ng-deep .mat-select-value {
+  color: var(--biz-secondary-color) !important;
+}
+
+::ng-deep .mat-form-field-label {
+  color: var(--biz-text-color) !important;
+  opacity: 0.8 !important;
+}
+
+.card {
+  /* background-color: var(--biz-card-bg) !important; */
+  /* border: none; */
+}
+
+.h-92 {
+  height: 92% !important;
+}
+
+.trigger-by-font {
+  font-size: 14px;
+  color: var(--dropdown-border-color);
+}
+
+mat-form-field {
+  width: 100%;
+  /* padding-top: 5px;
+    padding-bottom: 5px; */
+}
+
+.dp-row-header {
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.dp-title-icon {
+  position: relative;
+  top: 6px;
+}
+
+.dp-modal-content {
+  min-height: 195px !important;
+}
+
+.slider {
+  margin-bottom: 15px;
+}
+
+.dp-error {
+  font-size: 12px;
+  color: #f44336;
+  position: relative;
+  top: 0px;
+  right: 25px;
+}
+
+.dp-loader {
+  position: relative;
+  top: -24px;
+  left: -24px;
+  width: 420px !important;
+}
+
+.mat-radio-button ~ .mat-radio-button {
+  margin-left: 16px;
+}
+
+.green {
+  color: green;
+  font-size: 26px;
+}
+
+.red {
+  border: 2px solid red;
+  font-size: 20px;
+  border-radius: 50%;
+  color: white;
+  background: red;
+}
+
+.dest-icon {
+  position: absolute;
+  top: 5px;
+  float: right;
+  right: 16px;
+}
+
+::ng-deep .cron-editor-radio-button .mat-radio-label {
+  white-space: normal;
+  column-gap: 5px;
+  border: 1px solid #d7d7d7;
+  padding: 5px;
+}
+
+::ng-deep .cron-editor-radio-button .mat-radio-label .mat-radio-label-content {
+  border-left: 2px dashed #dfdfdf;
+}
+
+.search-list input[type="text"] {
+  padding: 10px 20px 10px 20px;
+  font-size: 14px;
+  border: none;
+  width: 100%;
+  display: block;
+  text-align: left;
+  border-bottom: 1px solid #fafafa;
+  height: 40px !important;
+  outline: none !important;
+}
+
+::ng-deep .CodeMirror-linenumbers {
+  width: 29px !important;
+}
+
+::ng-deep .CodeMirror-sizer {
+  margin-left: 46px !important;
+  min-height: auto !important;
+  padding-bottom: 0px !important;
+}
+
+::ng-deep .CodeMirror-gutter-wrapper {
+  left: -46px !important;
+}
+
+::ng-deep .CodeMirror-lint-markers {
+  width: 5px !important;
+}
+
+::ng-deep .CodeMirror {
+  height: auto;
+  min-height: 70px;
+}
+::ng-deep .radio-job-change .mat-radio-group{
+  margin-left: 12px !important;
+}

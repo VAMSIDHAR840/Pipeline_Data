@@ -1,0 +1,22 @@
+<h1 mat-dialog-title>
+  {{data.title}}
+  <button *ngIf="data.showClose" id="btn-close-event-popup" mat-icon-button class="float-right" (click)="onNoClick()">
+    <mat-icon mattooltip1="{{'pipelineAllData.sameNames.close' | BDBtranslate}}" aria-label="Close Popup">close</mat-icon>
+  </button>
+</h1>
+<div mat-dialog-content>
+  <p [innerText]="data.content"></p>
+</div>
+<mat-form-field class="w-100" appearance="fill" *ngIf="data?.comment">
+  <mat-label>{{data.comment}}</mat-label>
+  <textarea matInput maxlength="500" required [(ngModel)]="comment"></textarea>
+  <mat-hint align="end">{{comment.length}}/500</mat-hint>
+</mat-form-field>
+<div mat-dialog-actions class="float-right">
+  <lib-button style="margin-right: 1rem;" classNames="biz-btn-primary" mat-raised-button (click)="onReset()">
+    {{data.button.reset}}
+  </lib-button>
+  <lib-button classNames="biz-btn-primary" mat-raised-button color="primary" [disabled]="!comment && data?.comment" (click)="onSubmit()">
+    {{data.button.ok}}
+  </lib-button>
+</div>

@@ -1,0 +1,7 @@
+<div>
+    <lib-button [classNames]="classPrimary" mattooltip1=" {{'pipelineAllData.sameNames.copy_Data' | BDBtranslate }}"
+        class="copy-button" (onClick)="copyData()"><span>{{'pipelineAllData.sameNames.Copy' | BDBtranslate }}</span>
+    </lib-button>
+    <ngx-codemirror [(ngModel)]="queryData" #codemirror [options]="options">
+    </ngx-codemirror>
+</div>

@@ -1,0 +1,25 @@
+::ng-deep .mat-select-value {
+  color: var(--biz-text-color) !important;
+}
+::ng-deep .mat-form-field-underline {
+  background-color: var(--biz-secondary-color) !important;
+}
+::ng-deep .mat-form-field.mat-focused .mat-form-field-ripple {
+  background-color: var(--biz-primary-color) !important;
+}
+::ng-deep .mat-form-field {
+  color: var(--biz-text-color) !important;
+  opacity: 0.8 !important;
+}
+
+::ng-deep .mat-select-value {
+  color: var(--biz-secondary-color) !important;
+}
+
+::ng-deep .mat-form-field-label {
+  color: var(--biz-text-color) !important;
+  opacity: 0.8 !important;
+}
+::ng-deep .mat-datepicker-toggle {
+  color: var(--biz-text-color) !important;
+}

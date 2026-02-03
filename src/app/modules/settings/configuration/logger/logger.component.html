@@ -1,0 +1,36 @@
+<mat-toolbar class="setting-toolbar">
+  <span class="dp-header-title bizvizColor"> {{"pipelineAllData.LoggerComponent.logger_Details" | BDBtranslate }} </span>
+</mat-toolbar>
+<app-custom-loader [row]="4" [hideTitle]="true" *ngIf="showLoader"></app-custom-loader>
+<div class="m-3">
+  <div class="p-4 mat-elevation-z2 h-100">
+    <form class="mt-2 w-100" [formGroup]="options" novalidate>
+      <div class="w-100 pb-2">
+        <mat-form-field class="w-100 font-size-15">
+          <input class="readonlyColor" matInput placeholder=" {{ 'pipelineAllData.placeHolder.custom_Log' | BDBtranslate}} " formControlName="customLog" readonly>
+        </mat-form-field>
+      </div>
+      <div class="w-100 pb-2">
+        <mat-form-field class="w-100 font-size-15">
+          <input class="readonlyColor" matInput placeholder=" {{ 'pipelineAllData.placeHolder.developer_Logs' | BDBtranslate}} " formControlName="devLogs" readonly>
+        </mat-form-field>
+      </div>
+      <div class="w-100 pb-2">
+        <mat-form-field class="w-100 font-size-15">
+          <input class="readonlyColor" matInput placeholder=" {{ 'pipelineAllData.placeHolder.UI_Logs' | BDBtranslate}} " formControlName="uiLogs" readonly>
+        </mat-form-field>
+      </div>
+      <div class="w-100 pb-2">
+        <mat-form-field class="w-100 font-size-15">
+          <input matInput type="number" placeholder=" {{ 'pipelineAllData.placeHolder.duration_in_ms' | BDBtranslate}} " formControlName="duration" required>
+        </mat-form-field>
+      </div>
+     <div style="width: fit-content;">
+      <lib-button [classNames]="classPrimary" [disabled]="!isDurationValid()"  mattooltip1="{{ 'pipelineAllData.toolTip.save_Ingestion' | BDBtranslate }}"
+      (click)="updateLogs()">
+      {{"pipelineAllData.sameNames.save" | BDBtranslate }}
+    </lib-button>
+     </div>
+    </form>
+  </div>
+</div>

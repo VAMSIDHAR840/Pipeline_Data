@@ -1,0 +1,140 @@
+<style>
+    .removeBtnDialog {
+        position: absolute;
+        right: 2px;
+        top: 10px;
+    }
+
+    .w-75 {
+        width: 75%;
+    }
+
+    .fileBtnDialog {
+        position: absolute;
+        right: 30px;
+        top: 10px;
+    }
+    ::ng-deep .mat-tab-label {
+        color: var(--biz-text-color) !important;
+        opacity: 1 !important;
+    }
+
+    ::ng-deep .mat-select-panel {
+        background-color: var(--biz-card-bg) !important;
+    }
+
+    ::ng-deep .mat-option {
+        color: var(--biz-secondary-text-color) !important;
+    }
+
+    ::ng-deep .mat-input-element:disabled {
+        color: var(--biz-secondary-text-color) !important;
+    }
+
+    ::ng-deep .mat-tab-group {
+        height: 100%;
+        overflow: auto;
+    }
+
+    ::ng-deep .mat-select-arrow {
+        color: var(--biz-container-border-color) !important;
+    }
+</style>
+<h1 mat-dialog-title> {{"pipelineAllData.TestingComponent.test_Case" | BDBtranslate }}
+    <button mat-dialog-close mat-icon-button mattooltip1="{{'pipelineAllData.sameNames.close_Popup' | BDBtranslate }}"
+        class="float-right" (click)="onNoClick()">
+        <mat-icon aria-label="Close Popup">close</mat-icon>
+    </button>
+</h1>
+<div mat-dialog-content>
+    <mat-form-field class="col-4 p-0">
+        <mat-label style="color: var(--biz-text-color) !important;"> {{"pipelineAllData.TestingComponent.test_Case_Name" | BDBtranslate }}</mat-label>
+        <input style="color: var(--biz-text-color) !important;" matInput [(ngModel)]="data.testName" required autocomplete="off">
+    </mat-form-field>
+    <mat-form-field class="col-8 pr-0">
+        <mat-label style="color: var(--biz-text-color) !important;">{{"pipelineAllData.TestingComponent.test_Case_Description" | BDBtranslate }} </mat-label>
+        <input matInput style="color: var(--biz-text-color) !important;" [(ngModel)]="data.testDesc" autocomplete="off">
+    </mat-form-field>
+    <div class="col-6 d-inline-block p-0">
+        <mat-form-field class="w-75">
+            <input matInput placeholder=" {{'pipelineAllData.placeHolder.input_Data_File' | BDBtranslate}} "
+                [(ngModel)]="inputFileName" autocomplete="off" readonly>
+        </mat-form-field>
+        <input type="file" id="inputFile" #inputFileUpload accept=".json" (change)="onInput($event, 'inputData')"
+            (click)="onclickFileUpload($event)" style="display: none;">
+        <button type="button" mat-icon-button class="fileBtnDialog bizvizColor col-4"
+            mattooltip1="{{ 'pipelineAllData.sameNames.choose_File' | BDBtranslate }}"
+            (click)="inputFileUpload.click()">
+            <mat-icon aria-label="file upload">file_upload
+            </mat-icon>
+        </button>
+        <button mat-icon-button type="button" *ngIf="!!inputFileName.length"
+            mattooltip1="{{ 'pipelineAllData.sameNames.remove_File' | BDBtranslate }}" class="removeBtnDialog col-4"
+            color="warn" (click)="removeFile('inputData', $event)">
+            <mat-icon aria-label="remove schema">close </mat-icon>
+        </button>
+    </div>
+    <div class="col-6 d-inline-block p-0">
+        <mat-form-field class="w-75">
+            <input matInput placeholder=" {{'pipelineAllData.placeHolder.expected_Output_Data_File' | BDBtranslate}} "
+                [(ngModel)]="outputFileName" autocomplete="off" readonly>
+        </mat-form-field>
+        <input type="file" id="outputFile" #outputFileUpload accept=".json" (change)="onInput($event, 'outputData')"
+            (click)="onclickFileUpload($event)" style="display: none;">
+        <button type="button" mat-icon-button class="fileBtnDialog bizvizColor col-4"
+            mattooltip1="{{ 'pipelineAllData.sameNames.choose_File' | BDBtranslate }}"
+            (click)="outputFileUpload.click()">
+            <mat-icon aria-label="file upload">file_upload
+            </mat-icon>
+        </button>
+        <button mat-icon-button type="button" *ngIf="!!outputFileName.length"
+            mattooltip1="{{ 'pipelineAllData.sameNames.remove_File' | BDBtranslate }}" class="removeBtnDialog col-4"
+            color="warn" (click)="removeFile('outputData', $event)">
+            <mat-icon aria-label="remove schema">close </mat-icon>
+        </button>
+    </div>
+    <div class="col-6 d-inline-block p-0">
+        <mat-form-field class="w-75">
+            <input matInput placeholder=" {{'pipelineAllData.placeHolder.schema_File' | BDBtranslate}} "
+                [(ngModel)]="data.schemaFileName" autocomplete="off" readonly>
+        </mat-form-field>
+        <input type="file" id="schemaFile" #schemaUpload accept=".json" (change)="onSchemaUpload($event)"
+            (click)="onclickFileUpload($event)" style="display: none;">
+        <button type="button" mat-icon-button class="fileBtnDialog bizvizColor col-4"
+            mattooltip1="{{ 'pipelineAllData.sameNames.choose_File' | BDBtranslate }}" (click)="schemaUpload.click()">
+            <mat-icon aria-label="file upload">file_upload
+            </mat-icon>
+        </button>
+        <button mat-icon-button type="button" *ngIf="!!data.schemaFileName.length"
+            mattooltip1="{{ 'pipelineAllData.sameNames.remove_File' | BDBtranslate }}" class="removeBtnDialog col-4"
+            color="warn" (click)="removeFile('schema', $event)">
+            <mat-icon aria-label="remove schema">close </mat-icon>
+        </button>
+    </div>
+    <mat-form-field class="col-3 p-0">
+        <mat-label style="color: var(--biz-text-color) !important;">{{"pipelineAllData.TestingComponent.input_Data_Type" | BDBtranslate }} </mat-label>
+        <input matInput [(ngModel)]="data.inputDataType" required autocomplete="off">
+    </mat-form-field>
+    <mat-form-field class="col-3 pr-0">
+        <mat-label style="color: var(--biz-text-color) !important;">{{"pipelineAllData.TestingComponent.sort_Column_Name" | BDBtranslate }} </mat-label>
+        <input matInput [(ngModel)]="data.sortColumn" autocomplete="off">
+    </mat-form-field>
+    <mat-form-field class="col-9 p-0">
+        <mat-label style="color: var(--biz-text-color) !important;" >{{"pipelineAllData.TestingComponent.comparison_Logic" | BDBtranslate }} </mat-label>
+        <mat-select style="color: var(--biz-text-color) !important;" [(ngModel)]="data.comparisonLogic" multiple required>
+            <mat-option style="color: var(--biz-text-color) !important;font-family: 'Lato' !important;" *ngFor="let compLogic of data.comparisonLogicList | keyvalue" [value]="compLogic.key">
+                {{compLogic.value}}</mat-option>
+        </mat-select>
+    </mat-form-field>
+    <mat-form-field class="col-3 pr-0">
+        <mat-label style="color: var(--biz-text-color) !important;">{{"pipelineAllData.TestingComponent.assertion_Method" | BDBtranslate }} </mat-label>
+        <input matInput [(ngModel)]="data.assertionMethod" required autocomplete="off">
+    </mat-form-field>
+</div>
+<div mat-dialog-actions>
+    <span class="dp-header-spacer"></span>
+    <lib-button class="mr-2" classNames="biz-btn-primary" (onClick)="onNoClick()">{{"pipelineAllData.sameNames.cancel" | BDBtranslate }}</lib-button>
+    <lib-button classNames="biz-btn-primary"
+        [disabled]="!data.testName || !data.inputDataType || !data.assertionMethod || !data.comparisonLogic.length"
+        [mat-dialog-close]="data" cdkFocusInitial>{{"pipelineAllData.sameNames.save" | BDBtranslate }}</lib-button>
+</div>

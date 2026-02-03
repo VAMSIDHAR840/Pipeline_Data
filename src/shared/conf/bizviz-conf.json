@@ -1,0 +1,15 @@
+{
+	"servers": {
+		"rest_cfg": {
+			"domain": "localhost",
+			"port": "8181",
+			"https": false
+		},
+		"server_url": "http://localhost:8081",
+		"bizviz_dashboard_WSDL": "http://localhost:8081/BizVizEP/services/rest/QueryServiceManager/getWsdlDatas/",
+		"bizviz_smb_websoc": "ws://115.119.114.13:8080/smb-war/connect_socket",
+		"bizviz_websocket": "ws://5.79.16.240:9091/",
+		"bizviz_pa_spark_socket": "ws://192.168.1.17:18786/spark-websocket",
+		"bizviz_camelwebsocket": "ws://localhost:9092/camel-websocket"
+	}
+}

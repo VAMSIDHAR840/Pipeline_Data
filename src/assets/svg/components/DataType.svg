@@ -1,0 +1,79 @@
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 65.85 57.07">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #000;
+      }
+
+      .cls-2 {
+        font-size: 5.11px;
+        fill: #fff;
+        font-family: MyriadPro-Regular, Myriad Pro;
+      }
+
+      .cls-3 {
+        letter-spacing: 0em;
+      }
+
+      .cls-4 {
+        letter-spacing: -0.04em;
+      }
+
+      .cls-5 {
+        letter-spacing: -0.04em;
+      }
+
+      .cls-6 {
+        letter-spacing: 0.01em;
+      }
+
+      .cls-7 {
+        letter-spacing: 0em;
+      }
+
+      .cls-8 {
+        letter-spacing: -0.02em;
+      }
+
+      .cls-9 {
+        fill: #808285;
+      }
+    </style>
+  </defs>
+  <title>data type_2</title>
+  <rect class="cls-1" y="22.7" width="14.01" height="14.01"/>
+  <rect class="cls-1" y="42.18" width="14.01" height="4.09"/>
+  <rect class="cls-1" y="47.58" width="14.01" height="4.09"/>
+  <rect class="cls-1" y="52.98" width="14.01" height="4.09"/>
+  <rect class="cls-1" x="51.84" y="42.11" width="14.01" height="4.09"/>
+  <rect class="cls-1" x="51.84" y="47.51" width="14.01" height="4.09"/>
+  <rect class="cls-1" x="51.84" y="52.91" width="14.01" height="4.09"/>
+  <rect class="cls-1" x="24.35" y="42.11" width="7.01" height="4.09"/>
+  <rect class="cls-1" x="24.35" y="47.51" width="7.01" height="4.09"/>
+  <rect class="cls-1" x="24.35" y="52.91" width="7.01" height="4.09"/>
+  <rect class="cls-1" x="32.37" y="42.11" width="6.33" height="4.09"/>
+  <rect class="cls-1" x="32.37" y="47.51" width="6.33" height="4.09"/>
+  <rect class="cls-1" x="32.37" y="52.91" width="6.33" height="4.09"/>
+  <rect class="cls-1" x="24.52" y="22.7" width="14.01" height="14.01"/>
+  <rect class="cls-1" x="15.18" width="32.7" height="9.78"/>
+  <rect class="cls-1" x="51.38" y="22.7" width="14.01" height="14.01"/>
+  <text class="cls-2" transform="translate(20.93 6.34)">D<tspan class="cls-3" x="3.4" y="0">a</tspan><tspan x="5.84" y="0">ta</tspan><tspan class="cls-4" x="9.99" y="0"> </tspan><tspan class="cls-5" x="10.86" y="0">T</tspan><tspan x="13.2" y="0">ype</tspan></text>
+  <text class="cls-2" transform="translate(2.42 31.31)">Char</text>
+  <text class="cls-2" transform="translate(27.86 31.35)"><tspan class="cls-6">I</tspan><tspan class="cls-3" x="1.27" y="0">n</tspan><tspan class="cls-7" x="4.08" y="0">t</tspan><tspan x="5.76" y="0">.</tspan></text>
+  <text class="cls-2" transform="translate(53.28 31.31)"><tspan class="cls-8">F</tspan><tspan x="2.4" y="0">lo</tspan><tspan class="cls-3" x="6.41" y="0">a</tspan><tspan x="8.85" y="0">t</tspan></text>
+  <rect class="cls-1" x="7.39" y="17.36" width="53.18" height="0.99"/>
+  <rect class="cls-1" x="7.39" y="17.36" width="0.98" height="4.28"/>
+  <polyline class="cls-1" points="6.17 20.94 9.87 20.94 7.95 22.49"/>
+  <rect class="cls-1" x="6.38" y="36.43" width="0.98" height="4.28"/>
+  <polyline class="cls-1" points="5.16 40 8.86 40 6.93 41.55"/>
+  <rect class="cls-1" x="31.07" y="36.71" width="0.98" height="4.28"/>
+  <polyline class="cls-1" points="29.86 40.28 33.55 40.28 31.63 41.84"/>
+  <rect class="cls-1" x="58.4" y="36.29" width="0.98" height="4.28"/>
+  <polyline class="cls-1" points="57.18 39.86 60.88 39.86 58.95 41.42"/>
+  <rect class="cls-1" x="59.6" y="17.57" width="0.98" height="4.28"/>
+  <polyline class="cls-1" points="58.38 21.15 62.08 21.15 60.16 22.7"/>
+  <rect class="cls-1" x="31.22" y="17.57" width="0.98" height="4.28"/>
+  <rect class="cls-9" x="31.7" y="9.78" width="0.98" height="5.14"/>
+  <polyline class="cls-1" points="30 21.15 33.69 21.15 31.77 22.7"/>
+  <polyline class="cls-1" points="30.3 14.91 34 14.91 32.08 16.47"/>
+</svg>

@@ -1,0 +1,9 @@
+<div [style.height]="'calc(100% - 40px)'" class="overflow-auto">
+    <lib-table [tableColumns]="tableColumns" [tableData]="tableData" [expandRow]="true"
+        (rowAction)="actionControl($event)">
+        <app-cluster-event-details></app-cluster-event-details>
+    </lib-table>
+    <!-- <app-common-list-table class="d-flex flex-column justify-content-between h-100" #pipelineTable [data]="tableData"
+        [columns]="tableColumns" [cursor]="true" [expandTable]="'clusterEvents'" (action)="actionControl($event)">
+    </app-common-list-table> -->
+</div>

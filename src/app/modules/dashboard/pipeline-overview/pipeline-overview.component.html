@@ -1,0 +1,307 @@
+<!-- <div *ngIf="!loader" class="h-100 p-3">
+    <div class="h-100 d-flex justify-content-between" [style.column-gap]="'1rem'"> -->
+<!-- <div class="co-box-container p-3" style="width: 50%;" *ngFor="let pipelineType of pipelineTypeArr">
+
+             <div
+                class="text-center font-size-14 font-bold pb-2 border-bottom px-2 d-flex align-items-center justify-content-between">
+                <div>  {{ ("pipelineAllData.sameNames.pipeline" | BDBtranslate) + " " +  (pipelineType.value | BDBtranslate) }}</div>
+            </div> -->
+
+<!--<div id="pipeline-{{pipelineType.key}}" class="carousel slide py-3" data-ride="false">
+                <div class="carousel-inner">
+                    <div class="carousel-item px-3 active">
+                        <app-donut-chart [data]="pipelineType.key === 'status' ? donutChartData1 : donutChartData2"
+                            [properties]="donutProperties"></app-donut-chart>
+                    </div>
+                </div>
+            </div>-->
+
+<!--<div class="d-flex justify-content-between pt-3 border-top">
+                <ng-container *ngFor="let item of pipelineStatus">
+                    <div *ngIf="item.type === pipelineType.key" (click)="selectFilter(item.key)"
+                        [class.selected-d-card]="selected?.key === item?.key"
+                        class="d-card-container p-2 text-center cursor-pointer" style="flex: 1; border-radius: 10px;">
+                        <div [class]="'text-'+item.color" class="d-flex align-items-center justify-content-center">
+                            <mat-icon *ngIf="item?.icon">{{item.icon}}</mat-icon>
+                            <img height="24" width="24" *ngIf="item?.img" [src]="item.img" alt="">
+                            <span class="font-size-11 text-secondary ml-1">{{item.value | BDBtranslate }}</span>
+                        </div>
+                        <div class="px-2">
+                            <div class="font-bold text-secondary" style="font-size: 23px;">
+                                {{pipelineListBoard[item.key].length}}
+                            </div>
+                            <mat-progress-bar class="mt-1" mode="determinate" [value]="((pipelineListBoard[item.key].length / pipelineListBoard.total)*
+                            100).toFixed(2)"></mat-progress-bar>
+                        </div>
+                    </div>
+                </ng-container>
+            </div>
+        </div> -->
+
+<!--<div class="p-2 bg-white co-box-container">
+        <div class="p-2 d-flex align-items-center justify-content-between border-bottom">
+            <div class="d-flex align-items-center">
+                <img class="mr-2" height="24" width="24" *ngIf="selected?.img" [src]="selected?.img" alt="">
+                <mat-icon *ngIf="selected?.icon" class="mr-2 text-{{selected?.color}}">{{selected?.icon}}</mat-icon>
+                <span class="font-size-14">{{selected?.value | BDBtranslate}} -
+                    <strong> {{tableData.length}} / {{pipelineListBoard.total}}</strong>
+                </span>
+            </div>
+            <app-search-bar class="w-25" [placeholder]="'pipelineAllData.sameNames.pipeline_search' | BDBtranslate"
+                (onkeyup)="applyFilter($event)"></app-search-bar>
+        </div>
+        <div class="h-100 overflow-hidden">
+            <div class="h-100 d-flex flex-column">
+                <app-common-list-table #table2 style="min-height: 20rem; max-height: 33rem; overflow: auto;"
+                    class="d-flex flex-column justify-content-between h-100" [hidePaginator]="true" [data]="tableData"
+                    [columns]="tableColumns" (action)="actionControl($event)">
+                </app-common-list-table>
+            </div>
+        </div>
+    </div>-->
+
+<!--vineela start pipeline from-->
+<!-- <div class="dashboardv d-flex">
+            <lib-container style="margin-right: 16px; width: 40%;">
+                <div class="h-100 overflow-auto">
+                    <lib-switch [options]="['Job', 'Pipeline']" style="float: right;" [selectedOption]="'pipeline'"
+                        (selectionChange)="onSelectionChange($event)"></lib-switch>
+
+                    <div class=" p-3" *ngFor="let pipelineType of pipelineTypeArr">
+                        <div
+                            class="text-center font-size-14 font-bold pb-2  px-2 d-flex align-items-center justify-content-between">
+                            <div>
+                                {{ ("pipelineAllData.sameNames.pipeline" | BDBtranslate) + " " + (pipelineType.value |
+                                BDBtranslate) }}
+                            </div>
+                        </div>
+
+                        <div class="flex-wrap: wrap;  justify-content-between row">
+                            <ng-container *ngFor="let item of pipelineStatus">
+                                <div class="col-6 mt-2">
+                                    <div *ngIf="item.type === pipelineType.key" (click)="selectFilter(item.key)"
+                                        [class.selected-d-card]="selected?.key === item?.key"
+                                        class="d-card-container p-2 text-center cursor-pointer status"
+                                        style="flex: 1; border-radius: 10px;">
+                                        <div [class]="'text-'+item.color"
+                                            class="d-flex align-items-center justify-content-center">
+                                            <span class="font-size-11 text-secondary ml-1 "
+                                                style="padding-right: 8px;">{{item.value | BDBtranslate }}</span>
+                                            <mat-icon *ngIf="item?.icon">{{item.icon}}</mat-icon>
+                                            <img height="24" width="24" *ngIf="item?.img" [src]="item.img" alt="">
+
+                                        </div>
+                                        <div class="px-2">
+                                            <div class="font-bold text-secondary" style="font-size: 14px;">
+                                                {{pipelineListBoard[item.key].length}}
+                                            </div>
+                                            <lib-progress-bar [percentage]="((pipelineListBoard[item.key].length / pipelineListBoard.total)*
+                                        100).toFixed(2)"></lib-progress-bar>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-container>
+                        </div>
+                    </div>
+
+                </div>
+
+
+
+            </lib-container>
+            <div class="dashboardtype">
+                <lib-container>
+                    <div class="d-flex flex-column h-100">
+                        <div class="d-flex align-items-center justify-content-between col-g2" style="flex: 1;">
+                            <lib-search class=""></lib-search>
+                            <div class="d-flex align-items-center justify-content-end col-g2">
+                                <div class="px-1 py-0 m-0 " role="alert">
+                                    <span
+                                        class="font-size-12 text-secondary font-bold">{{"pipelineAllData.sameNames.from"
+                                        |
+                                        BDBtranslate}} :</span>
+                                    <input class="font-size-12 text-secondary date-input-filter " type="date"
+                                        [formControl]="fromDate" (change)="onDateChange()" />
+                                </div>
+                                <div class="px-1 py-0 m-0 " role="alert">
+                                    <span class="font-size-12 text-secondary font-bold">{{"pipelineAllData.sameNames.to"
+                                        |
+                                        BDBtranslate}}:</span>
+                                    <input class="font-size-12 text-secondary date-input-filter" type="date"
+                                        [formControl]="toDate" (change)="onDateChange()" />
+                                </div>
+                                <button mat-icon-button class="editor-btns editor-btn-blue"
+                                    mattooltip1="{{'pipelineAllData.sameNames.refresh' | BDBtranslate}}"
+                                    (click)="refreshData()">
+                                    <mat-icon>refresh</mat-icon>
+                                </button>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="d-flex align-items-center" style="padding: 16px 0px;">
+                                <img class="mr-2" height="24" width="24" *ngIf="selected?.img" [src]="selected?.img"
+                                    alt="">
+
+                                <span [style.color]="'var(--biz-'+selected.color+'-color)'">
+
+                                    {{selected?.value | BDBtranslate}} -
+                                </span>
+                                <strong> {{tableData.length}} / {{pipelineListBoard.total}}</strong>
+
+
+                            </div>
+                        </div>
+                        <div style="    height: calc(100% - 86px);">
+                            <lib-table [tableColumns]="tableColumns" [tableData]="tableData"
+                                (rowAction)="actionControl($event)"></lib-table>
+                        </div>
+                    </div>
+                </lib-container>
+            </div>
+           
+
+        </div>
+    </div>
+</div>
+<ng-template #actionsTemplate let-row="row">
+    <div>
+        hii
+        
+    </div>
+</ng-template> -->
+<div class="h-100 w-100 p-12">
+
+<div class="d-flex justify-content-between align-items-center h-32">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0 p-0" style="background: transparent">
+        <li class="breadcrumb-item">
+            Pipeline
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">Pipeline Overview</li>
+      </ol>
+    </nav>
+    <!-- <div class="d-flex align-items-center col-g2">
+      <lib-button (onClick)="CreatePipeline()" classNames="biz-btn-primary create-btn">
+        <div class="d-flex align-items-center">
+          <span class="btn-activate mr-1">Create</span>
+          <lib-custom-icon color="#fff" name="add" width="20" height="20"></lib-custom-icon>
+        </div>
+      </lib-button>
+      <lib-button icon="back_arrow" buttonType="icon" (onClick)="navigate()"></lib-button>
+    </div> -->
+  </div>
+<div class=" d-flex align-items-center justify-content-between col-g3 h-100-32 " style="column-gap: 1rem;">
+    <lib-container class="width-30 h-100">
+        <div class="h-100 overflow-auto">
+            <div *ngFor="let pipelineType of pipelineTypeArr">
+               <div class="d-flex align-items-center justify-content-between mb-12">
+                 <div
+                    class="overview-pipeline-font">
+                    <div>
+                        {{ ("pipelineAllData.sameNames.pipeline" | BDBtranslate) + " " + (pipelineType.value |
+                        BDBtranslate) }}
+                    </div>
+                </div>
+                <lib-switch *ngIf="pipelineType.key === 'status'" [options]="['Job', 'Pipeline']" style="float: right;" [selectedOption]="'Pipeline'"
+                (selectionChange)="onSelectionChange($event)"></lib-switch>
+               </div>
+
+                <div class="d-flex flex-wrap justify-content-between col-g3">
+                    <ng-container *ngFor="let item of pipelineStatus">
+                        <div *ngIf="item.type === pipelineType.key" class="mb-3" style="width: calc(50% - .5rem);">
+                            <div (click)="selectFilter(item.key)" [class.selected-d-card]="selected?.key === item?.key"
+                                class="d-card-container cursor-pointer">
+                               
+                                <div [class]="'text-'+item.color"
+                                    class="d-flex align-items-center justify-content-center">
+                                    <span [ngStyle]="{'color':item.colorCode}" class="font-size-15  ml-1 "
+                                        style="padding-right: 8px; font-weight: 700;">{{item.value | BDBtranslate }}</span>
+                                    <mat-icon *ngIf="item?.icon">{{item.icon}}</mat-icon>
+                                    <img height="24" width="24" *ngIf="item?.img" [src]="item.img" alt="">
+
+                                </div>
+                                <div class="px-2 pipeline-progress-bar">
+                                    <div class="font-bold text-secondary" style="font-size: 14px;">
+                                        {{pipelineListBoard[item.key].length}}
+                                    </div>
+
+                                    <lib-progress-bar [height]="'0.5rem'"  [color]="pipelineListBoard[item.key].length === 0 ? '#fff' : item.colorCode"  [percentage]="(pipelineListBoard[item.key].length=== 0 ? 1 * 100 : pipelineListBoard[item.key].length*100)/pipelineListBoard.total"
+                                       ></lib-progress-bar>
+
+                                </div>
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+            </div>
+
+        </div>
+    </lib-container>
+    <lib-container class="width-70 h-100 ">
+        <div class="d-flex flex-column h-100">
+            <div class="d-flex align-items-center justify-content-between col-g2" style="flex: 1;">
+                <lib-search class=""  (filterValue)="applyFilter($event)"  style="width: 50%;"></lib-search>
+                <div class="d-flex align-items-center justify-content-end col-g2">
+                    <div class="px-1 py-0 m-0 " role="alert">
+                        <span class="font-size-12 text-secondary font-bold">{{"pipelineAllData.sameNames.from"
+                            |
+                            BDBtranslate}} :</span>
+                        <input class="font-size-12 text-secondary date-input-filter " type="date"
+                            [formControl]="fromDate" (change)="onDateChange()" />
+                    </div>
+                    <div class="px-1 py-0 m-0 " role="alert">
+                        <span class="font-size-12 text-secondary font-bold">{{"pipelineAllData.sameNames.to"
+                            |
+                            BDBtranslate}}:</span>
+                        <input class="font-size-12 text-secondary date-input-filter" type="date" [formControl]="toDate"
+                            (change)="onDateChange()" />
+                    </div>
+                    <button mat-icon-button class="editor-btns editor-btn-blue"
+                        mattooltip1="{{'pipelineAllData.sameNames.refresh' | BDBtranslate}}"
+                        (click)="getPipelineList()">
+                        <mat-icon>refresh</mat-icon>
+                    </button>
+                </div>
+            </div>
+            <div>
+                <!--<span class="tgreen">Succeeded</span>  44/86-->
+                <div class="d-flex align-items-center" style="padding: 16px 0px;">
+                    <img class="mr-2" height="24" width="24" *ngIf="selected?.img" [src]="selected?.img" alt="">
+
+                    <span style="font-weight: 700;" [style.color]="selected?.color ? 'var(--biz-'+selected.color+'-color)' : null">
+
+                        {{ selected?.value | BDBtranslate}} -
+                    </span>
+                    <strong> {{tableData.length}} / {{pipelineListBoard.total}}</strong>
+
+
+                </div>
+            </div>
+            <div style="height: calc(100% - 86px);">
+                <lib-table  [tableColumns]="tableColumns" [tableData]="tableData" [loader]="loader">
+                    <div class="custom-loader" loader>
+                        <app-custom-loader [row]="8" [column]="5"></app-custom-loader>
+                      </div>
+                </lib-table>
+            </div>
+        </div>
+    </lib-container>
+    <!-- job actions -->
+    <ng-template #actionsTemplate let-row="row">
+        <div class="d-flex">
+            <lib-button buttonType="icon" icon="eye" (onClick)="actionControl('view',row)"></lib-button>
+            <lib-button buttonType="icon" icon="pipeline_moniter" (onClick)="actionControl('monitor',row)"></lib-button>
+        </div>
+    </ng-template>
+</div>
+</div>
+
+<!-- <ng-template #actionsTemplate let-row="row">
+    <div class="d-flex">
+        <lib-button buttonType="icon" icon="eye" (onClick)="actionControl('view',row)"></lib-button>
+        <lib-button buttonType="icon" icon="pipeline_moniter" (onClick)="actionControl('monitor',row)"></lib-button>
+    </div>
+</ng-template> -->
+<ng-template #pipelineOverviewName let-row="row">
+<span> {{row.pipelineDefinition.name}} </span>
+</ng-template>

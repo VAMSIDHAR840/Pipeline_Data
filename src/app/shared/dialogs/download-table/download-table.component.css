@@ -1,0 +1,19 @@
+.column-list-container {
+    max-height: 60vh;
+    overflow: auto;
+    background-color: whitesmoke;
+    /* margin-top: .4rem; */
+}
+
+.column-list-container mat-list-item {
+    height: 38px !important;
+    border-bottom: 1px solid white;
+}
+
+.column-list-container mat-list-item:hover {
+    background-color: #e6e6e6;
+}
+
+.column-checkbox ::ng-deep .mat-checkbox-layout {
+    margin: 0 !important;
+}

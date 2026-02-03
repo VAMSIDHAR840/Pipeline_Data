@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="14.198" height="15.467" viewBox="0 0 14.198 15.467">
+  <g id="Group_1950" data-name="Group 1950" transform="translate(-761 696.545)">
+    <g id="Group_1948" data-name="Group 1948" transform="translate(761 -696.186)">
+      <path id="Path_5223" data-name="Path 5223" d="M808.519-1049.5h-4.637a1.865,1.865,0,0,1-1.736-1.2,3.5,3.5,0,0,1-.287-1.084v-.03l-.075-8.317.931-.008.075,8.3a2.578,2.578,0,0,0,.212.772.915.915,0,0,0,.881.633h4.637Z" transform="translate(-800.056 1062.174)" fill="#0d78bf"/>
+      <path id="Path_5224" data-name="Path 5224" d="M2.816,3.282a.465.465,0,0,1-.329-.136L.136.795A.465.465,0,1,1,.795.136L2.816,2.158,4.838.136A.465.465,0,0,1,5.5.795L3.145,3.145A.465.465,0,0,1,2.816,3.282Z" transform="translate(5.661 14.936) rotate(-87)" fill="#0d78bf"/>
+      <circle id="Ellipse_1030" data-name="Ellipse 1030" cx="2" cy="2" r="2" transform="translate(0 0.186)" fill="#0d78bf"/>
+    </g>
+    <g id="Group_1949" data-name="Group 1949" transform="translate(765.965 -696.545)">
+      <path id="Path_5223-2" data-name="Path 5223" d="M801.782-1060.134h4.637a1.865,1.865,0,0,1,1.736,1.2,3.5,3.5,0,0,1,.287,1.084v.03l.075,8.317-.931.008-.075-8.3a2.578,2.578,0,0,0-.212-.772.915.915,0,0,0-.881-.634h-4.637Z" transform="translate(-801.012 1062.567)" fill="#0d78bf"/>
+      <path id="Path_5224-2" data-name="Path 5224" d="M2.816,3.282a.465.465,0,0,1-.329-.136L.136.795A.465.465,0,1,1,.795.136L2.816,2.158,4.838.136A.465.465,0,0,1,5.5.795L3.145,3.145A.465.465,0,0,1,2.816,3.282Z" transform="translate(3.572 0.172) rotate(93)" fill="#0d78bf"/>
+      <ellipse id="Ellipse_1030-2" data-name="Ellipse 1030" cx="2.172" cy="2.172" rx="2.172" ry="2.172" transform="translate(4.889 10.502)" fill="#0d78bf"/>
+    </g>
+  </g>
+</svg>

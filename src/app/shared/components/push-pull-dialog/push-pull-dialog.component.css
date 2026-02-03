@@ -1,0 +1,72 @@
+::ng-deep .mat-tab-body-wrapper {
+  height: 100% !important;
+}
+.commit-data ::ng-deep .mat-radio-label {
+  margin: 0 !important;
+}
+.commit-data ::ng-deep .mat-radio-label .mat-radio-label-content {
+  width: 100% !important;
+}
+.commit-data:hover {
+  background-color: #e6e6e6;
+}
+.no-table-data {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #b2b2b2;
+  font-size: 22px;
+}
+.main-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.main-container .content {
+  flex: 1;
+}
+
+.mat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 1rem;
+}
+
+.heading {
+  font-size: 1.25rem;
+}
+
+.job-chain-container {
+  min-height: 8rem;
+  max-height: 25rem;
+  overflow: auto;
+}
+
+.job-chain-container .job-chain-list {
+  list-style: none;
+}
+
+.job-chain-container .job-chain-list .job {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 50%;
+}
+
+.job-chain-container .fallback-text {
+  margin: 0;
+  padding: 2rem;
+  text-align: center;
+  color: grey;
+  font-weight: 500;
+}
+
+.content-container {
+  display: flex;
+  flex-direction: column;
+  padding: 0 1rem;
+  height: calc(100vh - 40px - 40px - 60px - 50px - 5px);
+  overflow: auto;
+}

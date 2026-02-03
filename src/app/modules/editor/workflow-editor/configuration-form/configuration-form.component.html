@@ -1,0 +1,46 @@
+<div [class.m-2]="!cssForSPC" [class.card]="!cssForSPC">
+  <div class="card-body" [class.pt-2]="!cssForSPC" [class.p-0]="cssForSPC">
+    <form [formGroup]="confForm">
+      <div *ngIf="showConfiguration">
+        <div class="row" [class.m-0]="cssForSPC">
+          <div *ngFor="let control of controls;let i=index; trackBy:identify" [class.p-0]="cssForSPC"
+            [ngClass]="control?.cssClass">
+            <fieldset [class.mt-0]="cssForSPC && i===0" [class.p-0]="cssForSPC" class="property-fieldset">
+              <legend class="legend-configure">{{control?.label | BDBtranslate }}
+              </legend>
+              <div [formArrayName]="control?.key"
+                *ngFor="let item of confForm.get(control?.key)['controls']; let i = index;">
+                <div [formGroupName]="i">
+                  <span *ngFor="let q of control?.properties[i]" [ngSwitch]="q?.controlType"
+                    [ngStyle]="{'display': q?.hidden ? 'none' : 'inline'}">
+                    <mat-form-field *ngSwitchCase="'textbox'" [class.mw-none]="cssForSPC"
+                      [class.input-full-width]="!cssForSPC" [ngClass]="q?.cssClass">
+                      <input [id]="q?.key + i" [type]="q?.type" matInput [placeholder]="q?.label | BDBtranslate"
+                        [formControlName]="q?.key"
+                        [numberOnly]="q?.mask ? (q?.mask['isNumber'] ? q?.mask['isNumber']['isEnabled'] : false) : false"
+                        [readonly]="q?.readonly ? q?.readonly : false"
+                        [maxlength]="q?.mask? (q?.mask['isNumber'] ? (q?.mask['isNumber']['isEnabled'] ? q?.mask['isNumber']['maxlength'] : 0) : '') : ''"
+                        [max]="q?.mask? (q?.mask['isNumber'] ? (q?.mask['isNumber']['isEnabled'] ? q?.mask['isNumber']['range']['max'] : 0) : 1) : 1000000"
+                        (input)="notifyConfChange(q, control?.key, $event)" autocomplete="off">
+                      <!-- <span matSuffix>MB &nbsp;</span> -->
+                      <mat-error *ngIf="!isValid">
+                        {{ confForm.get(control?.key) && confForm.get(control?.key)['controls'] &&
+                        confForm.get(control?.key)['controls'][0] &&
+                        confForm.get(control?.key)['controls'][0].get(q?.key)?.errors &&
+                        (confForm.get(control?.key)['controls'][0].get(q?.key)?.errors?.max ||
+                        confForm.get(control?.key)['controls'][0]?.get(q?.key)?.errors?.min) ? 'value not in range' :
+                        q?.label
+                         }} + "" + {{ "pipelineAllData.CreateJobDialogComponent.is_required" | BDBtranslate }}
+                      </mat-error>
+                      <mat-error *ngIf="isRequestError">{{ "pipelineAllData.CreateJobDialogComponent.value_not_in_range" | BDBtranslate }}</mat-error>
+                    </mat-form-field>
+                  </span>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

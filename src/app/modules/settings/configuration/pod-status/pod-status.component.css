@@ -1,0 +1,5 @@
+@import url(../../settings.component.css);
+
+.pod-h{
+    height: calc(100% - 48px);
+}

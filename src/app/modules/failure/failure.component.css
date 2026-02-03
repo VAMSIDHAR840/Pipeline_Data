@@ -1,0 +1,87 @@
+/* component list style  */
+.comp-list-item {
+  padding: 0.2rem 0.5rem;
+  border: 1px solid transparent;
+  margin: 0.35rem 0;
+  cursor: pointer;
+  border-radius: 6px;
+  border: 1px solid var(--biz-secondary-color);
+}
+
+.comp-list-item[aria-selected="true"] {
+  border-color: var(--biz-primary-color) !important;
+  color: var(--biz-primary-color) !important;
+  transition: 0.15s ease-in-out;
+}
+
+.failed-comp {
+  border-color: var(--biz-danger-color) !important;
+  color: var(--biz-danger-color) !important;
+}
+
+::ng-deep .mat-tab-label {
+  color: var(--biz-text-color) !important;
+  opacity: 1 !important;
+}
+
+::ng-deep .mat-form-field-underline {
+  background-color: var(--biz-secondary-color) !important;
+}
+::ng-deep .mat-form-field.mat-focused .mat-form-field-ripple {
+  background-color: var(--biz-primary-color) !important;
+}
+::ng-deep .mat-select-value {
+  color: var(--biz-secondary-color) !important;
+}
+
+::ng-deep .mat-form-field-label {
+  color: var(--biz-text-color) !important;
+  opacity: 0.8 !important;
+}
+
+::ng-deep .mat-chip-input::placeholder {
+  color: var(--biz-text-color) !important;
+  opacity: 0.7 !important;
+}
+
+table {
+  width: 100%;
+}
+
+tr.example-detail-row {
+  height: 0;
+}
+
+tr.example-element-row:not(.example-expanded-row):hover {
+  background: whitesmoke;
+}
+
+tr.example-element-row:not(.example-expanded-row):active {
+  background: #efefef;
+}
+
+.example-header-row th {
+  font-weight: 600;
+}
+
+.example-element-row td {
+  border-bottom-width: 0;
+}
+
+.example-header-row th,
+.example-element-row td {
+  font-size: small;
+  padding: 0 5px;
+}
+
+.example-element-detail {
+  overflow: hidden;
+  display: flex;
+}
+
+.example-element-description {
+  padding: 16px;
+  height: auto;
+  overflow: auto;
+  border: 1px solid gainboro;
+}

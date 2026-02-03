@@ -1,0 +1,12 @@
+<h1 mat-dialog-title>
+    {{data.fileName}}
+    <button mat-icon-button mattooltip1=" {{'pipelineAllData.sameNames.close' | BDBtranslate }} " class="float-right margin-top-5_minus bizvizColor" (click)="onNoClick()">
+        <mat-icon aria-label="Close Popup">close</mat-icon>
+    </button>
+    <button mat-icon-button mattooltip1=" {{'pipelineAllData.toolTip.download_Schema' | BDBtranslate }} " class="float-right margin-top-5_minus bizvizColor" (click)="downloadSchema()">
+        <mat-icon aria-label="download schema">get_app</mat-icon>
+    </button>
+</h1>
+<div class="div-style">
+    <ngx-json-viewer [json]="data.schema" [expanded]="false"></ngx-json-viewer>
+</div>

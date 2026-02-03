@@ -1,0 +1,36 @@
+<!-- <mat-progress-bar *ngIf="enableLoader" mode="indeterminate"></mat-progress-bar> -->
+<div class="card">
+    <div class="card-body pt-3">
+            <div class="card-title height-32">
+                <span class="span-center"><b>Preview Spark Schema</b></span>
+                <!-- <button mat-raised-button color="primary" class="float-right" (click)="refreshSchema()">
+                    <span mattooltip1=" {{'pipelineAllData.sameNames.refresh_Data' | BDBtranslate }} "> {{'pipelineAllData.sameNames.refresh_Data' | BDBtranslate }} </span>
+                </button>
+                <button mat-raised-button color="primary" *ngIf="isTableData" class="float-right mr-2"
+                    (click)="downloadJSON()"><span mattooltip1="{{ 'pipelineAllData.toolTip.download_JSON' | BDBtranslate }}">{{"pipelineAllData.sameNames.download_as_JSON" | BDBtranslate }}</span>
+                </button> -->
+                <lib-button class="float-right" (onClick)="refreshSchema()" classNames="biz-btn-primary"
+                    mattooltip1=" {{'pipelineAllData.sameNames.refresh_Data' | BDBtranslate }} ">
+                    {{'pipelineAllData.sameNames.refresh_Data' | BDBtranslate }}
+                </lib-button>
+                <lib-button *ngIf="isTableData" class="float-right mr-3" classNames="biz-btn-primary"
+                    (onClick)="downloadJSON()"
+                    mattooltip1="{{ 'pipelineAllData.toolTip.download_JSON' | BDBtranslate }}">
+                    {{"pipelineAllData.sameNames.download_as_JSON" | BDBtranslate }}
+                </lib-button>
+            </div>
+            <app-custom-loader [row]="4" [column]="4" [hideTitle]="true" *ngIf="enableLoader"></app-custom-loader>
+            <div class="no-data" *ngIf="!isTableData && !enableLoader">
+                {{ "pipelineAllData.sameNames.no_Data_Found" | BDBtranslate }} !
+            </div>
+            <mat-table *ngIf="isTableData" matSort [dataSource]="dataSource" class="mat-elevation-z2 overflow-auto">
+                <ng-container *ngFor="let disCol of displayedColumns; let colIndex = index" matColumnDef="{{disCol}}">
+                    <mat-header-cell *matHeaderCellDef class="width-100">{{disCol}}</mat-header-cell>
+                    <mat-cell *matCellDef="let element " class="width-100"> {{element[disCol] | json}}
+                    </mat-cell>
+                </ng-container>
+                <mat-header-row *matHeaderRowDef="displayedColumns" [ngStyle]="{'width': matColWidth}"></mat-header-row>
+                <mat-row *matRowDef="let row; columns: displayedColumns;" [ngStyle]="{'width': matColWidth}"></mat-row>
+            </mat-table>
+    </div>
+</div>

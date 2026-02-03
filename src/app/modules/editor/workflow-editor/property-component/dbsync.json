@@ -1,0 +1,134 @@
+[
+  {
+    "controlType": "textbox",
+    "key": "tableName",
+    "label": "Table Name",
+    "value": "",
+    "required": true,
+    "order": 1,
+    "cssClass": "col-sm-3"
+  },
+  {
+    "controlType": "dropdown",
+    "key": "driver",
+    "label": "Driver",
+    "isContainsNestedControl": true,
+    "options": [
+      {
+        "key": "mysql",
+        "value": "MYSQL",
+        "controlSet": [
+          {
+            "controlType": "textbox",
+            "key": "primaryKey",
+            "label": "Primary Key",
+            "value": "",
+            "order": 3,
+            "cssClass": "col-sm-3"
+          }
+        ]
+      },
+      {
+        "key": "mssql",
+        "value": "MSSQL",
+        "controlSet": [
+          {
+            "controlType": "textbox",
+            "key": "primaryKey",
+            "label": "Primary Key",
+            "value": "",
+            "order": 3,
+            "cssClass": "col-sm-3"
+          }
+        ]
+      },
+      {
+        "key": "oracle",
+        "value": "Oracle",
+        "controlSet": [
+          {
+            "controlType": "textbox",
+            "key": "primaryKey",
+            "label": "Primary Key",
+            "value": "",
+            "order": 3,
+            "cssClass": "col-sm-3"
+          }
+        ]
+      },
+      {
+        "key": "postgresql",
+        "value": "Postgres",
+        "controlSet": [
+          {
+            "controlType": "textbox",
+            "key": "primaryKey",
+            "label": "Primary Key",
+            "value": "",
+            "order": 3,
+            "cssClass": "col-sm-3"
+          }
+        ]
+      },
+      {
+        "key": "snowflake",
+        "value": "snowflake",
+        "controlSet": [
+          {
+            "controlType": "textbox",
+            "key": "primaryKey",
+            "label": "Primary Key",
+            "value": "",
+            "order": 3,
+            "cssClass": "col-sm-3"
+          }
+        ]
+      },
+      {
+        "key": "mongodb",
+        "value": "MongoDB"
+      },
+      {
+        "key": "redshift",
+        "value": "Redshift"
+      },
+      {
+        "key": "clickhouse",
+        "value": "ClickHouse"
+      }
+    ],
+    "order": 2,
+    "required": true,
+    "disabled": true,
+    "cssClass": "col-sm-3"
+  },
+  {
+    "controlType": "dropdown",
+    "key": "saveMode",
+    "label": "Save Mode",
+    "required": true,
+    "isContainsNestedControl": true,
+    "options": [
+      {
+        "key": "append",
+        "value": "Append"
+      },
+      {
+        "key": "upsert",
+        "value": "Upsert",
+        "controlSet": [
+          {
+            "controlType": "textbox",
+            "key": "compositeKey",
+            "label": "Composite Key",
+            "cssClass": "col-sm-3",
+            "required": true,
+            "order": 5
+          }
+        ]
+      }
+    ],
+    "cssClass": "col-sm-3",
+    "order": 4
+  }
+]

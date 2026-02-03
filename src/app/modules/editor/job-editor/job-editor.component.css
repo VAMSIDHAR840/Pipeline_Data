@@ -1,0 +1,56 @@
+@import url('../../../shared/styles/workflow-editor.css');
+@import url('../../../shared//components/search-bar/search-bar.component.css');
+
+.notification-message {
+    position: relative !important;
+}
+
+.notification-message::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 100%;
+    background-color: var(--biz-danger-color);
+    position: absolute;
+    bottom: 3px;
+    left: 7px;
+}
+
+.box-top-1 {
+    left: 0;
+    top: 2.8rem;
+    margin-left: 0;
+    border-radius: 0 10px 10px 0;
+    padding: 0;
+    height: auto;
+    background: var(--biz-primary-color);
+    margin-top: 10px;
+}
+
+.box-top-2 {
+    right: 1rem;
+    justify-content: end;
+}
+
+.box-top-4 {
+    right: 15px;
+    width: 8.1rem;
+}
+
+.box-top-5 {
+    top: 2.8rem;
+    padding: 5px;
+}
+
+.box-top-6 {
+    right: 15px;
+    top: 2.8rem;
+    height: calc(100% - 4rem);
+}
+
+::ng-deep .editor-container .biz-conatainer {
+    padding: 5px !important;
+}
+::ng-deep .job-editor-container-create-btn .biz-conatainer{
+    background-color: #bdb4fe !important;
+}

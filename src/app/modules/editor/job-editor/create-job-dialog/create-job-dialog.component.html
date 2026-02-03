@@ -1,0 +1,1704 @@
+<!-- <div class="h-100 d-flex flex flex-column">
+    <div class="text-right">
+        <button mat-icon-button mat-dialog-close (click)="onCancelClick()">
+            <mat-icon mattooltip1=" {{'pipelineAllData.sameNames.close' | BDBtranslate }} ">close</mat-icon>
+        </button>
+    </div>
+    <div class="d-flex align-items-center justify-content-center mb-2">
+        <img src="assets/images/create-popup/job.svg" class="rounded" height="27" width="27" alt="Pipeline" />
+        <span class="mx-2 font-weight-bold font-size-18">{{ (data?.mode === "Create" ? 'pipelineAllData.CreatePopupComponent.create_job' : 'pipelineAllData.toolTip.edit_Job' ) | BDBtranslate }} </span>
+    </div>
+    <mat-progress-bar *ngIf="enableLoader" mode="indeterminate" class="w-100"></mat-progress-bar>
+    <form [formGroup]="jobForm" class="overflow-y-auto rounded font-size-15 p-2 bg-light">
+        <div formGroupName="jobDefinition">
+            <mat-form-field class="w-100">
+                <input id="dp-pipeline-name" matInput formControlName="name" placeholder=" {{'pipelineAllData.placeHolder.enter_name' | BDBtranslate }} " required
+                    maxlength="30">
+                <mat-hint class="font-weight-bold">{{"pipelineAllData.CreateJobDialogComponent.name_can_have_maximum_30_characters" | BDBtranslate }} </mat-hint>
+                <mat-error *ngIf="jobForm.get('jobDefinition.name').hasError('required')">{{"pipelineAllData.CreatePipelineComponent.name_is_required" | BDBtranslate }}</mat-error>
+                <mat-error *ngIf="jobForm.get('jobDefinition.name').hasError('maxlength')">{{"pipelineAllData.CreatePipelineComponent.max_length_is_30" | BDBtranslate }}</mat-error>
+                <mat-error *ngIf="jobForm.get('jobDefinition.name').hasError('invalidFirstChar')">{{"pipelineAllData.CreatePipelineComponent.name_should_start_withalphabet" | BDBtranslate }}</mat-error>
+                <mat-error
+                    *ngIf="jobForm.get('jobDefinition.name').hasError('invalidName') && !jobForm.get('jobDefinition.name').hasError('invalidFirstChar')"> {{ "pipelineAllData.CreatePipelineComponent.pipelineAllData.CreateJobDialogComponent.name_can_have_maximum_30_characters" | BDBtranslate }}"</mat-error>
+            </mat-form-field>
+            <mat-form-field class="w-100">
+                <textarea matInput maxlength="100" rows="2" formControlName="desc"
+                    placeholder=" {{'pipelineAllData.placeHolder.job_Description' | BDBtranslate }} "></textarea>
+            </mat-form-field>
+        </div>
+        <div class="w-100">
+            <mat-form-field>
+                <mat-select placeholder=" {{'pipelineAllData.placeHolder.Job_Baseinfo' | BDBtranslate }} " formControlName="jobsBaseInfoId" required [disabled]="editOrView"
+                    (selectionChange)="changeJobBaseInfo(jobForm.value.jobsBaseInfoId)">
+                    <mat-option *ngFor="let baseInfo of listBaseInfo" [value]="baseInfo.jobBaseInfoId">
+                        {{baseInfo.name}}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+
+        <mat-accordion *ngIf="pythonJob">
+            <mat-expansion-panel class="mb-2 mat-elevation-z1">
+                <mat-expansion-panel-header>
+                    <mat-panel-title>
+                         {{"pipelineAllData.CreateJobDialogComponent.docker_Config" | BDBtranslate }}
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <div formGroupName="dockerConfig">
+                    <mat-radio-group formControlName="confType">
+                        <mat-radio-button class="mt-2 mb-2" (change)="setDockerConfig('low')"
+                            value="low">{{"pipelineAllData.CreatePipelineComponent.low" | BDBtranslate }}</mat-radio-button>
+                        <mat-radio-button class="mt-2 mb-2" (change)="setDockerConfig('medium')"
+                            value="medium">{{"pipelineAllData.CreatePipelineComponent.medium" | BDBtranslate }}</mat-radio-button>
+                        <mat-radio-button class="mt-2 mb-2" (change)="setDockerConfig('high')"
+                            value="high">{{"pipelineAllData.CreatePipelineComponent.high" | BDBtranslate }}</mat-radio-button>
+                    </mat-radio-group>
+                    <fieldset class="property-fieldset">
+                        <legend class="legend-label">{{"pipelineAllData.CreateJobDialogComponent.limit" | BDBtranslate }}</legend>
+                        <div class="d-flex">
+                            <div class="w-50 ml-2 mr-2">
+                                <mat-form-field (input)="notifyChange($event)">
+                                    <mat-label>{{"pipelineAllData.placeHolder.CPU_min" | BDBtranslate }}</mat-label>
+                                    <input matInput (keyup)="keyUpInput('cpuLimit')" formControlName="cpuLimit"
+                                        required>
+                                    <mat-error *ngIf="jobForm.get('dockerConfig.cpuLimit').hasError('required')">
+                                        {{"pipelineAllData.CreateJobDialogComponent.CPU_is_required" | BDBtranslate }}
+                                    </mat-error>
+                                    <mat-error *ngIf="jobForm.get('dockerConfig.cpuLimit').hasError('min')">
+                                        {{"pipelineAllData.CreateJobDialogComponent.minimum_100_is_required" | BDBtranslate }}
+                                    </mat-error>
+                                </mat-form-field>
+                            </div>
+                            <div class="w-50 ml-2 mr-2">
+                                <mat-form-field (input)="notifyChange($event)">
+                                    <mat-label>{{"pipelineAllData.placeHolder.memory_min" | BDBtranslate }}</mat-label>
+                                    <input matInput (keyup)="keyUpInput('memoryLimit')" formControlName="memoryLimit"
+                                        required>
+                                    <mat-error *ngIf="jobForm.get('dockerConfig.memoryLimit').hasError('required')">
+                                        {{"pipelineAllData.CreateJobDialogComponent.memory_is_required" | BDBtranslate }}
+                                    </mat-error>
+                                    <mat-error *ngIf="jobForm.get('dockerConfig.memoryLimit').hasError('min')">
+                                        {{"pipelineAllData.CreateJobDialogComponent.minimum_250_is_required" | BDBtranslate }}  
+                                    </mat-error>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <fieldset class="property-fieldset">
+                        <legend class="legend-label"> {{"pipelineAllData.CreateJobDialogComponent.request" | BDBtranslate }}  </legend>
+                        <div class="d-flex">
+                            <div class="w-50 ml-2 mr-2">
+                                <mat-form-field (input)="notifyChange($event)">
+                                    <mat-label>{{"pipelineAllData.CreateJobDialogComponent.CPU" | BDBtranslate }} ({{"pipelineAllData.CreateJobDialogComponent.min_100_max" | BDBtranslate }} {{jobForm.get('dockerConfig.cpuLimit').value}})</mat-label>
+                                    <input matInput formControlName="cpuRequest" required>
+                                    <mat-error *ngIf="jobForm.get('dockerConfig.cpuRequest').hasError('required')">
+                                        {{ "pipelineAllData.CreateJobDialogComponent.CPU_is_required" | BDBtranslate }}
+                                    </mat-error>
+                                    <mat-error
+                                        *ngIf="jobForm.get('dockerConfig.cpuRequest').hasError('min') || jobForm.get('dockerConfig.cpuRequest').hasError('max')">
+                                        {{ "pipelineAllData.CreateJobDialogComponent.min_100_Max" | BDBtranslate }} {{jobForm.get('dockerConfig.cpuLimit').value}}  {{ "pipelineAllData.CreateJobDialogComponent.is_required" | BDBtranslate }}
+                                    </mat-error>
+                                </mat-form-field>
+                            </div>
+                            <div class="w-50 ml-2 mr-2">
+                                <mat-form-field (input)="notifyChange($event)">
+                                    <mat-label> {{ "pipelineAllData.CreateJobDialogComponent.memory" | BDBtranslate }} + " " + ({{ "pipelineAllData.CreateJobDialogComponent.min_250_Max" | BDBtranslate }} + " " + {{jobForm.get('dockerConfig.memoryLimit').value}})</mat-label>
+                                    <input matInput formControlName="memoryRequest" required>
+                                    <mat-error *ngIf="jobForm.get('dockerConfig.memoryRequest').hasError('required')">
+                                         {{ "pipelineAllData.CreateJobDialogComponent.memory_is_required" | BDBtranslate }}
+                                    </mat-error>
+                                    <mat-error
+                                        *ngIf="jobForm.get('dockerConfig.memoryRequest').hasError('min') || jobForm.get('dockerConfig.memoryRequest').hasError('max')">
+                                        {{ "pipelineAllData.CreateJobDialogComponent.min_250_and_Max" | BDBtranslate }} {{jobForm.get('dockerConfig.memoryLimit').value}} {{ "pipelineAllData.CreateJobDialogComponent.is_required" | BDBtranslate }}
+                                    </mat-error>
+                                </mat-form-field>
+                            </div>
+                            <div class="w-50 ml-2 mr-2">
+                                <mat-form-field (input)="notifyChange($event)">
+                                    <mat-label> {{ "pipelineAllData.CreateJobDialogComponent.instances_min_1" | BDBtranslate }} </mat-label>
+                                    <input type="number" matInput formControlName="instances" required>
+                                    <mat-error *ngIf="jobForm.get('dockerConfig.instances').hasError('required')">
+                                         {{ "pipelineAllData.CreateJobDialogComponent.instances_is_required" | BDBtranslate }}
+                                    </mat-error>
+                                    <mat-error *ngIf="jobForm.get('dockerConfig.instances').hasError('min')">
+                                         {{ "pipelineAllData.CreateJobDialogComponent.minimum_1_is_required" | BDBtranslate }}
+                                    </mat-error>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </mat-expansion-panel>
+        </mat-accordion>
+
+        <mat-accordion *ngIf="sparkJob">
+            <mat-expansion-panel class="mb-2 mat-elevation-z1">
+                <mat-expansion-panel-header>
+                    <mat-panel-title>
+                        {{ "pipelineAllData.CreateJobDialogComponent.spark_Config" | BDBtranslate }}
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <div formGroupName="sparkConfig">
+                    <mat-radio-group formControlName="confType">
+                        <mat-radio-button class="mt-2 mb-2" (change)="setConfig('low')"
+                            value="low">{{"pipelineAllData.CreatePipelineComponent.low" | BDBtranslate }}</mat-radio-button>
+                        <mat-radio-button class="mt-2 mb-2" (change)="setConfig('medium')"
+                            value="medium">{{"pipelineAllData.CreatePipelineComponent.medium" | BDBtranslate }}</mat-radio-button>
+                        <mat-radio-button class="mt-2 mb-2" (change)="setConfig('high')"
+                            value="high">{{"pipelineAllData.CreatePipelineComponent.high" | BDBtranslate }}</mat-radio-button>
+                    </mat-radio-group>
+                    <fieldset class="property-fieldset">
+                        <legend class="legend-label">{{ "pipelineAllData.placeHolder.driver" | BDBtranslate }}</legend>
+                        <div class="d-flex">
+                            <div class="w-50 ml-2 mr-2">
+                                <mat-form-field (input)="notifyChange($event)">
+                                    <mat-label>{{ "pipelineAllData.placeHolder.core_min" | BDBtranslate }}</mat-label>
+                                    <input matInput formControlName="driverCpu" required>
+                                    <mat-error *ngIf="jobForm.get('sparkConfig.driverCpu').hasError('required')">
+                                        {{ "pipelineAllData.CreateJobDialogComponent.core_is_required" | BDBtranslate }}
+                                    </mat-error>
+                                    <mat-error *ngIf="jobForm.get('sparkConfig.driverCpu').hasError('min')">
+                                         {{ "pipelineAllData.CreateJobDialogComponent.minimum_is_required" | BDBtranslate }}
+                                    </mat-error> 
+                                </mat-form-field>
+                            </div>
+                            <div class="w-50 ml-2 mr-2">
+                                <mat-form-field (input)="notifyChange($event)">
+                                    <mat-label>{{ "pipelineAllData.CreateJobDialogComponent.memory_min_512" | BDBtranslate }} </mat-label>
+                                    <input matInput formControlName="driverMemory" required>
+                                    <mat-error *ngIf="jobForm.get('sparkConfig.driverMemory').hasError('required')">
+                                        {{ "pipelineAllData.CreateJobDialogComponent.memory_is_required" | BDBtranslate }}  
+                                    </mat-error>
+                                    <mat-error *ngIf="jobForm.get('sparkConfig.driverMemory').hasError('min')">
+                                        {{ "pipelineAllData.CreateJobDialogComponent.minimum_512_is_required" | BDBtranslate }}   
+                                    </mat-error>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <fieldset class="property-fieldset">
+                        <legend class="legend-label">{{ "pipelineAllData.CreateJobDialogComponent.executor" | BDBtranslate }}  </legend>
+                        <div class="d-flex">
+                            <div class="w-50 ml-2 mr-2">
+                                <mat-form-field (input)="notifyChange($event)">
+                                    <mat-label>{{ "pipelineAllData.placeHolder.core_min_1" | BDBtranslate }}   </mat-label>
+                                    <input type="number" matInput formControlName="executorCpu" required>
+                                    <mat-error *ngIf="jobForm.get('sparkConfig.executorCpu').hasError('required')">
+                                        {{ "pipelineAllData.CreateJobDialogComponent.core_is_required" | BDBtranslate }}  
+                                    </mat-error>
+                                    <mat-error *ngIf="jobForm.get('sparkConfig.executorCpu').hasError('min')">
+                                        {{ "pipelineAllData.CreateJobDialogComponent.minimum_1_is_required" | BDBtranslate }}  
+                                    </mat-error>
+                                </mat-form-field>
+                            </div>
+                            <div class="w-50 ml-2 mr-2">
+                                <mat-form-field (input)="notifyChange($event)">
+                                    <mat-label>{{ "pipelineAllData.CreateJobDialogComponent.memory_min_512" | BDBtranslate }} </mat-label>
+                                    <input matInput formControlName="executorMemory" required>
+                                    <mat-error *ngIf="jobForm.get('sparkConfig.executorMemory').hasError('required')">
+                                        {{ "pipelineAllData.CreateJobDialogComponent.memory_is_required" | BDBtranslate }} 
+                                    </mat-error>
+                                    <mat-error *ngIf="jobForm.get('sparkConfig.executorMemory').hasError('min')">
+                                        {{ "pipelineAllData.CreateJobDialogComponent.minimum_512_is_required" | BDBtranslate }}  
+                                    </mat-error>
+                                </mat-form-field>
+                            </div>
+                            <div class="w-50 ml-2 mr-2">
+                                <mat-form-field (input)="notifyChange($event)">
+                                    <mat-label>{{ "pipelineAllData.CreateJobDialogComponent.instance_min_1" | BDBtranslate }}  </mat-label>
+                                    <input type="number" matInput formControlName="numExecutors" required>
+                                    <mat-error *ngIf="jobForm.get('sparkConfig.numExecutors').hasError('required')">
+                                        {{ "pipelineAllData.CreateJobDialogComponent.instance_is_required" | BDBtranslate }}  
+                                    </mat-error>
+                                    <mat-error *ngIf="jobForm.get('sparkConfig.numExecutors').hasError('min')">
+                                        {{ "pipelineAllData.CreateJobDialogComponent.minimum_1_is_required" | BDBtranslate }}   
+                                    </mat-error>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </mat-expansion-panel>
+        </mat-accordion>
+
+        <mat-card class="mb-2" *ngIf="pythonJob && jobForm?.value?.jobsBaseInfoId === 'jobBaseInfo_16812925520744926'">
+            <div class="position-relative w-100 mt-2" [style.width]="'fit-content'">
+                <mat-checkbox formControlName="isOnDemand" (change)="onDemandChanges($event.checked)"> {{ "pipelineAllData.CreateJobDialogComponent.on_demand" | BDBtranslate }} </mat-checkbox>
+                <div *ngIf="onDEmandAlertMsg"
+                    class="alert alert-warning d-flex justify-content-between align-items-center px-2 py-1  mb-2"
+                    role="alert">
+                    <span class="font-size-13">{{ "pipelineAllData.CreateJobDialogComponent.note" | BDBtranslate }} : <i> {{ "pipelineAllData.CreateJobDialogComponent.this_job_will_be_triggered_on_demand" | BDBtranslate }} </i></span>
+                    <mat-icon class="cursor-pointer" (click)="onDEmandAlertMsg = false">cancel</mat-icon>
+                </div>
+                <fieldset class="w-100 mt-1 font-size-13" *ngIf="jobForm.value.isOnDemand">
+                    <legend class="text-muted">
+                         {{ "pipelineAllData.CreateJobDialogComponent.payload" | BDBtranslate }}
+                    </legend>
+                    <ngx-codemirror formControlName="payload" #codemirror [options]="options">
+                    </ngx-codemirror>
+                </fieldset>
+                <div *ngIf="jobForm.value.isOnDemand">
+                    <mat-form-field class="w-100">
+                        <input type="number" id="dp-pipeline-name" formControlName="batchSize" matInput placeholder=" {{'pipelineAllData.placeHolder.batch_Size_job' | BDBtranslate }} ">
+                    </mat-form-field>
+                </div>
+            </div>
+        </mat-card>
+
+        <mat-card class="mb-2 bg-light" *ngIf="!jobForm.value.isOnDemand">
+            <div class="position-relative mt-2 " [style.width]="'fit-content'">
+                <mat-checkbox formControlName="isScheduled" (change)="isScheduledChange()">{{ "pipelineAllData.CreateJobDialogComponent.is_Scheduled" | BDBtranslate }}</mat-checkbox>
+            </div>
+            <div *ngIf="schedulAlertMsg"
+                class="alert alert-warning d-flex justify-content-between align-items-center px-2 py-1 mb-2"
+                role="alert">
+                <span class="font-size-13">{{ "pipelineAllData.CreateJobDialogComponent.note" | BDBtranslate }} : <i> {{ "pipelineAllData.CreateJobDialogComponent.development_mode_for_a_scheduled_job_will_run_only_at_the_scheduled_time" | BDBtranslate }}</i></span>
+                <mat-icon class="cursor-pointer" (click)="schedulAlertMsg = false">cancel</mat-icon>
+            </div>
+            <div *ngIf="jobForm.value.isScheduled">
+                <mat-form-field class="w-100">
+                    <mat-select placeholder=" {{'pipelineAllData.placeHolder.concurrency_Policy' | BDBtranslate }} " formControlName="concurrencyPolicy">
+                        <mat-option *ngFor="let item of currencyPolicyList" [value]="item.value">
+                            {{item.key | BDBtranslate }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+                <mat-form-field class="w-100">
+                    <input matInput [value]="cronExpression" formControlName="triggerCron"
+                        (keyup)="cronValueChange($event)" placeholder=" {{'pipelineAllData.placeHolder.scheduler_time' | BDBtranslate }} " required>
+                </mat-form-field>
+                <fieldset class="property-fieldset padding-left-20">
+                    <legend class="legend-label">{{ "pipelineAllData.CreateJobDialogComponent.cron_Generator" | BDBtranslate }}</legend>
+                    <cron-editor [(cron)]="cronExpression" [options]="cronOptions" (change)="onChangeCron(control)"
+                        (click)="onChangeCron(control)"></cron-editor>
+                </fieldset>
+            </div>
+        </mat-card>
+
+        <div formGroupName="triggerMetaData">
+            <fieldset class="property-fieldset mb-2 rounded" *ngIf="!jobForm.value.isScheduled">
+                <legend class="legend-label font-weight-bold  ">{{ "pipelineAllData.CreateJobDialogComponent.trigger_By" | BDBtranslate }} </legend>
+                <div class="d-flex">
+                    <div class="w-50 ml-2 mr-2 d-flex align-items-center">
+                        <mat-radio-group formControlName="isSuccessFailure" (change)="onRadioChangeSuccessFailure($event)">
+                            <mat-radio-button value="success"> {{"pipelineAllData.matRadioButton.success" | BDBtranslate }} </mat-radio-button>
+                            <mat-radio-button value="failure"> {{"pipelineAllData.matRadioButton.failure" | BDBtranslate }} </mat-radio-button>
+                        </mat-radio-group>
+                    </div>
+                    <div class="w-50 ml-2 mr-2" *ngIf="jobForm.value.triggerMetaData.isSuccessFailure === 'success'">
+                        <mat-form-field>
+                            <mat-select placeholder=" {{'pipelineAllData.placeHolder.success_Job' | BDBtranslate }} " formControlName="triggeredByJobOnSuccess"
+                                (openedChange)="searchInputChange()">
+                                <div class="search-list rounded" autocomplete="off">
+                                    <input type="text" #successSearchInput (keyup)="filterJob($event, 'success')"
+                                        placeholder=" {{'pipelineAllData.placeHolder.search_List' | BDBtranslate }} ">
+                                </div>
+                                <mat-select-trigger *ngIf="!jobForm.value.triggerMetaData.triggeredByJobOnSuccess">
+                                    <span class="font-weight-bold">{{ "pipelineAllData.matOption.none" | BDBtranslate }} </span>
+                                </mat-select-trigger>
+                                <mat-option value=""> <span class="font-weight-bold">{{ "pipelineAllData.matOption.none" | BDBtranslate }}</span></mat-option>
+                                <mat-option *ngFor="let item of jobSuccessList"
+                                    [disabled]="jobForm.value.triggerMetaData.triggeredByJobOnFailure === item.jobId"
+                                    [value]="item.jobId">
+                                    {{item.jobDefinition.name}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                    <div class="w-50 ml-2 mr-2" *ngIf="jobForm.value.triggerMetaData.isSuccessFailure === 'failure'">
+                        <mat-form-field>
+                            <mat-select placeholder=" {{'pipelineAllData.placeHolder.failure_Job' | BDBtranslate }} " formControlName="triggeredByJobOnFailure"
+                                (openedChange)="searchInputChange()">
+                                <div class="search-list" autocomplete="off">
+                                    <input type="text" #failedSearchInput (keyup)="filterJob($event, 'failed')"
+                                        placeholder=" {{'pipelineAllData.placeHolder.search_List' | BDBtranslate }} ">
+                                </div>
+                                <mat-select-trigger *ngIf="!jobForm.value.triggerMetaData.triggeredByJobOnFailure">
+                                    <span class="font-weight-bold">{{ "pipelineAllData.matOption.none" | BDBtranslate }} None</span>
+                                </mat-select-trigger>
+                                <mat-option value=""> <span class="font-weight-bold">{{ "pipelineAllData.matOption.none" | BDBtranslate }}</span></mat-option>
+                                <mat-option *ngFor="let item of jobFiledList"
+                                    [disabled]="jobForm.value.triggerMetaData.triggeredByJobOnSuccess === item.jobId"
+                                    [value]="item.jobId">
+                                    {{item.jobDefinition.name}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+
+        <mat-accordion>
+            <mat-expansion-panel class="mb-2 mat-elevation-z1">
+                <mat-expansion-panel-header>
+                    <mat-panel-title>
+                         {{ "pipelineAllData.CreateJobDialogComponent.alert" | BDBtranslate }}
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <mat-card class="w-100 m-1 height-100">
+                    <mat-checkbox [(checked)]="successAlert" [disabled]="data?.mode === 'View'"
+                        (change)="alertSuccessAndFailure($event,'success')">{{ "pipelineAllData.CreateJobDialogComponent.success" | BDBtranslate }} </mat-checkbox>
+                    <ng-container formGroupName="alertMetadata">
+                        <ng-container *ngIf="successAlert" formGroupName="success">
+                            <div class="w-100 d-flex align-items-center"> <mat-form-field class="mx-2 width-70">
+                                    <input matInput placeholder=" {{'pipelineAllData.placeHolder.webhookurl' | BDBtranslate }} " formControlName="webhookurl" required>
+                                </mat-form-field>
+                                <mat-form-field class="mx-2 width-30">
+                                    <div class="d-flex align-items-center"> <mat-select placeholder=" {{'pipelineAllData.placeHolder.channel' | BDBtranslate }} "
+                                            formControlName="channel" required
+                                            (selectionChange)="changeChannelInfo($event, 'success')">
+                                            <mat-option value="teams">{{ "pipelineAllData.matOption.teams" | BDBtranslate }}  <img
+                                                    src="assets/images/dynamic-image/Teams.svg"
+                                                    style="height: 1.5rem;margin-left: 90px;"></mat-option>
+                                            <mat-option value="slack">{{ "pipelineAllData.matOption.slack" | BDBtranslate }}  <img
+                                                    src="assets/images/dynamic-image/Slack.svg"
+                                                    style="height: 1.5rem;margin-left: 100px;"></mat-option>
+                                        </mat-select>
+                                        <img *ngIf="jobForm.value.alertMetadata?.success?.channel === 'teams'"
+                                            src="assets/images/dynamic-image/Teams.svg" alt="Teams Logo"
+                                            style="height: 1.5rem;">
+                                        <img *ngIf="jobForm.value.alertMetadata?.success?.channel === 'slack'"
+                                            src="assets/images/dynamic-image/Slack.svg" alt="Slack Logo"
+                                            style="height: 1.5rem;">
+                                    </div>
+                                </mat-form-field>
+                            </div>
+                            <fieldset class="property-fieldset mb-2 rounded"
+                                *ngIf="jobForm.value.alertMetadata?.success?.channel === 'slack'">
+                                <ng-container>
+                                    <legend class="legend-label">{{ "pipelineAllData.CreateJobDialogComponent.attachments" | BDBtranslate }}</legend>
+                                    <div formArrayName="attachments">
+                                        <div *ngFor="let attachment of jobForm.get('alertMetadata.success.attachments').controls; let i = index"
+                                            [formGroupName]="i">
+                                            <div class="w-100 d-flex">
+                                                <mat-form-field class="mx-2">
+                                                    <input matInput placeholder=" {{'pipelineAllData.placeHolder.color' | BDBtranslate }} " formControlName="color">
+                                                </mat-form-field>
+                                                <mat-form-field class="mx-2">
+                                                    <input matInput placeholder=" {{'pipelineAllData.placeHolder.title' | BDBtranslate }} " formControlName="title">
+                                                </mat-form-field>
+                                            </div>
+                                            <div class="w-100 d-flex">
+                                                <mat-form-field class="mx-2">
+                                                    <input matInput placeholder=" {{'pipelineAllData.placeHolder.text' | BDBtranslate }} " formControlName="text">
+                                                </mat-form-field>
+                                            </div>
+                                            <div class="w-100 d-flex">
+                                                <mat-form-field class="mx-2">
+                                                    <input matInput placeholder=" {{'pipelineAllData.placeHolder.footer' | BDBtranslate }} " formControlName="footer">
+                                                </mat-form-field>
+                                                <mat-form-field class="mx-2">
+                                                    <input matInput placeholder=" {{'pipelineAllData.placeHolder.footer_Icon' | BDBtranslate }}"
+                                                        formControlName="footer_icon">
+                                                </mat-form-field>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </fieldset>
+                            <fieldset class="property-fieldset mb-2 rounded"
+                                *ngIf="jobForm.value.alertMetadata?.success?.channel === 'teams'">
+                                <ng-container>
+                                    <div class="w-100 d-flex">
+                                        <mat-form-field class="mx-2">
+                                            <input matInput placeholder=" {{'pipelineAllData.placeHolder.type' | BDBtranslate }} " formControlName="messageType">
+                                        </mat-form-field>
+                                        <mat-form-field class="mx-2">
+                                            <input matInput placeholder=" {{'pipelineAllData.placeHolder.theme_Color' | BDBtranslate }} " formControlName="themeColor">
+                                        </mat-form-field>
+                                    </div>
+                                    <legend class="legend-label">{{ "pipelineAllData.CreateJobDialogComponent.sections" | BDBtranslate }}  </legend>
+                                    <div formArrayName="sections">
+                                        <div *ngFor="let section of jobForm.get('alertMetadata.success.sections').controls; let i = index"
+                                            [formGroupName]="i">
+                                            <div class="w-100 d-flex">
+                                                <mat-form-field class="mx-2">
+                                                    <input matInput placeholder=" {{'pipelineAllData.placeHolder.activity_Title' | BDBtranslate }} "
+                                                        formControlName="activityTitle">
+                                                </mat-form-field>
+                                                <mat-form-field class="mx-2">
+                                                    <input matInput placeholder=" {{'pipelineAllData.placeHolder.activity_Subtitle' | BDBtranslate }}  "
+                                                        formControlName="activitySubtitle">
+                                                </mat-form-field>
+                                            </div>
+                                            <div class="w-100 d-flex">
+                                                <mat-form-field class="mx-2">
+                                                    <input matInput placeholder=" {{'pipelineAllData.placeHolder.text' | BDBtranslate }} " formControlName="text">
+                                                </mat-form-field>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </fieldset>
+                        </ng-container>
+                    </ng-container>
+                </mat-card>
+                <mat-card class="w-100 m-1 rounded">
+                    <mat-checkbox [(checked)]="failureAlert" [disabled]="data?.mode === 'View'"
+                        (change)="alertSuccessAndFailure($event,'failure')">{{ "pipelineAllData.CreateJobDialogComponent.failure" | BDBtranslate }}  </mat-checkbox>
+                    <ng-container formGroupName="alertMetadata">
+                        <ng-container *ngIf="failureAlert" formGroupName="failure">
+                            <div class="w-100 d-flex align-items-center"> <mat-form-field class="mx-2 width-70">
+                                    <input matInput placeholder=" {{'pipelineAllData.placeHolder.webhookurl' | BDBtranslate }} " formControlName="webhookurl" required>
+                                </mat-form-field>
+                                <mat-form-field class="mx-2 width-30">
+                                    <div class="d-flex align-items-center"> <mat-select placeholder=" {{'pipelineAllData.placeHolder.channel' | BDBtranslate }} "
+                                            formControlName="channel" required
+                                            (selectionChange)="changeChannelInfo($event, 'failure')">
+                                            <mat-option value="teams">{{ "pipelineAllData.matOption.teams" | BDBtranslate }}  <img
+                                                    src="assets/images/dynamic-image/Teams.svg"
+                                                    style="height: 1.5rem;margin-left: 90px;"></mat-option>
+                                            <mat-option value="slack">{{ "pipelineAllData.matOption.slack" | BDBtranslate }}  <img
+                                                    src="assets/images/dynamic-image/Slack.svg"
+                                                    style="height: 1.5rem;margin-left: 100px;"></mat-option>
+                                        </mat-select>
+                                        <img *ngIf="jobForm.value.alertMetadata?.failure?.channel === 'teams'"
+                                            src="assets/images/dynamic-image/Teams.svg" alt="Teams Logo"
+                                            style="height: 1.5rem;">
+                                        <img *ngIf="jobForm.value.alertMetadata?.failure?.channel === 'slack'"
+                                            src="assets/images/dynamic-image/Slack.svg" alt="Slack Logo"
+                                            style="height: 1.5rem;">
+                                    </div>
+                                </mat-form-field>
+                            </div>
+                            <fieldset class="property-fieldset mb-2 rounded"
+                                *ngIf="jobForm.value.alertMetadata?.failure?.channel === 'slack'">
+                                <ng-container>
+                                    <legend class="legend-label">{{ "pipelineAllData.CreateJobDialogComponent.attachments" | BDBtranslate }}</legend>
+                                    <div formArrayName="attachments">
+                                        <div *ngFor="let attachment of jobForm.get('alertMetadata.failure.attachments').controls; let i = index"
+                                            [formGroupName]="i">
+                                            <div class="w-100 d-flex">
+                                                <mat-form-field class="mx-2">
+                                                    <input matInput placeholder=" {{'pipelineAllData.placeHolder.color' | BDBtranslate }} " formControlName="color">
+                                                </mat-form-field>
+                                                <mat-form-field class="mx-2">
+                                                    <input matInput placeholder=" {{'pipelineAllData.placeHolder.title' | BDBtranslate }} " formControlName="title">
+                                                </mat-form-field>
+                                            </div>
+                                            <div class="w-100 d-flex">
+                                                <mat-form-field class="mx-2">
+                                                    <input matInput placeholder=" {{'pipelineAllData.placeHolder.text' | BDBtranslate }} " formControlName="text">
+                                                </mat-form-field>
+                                            </div>
+                                            <div class="w-100 d-flex">
+                                                <mat-form-field class="mx-2">
+                                                    <input matInput placeholder=" {{'pipelineAllData.placeHolder.footer' | BDBtranslate }} " formControlName="footer">
+                                                </mat-form-field>
+                                                <mat-form-field class="mx-2">
+                                                    <input matInput placeholder=" {{'pipelineAllData.placeHolder.footer_Icon' | BDBtranslate }} "
+                                                        formControlName="footer_icon">
+                                                </mat-form-field>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </fieldset>
+                            <fieldset class="property-fieldset mb-2 rounded"
+                                *ngIf="jobForm.value.alertMetadata?.failure?.channel === 'teams'">
+                                <ng-container>
+                                    <div class="w-100 d-flex">
+                                        <mat-form-field class="mx-2">
+                                            <input matInput placeholder=" {{'pipelineAllData.placeHolder.type' | BDBtranslate }} " formControlName="messageType">
+                                        </mat-form-field>
+                                        <mat-form-field class="mx-2">
+                                            <input matInput placeholder=" {{'pipelineAllData.placeHolder.theme_Color' | BDBtranslate }} " formControlName="themeColor">
+                                        </mat-form-field>
+                                    </div>
+                                    <legend class="legend-label">{{ "pipelineAllData.CreateJobDialogComponent.sections" | BDBtranslate }} </legend>
+                                    <div formArrayName="sections">
+                                        <div *ngFor="let section of jobForm.get('alertMetadata.failure.sections').controls; let i = index"
+                                            [formGroupName]="i">
+                                            <div class="w-100 d-flex">
+                                                <mat-form-field class="mx-2">
+                                                    <input matInput placeholder=" {{'pipelineAllData.placeHolder.activity_Title' | BDBtranslate }} "
+                                                        formControlName="activityTitle">
+                                                </mat-form-field>
+                                                <mat-form-field class="mx-2">
+                                                    <input matInput placeholder=" {{'pipelineAllData.placeHolder.activity_Subtitle' | BDBtranslate }} "
+                                                        formControlName="activitySubtitle">
+                                                </mat-form-field>
+                                            </div>
+                                            <div class="w-100 d-flex">
+                                                <mat-form-field class="mx-2">
+                                                    <input matInput placeholder=" {{'pipelineAllData.placeHolder.text' | BDBtranslate }} " formControlName="text">
+                                                </mat-form-field>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </fieldset>
+                        </ng-container>
+                    </ng-container>
+                </mat-card>
+            </mat-expansion-panel>
+        </mat-accordion>
+
+    </form>
+    <div class="mt-2 d-flex justify-content-end align-items-center" style="column-gap: .5rem;">
+        <lib-button mat-raised-button mat-dialog-close [classNames]="classPrimary" mattooltip1=" {{'pipelineAllData.sameNames.close' | BDBtranslate }}" (click)="onCancelClick()">
+            {{"pipelineAllData.sameNames.close" | BDBtranslate }}
+       </lib-button>
+       <div *ngIf="data.mode !== 'View'">
+        <lib-button mat-raised-button [classNames]="classPrimary" *ngIf="data.mode !== 'View'"  [disabled]="jobForm.invalid"
+        mattooltip1=" {{'pipelineAllData.sameNames.save' | BDBtranslate }}" (click)="createPipeline()">
+         {{"pipelineAllData.sameNames.save" | BDBtranslate }}
+    </lib-button>
+       </div>
+    </div>
+</div> -->
+<div class="h-100 w-100 p-12">
+    <div class="d-flex justify-content-between align-items-center h-32">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0 p-0" style="background: transparent">
+                <li class="breadcrumb-item" (click)="goBacktoListPage()" style="cursor: pointer;">
+                    Job
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">{{ editOrView ? 'Edit' : 'Create' }}</li>
+                <li *ngIf="editOrView" class="breadcrumb-item active" aria-current="page"> {{
+                    jobForm.value.jobDefinition.name }} </li>
+            </ol>
+        </nav>
+        <div class="d-flex align-items-center col-g2">
+            <lib-button *ngIf="modeValue ==='Edit'" classNames="biz-btn-primary create-btn">
+                <div (click)="createJob()" class="d-flex align-items-center">
+                    <span class="btn-activate mr-1">Create</span>
+                    <lib-custom-icon color="#fff" name="add" width="20" height="20"></lib-custom-icon>
+                </div>
+            </lib-button>
+            <!-- <lib-button icon="back_arrow" mattooltip1="List Jobs" buttonType="icon" (click)="goBacktoListPage()"></lib-button> -->
+            <lib-button *ngIf="data1?.mode" icon="close" buttonType="icon" (click)="onNoClick()"></lib-button>
+        </div>
+    </div>
+    <div class="h-100-32 d-flex justify-content-between align-items-center" style="column-gap: 1rem;">
+        <div class="h-100 w-100">
+            <form style="height: inherit;width: inherit;" [formGroup]="jobForm">
+                <div class="d-flex h-100 w-100">
+                    <div class="h-92 w-50">
+                        <lib-container class="h-100 w-50">
+                            <div class="h-100 w-100" style="overflow-y: auto;overflow-x: hidden;">
+                                <div class="create-dialog">
+                                    <div formGroupName="jobDefinition">
+                                        <mat-form-field class="w-100">
+                                            <input class="biz-secondary" id="dp-pipeline-name" matInput
+                                                formControlName="name"
+                                                placeholder=" {{'pipelineAllData.placeHolder.enter_name' | BDBtranslate }} "
+                                                required maxlength="30">
+                                            <mat-hint style="font-size: 10px;"
+                                                class="trigger-by-font">{{"pipelineAllData.CreateJobDialogComponent.name_can_have_maximum_30_characters"
+                                                | BDBtranslate }} </mat-hint>
+                                            <mat-error
+                                                *ngIf="jobForm.get('jobDefinition.name').hasError('required')">{{"pipelineAllData.CreatePipelineComponent.name_is_required"
+                                                | BDBtranslate }}</mat-error>
+                                            <mat-error
+                                                *ngIf="jobForm.get('jobDefinition.name').hasError('maxlength')">{{"pipelineAllData.CreatePipelineComponent.max_length_is_30"
+                                                | BDBtranslate }}</mat-error>
+                                            <mat-error
+                                                *ngIf="jobForm.get('jobDefinition.name').hasError('invalidFirstChar')">{{"pipelineAllData.CreatePipelineComponent.name_should_start_withalphabet"
+                                                | BDBtranslate }}</mat-error>
+                                            <mat-error
+                                                *ngIf="jobForm.get('jobDefinition.name').hasError('invalidName') && !jobForm.get('jobDefinition.name').hasError('invalidFirstChar')">
+                                                {{
+                                                "pipelineAllData.CreatePipelineComponent.pipelineAllData.CreateJobDialogComponent.name_can_have_maximum_30_characters"
+                                                | BDBtranslate }}"</mat-error>
+                                        </mat-form-field>
+                                        <mat-form-field class="w-100">
+                                            <textarea class="biz-secondary" matInput maxlength="100" rows="2"
+                                                formControlName="desc"
+                                                placeholder=" {{'pipelineAllData.placeHolder.job_Description' | BDBtranslate }} "></textarea>
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="w-100">
+                                        <mat-form-field>
+                                            <mat-select
+                                                placeholder=" {{'pipelineAllData.placeHolder.Job_Baseinfo' | BDBtranslate }} "
+                                                formControlName="jobsBaseInfoId" required [disabled]="editOrView"
+                                                (selectionChange)="changeJobBaseInfo(jobForm.value.jobsBaseInfoId)">
+                                                <mat-option *ngFor="let baseInfo of listBaseInfo"
+                                                    [value]="baseInfo.jobBaseInfoId">
+                                                    {{baseInfo.name}}
+                                                </mat-option>
+                                            </mat-select>
+                                        </mat-form-field>
+                                    </div>
+                                    <!-- <div class="w-100" *ngIf="!isMultitaskEnable"> -->
+                                    <div class="w-100">
+                                        <mat-form-field>
+                                            <mat-select (selectionChange)="changeNodePool($event)"
+                                                placeholder="Node Pool" formControlName="nodepool">
+                                                <mat-option *ngFor="let node of nodePools" [value]="node.value">
+                                                    {{node.value}}
+                                                </mat-option>
+                                            </mat-select>
+                                        </mat-form-field>
+                                    </div>
+                                    <!-- <mat-checkbox [disabled]="currentJob?.isMultipleTaskEnable" color="primary" *ngIf="jobForm?.value?.jobsBaseInfoId === 'jobBaseInfo_16812925520744926'" style="font-weight: 700;margin-left: 13px;"
+                                                class="trigger-by-font" formControlName="isMultipleTask"
+                                                (change)="onMultitaskChanges($event.checked)">
+                                                {{ "pipelineAllData.CreateJobDialogComponent.Multi Task" | BDBtranslate
+                                                }}
+                                            </mat-checkbox> -->
+                                    <mat-card class="create-dialog card mb-3"
+                                        *ngIf="((pythonJob && jobForm?.value?.jobsBaseInfoId === 'jobBaseInfo_16812925520744926')) || (sparkJob && jobForm?.value?.jobsBaseInfoId === 'jobBaseInfo_16782812567607773')">
+                                        <div>
+                                            <mat-checkbox color="primary" style="font-weight: 700;"
+                                                class="trigger-by-font" formControlName="isOnDemand"
+                                                (change)="onDemandChanges($event.checked)">
+                                                {{ "pipelineAllData.CreateJobDialogComponent.on_demand" | BDBtranslate
+                                                }}
+                                            </mat-checkbox>
+                                            <div *ngIf="onDEmandAlertMsg" role="alert">
+                                                <lib-alert label="Note : This Job Will Be Trigger By On Demand"
+                                                    color="warning"></lib-alert>
+                                            </div>
+                                            <fieldset *ngIf="jobForm.value.isOnDemand">
+                                                <legend style="width: auto;font-weight: 700;" class="trigger-by-font">
+                                                    {{ "pipelineAllData.CreateJobDialogComponent.payload" | BDBtranslate
+                                                    }}
+                                                </legend>
+                                                <ngx-codemirror formControlName="payload" #codemirror
+                                                    [options]="options">
+                                                </ngx-codemirror>
+                                            </fieldset>
+                                            <div *ngIf="jobForm.value.isOnDemand">
+                                                <mat-form-field class="w-100">
+                                                    <input type="number" id="dp-pipeline-name"
+                                                        formControlName="batchSize" matInput
+                                                        placeholder=" {{'pipelineAllData.placeHolder.batch_Size_job' | BDBtranslate }} ">
+                                                </mat-form-field>
+                                            </div>
+                                            <mat-form-field *ngIf="jobForm.value.isOnDemand" class="w-100">
+                                                <mat-select
+                                                    placeholder=" {{'pipelineAllData.placeHolder.concurrency_Policy' | BDBtranslate }} "
+                                                    formControlName="concurrencyPolicy">
+                                                    <mat-option *ngFor="let item of currencyPolicyOndemandList"
+                                                        [value]="item.value">
+                                                        {{item.key | BDBtranslate }}
+                                                    </mat-option>
+                                                </mat-select>
+                                            </mat-form-field>
+                                        </div>
+                                    </mat-card>
+
+
+                                    <mat-card class="create-dialog card mb-3" *ngIf="!jobForm.value.isOnDemand">
+                                        <div style="font-weight: 700;" class="trigger-by-font">
+                                            <mat-checkbox color="primary" style="font-weight: 700;"
+                                                class="trigger-by-font" formControlName="isScheduled"
+                                                (change)="isScheduledChange()">{{
+                                                "pipelineAllData.CreateJobDialogComponent.Scheduled Job" | BDBtranslate
+                                                }}</mat-checkbox>
+                                        </div>
+                                        <div *ngIf="schedulAlertMsg" role="alert">
+                                            <lib-alert
+                                                label="Note: Development mode for a scheduled job, will run only at the scheduled time."
+                                                color="warning"></lib-alert>
+                                        </div>
+                                        <div *ngIf="jobForm.value.isScheduled">
+                                            <mat-form-field class="w-100">
+                                                <mat-select
+                                                    placeholder=" {{'pipelineAllData.placeHolder.concurrency_Policy' | BDBtranslate }} "
+                                                    formControlName="concurrencyPolicy">
+                                                    <mat-option *ngFor="let item of currencyPolicyList"
+                                                        [value]="item.value">
+                                                        {{item.key | BDBtranslate }}
+                                                    </mat-option>
+                                                </mat-select>
+                                            </mat-form-field>
+                                            <mat-form-field class="w-100">
+                                                <input matInput [value]="cronExpression1" formControlName="triggerCron"
+                                                    (keyup)="cronValueChange($event)"
+                                                    placeholder=" {{'pipelineAllData.placeHolder.scheduler_time' | BDBtranslate }} "
+                                                    required>
+                                            </mat-form-field>
+                                            <fieldset class="cron-editor-pipeline property-fieldset pb-3">
+                                                <!-- <legend style="width: auto;font-weight: 700;" class="trigger-by-font">{{
+                                                    "pipelineAllData.CreateJobDialogComponent.cron_Generator" |
+                                                    BDBtranslate }}</legend> -->
+                                                <cron-editor [(cron)]="cronExpression1" [options]="cronOptions1"
+                                                    (change)="onChangeCron1(control)"
+                                                    (click)="onChangeCron1(control)"></cron-editor>
+                                            </fieldset>
+                                            <div class="w-100">
+                                                <mat-form-field>
+                                                    <mat-select placeholder="Time Zone" formControlName="timeZoneString"
+                                                        (selectionChange)="timeZoneValueChange($event)" required
+                                                        panelClass="time-zone-dropdown">
+                                                        <ng-container>
+                                                            <div class="p-2 option-search-panel" autocomplete="off">
+                                                                <input type="text" (keyup)="timeZoneSearch($event)"
+                                                                    placeholder="{{ 'pipelineAllData.placeHolder.search_List' | BDBtranslate }}"
+                                                                    class="form-control form-control-sm"
+                                                                    aria-describedby="spaceBar">
+                                                            </div>
+                                                        </ng-container>
+                                                        <mat-option
+                                                            *ngFor="let timeZones of filterdSparkandPysparkTimeZone"
+                                                            [value]="timeZones.value">
+                                                            {{ timeZones.value }}
+                                                        </mat-option>
+                                                    </mat-select>
+                                                </mat-form-field>
+                                            </div>
+                                        </div>
+                                    </mat-card>
+
+                                    <div formGroupName="triggerMetaData">
+                                        <fieldset class="create-dialog" *ngIf="!jobForm.value.isScheduled">
+                                            <legend style="width: auto;font-weight: 700;" class="trigger-by-font">{{
+                                                "pipelineAllData.CreateJobDialogComponent.trigger_By" | BDBtranslate }}
+                                            </legend>
+                                            <div class="d-flex">
+                                                <div class="w-50 d-flex align-items-center radio-job-change">
+                                                    <mat-radio-group formControlName="isSuccessFailure"
+                                                        (change)="onRadioChangeSuccessFailure($event)">
+                                                        <mat-radio-button style="font-weight: 700;"
+                                                            class="trigger-by-font" value="success">
+                                                            {{"pipelineAllData.matRadioButton.success" |
+                                                            BDBtranslate }} </mat-radio-button>
+                                                        <mat-radio-button style="font-weight: 700;"
+                                                            class="trigger-by-font" value="failure">
+                                                            {{"pipelineAllData.matRadioButton.failure" |
+                                                            BDBtranslate }} </mat-radio-button>
+                                                    </mat-radio-group>
+                                                </div>
+                                                <div class="w-50 ml-2 mr-2"
+                                                    *ngIf="jobForm.value.triggerMetaData.isSuccessFailure === 'success'">
+                                                    <mat-form-field>
+                                                        <mat-select
+                                                            placeholder=" {{'pipelineAllData.placeHolder.success_Job' | BDBtranslate }} "
+                                                            formControlName="triggeredByJobOnSuccess"
+                                                            (openedChange)="searchInputChange()">
+                                                            <div class="search-list rounded" autocomplete="off">
+                                                                <input type="text" #successSearchInput
+                                                                    (keyup)="filterJob($event, 'success')"
+                                                                    placeholder=" {{'pipelineAllData.placeHolder.search_List' | BDBtranslate }} ">
+                                                            </div>
+                                                            <mat-select-trigger
+                                                                *ngIf="!jobForm.value.triggerMetaData.triggeredByJobOnSuccess">
+                                                                <span class="font-weight-bold">{{
+                                                                    "pipelineAllData.matOption.none" |
+                                                                    BDBtranslate }} </span>
+                                                            </mat-select-trigger>
+                                                            <mat-option value=""> <span class="font-weight-bold">{{
+                                                                    "pipelineAllData.matOption.none" | BDBtranslate
+                                                                    }}</span></mat-option>
+                                                            <mat-option *ngFor="let item of jobSuccessList"
+                                                                [disabled]="jobForm.value.triggerMetaData.triggeredByJobOnFailure === item.jobId"
+                                                                [value]="item.jobId">
+                                                                {{item.jobDefinition.name}}
+                                                            </mat-option>
+                                                        </mat-select>
+                                                    </mat-form-field>
+                                                </div>
+                                                <div class="w-50 ml-2 mr-2"
+                                                    *ngIf="jobForm.value.triggerMetaData.isSuccessFailure === 'failure'">
+                                                    <mat-form-field>
+                                                        <mat-select
+                                                            placeholder=" {{'pipelineAllData.placeHolder.failure_Job' | BDBtranslate }} "
+                                                            formControlName="triggeredByJobOnFailure"
+                                                            (openedChange)="searchInputChange()">
+                                                            <div class="search-list" autocomplete="off">
+                                                                <input type="text" #failedSearchInput
+                                                                    (keyup)="filterJob($event, 'failed')"
+                                                                    placeholder=" {{'pipelineAllData.placeHolder.search_List' | BDBtranslate }} ">
+                                                            </div>
+                                                            <mat-select-trigger
+                                                                *ngIf="!jobForm.value.triggerMetaData.triggeredByJobOnFailure">
+                                                                <span class="font-weight-bold">{{
+                                                                    "pipelineAllData.matOption.none" |
+                                                                    BDBtranslate }}</span>
+                                                            </mat-select-trigger>
+                                                            <mat-option value=""> <span class="font-weight-bold">{{
+                                                                    "pipelineAllData.matOption.none" | BDBtranslate
+                                                                    }}</span></mat-option>
+                                                            <mat-option *ngFor="let item of jobFiledList"
+                                                                [disabled]="jobForm.value.triggerMetaData.triggeredByJobOnSuccess === item.jobId"
+                                                                [value]="item.jobId">
+                                                                {{item.jobDefinition.name}}
+                                                            </mat-option>
+                                                        </mat-select>
+                                                    </mat-form-field>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </lib-container>
+                    </div>
+
+
+                    <div style="margin-left: 1rem;" class="h-92 w-50">
+                        <lib-container class="h-50 w-50">
+                            <div class="h-100 w-100" style="overflow-y: auto;overflow-x: hidden;">
+                                <!-- <div *ngIf="pythonJob && !isMultitaskEnable"> -->
+                                <div *ngIf="pythonJob">
+                                    <div style="font-weight: 700;" class="trigger-by-font">
+                                        Resource Config
+                                    </div>
+                                    <div style="margin-top: 1rem;" class="radio-job-change"
+                                        formGroupName="dockerConfig">
+                                        <mat-radio-group formControlName="confType">
+                                            <mat-radio-button (change)="setDockerConfig('low')"
+                                                value="low">{{"pipelineAllData.CreatePipelineComponent.low" |
+                                                BDBtranslate
+                                                }}</mat-radio-button>
+                                            <mat-radio-button (change)="setDockerConfig('medium')"
+                                                value="medium">{{"pipelineAllData.CreatePipelineComponent.medium" |
+                                                BDBtranslate
+                                                }}</mat-radio-button>
+                                            <mat-radio-button (change)="setDockerConfig('high')"
+                                                value="high">{{"pipelineAllData.CreatePipelineComponent.high" |
+                                                BDBtranslate
+                                                }}</mat-radio-button>
+                                        </mat-radio-group>
+                                        <fieldset class="property-fieldset">
+                                            <legend style="font-weight: 700;" class="legend-label trigger-by-font">
+                                                {{"pipelineAllData.CreateJobDialogComponent.limit" |
+                                                BDBtranslate }}</legend>
+                                            <div class="d-flex">
+                                                <div class="w-50 ml-2 mr-2">
+                                                    <mat-form-field (input)="notifyChange($event)">
+                                                        <mat-label>{{"pipelineAllData.placeHolder.CPU_min" |
+                                                            BDBtranslate
+                                                            }}</mat-label>
+                                                        <input matInput (keyup)="keyUpInput('cpuLimit')"
+                                                            formControlName="cpuLimit" required>
+                                                        <mat-error
+                                                            *ngIf="jobForm.get('dockerConfig.cpuLimit').hasError('required')">
+                                                            {{"pipelineAllData.CreateJobDialogComponent.CPU_is_required"
+                                                            |
+                                                            BDBtranslate }}
+                                                        </mat-error>
+                                                        <mat-error
+                                                            *ngIf="jobForm.get('dockerConfig.cpuLimit').hasError('min')">
+                                                            {{"pipelineAllData.CreateJobDialogComponent.minimum_100_is_required"
+                                                            | BDBtranslate }}
+                                                        </mat-error>
+                                                    </mat-form-field>
+                                                </div>
+                                                <div class="w-50 ml-2 mr-2">
+                                                    <mat-form-field (input)="notifyChange($event)">
+                                                        <mat-label>{{"pipelineAllData.placeHolder.memory_min" |
+                                                            BDBtranslate
+                                                            }}</mat-label>
+                                                        <input matInput (keyup)="keyUpInput('memoryLimit')"
+                                                            formControlName="memoryLimit" required>
+                                                        <mat-error
+                                                            *ngIf="jobForm.get('dockerConfig.memoryLimit').hasError('required')">
+                                                            {{"pipelineAllData.CreateJobDialogComponent.memory_is_required"
+                                                            |
+                                                            BDBtranslate }}
+                                                        </mat-error>
+                                                        <mat-error
+                                                            *ngIf="jobForm.get('dockerConfig.memoryLimit').hasError('min')">
+                                                            {{"pipelineAllData.CreateJobDialogComponent.minimum_250_is_required"
+                                                            | BDBtranslate }}
+                                                        </mat-error>
+                                                    </mat-form-field>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                        <fieldset class="property-fieldset">
+                                            <legend style="font-weight: 700;" class="legend-label trigger-by-font">
+                                                {{"pipelineAllData.CreateJobDialogComponent.request" |
+                                                BDBtranslate }} </legend>
+                                            <div class="d-flex" [style.width]="data1?.mode ? '92%' : '100%'">
+                                                <div class="w-33 ml-2 mr-2">
+                                                    <mat-form-field (input)="notifyChange($event)">
+                                                        <mat-label>{{"pipelineAllData.CreateJobDialogComponent.CPU"
+                                                            |
+                                                            BDBtranslate }}
+                                                            ({{"pipelineAllData.CreateJobDialogComponent.min_100_max"
+                                                            |
+                                                            BDBtranslate }}
+                                                            {{jobForm.get('dockerConfig.cpuLimit').value}})</mat-label>
+                                                        <input matInput formControlName="cpuRequest" required>
+                                                        <mat-error
+                                                            *ngIf="jobForm.get('dockerConfig.cpuRequest').hasError('required')">
+                                                            {{
+                                                            "pipelineAllData.CreateJobDialogComponent.CPU_is_required"
+                                                            |
+                                                            BDBtranslate }}
+                                                        </mat-error>
+                                                        <mat-error
+                                                            *ngIf="jobForm.get('dockerConfig.cpuRequest').hasError('min') || jobForm.get('dockerConfig.cpuRequest').hasError('max')">
+                                                            {{
+                                                            "pipelineAllData.CreateJobDialogComponent.min_100_Max" |
+                                                            BDBtranslate }}
+                                                            {{jobForm.get('dockerConfig.cpuLimit').value}} {{
+                                                            "pipelineAllData.CreateJobDialogComponent.is_required" |
+                                                            BDBtranslate }}
+                                                        </mat-error>
+                                                    </mat-form-field>
+                                                </div>
+                                                <div class="w-33 ml-2 mr-2">
+                                                    <mat-form-field (input)="notifyChange($event)">
+                                                        <mat-label>
+                                                            {{
+                                                            "pipelineAllData.CreateJobDialogComponent.memory" |
+                                                            BDBtranslate }} ({{
+                                                            "pipelineAllData.CreateJobDialogComponent.min_250_max" |
+                                                            BDBtranslate }}
+                                                            {{jobForm.get('dockerConfig.memoryLimit').value}})
+                                                        </mat-label>
+                                                        <input matInput formControlName="memoryRequest" required>
+                                                        <mat-error
+                                                            *ngIf="jobForm.get('dockerConfig.memoryRequest').hasError('required')">
+                                                            {{
+                                                            "pipelineAllData.CreateJobDialogComponent.memory_is_required"
+                                                            |
+                                                            BDBtranslate }}
+                                                        </mat-error>
+                                                        <mat-error
+                                                            *ngIf="jobForm.get('dockerConfig.memoryRequest').hasError('min') || jobForm.get('dockerConfig.memoryRequest').hasError('max')">
+                                                            {{
+                                                            "pipelineAllData.CreateJobDialogComponent.min_250_and_Max"
+                                                            |
+                                                            BDBtranslate }}
+                                                            {{jobForm.get('dockerConfig.memoryLimit').value}} {{
+                                                            "pipelineAllData.CreateJobDialogComponent.is_required" |
+                                                            BDBtranslate }}
+                                                        </mat-error>
+                                                    </mat-form-field>
+                                                </div>
+                                                <div class="w-33 ml-2 mr-2">
+                                                    <mat-form-field (input)="notifyChange($event)">
+                                                        <mat-label> {{
+                                                            "pipelineAllData.CreateJobDialogComponent.instances_min_1"
+                                                            |
+                                                            BDBtranslate }} </mat-label>
+                                                        <input type="number" matInput formControlName="instances"
+                                                            required>
+                                                        <mat-error
+                                                            *ngIf="jobForm.get('dockerConfig.instances').hasError('required')">
+                                                            {{
+                                                            "pipelineAllData.CreateJobDialogComponent.instances_is_required"
+                                                            | BDBtranslate }}
+                                                        </mat-error>
+                                                        <mat-error
+                                                            *ngIf="jobForm.get('dockerConfig.instances').hasError('min')">
+                                                            {{
+                                                            "pipelineAllData.CreateJobDialogComponent.minimum_1_is_required"
+                                                            | BDBtranslate }}
+                                                        </mat-error>
+                                                    </mat-form-field>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                    </div>
+                                </div>
+
+                                <div *ngIf="sparkJob">
+                                    <div style="font-weight: 700;" class="trigger-by-font"> Resource Config </div>
+                                    <div style="margin-top: 1rem;" class="radio-job-change" formGroupName="sparkConfig">
+                                        <mat-radio-group formControlName="confType">
+                                            <mat-radio-button class="mt-2 mb-2" (change)="setConfig('low')"
+                                                value="low">{{"pipelineAllData.CreatePipelineComponent.low" |
+                                                BDBtranslate
+                                                }}</mat-radio-button>
+                                            <mat-radio-button class="mt-2 mb-2" (change)="setConfig('medium')"
+                                                value="medium">{{"pipelineAllData.CreatePipelineComponent.medium" |
+                                                BDBtranslate
+                                                }}</mat-radio-button>
+                                            <mat-radio-button class="mt-2 mb-2" (change)="setConfig('high')"
+                                                value="high">{{"pipelineAllData.CreatePipelineComponent.high" |
+                                                BDBtranslate
+                                                }}</mat-radio-button>
+                                        </mat-radio-group>
+                                        <fieldset class="property-fieldset">
+                                            <legend style="font-weight: 700;" class="trigger-by-font legend-label">
+                                                {{
+                                                "pipelineAllData.placeHolder.driver" |
+                                                BDBtranslate
+                                                }}</legend>
+                                            <div class="d-flex">
+                                                <div class="w-50 ml-2 mr-2">
+                                                    <mat-form-field (input)="notifyChange($event)">
+                                                        <mat-label>{{ "pipelineAllData.placeHolder.core_min" |
+                                                            BDBtranslate
+                                                            }}</mat-label>
+                                                        <input matInput formControlName="driverCpu" required>
+                                                        <mat-error
+                                                            *ngIf="jobForm.get('sparkConfig.driverCpu').hasError('required')">
+                                                            {{
+                                                            "pipelineAllData.CreateJobDialogComponent.core_is_required"
+                                                            |
+                                                            BDBtranslate }}
+                                                        </mat-error>
+                                                        <mat-error
+                                                            *ngIf="jobForm.get('sparkConfig.driverCpu').hasError('min')">
+                                                            {{
+                                                            "pipelineAllData.CreateJobDialogComponent.minimum_is_required"
+                                                            |
+                                                            BDBtranslate }}
+                                                        </mat-error>
+                                                    </mat-form-field>
+                                                </div>
+                                                <div class="w-50 ml-2 mr-2">
+                                                    <mat-form-field (input)="notifyChange($event)">
+                                                        <mat-label>{{
+                                                            "pipelineAllData.CreateJobDialogComponent.memory_min_512"
+                                                            | BDBtranslate }} </mat-label>
+                                                        <input matInput formControlName="driverMemory" required>
+                                                        <mat-error
+                                                            *ngIf="jobForm.get('sparkConfig.driverMemory').hasError('required')">
+                                                            {{
+                                                            "pipelineAllData.CreateJobDialogComponent.memory_is_required"
+                                                            |
+                                                            BDBtranslate }}
+                                                        </mat-error>
+                                                        <mat-error
+                                                            *ngIf="jobForm.get('sparkConfig.driverMemory').hasError('min')">
+                                                            {{
+                                                            "pipelineAllData.CreateJobDialogComponent.minimum_512_is_required"
+                                                            |
+                                                            BDBtranslate }}
+                                                        </mat-error>
+                                                    </mat-form-field>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                        <fieldset class="property-fieldset">
+                                            <legend style="font-weight: 700;" class="legend-label trigger-by-font">
+                                                {{
+                                                "pipelineAllData.CreateJobDialogComponent.executor"
+                                                | BDBtranslate }} </legend>
+                                            <div class="d-flex" [style.width]="data1?.mode ? '92%' : '100%'">
+                                                <div class="w-33 ml-2 mr-2">
+                                                    <mat-form-field (input)="notifyChange($event)">
+                                                        <mat-label>{{ "pipelineAllData.placeHolder.core_min_1" |
+                                                            BDBtranslate }}
+                                                        </mat-label>
+                                                        <input type="number" matInput formControlName="executorCpu"
+                                                            required>
+                                                        <mat-error
+                                                            *ngIf="jobForm.get('sparkConfig.executorCpu').hasError('required')">
+                                                            {{
+                                                            "pipelineAllData.CreateJobDialogComponent.core_is_required"
+                                                            |
+                                                            BDBtranslate }}
+                                                        </mat-error>
+                                                        <mat-error
+                                                            *ngIf="jobForm.get('sparkConfig.executorCpu').hasError('min')">
+                                                            {{
+                                                            "pipelineAllData.CreateJobDialogComponent.minimum_1_is_required"
+                                                            | BDBtranslate }}
+                                                        </mat-error>
+                                                    </mat-form-field>
+                                                </div>
+                                                <div class="w-33 ml-2 mr-2">
+                                                    <mat-form-field (input)="notifyChange($event)">
+                                                        <mat-label>{{
+                                                            "pipelineAllData.CreateJobDialogComponent.memory_min_512"
+                                                            | BDBtranslate }} </mat-label>
+                                                        <input matInput formControlName="executorMemory" required>
+                                                        <mat-error
+                                                            *ngIf="jobForm.get('sparkConfig.executorMemory').hasError('required')">
+                                                            {{
+                                                            "pipelineAllData.CreateJobDialogComponent.memory_is_required"
+                                                            |
+                                                            BDBtranslate }}
+                                                        </mat-error>
+                                                        <mat-error
+                                                            *ngIf="jobForm.get('sparkConfig.executorMemory').hasError('min')">
+                                                            {{
+                                                            "pipelineAllData.CreateJobDialogComponent.minimum_512_is_required"
+                                                            |
+                                                            BDBtranslate }}
+                                                        </mat-error>
+                                                    </mat-form-field>
+                                                </div>
+                                                <div class="w-33 ml-2 mr-2">
+                                                    <mat-form-field (input)="notifyChange($event)">
+                                                        <mat-label>{{
+                                                            "pipelineAllData.CreateJobDialogComponent.instance_min_1"
+                                                            | BDBtranslate }} </mat-label>
+                                                        <input type="number" matInput formControlName="numExecutors"
+                                                            required>
+                                                        <mat-error
+                                                            *ngIf="jobForm.get('sparkConfig.numExecutors').hasError('required')">
+                                                            {{
+                                                            "pipelineAllData.CreateJobDialogComponent.instance_is_required"
+                                                            |
+                                                            BDBtranslate }}
+                                                        </mat-error>
+                                                        <mat-error
+                                                            *ngIf="jobForm.get('sparkConfig.numExecutors').hasError('min')">
+                                                            {{
+                                                            "pipelineAllData.CreateJobDialogComponent.minimum_1_is_required"
+                                                            | BDBtranslate }}
+                                                        </mat-error>
+                                                    </mat-form-field>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                    </div>
+                                </div>
+
+                                <div *ngIf="rayJob">
+                                    <div style="font-weight: 700;" class="trigger-by-font">
+                                        Resource Config
+                                    </div>
+                                    <div formGroupName="rayConfig" class="ray-config-container">
+                                        <mat-radio-group formControlName="confType">
+                                            <mat-radio-button (change)="setDockerConfig('low')"
+                                                value="low">{{"pipelineAllData.CreatePipelineComponent.low" |
+                                                BDBtranslate
+                                                }}</mat-radio-button>
+                                            <mat-radio-button (change)="setDockerConfig('medium')"
+                                                value="medium">{{"pipelineAllData.CreatePipelineComponent.medium" |
+                                                BDBtranslate
+                                                }}</mat-radio-button>
+                                            <mat-radio-button (change)="setDockerConfig('high')"
+                                                value="high">{{"pipelineAllData.CreatePipelineComponent.high" |
+                                                BDBtranslate
+                                                }}</mat-radio-button>
+                                        </mat-radio-group>
+                                        <fieldset class="property-fieldset" formGroupName="head">
+                                            <legend class="legend-label">Head</legend>
+                                            <div class="d-flex">
+                                                <div class="w-50 ml-2 mr-2">
+                                                    <mat-form-field class="input-full-width">
+                                                        <mat-label>CPU</mat-label>
+                                                        <input matInput formControlName="cpu" required>
+                                                        <mat-error
+                                                            *ngIf="jobForm.get('rayConfig.head.cpu').hasError('required')">
+                                                            CPU is required
+                                                        </mat-error>
+                                                        <mat-error
+                                                            *ngIf="jobForm.get('rayConfig.head.cpu').hasError('min')">
+                                                            Minimum CPU is 0.1
+                                                        </mat-error>
+                                                    </mat-form-field>
+                                                </div>
+                                                <div class="w-50 ml-2 mr-2">
+                                                    <mat-form-field class="input-full-width">
+                                                        <mat-label>Memory</mat-label>
+                                                        <input matInput formControlName="memory" required>
+                                                        <mat-error
+                                                            *ngIf="jobForm.get('rayConfig.head.memory').hasError('required')">
+                                                            Memory is required
+                                                        </mat-error>
+                                                    </mat-form-field>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex">
+                                                <div class="w-50 ml-2 mr-2">
+                                                    <mat-form-field class="input-full-width">
+                                                        <mat-label>Limit CPU</mat-label>
+                                                        <input matInput formControlName="limitCpu" required>
+                                                        <mat-error
+                                                            *ngIf="jobForm.get('rayConfig.head.limitCpu').hasError('required')">
+                                                            Limit CPU is required
+                                                        </mat-error>
+                                                        <mat-error
+                                                            *ngIf="jobForm.get('rayConfig.head.limitCpu').hasError('min')">
+                                                            Minimum CPU is 0.1
+                                                        </mat-error>
+                                                    </mat-form-field>
+                                                </div>
+                                                <div class="w-50 ml-2 mr-2">
+                                                    <mat-form-field class="input-full-width">
+                                                        <mat-label>Limit Memory</mat-label>
+                                                        <input matInput formControlName="limitMemory" required>
+                                                        <mat-error
+                                                            *ngIf="jobForm.get('rayConfig.head.limitMemory').hasError('required')">
+                                                            Limit Memory is required
+                                                        </mat-error>
+                                                    </mat-form-field>
+                                                </div>
+                                            </div>
+                                            <div class="w-100">
+                                                <mat-form-field>
+                                                    <mat-select (selectionChange)="changeNodeHeadPool($event)"
+                                                        placeholder="Node Pool" formControlName="nodepool">
+                                                        <mat-option *ngFor="let node of nodePools" [value]="node.value">
+                                                            {{node.value}}
+                                                        </mat-option>
+                                                    </mat-select>
+                                                </mat-form-field>
+                                            </div>
+                                        </fieldset>
+
+                                        <div formArrayName="worker">
+                                            <div *ngFor="let w of workerArray.controls; let i = index"
+                                                [formGroupName]="i">
+
+                                                <fieldset class="property-fieldset">
+                                                    <legend
+                                                        class="d-flex align-items-center justify-content-start legend-label">
+                                                        Worker Configuration {{ i + 1 }}
+                                                        <lib-button *ngIf="workerArray.length > 1" class="ml-3"
+                                                            icon="close" buttonType="icon" iconColor="danger"
+                                                            (onClick)="removeWorker(i)"></lib-button>
+                                                    </legend>
+
+                                                    <div class="d-flex">
+                                                        <div class="w-33 ml-2 mr-2">
+                                                            <mat-form-field>
+                                                                <mat-label>CPU</mat-label>
+                                                                <input matInput formControlName="cpu" required>
+                                                            </mat-form-field>
+                                                        </div>
+
+                                                        <div class="w-33 ml-2 mr-2">
+                                                            <mat-form-field>
+                                                                <mat-label>Memory</mat-label>
+                                                                <input matInput formControlName="memory" required>
+                                                            </mat-form-field>
+                                                        </div>
+
+                                                        <div class="w-33 ml-2 mr-2">
+                                                            <mat-form-field>
+                                                                <mat-label>Replicas</mat-label>
+                                                                <input type="number" matInput formControlName="replicas"
+                                                                    required>
+                                                            </mat-form-field>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="d-flex">
+                                                        <div class="w-50 ml-2 mr-2">
+                                                            <mat-form-field>
+                                                                <mat-label>Min Replicas</mat-label>
+                                                                <input matInput formControlName="minReplicas">
+                                                            </mat-form-field>
+                                                        </div>
+
+                                                        <div class="w-50 ml-2 mr-2">
+                                                            <mat-form-field>
+                                                                <mat-label>Max Replicas</mat-label>
+                                                                <input matInput formControlName="maxReplicas">
+                                                            </mat-form-field>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="w-100">
+                                                        <mat-form-field>
+                                                            <mat-select
+                                                                (selectionChange)="changeNodeWorkerPool($event,i)"
+                                                                placeholder="Node Pool" formControlName="nodepool">
+                                                                <mat-option *ngFor="let node of nodePools"
+                                                                    [value]="node.value">
+                                                                    {{ node.value }}
+                                                                </mat-option>
+                                                            </mat-select>
+                                                        </mat-form-field>
+                                                    </div>
+
+                                                </fieldset>
+                                            </div>
+                                            <div class="mb-3">
+                                                <lib-button style="margin-bottom: 1rem;" (onClick)="addWorker()"
+                                                    [classNames]="classPrimary"> Add Worker</lib-button>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+
+                                </div>
+
+
+                                <mat-card class="create-dialog card scheduled-job-dialog">
+                                    <mat-checkbox color="primary"
+                                        [ngStyle]="{ 'margin-top': alertMetaSuccess ? '7px' : '0px' }"
+                                        style="font-weight: 700;margin-left: 13px;" class="trigger-by-font"
+                                        [(checked)]="successAlert" [disabled]="data?.mode === 'View'"
+                                        (change)="alertSuccessAndFailure($event,'success')">{{
+                                        "pipelineAllData.CreateJobDialogComponent.Alert on Success" | BDBtranslate }}
+                                    </mat-checkbox>
+                                    <ng-container formGroupName="alertMetadata">
+                                        <ng-container *ngIf="successAlert" formGroupName="success">
+                                            <div class="w-100 d-flex align-items-center">
+                                                <mat-form-field class="mx-2 width-30">
+                                                    <div class="d-flex align-items-center"> <mat-select
+                                                            placeholder=" {{'pipelineAllData.placeHolder.channel' | BDBtranslate }} "
+                                                            formControlName="channel" required
+                                                            (selectionChange)="changeChannelInfo($event, 'success')">
+                                                            <mat-option value="teams">
+                                                                <div
+                                                                    class="d-flex justify-content-between align-items-center">
+                                                                    <span>{{ "pipelineAllData.matOption.teams"
+                                                                        |BDBtranslate }}</span>
+                                                                    <img src="assets/images/dynamic-image/Teams.svg"
+                                                                        style="height: 20px;width: 20px;">
+                                                                </div>
+                                                            </mat-option>
+                                                            <mat-option value="slack">
+                                                                <div
+                                                                    class="d-flex justify-content-between align-items-center">
+                                                                    <span> {{
+                                                                        "pipelineAllData.matOption.slack" |
+                                                                        BDBtranslate }} </span> <img
+                                                                        src="assets/images/dynamic-image/Slack.svg"
+                                                                        style="height: 20px;width: 20px;;margin-left: 100px;">
+                                                                </div>
+                                                            </mat-option>
+                                                            <mat-option value="email">
+                                                                <div
+                                                                    class="d-flex justify-content-between align-items-center">
+                                                                    <span> Email </span>
+                                                                    <img src="assets/images/dynamic-image/email.png"
+                                                                        style="height: 15px;width: 15x;margin-left: 100px;margin-right: 4px;">
+                                                                </div>
+                                                            </mat-option>
+                                                        </mat-select>
+                                                        <img *ngIf="jobForm.value.alertMetadata?.success?.channel === 'teams'"
+                                                            src="assets/images/dynamic-image/Teams.svg" alt="Teams Logo"
+                                                            style="height: 18px;width: 18px;;">
+                                                        <img *ngIf="jobForm.value.alertMetadata?.success?.channel === 'slack'"
+                                                            src="assets/images/dynamic-image/Slack.svg" alt="Slack Logo"
+                                                            style="height: 18px;width: 18px;;">
+                                                        <img *ngIf="jobForm.value.alertMetadata?.success?.channel === 'email'"
+                                                            src="assets/images/dynamic-image/email.png" alt="Slack Logo"
+                                                            style="height: 14px;width: 14px;;">
+                                                    </div>
+                                                </mat-form-field>
+                                                <mat-form-field
+                                                    *ngIf="jobForm.value.alertMetadata?.success?.channel === 'teams' || jobForm.value.alertMetadata?.success?.channel === 'slack' "
+                                                    class="mx-2 width-70">
+                                                    <input matInput
+                                                        placeholder=" {{'pipelineAllData.placeHolder.webhookurl' | BDBtranslate }} "
+                                                        formControlName="webhookurl" required>
+                                                </mat-form-field>
+                                                <mat-form-field
+                                                    *ngIf="jobForm.value.alertMetadata?.success?.channel === 'email'"
+                                                    class="mx-2 width-70">
+                                                    <input matInput placeholder="Email Receiver"
+                                                        formControlName="emailReceivers" required>
+                                                </mat-form-field>
+                                            </div>
+                                            <fieldset class="property-fieldset mb-2 rounded"
+                                                *ngIf="jobForm.value.alertMetadata?.success?.channel === 'email'">
+                                                <div class="w-100 d-flex">
+                                                    <!-- <mat-form-field class="mx-2">
+                                                        <input matInput formControlName="emailSubject"
+                                                            placeholder="Email Subject">
+                                                    </mat-form-field> -->
+                                                    <mat-form-field class="mx-2">
+                                                        <input matInput formControlName="emailSubject"
+                                                            placeholder="Email Subject" required>
+                                                    </mat-form-field>
+                                                </div>
+                                                <div class="w-100 d-flex">
+                                                    <div class="w-100 d-flex">
+                                                        <fieldset class="property-fieldset">
+                                                            <legend class="legend-label"> {{
+                                                                'pipelineAllData.inputName.HTML Editor' | BDBtranslate
+                                                                }}</legend>
+                                                            <angular-editor required formControlName="emailMessage"
+                                                                [config]="editorConfig"></angular-editor>
+                                                        </fieldset>
+                                                    </div>
+                                                </div>
+                                            </fieldset>
+                                            <fieldset class="property-fieldset mb-2 rounded"
+                                                *ngIf="jobForm.value.alertMetadata?.success?.channel === 'slack'">
+                                                <ng-container>
+                                                    <legend style="width: auto;font-weight: 700;"
+                                                        class="trigger-by-font">{{
+                                                        "pipelineAllData.CreateJobDialogComponent.attachments" |
+                                                        BDBtranslate }}
+                                                    </legend>
+                                                    <div formArrayName="attachments">
+                                                        <div *ngFor="let attachment of jobForm.get('alertMetadata.success.attachments').controls; let i = index"
+                                                            [formGroupName]="i">
+                                                            <div class="w-100 d-flex">
+                                                                <mat-form-field class="mx-2">
+                                                                    <input matInput
+                                                                        placeholder=" {{'pipelineAllData.placeHolder.color' | BDBtranslate }} "
+                                                                        formControlName="color">
+                                                                </mat-form-field>
+                                                                <mat-form-field class="mx-2">
+                                                                    <input matInput
+                                                                        placeholder=" {{'pipelineAllData.placeHolder.title' | BDBtranslate }} "
+                                                                        formControlName="title">
+                                                                </mat-form-field>
+                                                            </div>
+                                                            <div class="w-100 d-flex">
+                                                                <mat-form-field class="mx-2">
+                                                                    <input matInput
+                                                                        placeholder=" {{'pipelineAllData.placeHolder.text' | BDBtranslate }} "
+                                                                        formControlName="text">
+                                                                </mat-form-field>
+                                                            </div>
+                                                            <div class="w-100 d-flex">
+                                                                <mat-form-field class="mx-2">
+                                                                    <input matInput
+                                                                        placeholder=" {{'pipelineAllData.placeHolder.footer' | BDBtranslate }} "
+                                                                        formControlName="footer">
+                                                                </mat-form-field>
+                                                                <mat-form-field class="mx-2">
+                                                                    <input matInput
+                                                                        placeholder=" {{'pipelineAllData.placeHolder.footer_Icon' | BDBtranslate }}"
+                                                                        formControlName="footer_icon">
+                                                                </mat-form-field>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </ng-container>
+                                            </fieldset>
+                                            <fieldset class="property-fieldset mb-2 rounded"
+                                                *ngIf="jobForm.value.alertMetadata?.success?.channel === 'teams'">
+                                                <ng-container>
+                                                    <div class="w-100 d-flex">
+                                                        <mat-form-field class="mx-2">
+                                                            <input matInput
+                                                                placeholder=" {{'pipelineAllData.placeHolder.type' | BDBtranslate }} "
+                                                                formControlName="messageType">
+                                                        </mat-form-field>
+                                                        <mat-form-field class="mx-2">
+                                                            <input matInput placeholder="Theme Color"
+                                                                formControlName="themeColor">
+                                                        </mat-form-field>
+                                                    </div>
+                                                    <legend style="width: auto;font-weight: 700;"
+                                                        class="trigger-by-font">{{
+                                                        "pipelineAllData.CreateJobDialogComponent.sections" |
+                                                        BDBtranslate
+                                                        }}
+                                                    </legend>
+                                                    <div formArrayName="sections">
+                                                        <div *ngFor="let section of jobForm.get('alertMetadata.success.sections').controls; let i = index"
+                                                            [formGroupName]="i">
+                                                            <div class="w-100 d-flex">
+                                                                <mat-form-field class="mx-2">
+                                                                    <input matInput
+                                                                        placeholder=" {{'pipelineAllData.placeHolder.activity_Title' | BDBtranslate }} "
+                                                                        formControlName="activityTitle">
+                                                                </mat-form-field>
+                                                                <mat-form-field class="mx-2">
+                                                                    <input matInput
+                                                                        placeholder=" {{'pipelineAllData.placeHolder.activity_Subtitle' | BDBtranslate }}  "
+                                                                        formControlName="activitySubtitle">
+                                                                </mat-form-field>
+                                                            </div>
+                                                            <div class="w-100 d-flex">
+                                                                <mat-form-field class="mx-2">
+                                                                    <input matInput
+                                                                        placeholder=" {{'pipelineAllData.placeHolder.text' | BDBtranslate }} "
+                                                                        formControlName="text">
+                                                                </mat-form-field>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </ng-container>
+                                            </fieldset>
+                                        </ng-container>
+                                    </ng-container>
+                                </mat-card>
+
+                                <mat-card class="create-dialog card scheduled-job-dialog">
+                                    <mat-checkbox color="primary" [(checked)]="failureAlert"
+                                        style="font-weight: 700;margin-left: 13px;" class="trigger-by-font"
+                                        [disabled]="data?.mode === 'View'"
+                                        (change)="alertSuccessAndFailure($event,'failure')">{{
+                                        "pipelineAllData.CreateJobDialogComponent.Alert on Failure" | BDBtranslate }}
+                                    </mat-checkbox>
+                                    <ng-container formGroupName="alertMetadata">
+                                        <ng-container *ngIf="failureAlert" formGroupName="failure">
+                                            <div class="w-100 d-flex align-items-center">
+                                                <mat-form-field class="mx-2 width-30">
+                                                    <div class="d-flex align-items-center"> <mat-select
+                                                            placeholder=" {{'pipelineAllData.placeHolder.channel' | BDBtranslate }} "
+                                                            formControlName="channel" required
+                                                            (selectionChange)="changeChannelInfo($event, 'failure')">
+                                                            <mat-option value="teams">
+                                                                <div
+                                                                    class="d-flex justify-content-between align-items-center">
+                                                                    <span>{{
+                                                                        "pipelineAllData.matOption.teams" |
+                                                                        BDBtranslate }} </span> <img
+                                                                        src="assets/images/dynamic-image/Teams.svg"
+                                                                        style="height: 20px;width: 20px;;margin-left: 90px;">
+                                                                </div>
+                                                            </mat-option>
+                                                            <mat-option value="slack">
+                                                                <div
+                                                                    class="d-flex justify-content-between align-items-center">
+                                                                    <span>{{
+                                                                        "pipelineAllData.matOption.slack" |
+                                                                        BDBtranslate }} </span> <img
+                                                                        src="assets/images/dynamic-image/Slack.svg"
+                                                                        style="height: 20px;width: 20px;;margin-left: 100px;">
+                                                                </div>
+                                                            </mat-option>
+                                                            <mat-option value="email">
+                                                                <div
+                                                                    class="d-flex justify-content-between align-items-center">
+                                                                    <span>Email</span>
+                                                                    <img src="assets/images/dynamic-image/email.png"
+                                                                        style="height: 15px;width: 15px;;margin-left: 100px;margin-right: 4px;">
+                                                                </div>
+                                                            </mat-option>
+                                                        </mat-select>
+                                                        <img *ngIf="jobForm.value.alertMetadata?.failure?.channel === 'teams'"
+                                                            src="assets/images/dynamic-image/Teams.svg" alt="Teams Logo"
+                                                            style="height: 18px;width: 18px;;">
+                                                        <img *ngIf="jobForm.value.alertMetadata?.failure?.channel === 'slack'"
+                                                            src="assets/images/dynamic-image/Slack.svg" alt="Slack Logo"
+                                                            style="height: 18px;width: 18px;;">
+                                                        <img *ngIf="jobForm.value.alertMetadata?.failure?.channel === 'email'"
+                                                            src="assets/images/dynamic-image/email.png" alt="Slack Logo"
+                                                            style="height: 14px;width: 14px;;">
+                                                    </div>
+                                                </mat-form-field>
+                                                <mat-form-field
+                                                    *ngIf="jobForm.value.alertMetadata?.failure?.channel === 'slack' || jobForm.value.alertMetadata?.failure?.channel === 'teams' "
+                                                    class="mx-2 width-70">
+                                                    <input matInput
+                                                        placeholder=" {{'pipelineAllData.placeHolder.webhookurl' | BDBtranslate }} "
+                                                        formControlName="webhookurl" required>
+                                                </mat-form-field>
+                                                <mat-form-field
+                                                    *ngIf="jobForm.value.alertMetadata?.failure?.channel === 'email'"
+                                                    class="mx-2 width-70">
+                                                    <input matInput placeholder="Email Receiver"
+                                                        formControlName="emailReceivers" required>
+                                                </mat-form-field>
+                                            </div>
+                                            <fieldset class="property-fieldset mb-2 rounded"
+                                                *ngIf="jobForm.value.alertMetadata?.failure?.channel === 'email'">
+                                                <div class="w-100 d-flex">
+                                                    <!-- <mat-form-field class="mx-2">
+                                                        <input matInput placeholder="Email Subject"
+                                                            formControlName="emailSubject">
+                                                    </mat-form-field> -->
+                                                    <mat-form-field class="mx-2">
+                                                        <input matInput placeholder="Email Subject"
+                                                            formControlName="emailSubject" required>
+                                                    </mat-form-field>
+                                                </div>
+                                                <div class="w-100 d-flex">
+                                                    <div class="w-100 d-flex">
+                                                        <fieldset class="property-fieldset">
+                                                            <legend class="legend-label"> {{
+                                                                'pipelineAllData.inputName.HTML Editor' | BDBtranslate
+                                                                }}</legend>
+                                                            <angular-editor required formControlName="emailMessage"
+                                                                [config]="editorConfig"></angular-editor>
+                                                        </fieldset>
+                                                    </div>
+                                                </div>
+                                            </fieldset>
+                                            <fieldset class="property-fieldset mb-2 rounded"
+                                                *ngIf="jobForm.value.alertMetadata?.failure?.channel === 'slack'">
+                                                <ng-container>
+                                                    <legend style="width: auto;font-weight: 700;"
+                                                        class="trigger-by-font">{{
+                                                        "pipelineAllData.CreateJobDialogComponent.attachments" |
+                                                        BDBtranslate }}
+                                                    </legend>
+                                                    <div formArrayName="attachments">
+                                                        <div *ngFor="let attachment of jobForm.get('alertMetadata.failure.attachments').controls; let i = index"
+                                                            [formGroupName]="i">
+                                                            <div class="w-100 d-flex">
+                                                                <mat-form-field class="mx-2">
+                                                                    <input matInput
+                                                                        placeholder=" {{'pipelineAllData.placeHolder.color' | BDBtranslate }} "
+                                                                        formControlName="color">
+                                                                </mat-form-field>
+                                                                <mat-form-field class="mx-2">
+                                                                    <input matInput
+                                                                        placeholder=" {{'pipelineAllData.placeHolder.title' | BDBtranslate }} "
+                                                                        formControlName="title">
+                                                                </mat-form-field>
+                                                            </div>
+                                                            <div class="w-100 d-flex">
+                                                                <mat-form-field class="mx-2">
+                                                                    <input matInput
+                                                                        placeholder=" {{'pipelineAllData.placeHolder.text' | BDBtranslate }} "
+                                                                        formControlName="text">
+                                                                </mat-form-field>
+                                                            </div>
+                                                            <div class="w-100 d-flex">
+                                                                <mat-form-field class="mx-2">
+                                                                    <input matInput
+                                                                        placeholder=" {{'pipelineAllData.placeHolder.footer' | BDBtranslate }} "
+                                                                        formControlName="footer">
+                                                                </mat-form-field>
+                                                                <mat-form-field class="mx-2">
+                                                                    <input matInput
+                                                                        placeholder=" {{'pipelineAllData.placeHolder.footer_Icon' | BDBtranslate }} "
+                                                                        formControlName="footer_icon">
+                                                                </mat-form-field>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </ng-container>
+                                            </fieldset>
+                                            <fieldset class="property-fieldset mb-2 rounded"
+                                                *ngIf="jobForm.value.alertMetadata?.failure?.channel === 'teams'">
+                                                <ng-container>
+                                                    <div class="w-100 d-flex">
+                                                        <mat-form-field class="mx-2">
+                                                            <input matInput
+                                                                placeholder=" {{'pipelineAllData.placeHolder.type' | BDBtranslate }} "
+                                                                formControlName="messageType">
+                                                        </mat-form-field>
+                                                        <mat-form-field class="mx-2">
+                                                            <input matInput
+                                                                placeholder=" {{'pipelineAllData.placeHolder.theme_Color' | BDBtranslate }} "
+                                                                formControlName="themeColor">
+                                                        </mat-form-field>
+                                                    </div>
+                                                    <legend style="width: auto;font-weight: 700;"
+                                                        class="trigger-by-font">{{
+                                                        "pipelineAllData.CreateJobDialogComponent.sections" |
+                                                        BDBtranslate
+                                                        }}
+                                                    </legend>
+                                                    <div formArrayName="sections">
+                                                        <div *ngFor="let section of jobForm.get('alertMetadata.failure.sections').controls; let i = index"
+                                                            [formGroupName]="i">
+                                                            <div class="w-100 d-flex">
+                                                                <mat-form-field class="mx-2">
+                                                                    <input matInput
+                                                                        placeholder=" {{'pipelineAllData.placeHolder.activity_Title' | BDBtranslate }} "
+                                                                        formControlName="activityTitle">
+                                                                </mat-form-field>
+                                                                <mat-form-field class="mx-2">
+                                                                    <input matInput
+                                                                        placeholder=" {{'pipelineAllData.placeHolder.activity_Subtitle' | BDBtranslate }} "
+                                                                        formControlName="activitySubtitle">
+                                                                </mat-form-field>
+                                                            </div>
+                                                            <div class="w-100 d-flex">
+                                                                <mat-form-field class="mx-2">
+                                                                    <input matInput
+                                                                        placeholder=" {{'pipelineAllData.placeHolder.text' | BDBtranslate }} "
+                                                                        formControlName="text">
+                                                                </mat-form-field>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </ng-container>
+                                            </fieldset>
+                                        </ng-container>
+                                    </ng-container>
+                                </mat-card>
+
+                            </div>
+                        </lib-container>
+                        <div style="margin-top: 1rem;" class="d-flex align-items-center justify-content-end">
+                            <lib-button style="margin-right: 1rem;" [classNames]="classPrimary"
+                                mattooltip1=" {{'pipelineAllData.sameNames.close' | BDBtranslate }}"
+                                (onClick)="onNoClick()">
+                                {{"pipelineAllData.sameNames.cancel" | BDBtranslate }}
+                            </lib-button>
+                            <lib-button [disabled]="jobForm.invalid || data1?.mode === 'View' || modeValue === 'View'"
+                                [classNames]="classPrimary" mattooltip1="Save Job" (onClick)="createPipeline()">
+                                {{"pipelineAllData.sameNames.save" | BDBtranslate }}
+                            </lib-button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

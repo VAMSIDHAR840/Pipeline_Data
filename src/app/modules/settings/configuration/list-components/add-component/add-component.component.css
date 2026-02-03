@@ -1,0 +1,90 @@
+@import url(../../../settings.component.css);
+.example-container {
+    display: flex;
+    flex-direction: column;
+    background: #fcfcfc;
+  }
+  @media screen and (max-height: 768px) {
+  
+    .example-container {
+      height: 485px !important;
+    }
+  }
+  
+  @media screen and (min-height: 769px) {
+    .example-container {
+      height: 510px !important;
+    }
+  }
+  
+  .example-container>* {
+    width: 80%;
+    margin-left: 10%;
+  }
+  
+  .table td {
+    padding: 0px 0px 0px 12px;
+  }
+  
+  .bottom_margin {
+    bottom: 10px;
+    left: 25px;
+  }
+  
+  .table_header {
+    width: 45%;
+  }
+  
+  .example-container-3>* {
+    width: 38%;
+    margin-left: 10%;
+  }
+  
+  mat-form-field {
+    width: 100%;
+  }
+  
+  .title-line {
+    height: 2px;
+    background-color: #455A64;
+    margin-left: 0%;
+    width: 100%;
+  }
+  
+  .padding-left-none {
+    padding-left: 0px;
+  }
+  
+  .margin-save {
+    margin-right: 50px;
+    margin-bottom: 25px;
+  }
+  
+  .button-round {
+    min-width: 38px;
+    width: 40px;
+    padding: 0px;
+    border-radius: 50%;
+    margin: 8px 12px 0 0;
+  }
+  
+  .margin-top-20 {
+    margin-top: 20px;
+  }
+  
+  .margin-none {
+    margin: 0;
+  }
+  
+  .padding-none {
+    padding: 0;
+  }
+  
+  .accordian-style {
+    width: 80%;
+    margin-top: 20px;
+  }
+  
+  .color {
+    color: var(--biz-primary-color);
+  }

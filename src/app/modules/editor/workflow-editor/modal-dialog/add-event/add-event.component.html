@@ -1,0 +1,282 @@
+<div class="d-flex align-items-center create-kafka-event-down">
+  <!-- <mat-icon>flash_on</mat-icon> -->
+  <span class="create-kafka-event"> {{(data.eventType === 'kafkaEvent' ? 'pipelineAllData.AddEventComponent.create_kafka_event' : 'pipelineAllData.AddEventComponent.create_Sync_event') | BDBtranslate }} </span>
+  <span class="dp-header-spacer"></span>
+  <span>
+    <lib-button buttonType="icon" icon="close" mattooltip1="{{'pipelineAllData.sameNames.close' | BDBtranslate}}" (onClick)="onNoClick()">
+    </lib-button>
+  </span>
+</div>
+<!-- <mat-progress-bar *ngIf="loader" mode="indeterminate" class="dp-loader"></mat-progress-bar> -->
+<div class="alert alert-warning font-size-12 p-2 mb-2" role="alert" *ngIf="disableFailure">
+  {{eventAlertMsg}}
+</div>
+<!-- kafka event form -->
+  <ng-container *ngIf="data.eventType === 'kafkaEvent'">
+<lib-container>
+    <form [formGroup]="kafkaForm" >
+      <div class="py-1">
+        <mat-slide-toggle formControlName="isMapped" (change)="onMappedChange($event)" color="primary">{{ "pipelineAllData.AddEventComponent.slide_to_enable_Event_Mapping_for_this_event" | BDBtranslate }}</mat-slide-toggle>
+      </div>
+      <div class="py-1 pb-3">
+        <mat-form-field class="w-100">
+          <input pattern='^[a-zA-Z0-9._\-]+$' matInput formControlName="displayName" autocomplete="off"
+            placeholder="{{'pipelineAllData.placeHolder.display_Name' | BDBtranslate }} " #displayName required>
+          <mat-hint class="add-event-hint-color">{{"pipelineAllData.EventComponentComponent.Note_Display_Name_should_be_unique_and_only_characters_are_allowed" | BDBtranslate }}</mat-hint>
+          <mat-error>
+            <span *ngIf="kafkaForm.get('displayName')?.hasError?.('required')">  {{"pipelineAllData.EventComponentComponent.display_Name_cant_be_empty" | BDBtranslate }} </span>
+            <span *ngIf="kafkaForm.get('displayName')?.dirty"> {{"pipelineAllData.AddEventComponent.display_Name_may_only_contain_the_following_characters" | BDBtranslate }} </span>
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="py-1" *ngIf="kafkaForm.value.isMapped">
+        <mat-form-field class="w-100">
+          <input type="text" matInput formControlName="eventName" placeholder="{{'pipelineAllData.placeHolder.event_Name' | BDBtranslate }} " [matAutocomplete]="autoGroup">
+          <mat-autocomplete #autoGroup="matAutocomplete" (optionSelected)="onSelectEventName($event.option.value)">
+            <mat-optgroup *ngFor="let group of eventNames | async" [label]="group.pipelineName">
+              <mat-option *ngFor="let event of group.events" [value]="event.eventName">
+                {{event.eventName}}
+              </mat-option>
+            </mat-optgroup>
+          </mat-autocomplete>
+          <button matSuffix mat-icon-button class="editor-btns editor-btn-blue"
+            (click)="onSelectEventName(kafkaForm.value.eventName)">
+            <mat-icon mattooltip1="{{'pipelineAllData.toolTip.search_Event' | BDBtranslate}}">search</mat-icon>
+          </button>
+          <mat-error *ngIf="kafkaForm.get('eventName')?.hasError?.('required')">{{"pipelineAllData.AddEventComponent.event_Name_cannot_be_empty" | BDBtranslate }} </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="py-1">
+        <mat-form-field class="w-100">
+          <mat-select name="eventDuration" formControlName="eventDuration" placeholder="{{'pipelineAllData.placeHolder.event_Duration' | BDBtranslate }} ">
+            <mat-option value="4">{{"pipelineAllData.matOption.short_4_hours" | BDBtranslate }} </mat-option>
+            <mat-option value="8">{{"pipelineAllData.matOption.medium_8_hours" | BDBtranslate }} </mat-option>
+            <mat-option value="12">{{"pipelineAllData.matOption.half_Day_12_hours" | BDBtranslate }} </mat-option>
+            <mat-option value="24">{{"pipelineAllData.matOption.full_Day_24_hours" | BDBtranslate }} </mat-option>
+            <mat-option value="48">{{"pipelineAllData.matOption.long_48_hours" | BDBtranslate }} </mat-option>
+            <mat-option value="168">{{"pipelineAllData.matOption.week_168_hours" | BDBtranslate }} </mat-option>
+          </mat-select>
+          <mat-hint class="add-event-hint-color" *ngIf="kafkaForm.value.eventDuration">{{"pipelineAllData.AddEventComponent.Note_Data_will_be_persisted_for" | BDBtranslate }} {{kafkaForm.value.eventDuration}} {{"pipelineAllData.EventComponentComponent.hours" | BDBtranslate }}</mat-hint>
+        </mat-form-field>
+      </div>
+      <div class="py-1">
+        <mat-form-field class="w-100">
+          <input matInput type="number" numberOnly maxlength="3" placeholder="{{'pipelineAllData.placeHolder.no_of_Partitions' | BDBtranslate }} "
+            formControlName="partitions" required>
+          <mat-error>
+            <span *ngIf="kafkaForm.get('partitions')?.hasError?.('required')">{{"pipelineAllData.AddEventComponent.partitions_cant_be_empty" | BDBtranslate }} </span>
+            <span *ngIf="kafkaForm.get('partitions')?.dirty">{{"pipelineAllData.AddEventComponent.partitions_must_be_between_1_and_100" | BDBtranslate }} </span>
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="py-1">
+        <mat-form-field class="w-100">
+          <input matInput type="number" numberOnly maxlength="2" placeholder="{{'pipelineAllData.placeHolder.no_of_Outputs' | BDBtranslate }} "
+            formControlName="maxOutput" required>
+          <mat-error>
+            <span *ngIf="kafkaForm.get('maxOutput')?.hasError?.('required')">{{"pipelineAllData.AddEventComponent.no_of_Outputs_cant_be_empty" | BDBtranslate }}  </span>
+            <span *ngIf="kafkaForm.get('maxOutput')?.dirty">{{"pipelineAllData.AddEventComponent.no_of_Outputs_must_be_between_1_and_10" | BDBtranslate }} </span>
+          </mat-error>
+        </mat-form-field>
+      </div>
+  
+      <div class="py-1">
+        <mat-checkbox formControlName="isFailover" color="primary" [disabled]="disableFailure">{{"pipelineAllData.EventComponentComponent.is_Failover" | BDBtranslate }} </mat-checkbox>
+      </div>
+    </form>
+</lib-container>
+  </ng-container>
+<!-- sync event form -->
+<ng-conatiner *ngIf="data.eventType === 'syncEvent'">
+<lib-container class="w-100 h-100">
+  <div *ngIf="!syncLoader && (!connections || !connections.length)"
+    class="alert alert-danger p-1 my-1 text-center font-size-14" role="alert">
+      {{"pipelineAllData.AddEventComponent.data_Sync_is_not_connected" | BDBtranslate }}
+  </div>
+  <form [formGroup]="syncForm">
+    <div class="py-1 pb-3">
+      <mat-form-field class="w-100">
+        <input pattern='^[a-zA-Z0-9._\-]+$' matInput formControlName="displayName" autocomplete="off"
+          placeholder="{{'pipelineAllData.placeHolder.display_Name' | BDBtranslate }} " #displayName required>
+        <mat-hint class="add-event-hint-color">{{"pipelineAllData.EventComponentComponent.Note_Display_Name_should_be_unique_and_only_characters_are_allowed" | BDBtranslate }}  </mat-hint>
+        <mat-error>
+          <span *ngIf="syncForm.get('displayName')?.hasError?.('required')">{{"pipelineAllData.AddEventComponent.display_Name_cant_be_empty" | BDBtranslate }}   </span>
+          <span *ngIf="syncForm.get('displayName')?.dirty">{{"pipelineAllData.AddEventComponent.display_Name_may_only_contain_the_following_characters" | BDBtranslate }} </span>
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div class="py-1 pt-2" formGroupName="dbSyncMetadata">
+      <mat-form-field class="w-100">
+        <mat-select formControlName="connectionId" required placeholder="{{'pipelineAllData.placeHolder.driver' | BDBtranslate }} ">
+          <mat-select-trigger class="d-flex align-items-center justify-content-between"
+            *ngIf="syncForm.value.dbSyncMetadata.connectionId">
+            <span>{{getDriverImageName(syncForm.value.dbSyncMetadata.connectionId, 'name')}}</span>
+            <img [style.height]="'1.5rem'"
+              src="assets/images/dynamic-image/{{getDriverImageName(syncForm.value.dbSyncMetadata.connectionId, 'img')}}.svg">
+          </mat-select-trigger>
+          <mat-option *ngFor="let conn of connections" [value]="conn.connectionId">
+            <div class="d-flex justify-content-between align-items-center">
+              <span>{{conn.connectionName}}</span>
+              <img [style.height]="'1.8rem'"
+                src="assets/images/dynamic-image/{{getDriverImageName(conn.connectionId, 'img')}}.svg"
+                alt="{{conn.connectionName}}">
+            </div>
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="syncForm.get('dbSyncMetadata.connectionId')?.hasError?.('required')">{{"pipelineAllData.AddEventComponent.driver_cant_be_empty" | BDBtranslate }} 
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div class="py-1">
+      <mat-checkbox formControlName="isFailover" color="primary" [disabled]="disableFailure">{{"pipelineAllData.EventComponentComponent.is_Failover" | BDBtranslate }} </mat-checkbox>
+    </div>
+  </form>
+  </lib-container>
+</ng-conatiner>
+<div class="mt-2 float-right">
+  <lib-button classNames="biz-btn-primary" mat-button color="primary" (click)="addEvent()" [disabled]="disableButton">
+    <span *ngIf="data.eventType === 'kafkaEvent'"> {{ (kafkaForm.value.isMapped ? 'pipelineAllData.sameNames.map_kafka_event' : 'pipelineAllData.sameNames.add_Kafka_Event') | BDBtranslate }}
+    </span>
+    <span *ngIf="data.eventType === 'syncEvent'">Add Sync Event </span>
+  </lib-button>
+</div>
+
+
+
+<!-- <h1 mat-dialog-title class="d-flex align-items-center bizvizColor mb-0">
+  <mat-icon>flash_on</mat-icon>
+  <span class="mb-1"> {{(data.eventType === 'kafkaEvent' ? 'pipelineAllData.AddEventComponent.create_kafka_event' : 'pipelineAllData.AddEventComponent.create_Sync_event') | BDBtranslate }} </span>
+  <span class="dp-header-spacer"></span>
+  <button mat-icon-button (click)="onNoClick()">
+    <mat-icon mattooltip1="{{'pipelineAllData.sameNames.close' | BDBtranslate}}">close</mat-icon>
+  </button>
+</h1>
+<mat-progress-bar *ngIf="loader" mode="indeterminate" class="dp-loader"></mat-progress-bar>
+<div class="alert alert-warning font-size-12 p-2 mb-2" role="alert" *ngIf="disableFailure">
+  {{eventAlertMsg}}
+</div>
+kafka event form
+<ng-container *ngIf="data.eventType === 'kafkaEvent'">
+  <form [formGroup]="kafkaForm" class="p-3 bg-light border rounded font-size-15">
+    <div class="py-1">
+      <mat-slide-toggle formControlName="isMapped" (change)="onMappedChange($event)" color="primary">{{ "pipelineAllData.AddEventComponent.slide_to_enable_Event_Mapping_for_this_event" | BDBtranslate }}</mat-slide-toggle>
+    </div>
+    <div class="py-1 pb-3">
+      <mat-form-field class="w-100">
+        <input pattern='^[a-zA-Z0-9._\-]+$' matInput formControlName="displayName" autocomplete="off"
+          placeholder="{{'pipelineAllData.placeHolder.display_Name' | BDBtranslate }} " #displayName required>
+        <mat-hint>{{"pipelineAllData.EventComponentComponent.Note_Display_Name_should_be_unique_and_only_characters_are_allowed" | BDBtranslate }}</mat-hint>
+        <mat-error>
+          <span *ngIf="kafkaForm.get('displayName')?.hasError?.('required')">  {{"pipelineAllData.EventComponentComponent.display_Name_cant_be_empty" | BDBtranslate }} </span>
+          <span *ngIf="kafkaForm.get('displayName')?.dirty"> {{"pipelineAllData.AddEventComponent.display_Name_may_only_contain_the_following_characters" | BDBtranslate }} </span>
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div class="py-1" *ngIf="kafkaForm.value.isMapped">
+      <mat-form-field class="w-100">
+        <input type="text" matInput formControlName="eventName" placeholder="{{'pipelineAllData.placeHolder.event_Name' | BDBtranslate }} " [matAutocomplete]="autoGroup">
+        <mat-autocomplete #autoGroup="matAutocomplete" (optionSelected)="onSelectEventName($event.option.value)">
+          <mat-optgroup *ngFor="let group of eventNames | async" [label]="group.pipelineName">
+            <mat-option *ngFor="let event of group.events" [value]="event.eventName">
+              {{event.eventName}}
+            </mat-option>
+          </mat-optgroup>
+        </mat-autocomplete>
+        <button matSuffix mat-icon-button class="editor-btns editor-btn-blue"
+          (click)="onSelectEventName(kafkaForm.value.eventName)">
+          <mat-icon mattooltip1="{{'pipelineAllData.toolTip.search_Event' | BDBtranslate}}">search</mat-icon>
+        </button>
+        <mat-error *ngIf="kafkaForm.get('eventName')?.hasError?.('required')">{{"pipelineAllData.AddEventComponent.event_Name_cannot_be_empty" | BDBtranslate }} </mat-error>
+      </mat-form-field>
+    </div>
+    <div class="py-1">
+      <mat-form-field class="w-100">
+        <mat-select name="eventDuration" formControlName="eventDuration" placeholder="{{'pipelineAllData.placeHolder.event_Duration' | BDBtranslate }} ">
+          <mat-option value="4">{{"pipelineAllData.matOption.short_4_hours" | BDBtranslate }} </mat-option>
+          <mat-option value="8">{{"pipelineAllData.matOption.medium_8_hours" | BDBtranslate }} </mat-option>
+          <mat-option value="12">{{"pipelineAllData.matOption.half_Day_12_hours" | BDBtranslate }} </mat-option>
+          <mat-option value="24">{{"pipelineAllData.matOption.full_Day_24_hours" | BDBtranslate }} </mat-option>
+          <mat-option value="48">{{"pipelineAllData.matOption.long_48_hours" | BDBtranslate }} </mat-option>
+          <mat-option value="168">{{"pipelineAllData.matOption.week_168_hours" | BDBtranslate }} </mat-option>
+        </mat-select>
+        <mat-hint *ngIf="kafkaForm.value.eventDuration">{{"pipelineAllData.AddEventComponent.Note_Data_will_be_persisted_for" | BDBtranslate }} {{kafkaForm.value.eventDuration}} {{"pipelineAllData.EventComponentComponent.hours" | BDBtranslate }}</mat-hint>
+      </mat-form-field>
+    </div>
+    <div class="py-1">
+      <mat-form-field class="w-100">
+        <input matInput type="number" numberOnly maxlength="3" placeholder="{{'pipelineAllData.placeHolder.no_of_Partitions' | BDBtranslate }} "
+          formControlName="partitions" required>
+        <mat-error>
+          <span *ngIf="kafkaForm.get('partitions')?.hasError?.('required')">{{"pipelineAllData.AddEventComponent.partitions_cant_be_empty" | BDBtranslate }} </span>
+          <span *ngIf="kafkaForm.get('partitions')?.dirty">{{"pipelineAllData.AddEventComponent.partitions_must_be_between_1_and_100" | BDBtranslate }} </span>
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div class="py-1">
+      <mat-form-field class="w-100">
+        <input matInput type="number" numberOnly maxlength="2" placeholder="{{'pipelineAllData.placeHolder.no_of_Outputs' | BDBtranslate }} "
+          formControlName="maxOutput" required>
+        <mat-error>
+          <span *ngIf="kafkaForm.get('maxOutput')?.hasError?.('required')">{{"pipelineAllData.AddEventComponent.no_of_Outputs_cant_be_empty" | BDBtranslate }}  </span>
+          <span *ngIf="kafkaForm.get('maxOutput')?.dirty">{{"pipelineAllData.AddEventComponent.no_of_Outputs_must_be_between_1_and_10" | BDBtranslate }} </span>
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="py-1">
+      <mat-checkbox formControlName="isFailover" [disabled]="disableFailure">{{"pipelineAllData.EventComponentComponent.is_Failover" | BDBtranslate }} </mat-checkbox>
+    </div>
+  </form>
+</ng-container>
+sync event form
+<ng-conatiner *ngIf="data.eventType === 'syncEvent'">
+  <div *ngIf="!syncLoader && (!connections || !connections.length)"
+    class="alert alert-danger p-1 my-1 text-center font-size-14" role="alert">
+      {{"pipelineAllData.AddEventComponent.data_Sync_is_not_connected" | BDBtranslate }}
+  </div>
+  <form [formGroup]="syncForm" class="p-3 bg-light border rounded font-size-15">
+    <div class="py-1 pb-3">
+      <mat-form-field class="w-100">
+        <input pattern='^[a-zA-Z0-9._\-]+$' matInput formControlName="displayName" autocomplete="off"
+          placeholder="{{'pipelineAllData.placeHolder.display_Name' | BDBtranslate }} " #displayName required>
+        <mat-hint>{{"pipelineAllData.AddEventComponent.Note_Display_Name_should_be_unique_and_only_characters_are_allowed" | BDBtranslate }}  </mat-hint>
+        <mat-error>
+          <span *ngIf="syncForm.get('displayName')?.hasError?.('required')">{{"pipelineAllData.AddEventComponent.display_Name_cant_be_empty" | BDBtranslate }}   </span>
+          <span *ngIf="syncForm.get('displayName')?.dirty">{{"pipelineAllData.AddEventComponent.display_Name_may_only_contain_the_following_characters" | BDBtranslate }} </span>
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div class="py-1 pt-2" formGroupName="dbSyncMetadata">
+      <mat-form-field class="w-100">
+        <mat-select formControlName="connectionId" required placeholder="{{'pipelineAllData.placeHolder.driver' | BDBtranslate }} ">
+          <mat-select-trigger class="d-flex align-items-center justify-content-between"
+            *ngIf="syncForm.value.dbSyncMetadata.connectionId">
+            <span>{{getDriverImageName(syncForm.value.dbSyncMetadata.connectionId, 'name')}}</span>
+            <img [style.height]="'1.5rem'"
+              src="assets/images/dynamic-image/{{getDriverImageName(syncForm.value.dbSyncMetadata.connectionId, 'img')}}.svg">
+          </mat-select-trigger>
+          <mat-option *ngFor="let conn of connections" [value]="conn.connectionId">
+            <div class="d-flex justify-content-between align-items-center">
+              <span>{{conn.connectionName}}</span>
+              <img [style.height]="'1.8rem'"
+                src="assets/images/dynamic-image/{{getDriverImageName(conn.connectionId, 'img')}}.svg"
+                alt="{{conn.connectionName}}">
+            </div>
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="syncForm.get('dbSyncMetadata.connectionId')?.hasError?.('required')">{{"pipelineAllData.AddEventComponent.driver_cant_be_empty" | BDBtranslate }} 
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div class="py-1">
+      <mat-checkbox formControlName="isFailover" [disabled]="disableFailure">{{"pipelineAllData.EventComponentComponent.is_Failover" | BDBtranslate }} </mat-checkbox>
+    </div>
+  </form>
+</ng-conatiner>
+<div class="mt-2 float-right">
+  <lib-button classNames="biz-btn-primary" mat-button color="primary" (click)="addEvent()" [disabled]="disableButton">
+    <span *ngIf="data.eventType === 'kafkaEvent'"> {{ (kafkaForm.value.isMapped ? 'pipelineAllData.sameNames.map_kafka_event' : 'pipelineAllData.sameNames.add_Kafka_Event') | BDBtranslate }}
+    </span>
+    <span *ngIf="data.eventType === 'syncEvent'">Add Sync Event </span>
+  </lib-button>
+</div> -->
